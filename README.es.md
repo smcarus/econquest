@@ -1,14 +1,23 @@
-# EconQuest Sovereign Council Terminal
+# EconQuest
+
+**Una plataforma de IA de código abierto para la investigación y el análisis económico y de políticas públicas.**
 
 [English](./README.md) · **Español** · [Français](./README.fr.md) · [Português](./README.pt.md)
 
-EconQuest es un terminal de investigación gratuito y de código abierto para entender la economía de los
-países, las finanzas de sus gobiernos y los riesgos que los rodean. Reúne cifras de fuentes públicas
-gratuitas (el FMI, el Banco Mundial, el Banco de Pagos Internacionales, bancos centrales, institutos de
-estadística y otros), muestra cada una con su origen y su fecha, y le permite hacer preguntas a un
-consejo de agentes de IA especializados que responden solo con esas cifras.
+EconQuest es una plataforma gratuita y de código abierto para investigar y analizar la economía y la
+política económica. Está hecha para estudiantes, académicos, profesores, responsables de políticas
+públicas, economistas y todas las personas entre unos y otros: cualquiera que quiera entender qué le pasa
+a una economía, por qué ocurre y cuáles son las opciones.
 
-Funciona en su propio ordenador. No hay un sitio web de EconQuest en el que registrarse ni una cuenta
+Reúne cifras de fuentes públicas gratuitas (el FMI, el Banco Mundial, el Banco de Pagos Internacionales,
+bancos centrales, institutos de estadística y otros) y muestra cada una con su origen y su fecha. Usted
+puede hacer preguntas a un consejo de agentes de IA especializados que responden solo con esas cifras,
+estudiar un país o comparar muchos, llevar una cuestión de política hasta varias opciones con su costo y
+un informe breve, poner a prueba previsiones en público y dar una clase con datos reales. La IA funciona
+en su propio ordenador con Ollama, o con su propia clave de Google Gemini; todas las cifras, gráficos y
+pruebas funcionan también sin ninguna IA.
+
+La aplicación funciona en su propio ordenador. No hay un sitio web de EconQuest en el que registrarse ni una cuenta
 con nosotros: sus claves, su investigación guardada y las preguntas que hace se quedan con usted. Toda
 la aplicación está en **inglés, español, francés y portugués de Brasil**.
 
@@ -26,6 +35,7 @@ solo están en inglés.
 ## Contenido
 
 - [Por qué existe](#por-qué-existe)
+- [Para quién es](#para-quién-es)
 - [Por qué usar EconQuest](#por-qué-usar-econquest)
 - [Gratuito, abierto e independiente](#gratuito-abierto-e-independiente)
 - [La regla: solo cifras reales](#la-regla-solo-cifras-reales)
@@ -53,14 +63,42 @@ En palabras del responsable del proyecto:
 
 Los terminales económicos profesionales cuestan decenas de miles de dólares al año, lo que los deja
 fuera del alcance de la mayoría de estudiantes, periodistas, ministerios de finanzas y bancos centrales
-pequeños, y analistas de los países que más necesitan una política económica cuidadosa. EconQuest quiere
-ofrecer buena parte de esa misma investigación, con datos oficiales gratuitos y con cada método por
-escrito para que cualquiera pueda comprobarlo.
+pequeños, y analistas de los países que más necesitan una política económica cuidadosa. EconQuest quiere poner
+herramientas de nivel profesional en manos de todas las personas que estudian, enseñan, deciden o
+cuestionan la política económica, con datos oficiales gratuitos y con cada método por escrito para que
+cualquiera pueda comprobarlo.
 
-**Para quién es:** analistas de deuda y crédito soberano de mercados emergentes, economistas de bancos
-centrales, ministerios de finanzas e instituciones internacionales, inversores macro y de divisas,
-equipos de riesgo país, docentes y estudiantes, periodistas y cualquier persona que quiera entender qué
-le pasa a una economía y por qué.
+---
+
+## Para quién es
+
+- **Estudiantes**: aprenden economía con cifras reales. Cada gráfico dice qué mide y cómo leerlo, cuatro
+  niveles de ayuda y un glosario en lenguaje sencillo explican los términos, cinco ejemplos guiados
+  recorren casos reales, y los Retos le permiten hacer una previsión y ver su puntuación cuando llegan
+  los datos.
+- **Profesores y docentes**: dan una clase con datos en vivo: clases, tareas, comentarios, revisión entre
+  pares y libro de calificaciones (se activan en Menú > Configuración > Retos y clases), con una guía
+  para docentes en inglés, español y francés ([docs/TEACHING.es.md](docs/TEACHING.es.md)).
+- **Académicos e investigadores**: obtienen series con fuente y fecha que pueden citar («Citar» en cada
+  gráfico, tabla y respuesta), cuadernos de investigación que se descargan con sus datos y con scripts
+  de R, Python y Stata, una nota de métodos para cada modelo y pruebas registradas de antemano con cada
+  veredicto archivado, aprobado o no.
+- **Responsables de políticas públicas** en ministerios de finanzas, bancos centrales y otros organismos
+  públicos: llevan una cuestión de política desde el problema hasta varias opciones con sus costos y
+  compensaciones, ven cómo les fue a otros países que hicieron un cambio parecido y terminan con un
+  memorando y un resumen de una página para quien no es economista.
+- **Economistas y analistas** de bancos centrales, ministerios, instituciones internacionales y
+  mercados: herramientas de sostenibilidad de la deuda, inflación, tipo de cambio, financiación y
+  mercados, previsiones con rangos y un consejo de agentes que razona a partir de las cifras y nombra sus
+  fuentes.
+- **Todas las personas entre unos y otros**: periodistas que contrastan una afirmación con los datos,
+  personas que quieren saber qué le hace una subida de tipos a su préstamo o cuál es su propia tasa de
+  inflación, y cualquiera con curiosidad por saber por qué una economía se comporta como lo hace. Todo
+  se explica en palabras sencillas.
+
+La plataforma cubre por igual el G20 y las economías de menores ingresos, incluidos los 59 países de la
+lista de bajos ingresos del FMI y el Banco Mundial, porque los países peor atendidos por las herramientas
+de pago suelen ser aquellos donde las decisiones de política más importan.
 
 ---
 

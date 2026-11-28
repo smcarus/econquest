@@ -1,14 +1,24 @@
-# EconQuest Sovereign Council Terminal
+# EconQuest
+
+**Une plateforme d'IA open source pour la recherche et l'analyse économiques et des politiques publiques.**
 
 [English](./README.md) · [Español](./README.es.md) · **Français** · [Português](./README.pt.md)
 
-EconQuest est un terminal de recherche gratuit et open source pour comprendre l'économie des pays, les
-finances de leurs États et les risques qui les entourent. Il rassemble des chiffres de sources publiques
-gratuites (le FMI, la Banque mondiale, la Banque des règlements internationaux, les banques centrales,
-les instituts statistiques et d'autres), affiche chacun avec sa provenance et sa date, et vous permet de
-poser des questions à un conseil d'agents d'IA spécialisés qui ne répondent qu'à partir de ces chiffres.
+EconQuest est une plateforme gratuite et open source pour étudier et analyser les économies et la
+politique économique. Elle s'adresse aux étudiants, aux universitaires, aux professeurs, aux décideurs
+publics, aux économistes et à tous ceux qui se situent entre les deux : toute personne qui veut
+comprendre ce qui arrive à une économie, pourquoi, et quelles sont les options.
 
-Il tourne sur votre propre ordinateur. Il n'y a pas de site EconQuest où s'inscrire ni de compte chez
+Elle rassemble des chiffres de sources publiques gratuites (le FMI, la Banque mondiale, la Banque des
+règlements internationaux, les banques centrales, les instituts statistiques et d'autres) et affiche
+chacun avec sa provenance et sa date. Vous pouvez poser des questions à un conseil d'agents d'IA
+spécialisés qui ne répondent qu'à partir de ces chiffres, étudier un pays ou en comparer plusieurs,
+mener une question de politique jusqu'à plusieurs options chiffrées et une note, mettre des prévisions à
+l'épreuve en public et faire un cours sur des données réelles. L'IA tourne sur votre propre ordinateur
+avec Ollama, ou avec votre propre clé Google Gemini ; tous les chiffres, graphiques et tests fonctionnent
+aussi sans aucune IA.
+
+L'application tourne sur votre propre ordinateur. Il n'y a pas de site EconQuest où s'inscrire ni de compte chez
 nous : vos clés, vos recherches enregistrées et vos questions restent chez vous. Toute l'application
 est en **anglais, espagnol, français et portugais du Brésil**.
 
@@ -26,6 +36,7 @@ n'existent qu'en anglais.
 ## Sommaire
 
 - [Pourquoi ce projet](#pourquoi-ce-projet)
+- [Pour qui](#pour-qui)
 - [Pourquoi utiliser EconQuest](#pourquoi-utiliser-econquest)
 - [Gratuit, ouvert et indépendant](#gratuit-ouvert-et-indépendant)
 - [La règle : uniquement des chiffres réels](#la-règle--uniquement-des-chiffres-réels)
@@ -54,13 +65,42 @@ Selon les mots du responsable du projet :
 Les terminaux économiques professionnels coûtent des dizaines de milliers de dollars par an, ce qui les
 met hors de portée de la plupart des étudiants, des journalistes, des petits ministères des finances et
 banques centrales, et des analystes des pays qui ont le plus besoin d'une politique économique réfléchie.
-EconQuest veut offrir une grande partie de ces mêmes analyses, à partir de données officielles gratuites,
+EconQuest veut mettre des outils de niveau professionnel entre les mains de tous ceux qui étudient,
+enseignent, décident ou interrogent la politique économique, à partir de données officielles gratuites,
 avec chaque méthode écrite pour que chacun puisse la vérifier.
 
-**Pour qui :** analystes de la dette et du crédit souverains des pays émergents, économistes des banques
-centrales, des ministères des finances et des institutions internationales, investisseurs macro et
-change, équipes de risque pays, enseignants et étudiants, journalistes, et toute personne qui veut
-comprendre ce qui arrive à une économie et pourquoi.
+---
+
+## Pour qui
+
+- **Étudiants** : vous apprenez l'économie sur des chiffres réels. Chaque graphique dit ce qu'il mesure et
+  comment le lire, quatre niveaux d'aide et un glossaire en langage clair expliquent les termes, cinq
+  exemples guidés parcourent des cas réels, et les Quêtes vous permettent de faire une prévision et de la
+  voir notée quand les données arrivent.
+- **Professeurs et enseignants** : vous faites cours sur des données en direct : classes, devoirs,
+  commentaires, évaluation par les pairs et carnet de notes (à activer dans Menu > Réglages > Quêtes et
+  classes), avec un guide pour les enseignants en anglais, espagnol et français
+  ([docs/TEACHING.fr.md](docs/TEACHING.fr.md)).
+- **Universitaires et chercheurs** : des séries sourcées et datées que vous pouvez citer (« Citer » sur
+  chaque graphique, tableau et réponse), des carnets de recherche qui se téléchargent avec leurs données
+  et des scripts R, Python et Stata, une note de méthode pour chaque modèle, et des tests préenregistrés
+  dont chaque verdict reste consigné, réussi ou non.
+- **Décideurs publics** dans les ministères des finances, les banques centrales et d'autres organismes
+  publics : vous menez une question de politique du problème jusqu'à plusieurs options avec leurs coûts
+  et leurs arbitrages, vous voyez comment d'autres pays s'en sont sortis après un changement du même type,
+  et vous finissez par une note et une synthèse d'une page pour les non-économistes.
+- **Économistes et analystes** des banques centrales, des ministères, des institutions internationales
+  et des marchés : des outils sur la soutenabilité de la dette, l'inflation, le change, le financement et
+  les marchés, des prévisions avec des fourchettes, et un conseil d'agents qui raisonne à partir des
+  chiffres et cite ses sources.
+- **Tous ceux qui se situent entre les deux** : journalistes qui confrontent une affirmation aux données,
+  personnes qui veulent savoir ce qu'une hausse des taux change à leur prêt ou quel est leur propre taux
+  d'inflation, et toute personne curieuse de comprendre pourquoi une économie évolue comme elle le fait.
+  Tout est expliqué en langage clair.
+
+La plateforme couvre aussi bien le G20 que les économies à faible revenu, dont les 59 pays de la liste
+des pays à faible revenu du FMI et de la Banque mondiale, parce que les pays les moins bien servis par les
+outils payants sont souvent ceux où les choix de politique comptent le plus.
 
 ---
 

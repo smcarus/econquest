@@ -2,7 +2,9 @@
 
 **English** · [Español](./GUIDE.es.md) · [Français](./GUIDE.fr.md) · [Português](./GUIDE.pt.md)
 
-This guide shows how to use EconQuest, task by task, with a screenshot for each step. It assumes the
+EconQuest is an open-source platform for economic and policy research and analysis, for students,
+academics, professors, policymakers, economists and everyone in between. This guide shows how to use
+it, task by task, with a screenshot for each step. It assumes the
 app is installed and open in your browser (see [INSTALL.md](./INSTALL.md)). For every page and panel
 in detail, see the [user manual](./USER_MANUAL.md); for any term you do not know, the
 [glossary](./GLOSSARY.md).

@@ -2,7 +2,9 @@
 
 [English](./GUIDE.md) · **Español** · [Français](./GUIDE.fr.md) · [Português](./GUIDE.pt.md)
 
-Esta guía muestra cómo usar EconQuest, tarea por tarea, con una captura para cada paso. Supone que la
+EconQuest es una plataforma de código abierto para la investigación y el análisis económico y de
+políticas públicas, para estudiantes, académicos, profesores, responsables de políticas públicas,
+economistas y todas las personas entre unos y otros. Esta guía muestra cómo usarla, tarea por tarea, con una captura para cada paso. Supone que la
 aplicación ya está instalada y abierta en su navegador (consulte [INSTALL.md](./INSTALL.md), en inglés).
 Para cada página y panel en detalle, vea el [manual de usuario](./USER_MANUAL.md) (en inglés); para
 cualquier término, el glosario dentro de la aplicación (Menú > Manual de usuario).

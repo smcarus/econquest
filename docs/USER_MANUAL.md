@@ -1,6 +1,6 @@
 # User manual
 
-How to use the terminal, page by page. For setup see the [README](../README.md); for every data
+How to use EconQuest, page by page. For setup see the [README](../README.md); for every data
 source and its settings see [DATA_SOURCES.md](./DATA_SOURCES.md); for what each source's terms allow
 see [DATA_LICENCES.md](./DATA_LICENCES.md); for how each model and signal works and its backtest
 verdict see [METHODS.md](./METHODS.md); for plain-language explanations of every term see the

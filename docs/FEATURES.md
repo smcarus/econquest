@@ -2,7 +2,8 @@
 
 **English** · [Español](./FEATURES.es.md) · [Français](./FEATURES.fr.md) · [Português](./FEATURES.pt.md)
 
-Everything EconQuest does, in detail: every task and tool, the sizes and requirements, the AI models
+Everything EconQuest, the open-source AI platform for economic and policy research and analysis, does,
+in detail: every task and tool, the sizes and requirements, the AI models
 and their settings, languages, Quests, data sources, how to check the figures, the commands, the
 roadmap and the developer notes. The short introduction and the install steps are in the
 [README](../README.md).
