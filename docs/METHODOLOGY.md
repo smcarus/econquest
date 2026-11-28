@@ -1,13 +1,15 @@
 # EconQuest Terminal: Methodology
 
-**Version 1.13, 28 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 28 November 2026 (after release 0.3.0, through pull request #758, with Quests ready to try and Quests in the classroom).
+**Version 1.14, 28 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 28 November 2026 (after release 0.3.0, through pull request #758, with Quests ready to try and Quests in the classroom).
 Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not validated advice.
 
-This document sets out how the EconQuest Terminal sources its data, how its council of agents
-answers questions, how its models and signals are tested and labelled, and what it does not do. It
-is written for the people the terminal serves (sovereign and credit analysts, central bank, finance
-ministry and international-institution economists, macro and FX investors, country-risk teams,
-teachers, students and journalists) and for anyone who wants to check or reproduce its results.
+This document sets out how EconQuest, an open-source AI platform for economic and policy research
+and analysis, sources its data, how its council of agents answers questions, how its models and
+signals are tested and labelled, and what it does not do. It is written for the people the platform
+serves (students, academics and professors; policymakers and economists at central banks, finance
+ministries and international institutions; sovereign, credit and country-risk analysts; macro and FX
+investors; journalists; and everyone in between) and for anyone who wants to check or reproduce its
+results.
 
 Every statement here is meant to be checkable against the open code. Where a claim depends on a
 file, the file is named. The per-model detail (rule, inputs, limits, pre-registered tests and
@@ -18,7 +20,7 @@ generated from the code; this document explains the framework those entries sit 
 
 ## The short version, in plain words
 
-EconQuest is a free research tool. It gathers public figures about countries (growth, prices,
+EconQuest is a free, open-source platform for economic and policy research and analysis. It gathers public figures about countries (growth, prices,
 interest rates, government debt, trade, politics and conflict), helps people understand them, and
 tests whether simple rules built on them say anything useful about what comes next.
 
@@ -100,14 +102,16 @@ edited, and AI confined to explaining figures it is given, with automatic checks
 Its aims are to help people learn and understand economics, to set out several costed financial and
 policy options rather than a single answer, and to bring research-grade tools to the economies least
 served by commercial ones. It
-began as a geopolitical-risk desk built around a geopolitical risk VaR measure (section 5.1) and grew
-into a terminal for sovereign and macroeconomic risk. It is a non-commercial, open-source research
+began as a geopolitical-risk desk built around a geopolitical risk VaR measure (section 5.1), grew
+into a terminal for sovereign and macroeconomic risk, and is now a research and analysis platform for
+economics and economic policy, used for teaching as well as analysis. It is a non-commercial, open-source research
 project; its methods and results cannot be bought or changed for money (see `GOVERNANCE.md`).
 
 ## 1. What the terminal is
 
-The EconQuest Terminal is an open-source research application for emerging-market sovereign and
-macroeconomic risk. It runs on the user's own computer (or a server they control). It:
+The EconQuest Terminal is an open-source research and analysis application for economics and
+economic policy, with its deepest coverage in emerging-market sovereign and macroeconomic risk and in
+lower-income economies. It runs on the user's own computer (or a server they control). It:
 
 - pulls free public data from official and open sources, country by country, and shows each figure
   with its source and the period it describes;
@@ -1370,8 +1374,9 @@ Per-model references are given in the [Methods note](./METHODS.md).
 | 1.11 | 27 November 2026 | Paid data behind the user's own account (3.5): the data subscription with Macrobond, Trading Economics and EODHD, each off by default and used only with the user's own key; figures kept on the user's computer; CDS mappings refused while CDS is hidden |
 | 1.12 | 27 November 2026 | What this means for you (5.8): your own inflation rate from your split over the official price groups (Eurostat main groups and weights in one classification, food, energy and the rest elsewhere, IMF groups after a check), the gap to headline and its part that comes from the method, loan payments with your own rate change and the central bank's last move, and entries kept only in the browser; the limits of the personal rate (14) |
 | 1.13 | 28 November 2026 | Quests (12): the switch in Settings that turns Quests and Classes on for one copy, all 118 Quests approved and translated, practice and replays scored on what was known then, the Bohn replication with data and starter scripts only, settled results for scripts, and classes (roles, the gradebook's four parts, sealed hand-in files) |
+| 1.14 | 28 November 2026 | Introduction, the short version and section 1: EconQuest described as an open-source AI platform for economic and policy research and analysis, for students, academics, professors, policymakers, economists and everyone in between. No method changed |
 
 ---
 
-*EconQuest Terminal methodology, version 1.13 (28 November 2026). Text licensed under CC BY 4.0: you may
+*EconQuest Terminal methodology, version 1.14 (28 November 2026). Text licensed under CC BY 4.0: you may
 share and adapt it with credit to "EconQuest Terminal contributors". Research, not validated advice.*

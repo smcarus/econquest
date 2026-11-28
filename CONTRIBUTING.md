@@ -1,7 +1,7 @@
 # Contributing to EconQuest Terminal
 
-Thank you for helping. This project is open-source research software for emerging-market sovereign
-and macro risk. Contributions of every size are welcome: a fixed feed, a methods check, a
+Thank you for helping. EconQuest is an open-source AI platform for economic and policy research and
+analysis, for students, academics, professors, policymakers, economists and everyone in between. Contributions of every size are welcome: a fixed feed, a methods check, a
 replication, a test, a typo.
 
 Please read the [code of conduct](CODE_OF_CONDUCT.md) first. Security problems go through

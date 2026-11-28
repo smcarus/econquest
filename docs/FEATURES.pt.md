@@ -2,7 +2,8 @@
 
 [English](./FEATURES.md) · [Español](./FEATURES.es.md) · [Français](./FEATURES.fr.md) · **Português**
 
-Tudo o que o EconQuest faz, em detalhe: cada tarefa e ferramenta, os tamanhos e requisitos, os modelos
+Tudo o que o EconQuest, a plataforma de IA de código aberto para pesquisa e análise econômica e de
+políticas públicas, faz, em detalhe: cada tarefa e ferramenta, os tamanhos e requisitos, os modelos
 de IA e seus ajustes, os idiomas, as Quests, as fontes de dados, como conferir os números e o roteiro.
 A introdução curta e os passos de instalação estão no [README](../README.pt.md). Esta é uma tradução
 da [versão em inglês](./FEATURES.md), que é a de referência; os comandos e as notas para

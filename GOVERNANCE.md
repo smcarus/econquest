@@ -1,6 +1,7 @@
 # Governance
 
-EconQuest Terminal is an open-source research and teaching project. It is not a commercial
+EconQuest Terminal is an open-source research and teaching project: an AI platform for economic and
+policy research and analysis. It is not a commercial
 product and does not sell data, signals or rankings.
 
 ## Who decides

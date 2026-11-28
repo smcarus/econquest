@@ -5,6 +5,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- README and documents: EconQuest is now described as an open-source AI platform for economic and
+  policy research and analysis, for students, academics, professors, policymakers, economists and
+  everyone in between. The README in English, Spanish, French and Portuguese has a new opening and a
+  "Who it is for" section with what each group can do; the guides and features pages in four
+  languages, the plain-language guide (version 1.13), the methodology (version 1.14, wording only),
+  the user manual, CONTRIBUTING, GOVERNANCE, CITATION.cff, the package description and the browser
+  tab title follow. No feature or method changed.
 - Documents brought up to date with Quests and Quests in the classroom: the guide's Quests section in
   English, Spanish, French and Portuguese now covers the Settings switch, the Starter pack, practice,
   replays, the Bohn replication, links from country pages and Council chat, and how to run a class

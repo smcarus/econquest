@@ -1,11 +1,13 @@
 # How EconQuest works, in plain words
 
-**Version 1.12, 28 November 2026.** Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not
+**Version 1.13, 28 November 2026.** Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not
 validated advice.
 
 This guide explains, without jargon, where EconQuest's figures come from, what its AI does and does
-not do, how it decides whether a rule is worth anything, and what it cannot do. It is written for
-anyone: students, teachers, journalists and readers with no background in economics or statistics.
+not do, how it decides whether a rule is worth anything, and what it cannot do. EconQuest is an
+open-source platform for economic and policy research and analysis, made for students, academics,
+professors, policymakers, economists and everyone in between, so this guide is written for anyone,
+including readers with no background in economics or statistics.
 The full technical account, with every method, file and reference, is the
 [Methodology](./METHODOLOGY.md). Where the two seem to differ, the Methodology is the exact statement.
 Any term you don't know is explained in the [Glossary](./GLOSSARY.md).
@@ -86,9 +88,17 @@ its methods or its results.
 
 ## 1. What EconQuest is, and what it is not
 
-EconQuest is a free research tool. It gathers public figures about countries (growth, prices,
-interest rates, government debt, trade, politics and conflict), helps people understand them, and
-tests whether simple rules built on them say anything useful about what comes next.
+EconQuest is a free, open-source platform for economic and policy research and analysis. It gathers
+public figures about countries (growth, prices, interest rates, government debt, trade, politics and
+conflict), helps people understand them, sets out more than one policy option with its costs and
+trade-offs, and tests whether simple rules built on them say anything useful about what comes next.
+A council of AI agents explains the figures; the AI runs on your own computer (Ollama) or through
+your own Google Gemini key, and every figure, chart and test works without it.
+
+It is used in different ways by different people: a student learning how inflation works, a professor
+running a class on live data, a researcher who needs sourced and citable series, a policymaker
+weighing options for a budget, an economist checking a country's debt, and a journalist checking a
+claim.
 
 It is **not** investment advice. It does not place trades, tell anyone what to buy or sell, issue
 credit ratings or promise any forecast. It does not replace the assessments of the IMF, the World Bank
@@ -689,5 +699,5 @@ other.
 
 ---
 
-*How EconQuest works, version 1.12 (28 November 2026). Text licensed under CC BY 4.0: you may share and
+*How EconQuest works, version 1.13 (28 November 2026). Text licensed under CC BY 4.0: you may share and
 adapt it with credit to "EconQuest Terminal contributors". Research, not validated advice.*

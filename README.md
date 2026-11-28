@@ -1,14 +1,23 @@
-# EconQuest Sovereign Council Terminal
+# EconQuest
+
+**An open-source AI platform for economic and policy research and analysis.**
 
 **English** · [Español](./README.es.md) · [Français](./README.fr.md) · [Português](./README.pt.md)
 
-EconQuest is a free, open-source research terminal for understanding countries' economies, their
-governments' finances and the risks around them. It gathers figures from free public sources (the
-IMF, the World Bank, the Bank for International Settlements, central banks, statistics offices and
-others), shows each one with where it came from and when, and lets you put questions to a council of
-specialist AI agents that answer only from those figures.
+EconQuest is a free, open-source platform for researching and analysing economies and economic
+policy. It is made for students, academics, professors, policymakers, economists and everyone in
+between: anyone who wants to understand what is happening to an economy, why it is happening, and
+what the options are.
 
-It runs on your own computer. There is no EconQuest website to sign up to and no account with us:
+It gathers figures from free public sources (the IMF, the World Bank, the Bank for International
+Settlements, central banks, statistics offices and others) and shows each one with where it came from
+and when. You can put questions to a council of specialist AI agents that answer only from those
+figures, study one country or compare many, work a policy question through to several costed options
+and a brief, test forecasts in public, and teach a class on real data. The AI runs on your own
+computer through Ollama, or through your own Google Gemini key; every figure, chart and test also
+works with no AI at all.
+
+The app runs on your own computer. There is no EconQuest website to sign up to and no account with us:
 your keys, your saved research and the questions you ask stay with you. The whole app is in
 **English, Spanish, French and Brazilian Portuguese**.
 
@@ -22,6 +31,7 @@ This is research and teaching software, not investment advice.
 ## Contents
 
 - [Why it exists](#why-it-exists)
+- [Who it is for](#who-it-is-for)
 - [Why use EconQuest](#why-use-econquest)
 - [Free, open and independent](#free-open-and-independent)
 - [The one rule: only real figures](#the-one-rule-only-real-figures)
@@ -44,13 +54,35 @@ In the maintainer's words:
 
 Professional economic terminals cost tens of thousands of dollars a year, which puts them out of reach
 of most students, journalists, smaller finance ministries and central banks, and analysts in the
-countries that most need careful economic policy. EconQuest aims to offer much of the same research,
-built on free official data, with every method written down so anyone can check it.
+countries that most need careful economic policy. EconQuest aims to put research-grade tools in the
+hands of everyone who studies, teaches, makes or questions economic policy, built on free official
+data, with every method written down so anyone can check it.
 
-**Who it is for:** analysts of emerging-market government debt and credit, economists at central
-banks, finance ministries and international institutions, macro and currency investors, country-risk
-teams, teachers and students, journalists, and anyone who wants to understand what is happening to an
-economy and why.
+---
+
+## Who it is for
+
+- **Students** learn economics on real figures. Every chart says what it measures and how to read it,
+  four help levels and a plain-language glossary explain the terms, five worked examples walk through
+  real cases, and Quests let you make a forecast and see it scored when the data comes in.
+- **Professors and teachers** run a class on live data: classes, assignments, feedback, peer review and
+  a gradebook (switched on in Menu > Settings > Quests and classes), with a teaching guide in English, Spanish and French ([docs/TEACHING.md](docs/TEACHING.md)).
+- **Academics and researchers** get sourced, dated series they can cite ("Cite this" on every chart,
+  table and answer), research notebooks that download with their data and R, Python and Stata scripts,
+  a methods note for each model, and pre-registered tests with every verdict on record, passed or failed.
+- **Policymakers** at finance ministries, central banks and other public bodies work a policy question
+  from the problem to several options with their costs and trade-offs, see how other countries went
+  after making the same kind of change, and finish with a memo and a one-page brief for non-economists.
+- **Economists and analysts** at central banks, ministries, international institutions and in markets
+  get debt sustainability, inflation, currency, financing and market tools, forecasts with ranges, and a
+  council of agents that argues from the figures and names its sources.
+- **Everyone in between**: journalists checking a claim against the data, people asking what a rate
+  rise does to their loan or what their own inflation rate is, and anyone curious about why an economy
+  is doing what it does. Everything is explained in plain words.
+
+The platform covers the G20 and lower-income economies alike, including the 59 countries on the IMF and
+World Bank low-income list, because the countries least served by paid tools are often the ones where
+policy choices matter most.
 
 ---
 
