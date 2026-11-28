@@ -42,7 +42,11 @@ export function methodParams(appSpecs: BacktestSpec[]): MethodParams[] {
   }
   return [...latest.values()]
     .sort((a, b) => a.method.localeCompare(b.method))
-    .map((s) => ({ method: s.method, keys: Object.keys(s.params), appValues: { ...s.params }, appFrom: s.sample.from, appTest: `${s.id} v${s.version}` }));
+    .map((s) => {
+      // A tougher-rival setting (rivalBandPct, rivalTurnOnly, rivalAfterAnyMove) belongs to the app's own re-test, not to the rule a user writes.
+      const params = Object.fromEntries(Object.entries(s.params).filter(([k]) => !k.startsWith('rival')));
+      return { method: s.method, keys: Object.keys(params), appValues: params, appFrom: s.sample.from, appTest: `${s.id} v${s.version}` };
+    });
 }
 
 /** What the form sends; every number arrives as typed text. */
