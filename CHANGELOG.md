@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Data surprises, United States: the Kalshi CPI market's implied figure (saved before each release)
+  is now raced against the simplest rule, last month's published figure carried on, with the
+  root mean square miss of each and how often the market was closer; under 12 months it says too
+  few to lean on. The data licence page now lists the CPI snapshots under Kalshi, where they come
+  from, instead of under Polymarket.
 - Council call record: the full council's final step now also gives one forecast it can be scored
   on, the chance (0 to 100%) that the country's currency is weaker against the US dollar 91 days
   later. Each report a model writes is written down (data/local/validation/council-calls.jsonl, one

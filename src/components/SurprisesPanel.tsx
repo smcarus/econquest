@@ -91,6 +91,13 @@ export const SurprisesPanel: React.FC<{ iso3: string; countryName: string }> = (
                 {t(`sp_ind_${s.source}`)} · {t(`sp_src_${s.source}`)}
               </h3>
               {s.reason && <p className="text-sm text-amber-700 dark:text-amber-400" data-missing="true">{t('sp_missing', { reason: tx(s.reason) })}</p>}
+              {s.race && (
+                <p className="text-sm text-slate-900 dark:text-white" data-market-race="true">
+                  {t('sp_race', { n: s.race.cases, market: s.race.marketRmse, naive: s.race.naiveRmse, closer: s.race.marketCloser })}{' '}
+                  {s.race.relRmse === null ? '' : t(s.race.relRmse < 1 ? 'sp_raceBetter' : s.race.relRmse > 1 ? 'sp_raceWorse' : 'sp_raceSame')}
+                  {s.race.tooFew ? ` ${t('sp_raceTooFew', { min: 12 })}` : ''}
+                </p>
+              )}
               {last && (
                 <p className="text-sm text-slate-900 dark:text-white">
                   {t(last.surprise > 0 ? 'sp_lastAbove' : last.surprise < 0 ? 'sp_lastBelow' : 'sp_lastSame', { period: last.period, actual: last.actual, expected: last.expected, gap: Math.abs(last.surprise).toFixed(2) })}
