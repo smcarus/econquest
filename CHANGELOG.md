@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Prediction-market calibration: a new daily step (world:market_odds) saves the price of every open
+  Polymarket contract on the events list and checks which have settled; Menu > Models & validation
+  > Track record scores each settled contract on its price from at least a week before, with a
+  Brier score against a flat 50% and a table of price bands against the share that happened. Kept
+  on this computer only.
 - Data surprises, United States: the Kalshi CPI market's implied figure (saved before each release)
   is now raced against the simplest rule, last month's published figure carried on, with the
   root mean square miss of each and how often the market was closer; under 12 months it says too

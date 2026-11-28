@@ -72,6 +72,8 @@ import { monthlyAverages, readReplayFile, type ReplayFile } from './src/utils/sc
 import { fxDailySeries, fxHistoryCurrencies, fxHistoryPulledAt } from './src/utils/fxHistory';
 import { callFromRun, councilRecordSentence, scoreCall, summariseCouncilCalls, type CallScore } from './src/utils/councilCalls';
 import { appendCouncilCall, councilCallsPath, loadCouncilCalls } from './src/utils/councilCallsStore';
+import { oddsSentence, scoreOdds, EMPTY_ODDS } from './src/utils/marketOdds';
+import { fetchMarketOdds, loadMarketOdds } from './src/server/feeds/marketOdds';
 import { loadWatchRules as loadWatchRuleFile } from './src/utils/watchRulesStore';
 import { registerConsoleEventRoutes } from './src/server/routes/consoleEvents';
 import { LEGACY_SCOPES, TOKEN_PREFIX, publicToken, scopeFor, scopeRefusal, tokenOnly, type Scope } from './src/utils/apiTokens';
@@ -813,6 +815,12 @@ async function runPreloadStep(step: PreloadStep): Promise<Omit<PreloadStepResult
       if (!got) return { outcome: 'failed', note: 'None of BCB, Eurostat, BLS or Kalshi answered for the data surprises' };
       const n = (x?: unknown[]) => x?.length ?? 0;
       return { outcome: 'done', note: `Focus ${n(got.focus)} medians, IPCA ${n(got.ipca)} months, euro area HICP ${n(got.eaHicp)} months, US CPI ${n(got.usCpi)} months, Kalshi ${n(got.kalshi)} snapshots${got.problems.length ? `; ${got.problems.length} problems` : ''}` };
+    }
+    case 'world:market_odds': {
+      const got = await fetchMarketOdds();
+      if (!got) return { outcome: 'failed', note: 'Polymarket did not answer for the market odds' };
+      const sc = scoreOdds(got);
+      return { outcome: 'done', note: `${sc.markets} contracts, ${sc.saved} daily prices, ${sc.settled} settled, ${sc.scored} scored${got.problems?.length ? `; ${got.problems.length} problems` : ''}` };
     }
     case 'world:curves': {
       const got = await fetchCurves();
@@ -4289,6 +4297,11 @@ async function startServer() {
   app.get('/api/validation', (_req, res) => res.json(validationReplyNow()));
   // Council call record (Wolfers lens W1, src/utils/councilCalls.ts): every recorded council call,
   // scored against the currency once its 91 days are up. ?iso3= narrows to one country.
+  // Prediction-market calibration (Wolfers lens W2, src/utils/marketOdds.ts).
+  app.get('/api/market-odds/calibration', (_req, res) => {
+    const sc = scoreOdds(loadMarketOdds() ?? EMPTY_ODDS);
+    res.json({ ...sc, sentence: oddsSentence(sc) });
+  });
   app.get('/api/council/track-record', (req, res) => {
     const { lines, chainOk, badLines } = loadCouncilCalls(councilCallsPath(DATA_DIR));
     const iso3 = typeof req.query.iso3 === 'string' ? req.query.iso3.toUpperCase().replace(/[^A-Z]/g, '') : '';

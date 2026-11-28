@@ -77,6 +77,7 @@ export const WORLD_STEPS: PreloadStep[] = [
   { id: 'world:fed_swaps', kind: 'world', label: 'Federal Reserve dollar swap lines (New York Fed)' },
   { id: 'world:wb_projects', kind: 'world', label: 'World Bank active projects and IDA amounts paid out (weekly)' },
   { id: 'world:surprises', kind: 'world', label: 'Data surprises: Focus and Kalshi expectations, IPCA, euro area HICP and US CPI outturns' },
+  { id: 'world:market_odds', kind: 'world', label: 'Polymarket odds saved daily and checked for settlement (prediction-market calibration; this computer only)' },
   { id: 'world:curves', kind: 'world', label: 'Full yield curves: US Treasury par curve and ECB euro area curve, every maturity' },
   { id: 'world:official_forecasts', kind: 'world', label: 'Official forecasts: IMF WEO, World Bank Global Economic Prospects and OECD Economic Outlook (daily)' },
   { id: 'world:regional', kind: 'world', label: 'Regional output (DOSE) and EU regional GDP and unemployment (Eurostat), weekly' },
