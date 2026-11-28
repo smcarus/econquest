@@ -70,6 +70,8 @@ import { registerConsoleScenarioRoutes } from './src/server/routes/consoleScenar
 import { deadlineInputs, parseDeadline } from './src/utils/dailyDeadline';
 import { monthlyAverages, readReplayFile, type ReplayFile } from './src/utils/scenarioReplay';
 import { fxDailySeries, fxHistoryCurrencies, fxHistoryPulledAt } from './src/utils/fxHistory';
+import { callFromRun, councilRecordSentence, scoreCall, summariseCouncilCalls, type CallScore } from './src/utils/councilCalls';
+import { appendCouncilCall, councilCallsPath, loadCouncilCalls } from './src/utils/councilCallsStore';
 import { loadWatchRules as loadWatchRuleFile } from './src/utils/watchRulesStore';
 import { registerConsoleEventRoutes } from './src/server/routes/consoleEvents';
 import { LEGACY_SCOPES, TOKEN_PREFIX, publicToken, scopeFor, scopeRefusal, tokenOnly, type Scope } from './src/utils/apiTokens';
@@ -2935,7 +2937,7 @@ const listOrMissing = (v: unknown): string[] => {
 };
 
 const SUPREME_INSTRUCTION =
-  'You are the Supreme Council Orchestrator for an Institutional Asset Management & Sovereign Policy Research Department. Return strict JSON adhering to the SMCR-1.0 schema. CRITICAL WRITING STYLE: Phrase the executiveSummary, longTermRegimeOutlook, structuralVulnerabilities, factorCrowdingWarning, and all trade rationales in clear, everyday plain English first so both general readers and portfolio managers immediately grasp the core takeaway, and cite the exact economic/statistical metrics in parentheses at the end of each point (Ref: ...).';
+  'You are the Supreme Council Orchestrator for an Institutional Asset Management & Sovereign Policy Research Department. Return strict JSON adhering to the SMCR-1.0 schema. CRITICAL WRITING STYLE: Phrase the executiveSummary, longTermRegimeOutlook, structuralVulnerabilities, factorCrowdingWarning, and all trade rationales in clear, everyday plain English first so both general readers and portfolio managers immediately grasp the core takeaway, and cite the exact economic/statistical metrics in parentheses at the end of each point (Ref: ...). FORECAST: give currencyWeakerChancePct, your chance from 0 to 100 that the country\'s currency is weaker against the US dollar 91 days from today (50 = no view); it is recorded and scored against what happens, so use the evidence, not a round guess.';
 
 /**
  * The Supreme Council's final step (STAGE_3_SUPREME_COUNCIL) on the referee model: the CRO's
@@ -3030,6 +3032,11 @@ ${MISSING_FIGURES_RULE}
         debtManagementExpectedImpact: { type: Type.STRING },
         tailRiskHedgeInstrument: { type: Type.STRING },
         riskApproval: { type: Type.STRING, enum: ['APPROVED', 'APPROVED_WITH_HEDGE', 'RESTRICTED'] },
+        // The one forecast the council is scored on (src/utils/councilCalls.ts).
+        currencyWeakerChancePct: {
+          type: Type.NUMBER,
+          description: `Your chance, 0 to 100, that ${targetRun.countryName}'s currency is weaker against the US dollar 91 days from today (more units per US dollar). 50 means no view. It is scored against what happens.`,
+        },
         ...Object.fromEntries(
           ['ratesTrade', 'fxTrade', 'commodityTrade', 'creditTrade'].flatMap((k) => [
             [`${k}Direction`, { type: Type.STRING, enum: ['LONG', 'SHORT', 'HEDGE'] }],
@@ -3078,6 +3085,11 @@ ${MISSING_FIGURES_RULE}
     generatedAt: new Date().toISOString(),
     decisionVerdict: verdict as SupremeCouncilOutput['decisionVerdict'],
     compositeRiskScore: compositeScore,
+    // The scored forecast; Missing (null) when the model gave none or a number outside 0-100.
+    currencyWeakerChancePct: (() => {
+      const v = Number(parsed.currencyWeakerChancePct);
+      return parsed.currencyWeakerChancePct !== undefined && parsed.currencyWeakerChancePct !== null && Number.isFinite(v) && v >= 0 && v <= 100 ? Number(v.toFixed(1)) : null;
+    })(),
     // Nothing measures the council's agreement yet: Missing, never the built-in 0.91.
     globalCoherenceScore: null,
     // The council does not set decision triggers yet: none, never the built-in rows.
@@ -4275,6 +4287,27 @@ async function startServer() {
   } });
   // Pre-registered backtests: the tests as registered (with their hashes) and the latest verdicts.
   app.get('/api/validation', (_req, res) => res.json(validationReplyNow()));
+  // Council call record (Wolfers lens W1, src/utils/councilCalls.ts): every recorded council call,
+  // scored against the currency once its 91 days are up. ?iso3= narrows to one country.
+  app.get('/api/council/track-record', (req, res) => {
+    const { lines, chainOk, badLines } = loadCouncilCalls(councilCallsPath(DATA_DIR));
+    const iso3 = typeof req.query.iso3 === 'string' ? req.query.iso3.toUpperCase().replace(/[^A-Z]/g, '') : '';
+    const mine = iso3 ? lines.filter((l) => l.iso3 === iso3) : lines;
+    const fx = loadFxHistory();
+    const extra = loadFxExtra();
+    const seriesFor = new Map<string, Array<{ date: string; value: number }> | null>();
+    const today = new Date().toISOString().slice(0, 10);
+    const rows = mine.map((l) => {
+      if (!seriesFor.has(l.currency)) {
+        const s = fxDailySeries(fx, l.currency, extra);
+        seriesFor.set(l.currency, 'points' in s ? s.points.map((p) => ({ date: p.date, value: p.value })) : null);
+      }
+      const score: CallScore = scoreCall(l, seriesFor.get(l.currency) ?? null, today);
+      return { at: l.at, iso3: l.iso3, countryName: l.countryName, currency: l.currency, verdict: l.verdict, model: l.model, reportId: l.reportId, agents: l.agents, ...(l.weakerProb !== undefined ? { weakerProb: l.weakerProb } : {}), score };
+    });
+    const summary = summariseCouncilCalls(rows.map((r) => r.score));
+    res.json({ rows: rows.reverse(), summary, sentence: councilRecordSentence(summary), chainOk, badLines });
+  });
   registerUserTestRoutes(app, { dataDir: DATA_DIR, specDir: SPEC_DIR, refuseRemoteChange, signedIn, local: backtestLocal, audit: (summary, detail) => appendAudit(AUDIT_FILES, { kind: 'validation', summary, detail }) });
   app.post('/api/validation/run', async (req, res) => {
     if (refuseRemoteChange(req, res)) return;
@@ -6397,6 +6430,13 @@ Compute the post-cascade risk scores and exact transmission mechanisms for Step 
       };
 
       latestRunsByIso3.set(updatedRun.iso3, updatedRun);
+      // Council call record (src/utils/councilCalls.ts): written down now, scored 91 days later.
+      try {
+        const call = callFromRun(updatedRun, supremeStep.model ?? 'unknown model');
+        if (call) appendCouncilCall(councilCallsPath(DATA_DIR), call);
+      } catch (e) {
+        console.warn(`[council-calls] not recorded: ${String((e as Error)?.message || e)}`);
+      }
       emitEvents(EVENT_FILES, [councilRunInput({ iso3: updatedRun.iso3, countryName: updatedRun.countryName })]);
       const intCfg = serverGuiRuntimeConfig.integrationConfig || DEFAULT_INTEGRATION_CONFIG;
       if (intCfg.autoBroadcastOnRun) {

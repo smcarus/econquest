@@ -1294,7 +1294,7 @@ export default function App() {
     draft: croDraft,
     result:
       run.supremeCouncil && run.runId === councilReportRunId
-        ? { reportId: run.supremeCouncil.reportId, verdict: run.supremeCouncil.decisionVerdict, summary: run.supremeCouncil.executiveSummary, figureCheck: run.figureCheck, timing: run.timing }
+        ? { reportId: run.supremeCouncil.reportId, verdict: run.supremeCouncil.decisionVerdict, summary: run.supremeCouncil.executiveSummary, figureCheck: run.figureCheck, timing: run.timing, weakerChancePct: run.supremeCouncil.currencyWeakerChancePct ?? null, currency: run.openData?.currencyCode }
         : undefined,
     progressId: councilProgressId,
     onRun: handleRunCouncilPhase1And2,

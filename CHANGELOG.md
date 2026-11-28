@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Council call record: the full council's final step now also gives one forecast it can be scored
+  on, the chance (0 to 100%) that the country's currency is weaker against the US dollar 91 days
+  later. Each report a model writes is written down (data/local/validation/council-calls.jsonl, one
+  per country per day, chained by hash) and scored when the 91 days are up, with a Brier score
+  against how often the currency weakened in the five years before. The chance shows under the
+  report with one line on the council's record so far; Menu > Models & validation > Track record has
+  the full table. Agent stances are kept with each call but not scored. The prompt changed, so the
+  council recording needs to be made again.
 - Track record: three new pre-registered test versions give passed rules a tougher rival than "after
   any period". cycle_clock v2 compares with a forecaster who expects the last move to repeat;
   cftc_crowding v3 with weeks far from the middle but not crowded; timing_agent v2 with weeks that

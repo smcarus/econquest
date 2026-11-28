@@ -24,6 +24,7 @@ import { alsoReported, forecastRegisterStatus, forecastVerdicts } from '../utils
 const YourTests = lazyNamed(() => import('./YourTests'), 'YourTests');
 // Policy outcome checks (roadmap P1): downloaded when the track record is opened.
 const PolicyTrackRecord = lazyNamed(() => import('./PolicyTrackRecord'), 'PolicyTrackRecord');
+const CouncilCallRecord = lazyNamed(() => import('./CouncilCallRecord'), 'CouncilCallRecord');
 // Quests results and their chain check (Quests go-live checklist): only when Quests are switched on.
 const QuestTrackRecord = lazyNamed(() => import('./QuestsDialog'), 'QuestTrackRecord');
 
@@ -163,6 +164,7 @@ export function ModelRegisterDialog({ focusId, onClose, questsOn = false }: { fo
           {view === 'record' && (
             <React.Suspense fallback={null}>
               <PolicyTrackRecord />
+              <CouncilCallRecord />
             </React.Suspense>
           )}
           {view === 'mine' && (

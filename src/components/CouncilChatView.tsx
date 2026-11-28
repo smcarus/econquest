@@ -723,6 +723,12 @@ export const AskCouncilPanel: React.FC<{
                     {fc.countryName}: {VERDICT[fc.result.verdict] ? tr(VERDICT[fc.result.verdict]!) : fc.result.verdict}
                   </p>
                   <p className="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap">{fc.result.summary}</p>
+                  {fc.result.currency && fc.result.currency !== 'USD' && (
+                    <p className="text-sm text-slate-800 dark:text-slate-200" data-council-chance="true">
+                      {typeof fc.result.weakerChancePct === 'number' ? tr('cc_chance', { ccy: fc.result.currency, pct: fc.result.weakerChancePct }) : tr('cc_chanceMissing', { ccy: fc.result.currency })}
+                    </p>
+                  )}
+                  <CouncilRecordLine key={fc.result.reportId} />
                   <FigureCheckNote check={fc.result.figureCheck?.desks} what="desk debates" />
                   <FigureCheckNote check={fc.result.figureCheck?.report} what="final report" />
                   {fc.result.timing && <CouncilTimingNote timing={fc.result.timing} />}
@@ -828,6 +834,30 @@ export const AskCouncilPanel: React.FC<{
  * each with its live status, beside the chat instead of inside it. Statuses are the same ones
  * the chat used to show: from the browser for Council chat, from the server for the full council.
  */
+/** The council's own scored record (src/utils/councilCalls.ts), one line under its report. */
+const CouncilRecordLine: React.FC = () => {
+  const tr = useT(COUNCIL);
+  const [s, setS] = useState<{ open: number; statedCalls: number; statedBrier: number | null; statedBaseBrier: number | null; skill: number | null; tooFew: boolean } | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch('/api/council/track-record')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => live && j?.summary && setS(j.summary))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!s) return null;
+  return (
+    <p className="text-xs text-slate-500 dark:text-slate-400" data-council-record="true">
+      {s.statedCalls && s.statedBrier !== null && s.statedBaseBrier !== null
+        ? `${tr('cc_record', { n: s.statedCalls, brier: s.statedBrier, base: s.statedBaseBrier, word: tr(s.skill === null || s.skill === 0 ? 'cc_same' : s.skill > 0 ? 'cc_better' : 'cc_worse') })}${s.tooFew ? ` ${tr('cc_tooFew')}` : ''}`
+        : tr('cc_recordNone', { open: s.open })}
+    </p>
+  );
+};
+
 export const CouncilAgentsPanel: React.FC<{ fullCouncil?: FullCouncilStep }> = ({ fullCouncil: fc }) => {
   const { asked, synthesis, writing, choosing } = useCouncilChat();
   const phase = fullCouncilPhase(fc);
