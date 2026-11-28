@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Debt sustainability: under the fan chart, one sentence says how often its 10th-90th percentile
+  band held the outcome when the fan was rebuilt on past IMF editions (66% at 1 year down to 48% at
+  5 years in the published run, against about 80% if the band were right; most misses above), from
+  this computer's coverage test when it has run, else the project's published run. The verdict is
+  unchanged.
 - Nowcast and forecasts: when the app's forecast failed its pre-registered test, the panel now
   shows the figure of the simple rule it was tested against (the last value carried on, or the
   average of all past figures for GDP growth), worked out on the same data, as a green dotted line

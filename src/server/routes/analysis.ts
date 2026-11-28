@@ -1,6 +1,7 @@
 import type { Express } from 'express';
 import { toCsv } from '../../utils/csvExport';
-import { DATA_DIR, VALIDATION_FILE } from '../config';
+import { APP_ROOT, DATA_DIR, VALIDATION_FILE } from '../config';
+import { fanCoverageSentence, noteFromLocal, noteFromSummary, type FanCoverageNote } from '../../utils/fanCoverageNote';
 import { loadWeoVintages } from '../../utils/weoVintagesStore';
 import { ALFRED_SERIES, ALFRED_SOURCE, alfredReply } from '../../utils/alfredVintages';
 import { ECB_RTD_SERIES, ECB_RTD_SOURCE } from '../../utils/ecbRealTime';
@@ -82,6 +83,7 @@ import { areaSeries } from '../../utils/oecdSdmx';
 import { CBPOL_AREA, CBPOL_NOT_COVERED } from '../../utils/bisPolicyRates';
 import { countrySeries } from '../../utils/seriesHistory';
 import path from 'path';
+import fs from 'fs';
 import { SOVEREIGN_CATALOG, catalogEntry } from '../../data/presetsAndBaselines.ts';
 import { oecdFetch, fetchQnaPull, fetchNationalCpi, nationalCpiOrSaved, fetchMonthlyActivity } from '../feeds/oecd';
 import { GSCPI_SOURCE, STRESS_INDICES, stressIndex } from '../../utils/stressIndices';
@@ -288,6 +290,23 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
     const file = await quick(fetchOfficialHistory(iso3)).then((h) => h ?? loadOfficialHistory(iso3));
     res.json({ iso3, ...outputGapFrom(file) });
   });
+  // How often the fan's band held past outcomes (src/utils/fanCoverageNote.ts): this computer's run, else the published one.
+  let publishedFanNote: FanCoverageNote | null | undefined;
+  const fanNote = (): FanCoverageNote | null => {
+    const local = loadForecastValidation(path.join(DATA_DIR, 'local', 'validation', 'forecasts.json')).results['debt_fan_coverage'];
+    const fromLocal = noteFromLocal(local as Parameters<typeof noteFromLocal>[0]);
+    if (fromLocal) return fromLocal;
+    if (publishedFanNote === undefined) {
+      try {
+        const rec = JSON.parse(fs.readFileSync(path.join(APP_ROOT, 'docs', 'validation', 'recorded-verdicts.json'), 'utf8')) as { verdicts: Array<{ id: string; ranAt: string; summary: string; version: number }> };
+        const rows = rec.verdicts.filter((v) => v.id === 'debt_fan_coverage').sort((a, b) => b.version - a.version);
+        publishedFanNote = noteFromSummary(rows[0]);
+      } catch {
+        publishedFanNote = null;
+      }
+    }
+    return publishedFanNote;
+  };
   // Debt sustainability (src/utils/debtSustainability.ts): debt dynamics and stress scenarios on IMF figures.
   app.get('/api/debt-sustainability/:iso3', async (req, res) => {
     const iso3 = String(req.params.iso3 || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -297,7 +316,7 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
     // Costed options use the IMF bucket-approach first-year multiplier range for the country's group (normal times).
     const mv = r.ok ? multiplierView({ iso3, debtPctGdp: { value: r.debtNow, year: r.lastOutturnYear } }) : undefined;
     const options = r.ok && mv ? costedOptions(r, { low: mv.guide.low, high: mv.guide.high, source: `IMF bucket approach, ${mv.guide.bucket} bucket, normal times (TNM 14/04)` }) : undefined;
-    res.json({ iso3, ...r, ...(r.ok ? { sentence: dsaSentence(r) } : {}), ...(fan ? { fan: fan.ok ? { ...fan, sentence: debtFanSentence(fan) } : fan } : {}), ...(options ? { options } : {}) });
+    res.json({ iso3, ...r, ...(r.ok ? { sentence: dsaSentence(r) } : {}), ...(fan ? { fan: fan.ok ? { ...fan, sentence: debtFanSentence(fan), ...(() => { const n = fanNote(); return n ? { coverage: { ...n, sentence: fanCoverageSentence(n) } } : {}; })() } : fan } : {}), ...(options ? { options } : {}) });
   });
   // Fiscal reaction (Bohn test, src/utils/bohnTest.ts): primary balance on last year's debt and the output gap.
   const bohnFor = async (raw: string) => {

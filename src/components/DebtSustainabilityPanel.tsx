@@ -6,6 +6,7 @@ import { Landmark } from 'lucide-react';
 import { Area, CartesianGrid, ComposedChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { DsaOutcome, ScenarioId } from '../utils/debtSustainability';
 import type { DebtFanOutcome } from '../utils/debtFan';
+import type { FanCoverageNote } from '../utils/fanCoverageNote';
 import type { CostedOptionsOutcome } from '../utils/costedOptions';
 import { explainInChat } from '../utils/explainHandoff';
 import { useT, useTx } from '../i18n/useLang';
@@ -17,7 +18,7 @@ import { PANELS } from '../i18n/messages/panels';
  * assumptions, not a forecast or an IMF DSA.
  */
 
-type Reply = DsaOutcome & { iso3: string; sentence?: string; fan?: DebtFanOutcome & { sentence?: string }; options?: CostedOptionsOutcome };
+type Reply = DsaOutcome & { iso3: string; sentence?: string; fan?: DebtFanOutcome & { sentence?: string; coverage?: FanCoverageNote }; options?: CostedOptionsOutcome };
 
 const COLOURS: Record<ScenarioId, string> = {
   imf: '#0f172a',
@@ -187,6 +188,13 @@ export const DebtSustainabilityPanel: React.FC<{ iso3: string; countryName: stri
                         </ComposedChart>
                       </ResponsiveContainer>
                     </div>
+                    {ranges && reply.fan.coverage && (
+                      <p className="text-sm text-slate-900 dark:text-white" data-fan-coverage="true">
+                        {t('dsa_fanCoverage', { list: reply.fan.coverage.byH.map((b) => t(b.h === 1 ? 'dsa_fanCoverageH1' : 'dsa_fanCoverageH', { pct: Math.round(b.coverage * 100), h: b.h })).join(', ') })}
+                        {reply.fan.coverage.misses ? ` ${t(`dsa_fanCoverage_${reply.fan.coverage.misses}`)}` : ''}{' '}
+                        <span className="text-xs text-slate-500 dark:text-slate-400">{t(`dsa_fanCoverageFrom_${reply.fan.coverage.from}`, { date: reply.fan.coverage.ranAt.slice(0, 10) })}</span>
+                      </p>
+                    )}
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {t('c_method', { method: reply.fan.method })} {t('dsa_fanShocks', { n: reply.fan.sample.n, from: reply.fan.sample.from, to: reply.fan.sample.to })}
                       {reply.fan.probAboveBaseline !== undefined ? ` ${t('dsa_fanAbove', { pct: Math.round(reply.fan.probAboveBaseline * 100) })}` : ''} {t('dsa_fanNote')}
