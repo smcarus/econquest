@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Nowcast and forecasts: when the app's forecast failed its pre-registered test, the panel now
+  shows the figure of the simple rule it was tested against (the last value carried on, or the
+  average of all past figures for GDP growth), worked out on the same data, as a green dotted line
+  and one sentence. A failed inflation nowcast says the last published figure did at least as well.
+  Council chat gives the same simple-rule figure beside a failed forecast. No test, verdict or model
+  changed.
 - README and documents: EconQuest is now described as an open-source AI platform for economic and
   policy research and analysis, for students, academics, professors, policymakers, economists and
   everyone in between. The README in English, Spanish, French and Portuguese has a new opening and a

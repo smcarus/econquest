@@ -70,6 +70,16 @@ export function forecastFinding(c: CountryModels): { finding: AgentFinding | nul
       source: `app forecast, not validated advice (${status(EVAL_FOR[r.id])}); ${r.method.split('. Bands')[0]}; from ${f1(r.lastObserved.value)} in ${r.lastObserved.period}`,
       tag: 'model',
     });
+    // When the model failed, the simple rule it was judged against did at least as well: give its figure too.
+    const rule = failed && r.simpleRule ? r.simpleRule.path[Math.min(3, r.simpleRule.path.length - 1)] : undefined;
+    if (rule) {
+      figures.push({
+        label: `Simple rule that did at least as well in the test (${r.simpleRule.label}), ${r.label.replace(/ forecast.*$/i, '').toLowerCase()}, ${rule.period}`,
+        value: `${f1(rule.value)}${r.unit === '%' ? '%' : ` ${r.unit}`}`,
+        source: `the benchmark of the pre-registered evaluation (${EVAL_FOR[r.id]}), worked out on the same data as the app forecast`,
+        tag: 'model',
+      });
+    }
     for (const ip of r.imf?.points || []) {
       figures.push({ label: `IMF projection, ${r.label.replace(/ forecast.*$/i, '').toLowerCase()}, ${ip.period}`, value: `${f1(ip.value)}${r.unit === '%' ? '%' : ` ${r.unit}`}`, source: `${r.imf!.label} (the IMF's forecast, not the app's)`, tag: 'official' });
     }
@@ -81,7 +91,7 @@ export function forecastFinding(c: CountryModels): { finding: AgentFinding | nul
     : `App forecasts for ${c.countryName}, with bands; app estimates, not validated advice.`;
   // A model that failed its pre-registered test is named in the reading, not only in a source line.
   const reading = failedNames.length
-    ? `${base} Failed their pre-registered out-of-sample test: ${failedNames.join(', ')}; treat those figures as illustration, not a forecast.`
+    ? `${base} Failed their pre-registered out-of-sample test: ${failedNames.join(', ')}; treat those figures as illustration, not a forecast; the simple rule each was tested against is given beside it.`
     : base;
   return { finding: { iso3: c.iso3, countryName: c.countryName, reading, figures, weight: 0.5 }, missing };
 }

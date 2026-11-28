@@ -22,7 +22,7 @@ test('figures are labelled app estimates with their evaluation status; IMF proje
       },
       forecast: {
         forecasts: [
-          { ok: true, id: 'debt_gdp', label: 'Government debt forecast', unit: '% of GDP', freq: 'annual', lastObserved: { period: '2025', value: 87 }, history: [], path: [{ period: '2026', mean: 89, sd: 2, bands: band(87, 91) }], method: 'AR(1) on x. Bands: y', fit: { from: '', to: '', n: 1, p: 1, d: 1, sigma: 1 }, inputs: [], caveats: [], imf: { label: 'IMF WEO, projection', points: [{ period: '2026', value: 90 }], app: [], note: '' } },
+          { ok: true, id: 'debt_gdp', label: 'Government debt forecast', unit: '% of GDP', freq: 'annual', lastObserved: { period: '2025', value: 87 }, history: [], path: [{ period: '2026', mean: 89, sd: 2, bands: band(87, 91) }], method: 'AR(1) on x. Bands: y', fit: { from: '', to: '', n: 1, p: 1, d: 1, sigma: 1 }, inputs: [], caveats: [], simpleRule: { kind: 'naive', label: 'last value carried on', path: [{ period: '2026', value: 87 }] }, imf: { label: 'IMF WEO, projection', points: [{ period: '2026', value: 90 }], app: [], note: '' } },
         ],
         validation: { debt_forecast: { status: 'failed' } },
       },
@@ -37,8 +37,12 @@ test('figures are labelled app estimates with their evaluation status; IMF proje
   assert.match(f[1].label, /^App forecast \(failed its out-of-sample test\), government debt/);
   assert.doesNotMatch(f[0].label, /failed/);
   assert.match(a.findings[0].reading, /Failed their pre-registered out-of-sample test: government debt; treat those figures as illustration/);
-  assert.equal(f[2].tag, 'official');
-  assert.match(f[2].source, /the IMF's forecast, not the app's/);
+  // The simple rule the failed model was tested against is given beside it.
+  assert.match(f[2].label, /^Simple rule that did at least as well in the test \(last value carried on\), government debt, 2026/);
+  assert.equal(f[2].value, '87.0 % of GDP');
+  assert.match(a.findings[0].reading, /the simple rule each was tested against is given beside it/);
+  assert.equal(f[3].tag, 'official');
+  assert.match(f[3].source, /the IMF's forecast, not the app's/);
   assert.match(a.missing[0], /Brazil: inflation nowcast missing \(No monthly inflation series/);
 });
 
