@@ -508,3 +508,53 @@ test('runBacktests judges scorecard_default from the WGI and BoC-BoE replies (ma
   assert.match(r.data, /2026 edition \(1960 to 2025\)/);
   assert.ok(r.span.to <= '2021', 'judged years end where the three-year window leaves the edition');
 });
+
+test('tougher rivals (Wolfers lens W5): same calls, only the base rate changes', () => {
+  // Cycle clock: rival = after any month with a move the same way.
+  const months = Array.from({ length: 60 }, (_, i) => addMonths('2015-01', i));
+  const policy = months.map((period) => ({ period, pct: period < '2015-06' ? 4 : period < '2015-09' ? 4.25 : period < '2016-01' ? 4.5 : period < '2018-01' ? 4.75 : 4.5 }));
+  const plain = cycleClockCases(spec({ method: 'cycle_clock', sample: { from: '2015-01' }, params: {} }), 'USA', policy);
+  const tough = cycleClockCases(spec({ method: 'cycle_clock', sample: { from: '2015-01' }, params: { rivalAfterAnyMove: 1 } }), 'USA', policy);
+  assert.deepEqual(tough.map((c) => [c.when, c.hit]), plain.map((c) => [c.when, c.hit]));
+  const hikePlain = plain.find((c) => c.when === '2015-06')!;
+  const hikeTough = tough.find((c) => c.when === '2015-06')!;
+  // Hikes in 2015-06, 2015-09, 2016-01: two of the three are followed by another hike within 6 months.
+  assert.equal(Number(hikeTough.base.toFixed(4)), Number((2 / 3).toFixed(4)));
+  assert.ok(hikeTough.base > hikePlain.base);
+
+  // CFTC crowding: rival = weeks 75th-90th percentile.
+  const weeks = Array.from({ length: 200 }, (_, i) => {
+    const share = Math.sin(i / 4) * 10 + (i % 7);
+    return { date: new Date(Date.UTC(2010, 0, 5 + i * 7)).toISOString().slice(0, 10), openInterest: 1000, levNet: share * 10, assetMgrNet: 0 };
+  });
+  const c1 = cftcCrowdingCases(spec({ method: 'cftc_crowding', sample: { from: '2010-01-01' }, params: {} }), 'BRL', weeks);
+  const c2 = cftcCrowdingCases(spec({ method: 'cftc_crowding', sample: { from: '2010-01-01' }, params: { rivalBandPct: 15 } }), 'BRL', weeks);
+  assert.ok(c1.length > 0);
+  assert.deepEqual(c2.map((c) => [c.when, c.hit]), c1.map((c) => [c.when, c.hit]));
+  assert.ok(c2.some((c, i) => c.base !== c1[i].base), 'the rival base rate differs');
+
+  // Timing Agent: rival = turned the same way without being crowded.
+  const t1 = timingUnwindCases(spec({ method: 'timing_unwind', sample: { from: '2010-01-01' }, params: {} }), 'EUR', weeks as CftcWeek[]);
+  const t2 = timingUnwindCases(spec({ method: 'timing_unwind', sample: { from: '2010-01-01' }, params: { rivalTurnOnly: 1 } }), 'EUR', weeks as CftcWeek[]);
+  assert.deepEqual(t2.map((c) => [c.when, c.hit]), t1.map((c) => [c.when, c.hit]));
+  if (t1.length) assert.ok(t2.some((c, i) => c.base !== t1[i].base));
+
+  // The verdict names the rival, not "after any period".
+  const v = judge(spec({ rivalOf: { version: 1, rival: 'after any month with a move the same way' }, passMark: { minCases: 1, minLiftPts: 5, maxPValue: 0.05 } }), tough);
+  assert.match(v.verdict, /after any month with a move the same way/);
+  assert.doesNotMatch(v.verdict, /after any period/);
+});
+
+test('the three tougher-rival files are registered, name the version they toughen and keep its calls', () => {
+  const specs = loadSpecs(SPEC_DIR);
+  for (const [file, of] of [['cycle_clock.v2.json', 'cycle_clock.json'], ['cftc_crowding.v3.json', 'cftc_crowding.v2.json'], ['timing_agent.v2.json', 'timing_agent.json']]) {
+    const s = specs.find((x) => x.file === file)!;
+    const base = specs.find((x) => x.file === of)!;
+    assert.ok(s.spec, `${file} registered`);
+    assert.ok(s.spec!.rivalOf, `${file} names its rival`);
+    const strip = (p: Record<string, number>) => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith('rival')));
+    assert.deepEqual(strip(s.spec!.params), base.spec!.params, `${file} keeps the calls of ${of}`);
+    assert.deepEqual(s.spec!.sample, base.spec!.sample);
+    assert.equal(s.spec!.method, base.spec!.method);
+  }
+});

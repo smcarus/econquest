@@ -1,0 +1,23 @@
+{
+  "id": "cycle_clock",
+  "version": 2,
+  "registeredOn": "2026-11-28",
+  "registeredBy": "Sam (owner); tougher rival for version 1, which passed; no run made before this file was committed",
+  "hypothesis": "Once the cycle clock reads hiking (a hike after a hold or a cut), another hike follows within 6 months more often than another hike follows any hike; the same for cuts. Version 1 compared with any month; this version compares with a forecaster who simply expects the last move to repeat.",
+  "method": "cycle_clock",
+  "framework": 2,
+  "params": {
+    "holdAfterMonths": 6,
+    "windowMonths": 6,
+    "rivalAfterAnyMove": 1
+  },
+  "sample": { "from": "1995-01" },
+  "passMark": { "minCases": 30, "minLiftPts": 5, "maxPValue": 0.05, "minSeriesShare": 0.5, "minYears": 8 },
+  "rivalOf": { "version": 1, "rival": "after any month with a move the same way" },
+  "knownLimits": [
+    "Same clock, calls, window and sample as version 1; only the base rate changes. Version 1 stays on record as passed.",
+    "The rival is persistence: after any hike (cut), another hike (cut) within 6 months. A pass says the first move of a run tells more than any move does; a fail says the clock reads persistence and adds nothing to it.",
+    "The pass mark asks for a lift of 5 points, not 10, because the rival already holds most of what version 1 measured.",
+    "Still not a test against market pricing: free, long histories of rate expectations are not available for every BIS area."
+  ]
+}

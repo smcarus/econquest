@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Track record: three new pre-registered test versions give passed rules a tougher rival than "after
+  any period". cycle_clock v2 compares with a forecaster who expects the last move to repeat;
+  cftc_crowding v3 with weeks far from the middle but not crowded; timing_agent v2 with weeks that
+  turned the same way without being crowded. Same calls and samples, pass mark a 5-point lift.
+  Earlier versions keep their recorded verdicts; once a new version runs, its verdict sets the badge.
+  The backtest gains the three rival settings and the verdict sentence names the rival.
 - Debt sustainability: under the fan chart, one sentence says how often its 10th-90th percentile
   band held the outcome when the fan was rebuilt on past IMF editions (66% at 1 year down to 48% at
   5 years in the published run, against about 80% if the band were right; most misses above), from

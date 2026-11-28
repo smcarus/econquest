@@ -20,6 +20,7 @@ export interface PreregisteredSpec {
   hypothesis: string;
   framework?: number;
   retestOf?: { version: number; verdict: string; change: string };
+  rivalOf?: { version: number; rival: string };
   sample?: { from?: string };
   passMark?: { minCases?: number; minLiftPts?: number; maxPValue?: number; minSeriesShare?: number; minYears?: number };
   knownLimits?: string[];
@@ -415,8 +416,9 @@ function entrySection(e: RegisterEntry, specs: PreregisteredSpec[], verdicts: Re
     out.push('', '**Pre-registered tests**', '');
     for (const s of mine) {
       const retest = s.retestOf ? ` A re-test of version ${s.retestOf.version}, which ${s.retestOf.verdict}; what changed: ${s.retestOf.change}` : '';
+      const rival = s.rivalOf ? ` A tougher test of version ${s.rivalOf.version}: the base rate is ${s.rivalOf.rival}, not after any period.` : '';
       out.push(
-        `- Version ${s.version} (\`docs/validation/preregistered/${s.file}\`, registered ${s.registeredOn}, method ${s.framework === 2 ? '2, whole years resampled' : '1, cases counted as independent'}${s.sample?.from ? `, sample from ${s.sample.from}` : ''}). ${s.hypothesis}${retest} Pass mark: ${passMarkText(s)}.${s.hash ? ` SHA-256 ${s.hash.slice(0, 16)}…` : ''}`
+        `- Version ${s.version} (\`docs/validation/preregistered/${s.file}\`, registered ${s.registeredOn}, method ${s.framework === 2 ? '2, whole years resampled' : '1, cases counted as independent'}${s.sample?.from ? `, sample from ${s.sample.from}` : ''}). ${s.hypothesis}${retest}${rival} Pass mark: ${passMarkText(s)}.${s.hash ? ` SHA-256 ${s.hash.slice(0, 16)}…` : ''}`
       );
     }
   }
