@@ -1,0 +1,28 @@
+{
+  "id": "cftc_crowding",
+  "version": 3,
+  "registeredOn": "2026-11-28",
+  "registeredBy": "Sam (owner); tougher rival for versions 1 and 2, which passed; no run made before this file was committed",
+  "hypothesis": "When leveraged-fund positioning in a currency future becomes crowded (top or bottom 10% of the past three years), it comes back by 3 points of open interest within 8 weeks more often than after weeks that are far from the middle but not crowded (the 75th to 90th, or 10th to 25th, percentile), so being crowded adds something beyond ordinary reversion toward the middle.",
+  "method": "cftc_crowding",
+  "framework": 2,
+  "params": {
+    "lookbackWeeks": 156,
+    "minLookbackWeeks": 52,
+    "highPct": 90,
+    "lowPct": 10,
+    "windowWeeks": 8,
+    "unwindPts": 3,
+    "minGapWeeks": 8,
+    "rivalBandPct": 15
+  },
+  "sample": { "from": "2007-06-01" },
+  "passMark": { "minCases": 30, "minLiftPts": 5, "maxPValue": 0.05, "minSeriesShare": 0.5, "minYears": 8 },
+  "rivalOf": { "version": 2, "rival": "after weeks far from the middle but not crowded (75th-90th or 10th-25th percentile)" },
+  "knownLimits": [
+    "Same rule, calls and sample as versions 1 and 2; only the base rate changes. Both stay on record as passed.",
+    "Both versions noted that part of any unwind is ordinary reversion toward the middle, which the base rate after any week does not remove. This version puts that reversion in the base rate.",
+    "The pass mark asks for a lift of 5 points, not 10, because the rival already holds most of the reversion.",
+    "An unwind is measured in positioning, not in the exchange rate. Six USD crosses move together; method 2 groups cases by year."
+  ]
+}

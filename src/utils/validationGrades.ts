@@ -20,6 +20,7 @@ export interface ValidationSpecInfo {
   passMark?: { minCases: number; minLiftPts: number; maxPValue: number; minSeriesShare?: number; minYears?: number };
   framework?: 1 | 2;
   retestOf?: { version: number; verdict: string; change: string };
+  rivalOf?: { version: number; rival: string };
   params?: Record<string, number>;
   sample?: { from: string; to?: string };
   knownLimits?: string[];

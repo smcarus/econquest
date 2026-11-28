@@ -18,6 +18,7 @@
  * Pure, browser-safe.
  */
 import { addMonthsTo, bandsFor, fitAr, forecastAr, type Band, type DatedPoint } from './forecastModels';
+import { benchmark, type BenchmarkKind } from './forecastEval';
 
 export const FORECAST_LABEL = 'App forecast, not validated advice';
 
@@ -29,6 +30,28 @@ export const FORECAST_MODELS: Record<ForecastId, { maxLag: number; d: 0 | 1; int
   policy_rate: { maxLag: 3, d: 1, intercept: false, window: 120, steps: 24, minObs: 60 },
   debt_gdp: { maxLag: 2, d: 1, intercept: false, window: 0, steps: 2, minObs: 20 },
 };
+
+/**
+ * The simple rule each forecast was judged against in its pre-registered evaluation (the
+ * `benchmark` field of docs/validation/forecasts/<id>.json; tests/forecasts.test.ts checks they
+ * match). When the app's forecast fails its test, this rule did at least as well, so the panel and
+ * the council show its figure instead of leaving a blank.
+ */
+export const FORECAST_BENCHMARK: Record<ForecastId, BenchmarkKind> = { gdp_qoq: 'mean', cpi_yoy: 'naive', policy_rate: 'naive', debt_gdp: 'naive' };
+
+export const SIMPLE_RULE_LABEL: Record<BenchmarkKind, string> = {
+  naive: 'last value carried on',
+  mean: 'average of all past figures',
+  drift: 'past average change carried on',
+  seasonal_naive: 'same period a year earlier',
+};
+
+export interface SimpleRule {
+  kind: BenchmarkKind;
+  label: string;
+  /** The rule's figure for each period of the forecast path. */
+  path: Array<{ period: string; value: number }>;
+}
 
 export interface FanPoint {
   period: string;
@@ -61,6 +84,8 @@ export interface ForecastOk {
   fit: { from: string; to: string; n: number; p: number; d: 0 | 1; sigma: number };
   inputs: Array<{ label: string; source: string; newest: string; pulledAt?: string }>;
   imf?: ImfComparison;
+  /** The registered benchmark's figures over the same periods, on the same data the model used. */
+  simpleRule: SimpleRule;
   caveats: string[];
 }
 
@@ -117,6 +142,8 @@ export function forecastSeries(id: ForecastId, s: Series | null | undefined): Fo
     path.push({ period, mean: r2(p.mean), sd: r2(p.sd!), bands: bandsFor(p).map((b) => ({ ...b, lo: r2(b.lo), hi: r2(b.hi) })) });
   }
   const offset = m.maxLag + m.d;
+  const kind = FORECAST_BENCHMARK[id];
+  const simpleRule: SimpleRule = { kind, label: SIMPLE_RULE_LABEL[kind], path: path.map((p, i) => ({ period: p.period, value: r2(benchmark(kind, values, i + 1).mean) })) };
   return {
     ok: true,
     id,
@@ -126,6 +153,7 @@ export function forecastSeries(id: ForecastId, s: Series | null | undefined): Fo
     lastObserved: { period: last.date, value: last.value },
     history: run.slice(-(L.freq === 'monthly' ? 60 : L.freq === 'quarterly' ? 24 : 15)),
     path,
+    simpleRule,
     method: `AR(${fit.p}) on ${L.what}, lag order 0-${m.maxLag} chosen by BIC${m.d && !m.intercept ? ', no drift' : m.d ? ', with drift' : ''}, least squares on ${m.window ? `the last ${m.window} months` : 'the unbroken run'}. Bands: 50/70/90% from the model's forecast error (normal).`,
     fit: { from: run[Math.min(run.length - 1, offset)].date, to: last.date, n: fit.n, p: fit.p, d: fit.d, sigma: r2(fit.sigma) },
     inputs: [{ label: s.label, source: s.source, newest: last.date, pulledAt: s.pulledAt }],

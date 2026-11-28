@@ -71,3 +71,30 @@ test('IMF comparison: only IMF projections for the years the forecast reaches, l
   assert.deepEqual(w.imf.points.map((p) => p.period), ['2026', '2027']);
   assert.match(w.imf.note, /IMF's forecast, not the app's/);
 });
+
+test('each forecast carries the simple rule of its registered test, on the same data (Wolfers lens W3)', async () => {
+  const fs = await import('node:fs');
+  const { FORECAST_BENCHMARK, forecastSeries } = await import('../src/utils/forecasts');
+  // The rule must be the benchmark written in every version of the spec file.
+  const files: Record<string, string[]> = { gdp_qoq: ['gdp_forecast'], cpi_yoy: ['cpi_forecast', 'cpi_forecast.v2'], policy_rate: ['policy_rate_forecast'], debt_gdp: ['debt_forecast', 'debt_forecast.v2'] };
+  for (const [id, names] of Object.entries(files)) {
+    for (const n of names) {
+      const spec = JSON.parse(fs.readFileSync(`docs/validation/forecasts/${n}.json`, 'utf8'));
+      assert.equal(FORECAST_BENCHMARK[id as keyof typeof FORECAST_BENCHMARK], spec.benchmark, `${id} against ${n}`);
+    }
+  }
+  const pts = Array.from({ length: 48 }, (_, i) => ({ date: `${2014 + Math.floor(i / 4)}-Q${(i % 4) + 1}`, value: i % 2 ? 1 : 0 }));
+  const g = forecastSeries('gdp_qoq', { points: pts, source: 's', label: 'l' });
+  assert.ok(g.ok);
+  if (!g.ok) return;
+  assert.equal(g.simpleRule.kind, 'mean');
+  assert.equal(g.simpleRule.path.length, g.path.length);
+  assert.equal(g.simpleRule.path[0].period, g.path[0].period);
+  assert.equal(g.simpleRule.path[0].value, 0.5);
+  const months = Array.from({ length: 80 }, (_, i) => ({ date: `${2019 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`, value: 2 + (i % 5) / 10 }));
+  const c = forecastSeries('cpi_yoy', { points: months, source: 's', label: 'l' });
+  assert.ok(c.ok);
+  if (!c.ok) return;
+  assert.equal(c.simpleRule.label, 'last value carried on');
+  assert.ok(c.simpleRule.path.every((p) => p.value === c.lastObserved.value));
+});

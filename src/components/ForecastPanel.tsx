@@ -51,6 +51,9 @@ const STATUS_TEXT: Record<Validation['status'], string> = {
   not_run: 'Not validated (evaluation not run yet)',
 };
 
+/** Benchmark of each nowcast's registered test (docs/validation/forecasts/<gdp|cpi>_nowcast*.json). */
+const NOWCAST_BENCHMARK: Record<'gdp' | 'cpi', 'mean' | 'naive'> = { gdp: 'mean', cpi: 'naive' };
+
 const f1 = (v: number | undefined) => (v === undefined || !Number.isFinite(v) ? '—' : v.toFixed(1));
 
 export const ForecastPanel: React.FC<{ iso3: string; countryName: string }> = ({ iso3, countryName }) => {
@@ -101,6 +104,12 @@ export const ForecastPanel: React.FC<{ iso3: string; countryName: string }> = ({
     };
     for (const h of forecast.history) row(h.date).actual = h.value;
     if (nowcast?.ok) for (const p of nowcast.points) row(p.period).nowcast = p.mean;
+    if (forecastFailed && forecast.simpleRule) {
+      // The rule that beat the model in its test, drawn from the last real figure.
+      const last = forecast.lastObserved;
+      row(last.period).simple = last.value;
+      for (const p of forecast.simpleRule.path) row(p.period).simple = p.value;
+    }
     if (!drawForecast) return [...rows.values()].sort((a, b) => (String(a.period) < String(b.period) ? -1 : 1));
     const last = forecast.lastObserved;
     // The fan starts at the last real figure so the bands join the line.
@@ -117,16 +126,17 @@ export const ForecastPanel: React.FC<{ iso3: string; countryName: string }> = ({
       }
     } else if (forecast.imf) for (const ip of forecast.imf.points) row(ip.period).imf = ip.value;
     return [...rows.values()].sort((a, b) => (String(a.period) < String(b.period) ? -1 : 1));
-  }, [forecast, nowcast, drawForecast]);
+  }, [forecast, nowcast, drawForecast, forecastFailed]);
 
   const explain = () => {
     if (!forecast?.ok) return;
     const p4 = forecast.path[Math.min(3, forecast.path.length - 1)];
     const b70 = p4.bands.find((b) => b.level === 70);
+    const rule = forecastFailed ? forecast.simpleRule?.path[Math.min(3, forecast.simpleRule.path.length - 1)] : undefined;
     explainInChat({
       kind: 'panel',
       label: `${forecast.label}, ${countryName}`,
-      value: `${f1(p4.mean)}${forecast.unit === '%' ? '%' : ` ${forecast.unit}`} in ${p4.period}${b70 ? ` (70% band ${f1(b70.lo)} to ${f1(b70.hi)})` : ''}; app forecast, ${forecastFailed ? 'FAILED its pre-registered out-of-sample test, illustration only' : 'not validated advice'}`,
+      value: `${f1(p4.mean)}${forecast.unit === '%' ? '%' : ` ${forecast.unit}`} in ${p4.period}${b70 ? ` (70% band ${f1(b70.lo)} to ${f1(b70.hi)})` : ''}; app forecast, ${forecastFailed ? 'FAILED its pre-registered out-of-sample test, illustration only' : 'not validated advice'}${rule ? `. The simple rule that did at least as well in the test (${forecast.simpleRule.label}): ${f1(rule.value)} in ${rule.period}` : ''}`,
       source: forecast.method,
       asOf: forecast.lastObserved.period,
       iso3,
@@ -195,6 +205,11 @@ export const ForecastPanel: React.FC<{ iso3: string; countryName: string }> = ({
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {t('fc_lastPublished', { period: nowcast.lastPublished.period, value: f1(nowcast.lastPublished.value) })}
                 </p>
+                {nowcastFailed && NOWCAST_BENCHMARK[m.nowcast!] === 'naive' && (
+                  <p className="text-sm" data-simple-rule-nowcast="true">
+                    {t('fc_nowcastSimpleRule', { period: nowcast.lastPublished.period, value: f1(nowcast.lastPublished.value) })}
+                  </p>
+                )}
               </div>
             )}
             {forecast && !forecast.ok && (
@@ -212,6 +227,14 @@ export const ForecastPanel: React.FC<{ iso3: string; countryName: string }> = ({
                 </button>
               </div>
             )}
+            {forecast?.ok && forecastFailed && forecast.simpleRule && (() => {
+              const r = forecast.simpleRule.path[Math.min(3, forecast.simpleRule.path.length - 1)];
+              return (
+                <p className="text-sm text-slate-900 dark:text-white" data-simple-rule="true">
+                  {t('fc_simpleRule', { rule: t(`fc_rule_${forecast.simpleRule.kind}`), value: f1(r.value), unit: forecast.unit === '%' ? '%' : ` ${forecast.unit}`, period: r.period })}
+                </p>
+              );
+            })()}
             {forecast?.ok && (
               <>
                 <div className="h-64">
@@ -228,6 +251,7 @@ export const ForecastPanel: React.FC<{ iso3: string; countryName: string }> = ({
                       {ranges && <Area dataKey="b50" name={t('fc_b50')} stroke="none" fill="#3b82f6" fillOpacity={0.25} isAnimationActive={false} />}
                       <Line dataKey="actual" name={t('fc_published')} stroke="#64748b" dot={false} strokeWidth={2} isAnimationActive={false} />
                       <Line dataKey="mean" name={forecastFailed ? t('fc_appForecastFailed') : t('fc_appForecast')} stroke="#2563eb" strokeDasharray="5 4" dot={false} strokeWidth={2} isAnimationActive={false} />
+                      {forecastFailed && <Line dataKey="simple" name={t('fc_simpleRuleLine')} stroke="#059669" strokeDasharray="2 3" dot={false} strokeWidth={2} isAnimationActive={false} />}
                       <Line dataKey="nowcast" name={nowcastFailed ? t('fc_appNowcastFailed') : t('fc_appNowcast')} stroke="none" dot={{ r: 4, fill: '#7c3aed', stroke: '#7c3aed' }} activeDot={false} isAnimationActive={false} />
                       <Line dataKey="imf" name={t('fc_imfYearly')} stroke="none" dot={{ r: 5, fill: '#d97706', stroke: '#d97706' }} activeDot={false} isAnimationActive={false} />
                     </ComposedChart>

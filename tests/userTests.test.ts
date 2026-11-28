@@ -77,3 +77,9 @@ test('saving freezes the test: fingerprint in the manifest, no second save, a ch
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("a tougher-rival setting of the app's own re-test is not a field in the user's form", () => {
+  for (const m of methods) assert.ok(!m.keys.some((k) => k.startsWith('rival')), m.method);
+  const cc = methods.find((m) => m.method === 'cycle_clock')!;
+  assert.deepEqual(cc.keys, ['holdAfterMonths', 'windowMonths']);
+});

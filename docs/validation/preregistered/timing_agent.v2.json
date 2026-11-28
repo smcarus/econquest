@@ -1,0 +1,30 @@
+{
+  "id": "timing_agent",
+  "version": 2,
+  "registeredOn": "2026-11-28",
+  "registeredBy": "Sam (owner); tougher rival for version 1, which passed; no run made before this file was committed",
+  "hypothesis": "When the Timing Agent flags an unwind setup (positioning crowded and already 3 points of open interest back over 4 weeks), positioning comes back a further 3 points within 8 weeks more often than after weeks that turned the same way by 3 points over 4 weeks without being crowded, so crowding adds something beyond the momentum of a turn.",
+  "method": "timing_unwind",
+  "framework": 2,
+  "params": {
+    "lookbackWeeks": 156,
+    "minLookbackWeeks": 52,
+    "highPct": 90,
+    "lowPct": 10,
+    "turnWeeks": 4,
+    "turnPts": 3,
+    "windowWeeks": 8,
+    "unwindPts": 3,
+    "minGapWeeks": 8,
+    "rivalTurnOnly": 1
+  },
+  "sample": { "from": "2007-06-01" },
+  "passMark": { "minCases": 30, "minLiftPts": 5, "maxPValue": 0.05, "minSeriesShare": 0.5, "minYears": 8 },
+  "rivalOf": { "version": 1, "rival": "after weeks that turned the same way without being crowded" },
+  "knownLimits": [
+    "Same setup, calls and sample as version 1; only the base rate changes. Version 1 stays on record as passed.",
+    "Version 1 noted that a position already 3 points off its extreme is partly mean reversion in progress. This version puts turns of the same size in the base rate.",
+    "The pass mark asks for a lift of 5 points, not 10, because the rival already holds the momentum of the turn.",
+    "An unwind is measured in positioning, not in the exchange rate. Six USD crosses move together; method 2 groups cases by year."
+  ]
+}

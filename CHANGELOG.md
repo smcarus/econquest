@@ -5,6 +5,23 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Track record: three new pre-registered test versions give passed rules a tougher rival than "after
+  any period". cycle_clock v2 compares with a forecaster who expects the last move to repeat;
+  cftc_crowding v3 with weeks far from the middle but not crowded; timing_agent v2 with weeks that
+  turned the same way without being crowded. Same calls and samples, pass mark a 5-point lift.
+  Earlier versions keep their recorded verdicts; once a new version runs, its verdict sets the badge.
+  The backtest gains the three rival settings and the verdict sentence names the rival.
+- Debt sustainability: under the fan chart, one sentence says how often its 10th-90th percentile
+  band held the outcome when the fan was rebuilt on past IMF editions (66% at 1 year down to 48% at
+  5 years in the published run, against about 80% if the band were right; most misses above), from
+  this computer's coverage test when it has run, else the project's published run. The verdict is
+  unchanged.
+- Nowcast and forecasts: when the app's forecast failed its pre-registered test, the panel now
+  shows the figure of the simple rule it was tested against (the last value carried on, or the
+  average of all past figures for GDP growth), worked out on the same data, as a green dotted line
+  and one sentence. A failed inflation nowcast says the last published figure did at least as well.
+  Council chat gives the same simple-rule figure beside a failed forecast. No test, verdict or model
+  changed.
 - README and documents: EconQuest is now described as an open-source AI platform for economic and
   policy research and analysis, for students, academics, professors, policymakers, economists and
   everyone in between. The README in English, Spanish, French and Portuguese has a new opening and a

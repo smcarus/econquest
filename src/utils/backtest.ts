@@ -44,6 +44,12 @@ export interface BacktestSpec {
   framework?: 1 | 2;
   /** Set when this version re-tests a rule whose earlier version failed: what changed and why. */
   retestOf?: { version: number; verdict: string; change: string };
+  /**
+   * Set when the base rate is a tougher rival than "after any period" (Wolfers lens W5): the
+   * version it toughens, and the rival in plain words, used in the verdict sentence. The rival
+   * itself is chosen by a numeric param of the method (rivalBandPct, rivalTurnOnly, rivalAfterAnyMove).
+   */
+  rivalOf?: { version: number; rival: string };
 }
 
 export interface SeriesLift {
@@ -251,7 +257,7 @@ export function judge(spec: BacktestSpec, cases: BacktestCase[]): Pick<BacktestR
   const m = spec.passMark;
   if (n < m.minCases) return { ...out, status: 'too_few_cases', verdict: `Too few cases to test: ${n} found, the test needs ${m.minCases}.` };
   const pass = out.liftPts >= m.minLiftPts && pValue <= m.maxPValue;
-  const reading = `Followed ${hits} of ${n} times (${out.hitRatePct}%) against ${out.baseRatePct}% after any period: a lift of ${out.liftPts} points, p = ${out.pValue}.`;
+  const reading = `Followed ${hits} of ${n} times (${out.hitRatePct}%) against ${out.baseRatePct}% ${spec.rivalOf ? spec.rivalOf.rival : 'after any period'}: a lift of ${out.liftPts} points, p = ${out.pValue}.`;
   return pass
     ? { ...out, status: 'passed', verdict: `Passed. ${reading} The pass mark was a lift of ${m.minLiftPts} points or more with p at or below ${m.maxPValue}.` }
     : { ...out, status: 'failed', verdict: `Failed. ${reading} The pass mark was a lift of ${m.minLiftPts} points or more with p at or below ${m.maxPValue}.` };
@@ -545,7 +551,7 @@ export function ruleFamilyCases(
  * within windowWeeks. Base rate: the same move after any week with enough history.
  */
 export function cftcCrowdingCases(spec: BacktestSpec, where: string, weeks: CftcWeek[], open?: OpenCall[]): BacktestCase[] {
-  const { lookbackWeeks = 156, minLookbackWeeks = 52, highPct = 90, lowPct = 10, windowWeeks = 8, unwindPts = 3, minGapWeeks = 8 } = spec.params;
+  const { lookbackWeeks = 156, minLookbackWeeks = 52, highPct = 90, lowPct = 10, windowWeeks = 8, unwindPts = 3, minGapWeeks = 8, rivalBandPct = 0 } = spec.params;
   const share = weeks.map((w) => (w.levNet / w.openInterest) * 100);
   const rank = (i: number): number | null => {
     if (i < minLookbackWeeks) return null;
@@ -556,11 +562,18 @@ export function cftcCrowdingCases(spec: BacktestSpec, where: string, weeks: Cftc
   const hi = spec.sample.to || '9999-12-31';
   const inSample = (i: number) => weeks[i].date >= lo && weeks[i].date <= hi && i + windowWeeks < share.length && i >= minLookbackWeeks;
   const unwound = (i: number, dir: 1 | -1) => share.slice(i + 1, i + 1 + windowWeeks).some((v) => (dir === 1 ? v <= share[i] - unwindPts : v >= share[i] + unwindPts));
+  // Rival (rivalBandPct > 0): only weeks already far from the middle but not crowded, the band just
+  // inside the threshold, so ordinary reversion toward the middle is in the base rate too.
+  const inRival = (i: number, dir: 1 | -1) => {
+    if (!rivalBandPct) return true;
+    const r = rank(i);
+    return r !== null && (dir === 1 ? r >= highPct - rivalBandPct && r < highPct : r <= lowPct + rivalBandPct && r > lowPct);
+  };
   const baseFor = (dir: 1 | -1) => {
     let n = 0;
     let yes = 0;
     for (let i = 0; i < share.length; i++) {
-      if (!inSample(i)) continue;
+      if (!inSample(i) || !inRival(i, dir)) continue;
       n++;
       if (unwound(i, dir)) yes++;
     }
@@ -621,12 +634,15 @@ function callsFromReadings(
   moved: (from: string, dir: number) => boolean | null,
   windowMonths: number,
   open?: OpenCall[],
-  last?: string
+  last?: string,
+  /** When set, only rows it accepts for a direction count in the base rate (a tougher rival). */
+  rivalRow?: (month: string, dir: number) => boolean
 ): BacktestCase[] {
   const baseFor = (dir: number) => {
     let n = 0;
     let yes = 0;
     for (const r of rows) {
+      if (rivalRow && !rivalRow(r.month, dir)) continue;
       const m = moved(r.month, dir);
       if (m === null) continue;
       n++;
@@ -704,7 +720,7 @@ export function regimeQuadrantCases(
  * hike (cut) comes within windowMonths. Base rate: the same move after any month in the span.
  */
 export function cycleClockCases(spec: BacktestSpec, where: string, policy: { period: string; pct: number }[], open?: OpenCall[]): BacktestCase[] {
-  const { holdAfterMonths = 6, windowMonths = 6 } = spec.params;
+  const { holdAfterMonths = 6, windowMonths = 6, rivalAfterAnyMove = 0 } = spec.params;
   if (policy.length < 2) return [];
   const { pct, moveIn, moved } = policyMoves(policy, windowMonths);
   const lo = spec.sample.from;
@@ -724,7 +740,10 @@ export function cycleClockCases(spec: BacktestSpec, where: string, policy: { per
     }
     rows.push({ month: p.period, reading, text: `${reading > 0 ? 'hiking' : reading < 0 ? 'cutting' : 'on hold'} from ${p.period} (policy ${p.pct.toFixed(2)}%)` });
   }
-  return callsFromReadings(where, rows, (r) => r, moved, windowMonths, open, policy[policy.length - 1].period);
+  // Rival (rivalAfterAnyMove = 1): a forecaster who expects persistence after any move, so the base
+  // rate is the same move within windowMonths after any month with a move that way, not after any month.
+  const rival = rivalAfterAnyMove ? (m: string, dir: number) => moveIn(m) === dir : undefined;
+  return callsFromReadings(where, rows, (r) => r, moved, windowMonths, open, policy[policy.length - 1].period, rival);
 }
 
 /* ------------------------------------------------------------------ Timing Agent unwind setup */
@@ -738,7 +757,7 @@ export function cycleClockCases(spec: BacktestSpec, where: string, policy: { per
  * before. Base rate: the same further move after any week with enough history.
  */
 export function timingUnwindCases(spec: BacktestSpec, where: string, weeks: CftcWeek[], open?: OpenCall[]): BacktestCase[] {
-  const { lookbackWeeks = 156, minLookbackWeeks = 52, highPct = 90, lowPct = 10, turnWeeks = 4, turnPts = 3, windowWeeks = 8, unwindPts = 3, minGapWeeks = 8 } = spec.params;
+  const { lookbackWeeks = 156, minLookbackWeeks = 52, highPct = 90, lowPct = 10, turnWeeks = 4, turnPts = 3, windowWeeks = 8, unwindPts = 3, minGapWeeks = 8, rivalTurnOnly = 0 } = spec.params;
   const share = weeks.map((w) => (w.levNet / w.openInterest) * 100);
   const rank = (i: number): number | null => {
     if (i < minLookbackWeeks) return null;
@@ -750,11 +769,20 @@ export function timingUnwindCases(spec: BacktestSpec, where: string, weeks: Cftc
   const inSample = (i: number) => weeks[i].date >= lo && weeks[i].date <= hi && i + windowWeeks < share.length && i >= Math.max(minLookbackWeeks, turnWeeks);
   // dir 1 = crowded long, unwinding means the share falls.
   const further = (i: number, dir: 1 | -1) => share.slice(i + 1, i + 1 + windowWeeks).some((v) => (dir === 1 ? v <= share[i] - unwindPts : v >= share[i] + unwindPts));
+  // Rival (rivalTurnOnly = 1): only weeks that turned the same way by turnPts over turnWeeks while
+  // not crowded, so the base rate holds the momentum of a turn and the test asks what crowding adds.
+  const inRival = (i: number, dir: 1 | -1) => {
+    if (!rivalTurnOnly) return true;
+    const r = rank(i);
+    if (r === null || i < turnWeeks) return false;
+    const chg = share[i] - share[i - turnWeeks];
+    return dir === 1 ? chg <= -turnPts && r < highPct : chg >= turnPts && r > lowPct;
+  };
   const baseFor = (dir: 1 | -1) => {
     let n = 0;
     let yes = 0;
     for (let i = 0; i < share.length; i++) {
-      if (!inSample(i)) continue;
+      if (!inSample(i) || !inRival(i, dir)) continue;
       n++;
       if (further(i, dir)) yes++;
     }

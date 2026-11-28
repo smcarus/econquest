@@ -216,6 +216,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 
 - Version 1 (`docs/validation/preregistered/cftc_crowding.json`, registered 2026-11-05, method 1, cases counted as independent, sample from 2007-06-01). When leveraged-fund positioning in a currency future becomes crowded (top or bottom 10% of the past three years), it comes back by 3 points of open interest within 8 weeks more often than after any week. Pass mark: at least 30 cases, a lift of 10 points or more over the base rate, p at or below 0.05. SHA-256 d2f50657b535fe15…
 - Version 2 (`docs/validation/preregistered/cftc_crowding.v2.json`, registered 2026-11-05, method 2, whole years resampled, sample from 2007-06-01). When leveraged-fund positioning in a currency future becomes crowded (top or bottom 10% of the past three years), it comes back by 3 points of open interest within 8 weeks more often than after any week, and the edge survives counting cases in the same year as one block and holds in most currencies. Pass mark: at least 30 cases, a lift of 10 points or more over the base rate, p at or below 0.05, a positive lift in at least 50% of series, at least 8 years. SHA-256 f7d9a4599a2f16df…
+- Version 3 (`docs/validation/preregistered/cftc_crowding.v3.json`, registered 2026-11-28, method 2, whole years resampled, sample from 2007-06-01). When leveraged-fund positioning in a currency future becomes crowded (top or bottom 10% of the past three years), it comes back by 3 points of open interest within 8 weeks more often than after weeks that are far from the middle but not crowded (the 75th to 90th, or 10th to 25th, percentile), so being crowded adds something beyond ordinary reversion toward the middle. A tougher test of version 2: the base rate is after weeks far from the middle but not crowded (75th-90th or 10th-25th percentile), not after any period. Pass mark: at least 30 cases, a lift of 5 points or more over the base rate, p at or below 0.05, a positive lift in at least 50% of series, at least 8 years. SHA-256 4c14b9da9539406a…
 
 **Recorded verdicts**
 
@@ -232,6 +233,10 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - v2: Crowded weeks are extreme by construction, so part of any unwind is ordinary reversion to the middle; the base rate after any week does not remove that.
 - v2: An unwind is measured in positioning, not in the exchange rate: it says crowding eases, not that the currency moves.
 - v2: Six USD crosses move together; resampling whole years covers cases in the same year, not the size of the common dollar factor within a year.
+- v3: Same rule, calls and sample as versions 1 and 2; only the base rate changes. Both stay on record as passed.
+- v3: Both versions noted that part of any unwind is ordinary reversion toward the middle, which the base rate after any week does not remove. This version puts that reversion in the base rate.
+- v3: The pass mark asks for a lift of 5 points, not 10, because the rival already holds most of the reversion.
+- v3: An unwind is measured in positioning, not in the exchange rate. Six USD crosses move together; method 2 groups cases by year.
 
 ### Real exchange rate gap and carry-to-volatility
 
@@ -311,6 +316,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 **Pre-registered tests**
 
 - Version 1 (`docs/validation/preregistered/cycle_clock.json`, registered 2026-11-06, method 2, whole years resampled, sample from 1995-01). Once the cycle clock reads hiking (a hike after a hold or a cut), another hike follows within 6 months more often than a hike follows any month; once it reads cutting, another cut follows within 6 months more often than a cut follows any month. Pass mark: at least 30 cases, a lift of 10 points or more over the base rate, p at or below 0.05, a positive lift in at least 50% of series, at least 8 years. SHA-256 75fe942928029a51…
+- Version 2 (`docs/validation/preregistered/cycle_clock.v2.json`, registered 2026-11-28, method 2, whole years resampled, sample from 1995-01). Once the cycle clock reads hiking (a hike after a hold or a cut), another hike follows within 6 months more often than another hike follows any hike; the same for cuts. Version 1 compared with any month; this version compares with a forecaster who simply expects the last move to repeat. A tougher test of version 1: the base rate is after any month with a move the same way, not after any period. Pass mark: at least 30 cases, a lift of 5 points or more over the base rate, p at or below 0.05, a positive lift in at least 50% of series, at least 8 years. SHA-256 3cce3fa11925b443…
 
 **Recorded verdicts**
 
@@ -322,6 +328,10 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - v1: Hiking or cutting uses the app's own clock (src/utils/cycleClock.ts): the latest move in the past 6 months sets the state, and 6 months without a move is on hold.
 - v1: Policy rates only (BIS monthly, end of month); a hike and a cut in the same month net out. Every BIS area is pooled, pegged currencies included.
 - v1: Rate cycles are well known to come in runs, so a pass says the clock reads that, not that it beats a forecaster.
+- v2: Same clock, calls, window and sample as version 1; only the base rate changes. Version 1 stays on record as passed.
+- v2: The rival is persistence: after any hike (cut), another hike (cut) within 6 months. A pass says the first move of a run tells more than any move does; a fail says the clock reads persistence and adds nothing to it.
+- v2: The pass mark asks for a lift of 5 points, not 10, because the rival already holds most of what version 1 measured.
+- v2: Still not a test against market pricing: free, long histories of rate expectations are not available for every BIS area.
 
 ### Timing Agent
 
@@ -338,6 +348,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 **Pre-registered tests**
 
 - Version 1 (`docs/validation/preregistered/timing_agent.json`, registered 2026-11-06, method 2, whole years resampled, sample from 2007-06-01). When the Timing Agent flags an unwind setup (leveraged-fund positioning in a currency future crowded, top or bottom 10% of the past three years, and already 3 points of open interest back over 4 weeks), positioning comes back a further 3 points within 8 weeks more often than after any week. Pass mark: at least 30 cases, a lift of 10 points or more over the base rate, p at or below 0.05, a positive lift in at least 50% of series, at least 8 years. SHA-256 abc80cc6cbb282a1…
+- Version 2 (`docs/validation/preregistered/timing_agent.v2.json`, registered 2026-11-28, method 2, whole years resampled, sample from 2007-06-01). When the Timing Agent flags an unwind setup (positioning crowded and already 3 points of open interest back over 4 weeks), positioning comes back a further 3 points within 8 weeks more often than after weeks that turned the same way by 3 points over 4 weeks without being crowded, so crowding adds something beyond the momentum of a turn. A tougher test of version 1: the base rate is after weeks that turned the same way without being crowded, not after any period. Pass mark: at least 30 cases, a lift of 5 points or more over the base rate, p at or below 0.05, a positive lift in at least 50% of series, at least 8 years. SHA-256 aa88b9dde3f976f7…
 
 **Recorded verdicts**
 
@@ -349,6 +360,10 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - v1: Bands use only past weeks (no hindsight). An unwind is measured in positioning, not in the exchange rate.
 - v1: A position already 3 points off its extreme is partly mean reversion in progress; the base rate after any week does not remove that.
 - v1: Six USD crosses move together; method 2 groups cases by year, not by the common dollar factor within a year.
+- v2: Same setup, calls and sample as version 1; only the base rate changes. Version 1 stays on record as passed.
+- v2: Version 1 noted that a position already 3 points off its extreme is partly mean reversion in progress. This version puts turns of the same size in the base rate.
+- v2: The pass mark asks for a lift of 5 points, not 10, because the rival already holds the momentum of the turn.
+- v2: An unwind is measured in positioning, not in the exchange rate. Six USD crosses move together; method 2 groups cases by year.
 
 ### Behavioural Finance Agent
 
