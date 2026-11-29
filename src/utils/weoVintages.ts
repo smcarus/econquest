@@ -55,7 +55,7 @@ export interface WeoVintageStore {
 
 /** Edition from a file name: WEOOct2019all.xls -> 2019-10. Null when the name holds no month and year. */
 export function vintageFromFileName(name: string): string | null {
-  const m = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[ _-]?((?:19|20)\d{2})/i.exec(name);
+  const m = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}[ _-]?((?:19|20)\d{2})/i.exec(name);
   if (!m) return null;
   return `${m[2]}-${MONTHS[m[1].toLowerCase()]}`;
 }
