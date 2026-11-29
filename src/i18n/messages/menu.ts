@@ -298,6 +298,8 @@ export const MENU = defineMessages('menu', {
   ab_updOff: 'The check for a newer version is off (UPDATE_CHECK=off).',
   ab_updAbout: 'The app asks GitHub for the newest release number at most once a day and sends nothing about you.',
   ab_privacy: 'Privacy',
+  ai_lockNone: "AI is switched off for this copy of the app by whoever runs it (AI_ALLOWED=none in .env). Every answer comes from the app's stated rules, and nothing is sent to an AI provider. Only that setting can change it.",
+  ai_lockLocal: "This copy of the app allows only AI that runs on this computer or its own network (AI_ALLOWED=local in .env). Google Gemini and the council's web search are refused, so questions never go to an online AI provider. Only that setting can change it.",
   ab_behind: "Who stands behind it",
   ab_whoBuilds: "Who builds it: an open-source project with one maintainer, who reviews and merges every change in public. Each change, and who made it, is in the project's history on GitHub.",
   ab_whoFunds: "Who pays for it: no one. The project takes no money until it has a fiscal host; after that, every gift and expense is on a public ledger, and funders have no say over methods, results or wording.",

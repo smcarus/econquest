@@ -52,6 +52,9 @@ export const BRIEF_TEXT = {
     cut: 'Cut to fit one page; the full memo has the rest.',
     notice: EXPORT_NOTICE,
     footer: 'EconQuest policy brief - memo saved {when} UTC - hash {hash}',
+    aiNone: "AI: none. The options were written by the person making the review.",
+    aiModel: "AI: the options were drafted by the AI model {model}{where}; every figure comes from the review's own data, not from the model.",
+    aiOnline: ", an online service (Google Gemini)",
     councilPolicy: "The measure weighed (policy council)",
     councilMarket: "The event weighed (market council)",
     cbAt: "At {rate}: costs {c}, benefits {b}, net {n} ({unit}); {pay}",
@@ -104,6 +107,9 @@ export const BRIEF_TEXT = {
     notice:
       'Investigación, no asesoramiento validado. Las cifras provienen solo de fuentes públicas, series oficiales o sus propios archivos, cada una con su fuente y fecha; ningún modelo de la aplicación ha sido validado de forma independiente. No es asesoramiento de inversión. Los términos de uso de cada fuente de datos siguen aplicándose (docs/DATA_LICENCES.md).',
     footer: 'Nota de política de EconQuest - memorando guardado {when} UTC - hash {hash}',
+    aiNone: "IA: ninguna. Las opciones las escribió la persona que hace la revisión.",
+    aiModel: "IA: las opciones las redactó el modelo de IA {model}{where}; cada cifra sale de los datos de la propia revisión, no del modelo.",
+    aiOnline: ", un servicio en línea (Google Gemini)",
     councilPolicy: "La medida ponderada (consejo de políticas)",
     councilMarket: "El evento ponderado (consejo de mercado)",
     cbAt: "A {rate}: costos {c}, beneficios {b}, neto {n} ({unit}); {pay}",
@@ -156,6 +162,9 @@ export const BRIEF_TEXT = {
     notice:
       'Recherche, pas un conseil validé. Les chiffres proviennent uniquement de sources publiques, de séries officielles ou de vos propres fichiers, chacun avec sa source et sa date ; aucun modèle de l’application n’a été validé de façon indépendante. Ce n’est pas un conseil en investissement. Les conditions d’utilisation de chaque source de données continuent de s’appliquer (docs/DATA_LICENCES.md).',
     footer: 'Note de politique EconQuest - mémo enregistré {when} UTC - hash {hash}',
+    aiNone: "IA : aucune. Les options ont été écrites par la personne qui fait la revue.",
+    aiModel: "IA : les options ont été rédigées par le modèle d’IA {model}{where} ; chaque chiffre vient des données de la revue elle-même, pas du modèle.",
+    aiOnline: ", un service en ligne (Google Gemini)",
     councilPolicy: "La mesure évaluée (conseil des politiques)",
     councilMarket: "L’événement évalué (conseil de marché)",
     cbAt: "À {rate} : coûts {c}, avantages {b}, net {n} ({unit}) ; {pay}",
@@ -208,6 +217,9 @@ export const BRIEF_TEXT = {
     notice:
       'Pesquisa, não aconselhamento validado. Os números vêm apenas de fontes públicas, séries oficiais ou seus próprios arquivos, cada um com sua fonte e data; nenhum modelo do aplicativo foi validado de forma independente. Não é aconselhamento de investimento. Os termos de uso de cada fonte de dados continuam valendo (docs/DATA_LICENCES.md).',
     footer: 'Nota de política EconQuest - memorando salvo {when} UTC - hash {hash}',
+    aiNone: "IA: nenhuma. As opções foram escritas pela pessoa que faz a revisão.",
+    aiModel: "IA: as opções foram redigidas pelo modelo de IA {model}{where}; cada número vem dos dados da própria revisão, não do modelo.",
+    aiOnline: ", um serviço online (Google Gemini)",
     councilPolicy: "A medida avaliada (conselho de políticas)",
     councilMarket: "O evento avaliado (conselho de mercado)",
     cbAt: "A {rate}: custos {c}, benefícios {b}, líquido {n} ({unit}); {pay}",
@@ -254,6 +266,8 @@ export interface PlainBrief {
   watch: string[];
   reviewDate: string;
   researchOnly: boolean;
+  /** Whether AI drafted the options (aiLine). */
+  ai: string;
   /** PK8: the policy or market council parts that are up to date with the frame. */
   council?: { heading: string; lines: string[] };
   /** R7: what this means for people (src/utils/peopleSummary.ts), when it was worked out. */
@@ -263,6 +277,13 @@ export interface PlainBrief {
 }
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+/** One line saying whether AI drafted the options, and where it ran (from the saved Options step). */
+export function aiLine(model: string | null | undefined, lang: BriefLang): string {
+  const L = BRIEF_TEXT[lang];
+  if (!model) return L.aiNone;
+  return fill(L.aiModel, { model, where: /gemini/i.test(model) ? L.aiOnline : '' });
+}
 
 const LOW = /, low end$/;
 const HIGH = /, high end$/;
@@ -382,6 +403,7 @@ export function plainBrief(review: Pick<PolicyReview, 'title' | 'steps'> & Parti
     watch: inputs.watch.map((w) => `${w.indicator}${w.trigger ? `: ${w.trigger}` : ''}`),
     reviewDate: inputs.reviewDate,
     researchOnly: e.researchOnly,
+    ai: aiLine(o.model, lang),
     ...(frame.council ? { council: councilBrief(review, lang) } : {}),
     ...(people ? { people } : {}),
     ...(whatHappened ? { whatHappened } : {}),
@@ -438,6 +460,7 @@ export function briefLines(b: PlainBrief): BriefLine[] {
     out.push({ text: `${sourcesHeading(b.lang)}:`, kind: 'note' });
     for (const f of notes) out.push({ text: `[${f.refs[0]}] ${f.cite}`, kind: 'note' });
   }
+  out.push({ text: b.ai, kind: 'small' });
   if (b.lang !== 'en') out.push({ text: L.savedText, kind: 'small' });
   out.push({ text: L.notice, kind: 'small' });
   return out;

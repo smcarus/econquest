@@ -58,7 +58,7 @@ test('the brief section says the sentence, the twin, the source, and Not validat
 test('the brief puts the section after what to watch and before the council parts', () => {
   const k = keptFrom(result(), event, new Date()) as KeptSynth;
   const wh = synthBrief([k], 'en', false);
-  const lines = briefLines({ lang: 'en', title: 'T', question: 'Q', goal: 'G', asOf: '2026-11-01', option: { title: 'O', rankLine: 'r', how: '', effect: '', time: '', whoBears: '', risks: '', why: '' }, figures: [], watch: ['w'], reviewDate: '2027-05-01', researchOnly: true, whatHappened: wh, council: { heading: 'Council', lines: ['c'] } }).map((l) => l.text);
+  const lines = briefLines({ lang: 'en', title: 'T', question: 'Q', goal: 'G', asOf: '2026-11-01', option: { title: 'O', rankLine: 'r', how: '', effect: '', time: '', whoBears: '', risks: '', why: '' }, figures: [], watch: ['w'], reviewDate: '2027-05-01', researchOnly: true, ai: 'AI: none.', whatHappened: wh, council: { heading: 'Council', lines: ['c'] } }).map((l) => l.text);
   const at = lines.indexOf('What happened after: the country against a twin');
   assert.ok(at > lines.indexOf('Look again on 2027-05-01.'));
   assert.ok(at < lines.indexOf('Council'));

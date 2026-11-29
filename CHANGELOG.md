@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- AI lock for offices: `AI_ALLOWED=none` in `.env` switches AI off completely (every answer from
+  stated rules); `AI_ALLOWED=local` allows only a model on this computer or a private network
+  address, refusing Google Gemini and the council's web search. Settings > AI model shows the lock.
+  The policy brief and options brief now say whether AI drafted the options, and whether it was an
+  online service. PRIVACY.md has a new "For IT and records officers" statement.
 - Who stands behind it: Menu > About now says who builds the app, who pays for it (no one yet),
   that it is neutral and how errors are fixed, with links to three new pages: docs/NEUTRALITY.md
   (what the project commits to), docs/CORRECTIONS.md (a public log of every confirmed error) and

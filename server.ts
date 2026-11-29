@@ -35,6 +35,7 @@ import { forwardFilePath, loadForward } from './src/utils/forwardRecordStore';
 import { fetchWithTimeout } from './src/server/http';
 import crypto from 'crypto';
 import { writeFileAtomic } from './src/utils/atomicWrite';
+import { aiPolicy, aiRefusal, aiRouteAllowed } from './src/utils/aiAllowed';
 import { applyFeatureChange, featureState, FEATURE_IDS, parseFeatureFile, type FeatureFile, type FeatureId, marketsEnabled, marketsLocked } from './src/utils/featureSwitches';
 import { questsEnabled } from './src/utils/quests';
 import { classesEnabled } from './src/utils/classes';
@@ -5297,6 +5298,8 @@ async function startServer() {
     res.json({
       providerMode: (serverGuiRuntimeConfig.providerMode || defaultProvider(process.env)) as AIRuntimeConfig['providerMode'],
       lightMode: isLightMode(process.env),
+      // AI lock set in .env (src/utils/aiAllowed.ts): Settings > AI model shows it and cannot change it.
+      aiAllowed: aiPolicy(process.env.AI_ALLOWED),
       ollamaBaseUrl:
         serverGuiRuntimeConfig.ollamaBaseUrl ||
         process.env.OLLAMA_BASE_URL ||
@@ -5570,6 +5573,7 @@ async function startServer() {
     } = req.body || {};
     const cleanUrl = String(ollamaBaseUrl).replace(/\/+$/, '');
     const t0 = Date.now();
+    if (!aiRouteAllowed(aiPolicy(process.env.AI_ALLOWED), { kind: 'ollama', url: cleanUrl })) return res.status(403).json({ success: false, modelName, endpoint: cleanUrl, message: aiRefusal(aiPolicy(process.env.AI_ALLOWED)) });
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 120000);
@@ -5917,8 +5921,8 @@ ${MISSING_FIGURES_RULE}`;
           },
         })),
         (async () => {
-          if (!enableSearch || !process.env.GEMINI_API_KEY) {
-            const why = !enableSearch ? 'Web search is turned off' : 'Needs a Gemini key';
+          if (!enableSearch || !process.env.GEMINI_API_KEY || !aiRouteAllowed(aiPolicy(process.env.AI_ALLOWED), { kind: 'web_search' })) {
+            const why = !enableSearch ? 'Web search is turned off' : !process.env.GEMINI_API_KEY ? 'Needs a Gemini key' : aiRefusal(aiPolicy(process.env.AI_ALLOWED));
             searchTiming.reason = why;
             progress.skip('search', why);
             return [];

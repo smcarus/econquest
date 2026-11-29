@@ -14,6 +14,26 @@ no adverts and no tracking. This page says what stays on your computer, what lea
 - **Data leaves the computer only to reach a service you use:** the public data sources, the AI
   provider you choose, and anything else you switch on yourself (listed below).
 
+## For IT and records officers
+
+A short statement for offices that restrict AI tools or how data is handled.
+
+- **Where it runs.** The app runs on a computer or server the office controls. The project runs no
+  server and receives nothing from it.
+- **AI can be locked.** Whoever runs the app sets `AI_ALLOWED` in `.env`. `none` switches AI off
+  completely: no AI provider is ever asked, and every answer comes from the app's stated rules.
+  `local` allows only a model on the same computer or the office's own network (Ollama, or an
+  OpenAI-compatible server at a private address); Google Gemini and the council's web search are
+  refused. Settings > AI model shows the lock and cannot change it.
+- **AI is labelled.** Answers and briefs say whether an AI model wrote any part, and which one.
+  Figures never come from the AI model: they come from official sources, with their source and date.
+- **What goes out with AI off and no keys set:** only requests for public figures (the series and
+  country asked for) to the public data sources, and a once-a-day check for a newer release on
+  GitHub, which `UPDATE_CHECK=off` stops.
+- **What is kept:** everything saved stays in `data/local/` on the computer running the app (see
+  below). Keys are never written to backups or logs.
+- **Trading screens can be kept off** with `MARKETS_ENABLED=off` and `MARKETS_LOCK=on`.
+
 ## What leaves your computer, and when
 
 | What | Goes to | When | What is sent |

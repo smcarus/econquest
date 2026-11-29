@@ -287,6 +287,8 @@ export const MENU_PT: Messages<typeof MENU> = {
   ab_updOff: "A verificação de novas versões está desativada (UPDATE_CHECK=off).",
   ab_updAbout: "O app pergunta ao GitHub o número da versão mais nova no máximo uma vez por dia e não envia nada sobre você.",
   ab_privacy: 'Privacidade',
+  ai_lockNone: "Quem roda esta cópia do app desligou a IA (AI_ALLOWED=none no .env). Todas as respostas vêm das regras declaradas do app, e nada é enviado a um provedor de IA. Só essa configuração pode mudar isso.",
+  ai_lockLocal: "Esta cópia do app só permite IA que roda neste computador ou na própria rede (AI_ALLOWED=local no .env). O Google Gemini e a busca na web do conselho são recusados, então as perguntas nunca vão para um provedor de IA online. Só essa configuração pode mudar isso.",
   ab_behind: "Quem está por trás",
   ab_whoBuilds: "Quem faz: um projeto de código aberto com uma pessoa responsável pela manutenção, que revisa e incorpora cada mudança em público. Cada mudança, e quem a fez, está no histórico do projeto no GitHub.",
   ab_whoFunds: "Quem paga: ninguém. O projeto não aceita dinheiro até ter um patrocinador fiscal; depois disso, cada doação e cada despesa ficam em um registro público, e quem financia não tem voz sobre os métodos, os resultados ou a redação.",

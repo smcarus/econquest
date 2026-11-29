@@ -287,6 +287,8 @@ export const MENU_FR: Messages<typeof MENU> = {
   ab_updOff: "La vérification des nouvelles versions est désactivée (UPDATE_CHECK=off).",
   ab_updAbout: "L'application demande à GitHub le numéro de la dernière version au plus une fois par jour et n'envoie rien sur vous.",
   ab_privacy: 'Confidentialité',
+  ai_lockNone: "La personne qui fait tourner cette copie de l’application a désactivé l’IA (AI_ALLOWED=none dans .env). Toutes les réponses viennent des règles déclarées de l’application, et rien n’est envoyé à un fournisseur d’IA. Seul ce réglage peut le changer.",
+  ai_lockLocal: "Cette copie de l’application n’autorise que l’IA qui tourne sur cet ordinateur ou sur son propre réseau (AI_ALLOWED=local dans .env). Google Gemini et la recherche web du conseil sont refusés, donc les questions ne partent jamais vers un fournisseur d’IA en ligne. Seul ce réglage peut le changer.",
   ab_behind: "Qui est derrière",
   ab_whoBuilds: "Qui la fait : un projet open source avec une personne chargée de la maintenance, qui relit et intègre chaque changement en public. Chaque changement, et son auteur, figure dans l’historique du projet sur GitHub.",
   ab_whoFunds: "Qui la finance : personne. Le projet n’accepte pas d’argent tant qu’il n’a pas d’hôte fiscal ; ensuite, chaque don et chaque dépense figurent dans un registre public, et les financeurs n’ont aucun droit de regard sur les méthodes, les résultats ou la formulation.",

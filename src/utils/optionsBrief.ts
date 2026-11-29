@@ -16,7 +16,7 @@ import type { PolicyReview, ReviewFrame } from './policyReview';
 import type { Diagnosis } from './reviewDiagnosis';
 import type { OptionsStep, PolicyOption } from './reviewOptions';
 import type { EvidenceStep } from './reviewEvidence';
-import { BRIEF_TEXT, briefFigures, councilBrief, type BriefFigure, type BriefLang, type BriefLine } from './plainBrief';
+import { BRIEF_TEXT, aiLine, briefFigures, councilBrief, type BriefFigure, type BriefLang, type BriefLine } from './plainBrief';
 import { sourcesHeading } from './figureCitations';
 
 export const MAX_OPTIONS = 4;
@@ -119,6 +119,8 @@ export interface OptionsBrief {
   more: number;
   figures: BriefFigure[];
   researchOnly: boolean;
+  /** Whether AI drafted the options. */
+  ai: string;
   council?: { heading: string; lines: string[] };
 }
 
@@ -156,6 +158,7 @@ export function optionsBrief(review: Pick<PolicyReview, 'title' | 'steps'> & Par
     figures: briefFigures(d, refs, lang),
     // No evidence step yet means nothing has been checked against a test: say research.
     researchOnly: e ? e.researchOnly : true,
+    ai: aiLine(o.model, lang),
     ...(frame.council ? { council: councilBrief(review, lang) } : {}),
   };
 }
@@ -202,6 +205,7 @@ export function optionsBriefLines(b: OptionsBrief): BriefLine[] {
     out.push({ text: `${sourcesHeading(b.lang)}:`, kind: 'note' });
     for (const f of notes) out.push({ text: `[${f.refs[0]}] ${f.cite}`, kind: 'note' });
   }
+  out.push({ text: b.ai, kind: 'small' });
   if (b.lang !== 'en') out.push({ text: L.savedText, kind: 'small' });
   out.push({ text: L.notice, kind: 'small' });
   return out;

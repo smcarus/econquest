@@ -294,6 +294,8 @@ export const MENU_ES: Partial<Record<Keys, string>> = {
   ab_updOff: 'La comprobación de nuevas versiones está desactivada (UPDATE_CHECK=off).',
   ab_updAbout: 'La app pregunta a GitHub el número de la versión más reciente como máximo una vez al día y no envía nada sobre usted.',
   ab_privacy: 'Privacidad',
+  ai_lockNone: "Quien ejecuta esta copia de la aplicación ha desactivado la IA (AI_ALLOWED=none en .env). Todas las respuestas salen de las reglas declaradas de la aplicación, y no se envía nada a ningún proveedor de IA. Solo ese ajuste puede cambiarlo.",
+  ai_lockLocal: "Esta copia de la aplicación solo permite IA que funcione en este equipo o en su propia red (AI_ALLOWED=local en .env). Google Gemini y la búsqueda web del consejo se rechazan, así que las preguntas nunca van a un proveedor de IA en línea. Solo ese ajuste puede cambiarlo.",
   ab_behind: "Quién está detrás",
   ab_whoBuilds: "Quién la hace: un proyecto de código abierto con una persona responsable de mantenimiento, que revisa e incorpora cada cambio en público. Cada cambio, y quién lo hizo, consta en el historial del proyecto en GitHub.",
   ab_whoFunds: "Quién la paga: nadie. El proyecto no acepta dinero hasta tener un patrocinador fiscal; después, cada donación y cada gasto figuran en un registro público, y quienes financian no tienen voz sobre los métodos, los resultados ni la redacción.",
