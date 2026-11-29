@@ -282,6 +282,11 @@ de índices, moedas e commodities), Menu > Configurações > Suas assinaturas co
 própria chave. Você escolhe as séries; os números ficam no seu computador e nunca são enviados ao
 modelo de IA.
 
+**Arquivos que você mesmo baixa** (os doze conjuntos de dados marcados acima como um arquivo que você
+salva, baixado à mão ou com a sua própria conta) são adicionados em **Menu > Configurações > Arquivos
+de dados**: cada cartão diz o que o conjunto de dados alimenta, onde obtê-lo e a licença, e
+**Adicionar arquivo** salva e confere o arquivo na hora.
+
 A lista completa está em [docs/DATA_SOURCES.md](./DATA_SOURCES.md) e o que cada fonte permite em
 [docs/DATA_LICENCES.md](./DATA_LICENCES.md) (em inglês).
 
@@ -297,6 +302,16 @@ A lista completa está em [docs/DATA_SOURCES.md](./DATA_SOURCES.md) e o que cada
   (correção de Holm). Um teste que falha fica registrado como falho e nunca é reajustado.
 - **Selos**: Validado, Provisório, Em revisão, Retirado ou Revisão pendente. A maioria dos sinais não
   passou no teste, e o app diz isso.
+- **As regras aprovadas são testadas de novo diante de rivais mais exigentes.** Em 29 de novembro de
+  2026, três regras aprovadas foram testadas de novo diante de um rival que já contém a parte óbvia do
+  resultado delas. A regra de posições concentradas da CFTC (v3) e o agente Timing (v2) foram aprovados
+  de novo (ganhos de 9,3 e 25,5 pontos); o relógio do ciclo (v2) foi reprovado (ganho de -0,6 ponto,
+  p 0,62) e não aparece mais como Validado.
+- **O conselho e os mercados também são avaliados.** Cada previsão de câmbio de um relatório do
+  conselho completo é anotada e avaliada depois de 91 dias diante da frequência dos cinco anos
+  anteriores, e os preços da Polymarket são avaliados quando cada contrato é resolvido. Quando uma
+  previsão do app foi reprovada no teste, o painel mostra a regra simples com que ela foi comparada em
+  vez de ficar em branco.
 - **Um log de auditoria** guarda o que foi perguntado, quais números foram usados e quem aprovou um
   relatório.
 - **Ferramentas de pesquisa externas** (opcional, desligado por padrão): se você tem seu próprio servidor
@@ -313,7 +328,7 @@ O método completo está em [docs/METHODOLOGY.md](./METHODOLOGY.md) (em inglês)
 
 ## Roteiro
 
-Situação em 28 de novembro de 2026 (detalhes em [docs/ROADMAP.md](./ROADMAP.md), em inglês):
+Situação em 29 de novembro de 2026 (detalhes em [docs/ROADMAP.md](./ROADMAP.md), em inglês):
 
 **Feito**
 
@@ -461,6 +476,18 @@ Situação em 28 de novembro de 2026 (detalhes em [docs/ROADMAP.md](./ROADMAP.md
     de sala de aula na largura de um celular; um teste de carga para 40 alunos; e um guia do professor
     em inglês, espanhol e francês ([TEACHING.md](./TEACHING.md)). As turmas precisam de login; ligue-as
     em Menu > Configurações > Quests e turmas.
+30. **Avaliar diante de regras simples e mercados** (28 e 29 de novembro): uma previsão reprovada
+    mostra a regra simples com que foi comparada; o leque da dívida diz com que frequência a faixa
+    conteve os resultados passados (66% em 1 ano, 48% em 5 anos, contra cerca de 80% se estivesse
+    certa); três regras aprovadas ganharam rivais mais exigentes (resultados acima, em Como você pode
+    conferir); o conselho completo dá uma previsão de câmbio avaliada por relatório; o mercado de CPI
+    da Kalshi compete com o número do mês anterior; e os preços da Polymarket são salvos todo dia e
+    avaliados quando os contratos são resolvidos (384 contratos na primeira execução, 29 de novembro).
+31. **Página de arquivos de dados** (29 de novembro): Menu > Configurações > Arquivos de dados adiciona
+    pelo navegador os doze conjuntos de dados que você mesmo baixa (regras fiscais e base de
+    investidores do FMI, regimes IRR, DPI2020, EM-DAT, preços ao consumidor da FAOSTAT, edições
+    passadas do WEO, ACLED, UCDP, AidData, Global Data Lab, Fed da Filadélfia), confere cada arquivo na
+    hora e registra cada mudança com o SHA-256 do arquivo. Sem terminal nem copiar pastas.
 
 **Próximo**
 

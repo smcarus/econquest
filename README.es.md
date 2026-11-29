@@ -107,7 +107,9 @@ de pago suelen ser aquellos donde las decisiones de política más importan.
 - **Cada número se puede rastrear.** Cada cifra indica su fuente y su fecha; un hueco aparece como
   «Falta», nunca como una estimación.
 - **Pruebas en público, también las fallidas.** Cada regla de señal y de previsión se escribe antes de
-  probarla, y cada resultado queda registrado ([historial](docs/TRACK_RECORD.md), en inglés).
+  probarla, y cada resultado queda registrado ([historial](docs/TRACK_RECORD.md), en inglés). También
+  se califican las previsiones de moneda del propio consejo y los precios de Polymarket, y cuando una
+  previsión no supera su prueba la aplicación muestra la regla simple que lo hizo al menos igual de bien.
 - **La IA explica, nunca aporta cifras.** Las respuestas se comprueban con los números de la propia
   aplicación y llevan su etiqueta. Todas las cifras, gráficos y pruebas funcionan sin ninguna IA.
 - **Pensado también para los países de menores ingresos.** Remesas, ayuda, precios de los alimentos,
@@ -177,6 +179,9 @@ su ordenador.
 - **Practicar pronósticos con los Retos**: preguntas abiertas que se resuelven con cifras reales, un
   paquete de inicio de 25 problemas y clases para docentes (se activan en Menú > Configuración > Retos
   y clases).
+- **Añadir conjuntos de datos que usted descarga** (reglas fiscales, desastres, precios de los
+  alimentos, previsiones pasadas del FMI y otros) en Menú > Configuración > Archivos de datos, sin
+  terminal; la aplicación comprueba cada archivo al momento.
 - **Usar las cifras en R, Python, Stata o Excel**, o conectar otro programa a la aplicación.
 
 Cada cifra, gráfico y prueba funciona sin ningún modelo de IA. La lista completa de tareas y

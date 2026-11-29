@@ -288,6 +288,11 @@ Toutes sont gratuites. Quelques-unes demandent une clé gratuite, à ajouter dan
 en connecte un avec votre propre clé. Vous choisissez les séries ; leurs chiffres restent sur votre
 ordinateur et ne sont jamais envoyés au modèle d'IA.
 
+**Les fichiers que vous téléchargez vous-même** (les douze jeux de données indiqués plus haut comme un
+fichier que vous enregistrez, téléchargé à la main ou avec votre propre compte) s'ajoutent dans
+**Menu > Réglages > Fichiers de données** : chaque carte dit ce que le jeu de données alimente, où
+l'obtenir et sa licence, et **Ajouter un fichier** enregistre et vérifie le fichier aussitôt.
+
 La liste complète est dans [docs/DATA_SOURCES.md](./DATA_SOURCES.md) et ce que permet chaque source
 dans [docs/DATA_LICENCES.md](./DATA_LICENCES.md) (en anglais).
 
@@ -304,6 +309,16 @@ dans [docs/DATA_LICENCES.md](./DATA_LICENCES.md) (en anglais).
   jamais réajusté.
 - **Badges** : Validé, Provisoire, En cours d'examen, Retiré ou Revue due. La plupart des signaux n'ont
   pas réussi leur test, et l'application le dit.
+- **Les règles réussies sont testées de nouveau face à des rivaux plus exigeants.** Le 29 novembre
+  2026, trois règles réussies ont été testées de nouveau face à un rival qui contient déjà la part
+  évidente de leur résultat. La règle des positions concentrées de la CFTC (v3) et l'agent Timing (v2)
+  ont réussi de nouveau (gains de 9,3 et 25,5 points) ; l'horloge du cycle (v2) a échoué (gain de
+  -0,6 point, p 0,62) et n'affiche plus Validé.
+- **Le conseil et les marchés sont notés aussi.** Chaque prévision de change d'un rapport du conseil
+  complet est notée par écrit puis évaluée après 91 jours face à la fréquence des cinq années
+  précédentes, et les prix de Polymarket sont évalués quand chaque contrat est réglé. Quand une
+  prévision de l'application a échoué à son test, le panneau montre la règle simple à laquelle elle a
+  été comparée au lieu d'un blanc.
 - **Un journal d'audit** garde ce qui a été demandé, quels chiffres ont servi et qui a validé un rapport.
 - **Outils de recherche externes** (facultatif, désactivé par défaut) : si vous avez votre propre serveur
   d'outils de recherche, vous pouvez saisir son adresse et sa clé dans **Menu > Réglages > Outils de
@@ -319,7 +334,7 @@ La méthode complète est dans [docs/METHODOLOGY.md](./METHODOLOGY.md) (en angla
 
 ## Feuille de route
 
-Où en est le projet au 28 novembre 2026 (détail dans [docs/ROADMAP.md](./ROADMAP.md), en anglais) :
+Où en est le projet au 29 novembre 2026 (détail dans [docs/ROADMAP.md](./ROADMAP.md), en anglais) :
 
 **Fait**
 
@@ -475,6 +490,19 @@ Où en est le projet au 28 novembre 2026 (détail dans [docs/ROADMAP.md](./ROADM
     de classe à la largeur d'un téléphone ; un test de charge pour 40 élèves ; et un guide de
     l'enseignant en anglais, espagnol et français ([TEACHING.fr.md](./TEACHING.fr.md)). Les classes
     demandent la connexion par compte ; activez-les dans Menu > Réglages > Quêtes et classes.
+30. **Noter face aux règles simples et aux marchés** (28 et 29 novembre) : une prévision qui a échoué
+    montre la règle simple à laquelle elle a été comparée ; l'éventail de la dette dit à quelle fréquence
+    sa bande a contenu les résultats passés (66 % à 1 an, 48 % à 5 ans, contre environ 80 % si elle était
+    juste) ; trois règles réussies ont des rivaux plus exigeants (résultats plus haut, dans Comment le
+    vérifier) ; le conseil complet donne une prévision de change notée par rapport ; le marché de l'IPC
+    de Kalshi est mis en concurrence avec le chiffre du mois précédent ; et les prix de Polymarket sont
+    enregistrés chaque jour et notés quand les contrats sont réglés (384 contrats au premier passage,
+    29 novembre).
+31. **Page des fichiers de données** (29 novembre) : Menu > Réglages > Fichiers de données ajoute depuis
+    le navigateur les douze jeux de données que vous téléchargez vous-même (règles budgétaires et base
+    des investisseurs du FMI, régimes IRR, DPI2020, EM-DAT, prix à la consommation de FAOSTAT, anciennes
+    éditions du WEO, ACLED, UCDP, AidData, Global Data Lab, Fed de Philadelphie), vérifie chaque fichier
+    aussitôt et consigne chaque changement avec le SHA-256 du fichier. Ni terminal ni copie de dossier.
 
 **Ensuite**
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-What is planned for EconQuest, in the order it will be built. Last updated 27 November 2026.
+What is planned for EconQuest, in the order it will be built. Last updated 29 November 2026.
 
 ## How the work is done
 
@@ -46,6 +46,8 @@ The same rules hold for every change:
 | What this means for you (27 November) | Menu > What this means for you: your own inflation rate from your split over the official price groups (Eurostat main groups and weights for EU members; food, energy and the rest elsewhere; IMF groups after a Mac check), against headline, and your loan payment after a rate change you choose and after the central bank's last move; entries kept only in the browser |
 | Quests ready to try in the app (27 and 28 November, #728 to #742, #755 to #758) | The whole Quests screen and every Quest's text in Spanish, French and Brazilian Portuguese; a Starter pack of 25 problems by topic; the Bohn (1998) replication challenge with a data download, a guide in four languages and R, Python and Stata starter scripts that only load the data; settled forecasts in the researcher data API; a Quests view beside Track record; links from country pages and Council chat; Report a data problem; a Maintainer tab; `npm run quests:live-check`; a January to May 2027 term drafted and all 118 Quests approved; and Menu > Settings > Quests and classes, which turns Quests and Classes on or off for one copy without a restart. Still off for everyone until the public release |
 | Quests in the classroom (28 November, #743 to #754) | Phase 5 Q1 to Q11 and Q13 (see below): classes with roles and join codes, one-command setup, assignments, class Quests and levels, replays and term packs, feedback and peer review, the class table and reports, the gradebook, sealed hand-in files, accessibility at phone width, a load test for 40 students and a teacher guide in three languages. Q12 waits for the public repository |
+| Scoring against simple rules and markets (28 and 29 November, #761, #762) | A failed forecast shows the simple rule it was tested against; the debt fan says how often its band held past outcomes; tougher rivals for three passed rules (cycle_clock v2, cftc_crowding v3, timing_agent v2); the full council states one currency forecast per report, written down and scored after 91 days; the Kalshi CPI market raced against last month's figure; Polymarket prices saved daily and scored when contracts settle. On the maintainer's computer on 29 November: cftc_crowding v3 and timing_agent v2 passed, cycle_clock v2 failed (no longer Validated), and the first daily run saved 384 Polymarket contracts. Copying that run into the published track record (`npm run track-record:import`) is still to do |
+| Data files page (29 November, #763) | Menu > Settings > Data files: the twelve datasets the app may not download or ship get a card each (what it feeds, where to get it, licence); Add file saves and checks the file at once, Remove takes it out, both in the audit log with the file's SHA-256 |
 | Testing before release (26 November, #712) | Invited testers install from the code at github.com/smcarus/econquest in light mode ([TESTING.md](./TESTING.md)); Menu > Report a problem and the Flag button open issues there until the public repository opens |
 | Open source | Licences (Apache-2.0, CC BY 4.0, DCO), governance, contributing guide, the methodology and a clean public export |
 
@@ -307,24 +309,26 @@ validated, with the reason.
 | Weather (W1) | `npm run check:data` (row nasa_power) and open History & data for one country on the Mac |
 | Weather (W2) | `npm run check:data` (row wb_cckp) on the Mac |
 | Tropical cyclones (I8) | A first press of *Download storm tracks from NOAA* on a computer that reaches NOAA, then `npm run check:data` (row ibtracs); the file layout is tested only on made-up rows so far |
-| Disaster loss model (I1, I2) | The EM-DAT file saved in `data/local/emdat/` on the Mac; the model is tested only on made-up events so far |
+| Disaster loss model (I1, I2) | The EM-DAT file added on the Mac (Menu > Settings > Data files); the model is tested only on made-up events so far |
 | Central bank assets (PB3) | `npm run check:data` (row bis_cb_assets) on the Mac; the BIS layout was read from a live answer, but the app's request has not run from the cloud |
-| Exchange rate regime (PB1) | The IRR monthly workbook saved in `data/local/irr/`, then `npm run check:data` (row irr_file); the file layout is tested only on made-up rows so far |
+| Exchange rate regime (PB1) | The IRR monthly workbook added in Menu > Settings > Data files, then `npm run check:data` (row irr_file); the file layout is tested only on made-up rows so far |
 | Capital account openness (C13) | A first run of `npm run chinn-ito:pull`, then `npm run check:data` (row chinn_ito); the file layout is tested only on made-up rows so far |
 | Crisis early-warning test (G23) | The licence for the Laeven-Valencia crisis dates (asked of the IMF) |
-| Official forecasts side by side (CG2) | `npm run check:data` (rows wb_gep, oecd_eo) on the Mac; the Philadelphia Fed survey only from medianLevel.xlsx saved in `data/local/philly-spf/` |
+| Official forecasts side by side (CG2) | `npm run check:data` (rows wb_gep, oecd_eo) on the Mac; the Philadelphia Fed survey only from medianLevel.xlsx added in Menu > Settings > Data files |
 | OECD real-time editions (CG15) | `npm run oecd:vintages`, then `npm run check:data` (row oecd_rtd) and `npm run forecast:evaluate` for the two OECD real-time tests |
 | Find data (CG6) | `npm run check:data` (row catalogues) on the Mac |
 | Your broker prices (CG9) | A first live check by someone running the IBKR Client Portal Gateway; tested against saved replies only so far (row broker_prices) |
 | New version notice | Shows "No public release yet" until e-conquest/econquest exists and has a release |
 | Data surprises and the surprise index (R9, R10) | Some weeks of the daily download, to build a log of expectations saved before each release; the index's registered test runs once 60 month ends qualify, which will take years |
-| Ranges from past IMF misses (R8) | The past IMF editions saved in `data/local/weo-vintages/`, then `npm run forecast:evaluate` for the app's own forecast ranges |
+| Ranges from past IMF misses (R8) | The past IMF editions added in Menu > Settings > Data files (or fetched by `npm run weo:pull`), then `npm run forecast:evaluate` for the app's own forecast ranges |
 | Quant desk (outside research tools) | A first live check against the maintainer's own research-tools server on the Mac; so far tested against a stand-in server only |
 | Revenue by state (G42 step 2) | The coverage count from `npm run check:data` (row imf_gov_levels) |
 | Haver and Moody's (G14, G15) | A subscriber's API documentation |
 | Several new World Bank, Eurostat, ONS and BCB series | A daily download on a computer that reaches the feeds; they could not be checked from the build machine |
 | What happened after (SC3) | `npm run synth:validate` (or `npm run mac:validate`) on the Mac with the saved yearly histories; Not validated until then |
 | What this means for you (PY1) | `npm run check:data` (row eurostat_hicp_groups) and `npm run check:imf` (CPI groups) on the Mac; the IMF groups stay off until `IMF_CPI_GROUPS=on` is set |
+| Published track record for 29 November | `npm run track-record:import` on the Mac for the run of 29 November (cycle_clock v2, cftc_crowding v3, timing_agent v2), then a pull request, so TRACK_RECORD.md and the counts in the documents include them |
+| Polymarket and council scores | Time: Polymarket contracts are scored as they settle, council currency calls 91 days after each report |
 | Quests live check | `npm run quests:live-check` on the Mac with Quests on: the live figures and practice for each Quest, the Bohn download, and running the R, Python and Stata starter scripts |
 
 ## Noted, not yet scheduled

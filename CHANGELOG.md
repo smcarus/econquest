@@ -5,6 +5,17 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Documents brought up to date with #761 to #763 and the 29 November checks on the maintainer's
+  computer: README (English, Spanish, French, Portuguese), GUIDE and FEATURES in all four languages,
+  HOW_IT_WORKS 1.14, METHODOLOGY 1.15 (tougher rivals in 7.1, what a failed forecast shows in 7.3,
+  the council call record and Polymarket calibration in 10.1, the 29 November results in 11),
+  INSTALL, USER_MANUAL, DATA_API and ROADMAP. Steps that said to copy a file into a
+  `data/local/...` folder now point to Menu > Settings > Data files for the twelve datasets it covers;
+  INSTALL keeps a separate table for the four files still copied by hand. Results recorded: cycle
+  clock v2 failed (lift -0.6 points, p 0.62; no longer Validated), CFTC crowding v3 passed (9.3
+  points, p 0.0005), Timing Agent v2 passed (25.5 points, p 0.0003), and the first daily Polymarket
+  save held 384 contracts. TRACK_RECORD.md is unchanged until that run is imported with
+  `npm run track-record:import`.
 - Settings > Data files: a page for the twelve datasets the app may not download or ship (IMF Fiscal
   Rules, IMF investor base, IRR regimes, DPI2020, EM-DAT, FAOSTAT consumer prices, past WEO
   editions, ACLED, UCDP, AidData, Global Data Lab, Philadelphia Fed). Each card says what the

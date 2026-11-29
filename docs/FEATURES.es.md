@@ -286,6 +286,11 @@ de índices, divisas y materias primas), Menú > Configuración > Sus suscripcio
 con su propia clave. Usted elige las series; sus cifras se quedan en su ordenador y nunca se envían al
 modelo de IA.
 
+**Archivos que usted descarga** (los doce conjuntos de datos marcados arriba como un archivo que usted
+guarda, descargado a mano o con su propia cuenta) se añaden en **Menú > Configuración > Archivos de
+datos**: cada tarjeta dice qué alimenta el conjunto de datos, dónde obtenerlo y su licencia, y
+**Añadir archivo** guarda y comprueba el archivo al momento.
+
 La lista completa está en [docs/DATA_SOURCES.md](./DATA_SOURCES.md) y lo que permite cada fuente en
 [docs/DATA_LICENCES.md](./DATA_LICENCES.md) (en inglés).
 
@@ -301,6 +306,16 @@ La lista completa está en [docs/DATA_SOURCES.md](./DATA_SOURCES.md) y lo que pe
   pruebas (corrección de Holm). Una prueba fallida queda registrada como fallida y nunca se reajusta.
 - **Insignias**: Validada, Provisional, En revisión, Retirada o Revisión pendiente. La mayoría de las
   señales no han superado su prueba, y la aplicación lo dice.
+- **Las reglas superadas se vuelven a probar frente a rivales más exigentes.** El 29 de noviembre de
+  2026 se probaron de nuevo tres reglas superadas frente a un rival que ya recoge la parte evidente de
+  su resultado. La regla de posiciones concentradas de la CFTC (v3) y el agente Timing (v2) volvieron a
+  superar la prueba (mejoras de 9,3 y 25,5 puntos); el reloj del ciclo (v2) no la superó (mejora de
+  -0,6 puntos, p 0,62) y ya no aparece como Validado.
+- **También se califican el consejo y los mercados.** Cada previsión de moneda de un informe del
+  consejo completo se anota y se califica a los 91 días frente a la frecuencia de los cinco años
+  anteriores, y los precios de Polymarket se califican cuando cada contrato se resuelve. Cuando una
+  previsión de la aplicación no superó su prueba, el panel muestra la regla simple con la que se
+  comparó en lugar de quedar en blanco.
 - **Un registro de auditoría** guarda qué se preguntó, qué cifras se usaron y quién aprobó un informe.
 - **Herramientas de investigación externas** (opcional, apagado por defecto): si usted tiene su propio
   servidor de herramientas de investigación, puede indicar su dirección y su clave en **Menú > Configuración >
@@ -316,7 +331,7 @@ El método completo está en [docs/METHODOLOGY.md](./METHODOLOGY.md) (en inglés
 
 ## Hoja de ruta
 
-Situación al 28 de noviembre de 2026 (detalle en [docs/ROADMAP.md](./ROADMAP.md), en inglés):
+Situación al 29 de noviembre de 2026 (detalle en [docs/ROADMAP.md](./ROADMAP.md), en inglés):
 
 **Hecho**
 
@@ -470,6 +485,19 @@ Situación al 28 de noviembre de 2026 (detalle en [docs/ROADMAP.md](./ROADMAP.md
     para 40 estudiantes; y una guía para docentes en inglés, español y francés
     ([TEACHING.es.md](./TEACHING.es.md)). Las clases necesitan inicio de sesión; actívelas en Menú >
     Configuración > Retos y clases.
+30. **Calificar frente a reglas simples y mercados** (28 y 29 de noviembre): una previsión que no
+    superó su prueba muestra la regla simple con la que se comparó; el abanico de la deuda dice con qué
+    frecuencia su banda contuvo los resultados pasados (66 % a 1 año, 48 % a 5 años, frente a cerca del
+    80 % si fuera correcta); tres reglas superadas tienen rivales más exigentes (resultados arriba, en
+    Cómo puede comprobarlo); el consejo completo da una previsión de moneda calificada por informe; el
+    mercado de IPC de Kalshi se compara con la cifra del mes anterior; y los precios de Polymarket se
+    guardan cada día y se califican cuando se resuelven los contratos (384 contratos en la primera
+    descarga, 29 de noviembre).
+31. **Página de archivos de datos** (29 de noviembre): Menú > Configuración > Archivos de datos añade
+    desde el navegador los doce conjuntos de datos que usted descarga (reglas fiscales y base de
+    inversores del FMI, regímenes IRR, DPI2020, EM-DAT, precios al consumidor de FAOSTAT, ediciones
+    pasadas del WEO, ACLED, UCDP, AidData, Global Data Lab, Fed de Filadelfia), comprueba cada archivo
+    al momento y anota cada cambio con el SHA-256 del archivo. Sin terminal ni copiar carpetas.
 
 **Siguiente**
 

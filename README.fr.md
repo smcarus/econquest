@@ -110,6 +110,8 @@ outils payants sont souvent ceux où les choix de politique comptent le plus.
   s'affiche comme « Manquant », jamais comme une estimation.
 - **Des tests publics, échecs compris.** Chaque règle de signal et de prévision est écrite avant
   d'être testée, et chaque résultat reste consigné ([historique](docs/TRACK_RECORD.md), en anglais).
+  Les prévisions de change du conseil lui-même et les prix de Polymarket sont notés aussi, et quand une
+  prévision échoue à son test, l'application montre la règle simple qui a fait au moins aussi bien.
 - **L'IA explique, elle ne fournit jamais de chiffres.** Les réponses sont vérifiées par rapport aux
   chiffres de l'application et étiquetées. Chaque chiffre, graphique et test fonctionne sans IA.
 - **Conçue aussi pour les pays à faible revenu.** Envois de fonds, aide, prix alimentaires,
@@ -181,6 +183,9 @@ choisir les séries voulues ; ces chiffres restent sur votre ordinateur.
 - **S'exercer à la prévision avec les Quêtes** : des questions ouvertes réglées par des chiffres réels,
   un pack de départ de 25 problèmes et des classes pour les enseignants (à activer dans Menu > Réglages
   > Quêtes et classes).
+- **Ajouter des jeux de données que vous téléchargez vous-même** (règles budgétaires, catastrophes,
+  prix alimentaires, anciennes prévisions du FMI et d'autres) dans Menu > Réglages > Fichiers de
+  données, sans terminal ; l'application vérifie chaque fichier aussitôt.
 - **Utiliser les chiffres dans R, Python, Stata ou Excel**, ou y connecter un autre programme.
 
 Chaque chiffre, graphique et test fonctionne sans aucun modèle d'IA. La liste complète des tâches et

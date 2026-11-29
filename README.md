@@ -91,7 +91,9 @@ policy choices matter most.
 - **Every number can be traced.** Each figure names its source and date; a gap reads Missing, never
   an estimate.
 - **Tested in public, failures included.** Each signal and forecast rule is written down before it is
-  tested, and every result stays on record ([track record](docs/TRACK_RECORD.md)).
+  tested, and every result stays on record ([track record](docs/TRACK_RECORD.md)). The council's own
+  currency calls and Polymarket prices are scored too, and where a forecast failed its test the app
+  shows the simple rule that did at least as well.
 - **AI explains, it never supplies figures.** Answers are checked against the app's own numbers and
   labelled. Every figure, chart and test works with no AI at all.
 - **Built for lower-income countries too.** Remittances, aid, food prices, disasters and the 59
@@ -153,6 +155,8 @@ connect it with your own key and pick the series you want; those figures stay on
 - **Learn as you go** with four help levels, a plain-language glossary and five worked examples.
 - **Practise forecasting with Quests**: open questions settled from real figures, a starter pack of
   25 problems, and classes for teachers (switched on in Menu > Settings > Quests and classes).
+- **Add datasets you download yourself** (fiscal rules, disasters, food prices, past IMF forecasts and
+  others) in Menu > Settings > Data files, with no terminal; the app checks each file at once.
 - **Use the figures in R, Python, Stata or Excel**, or connect another program to the app.
 
 Every figure, chart and test works without any AI model. The full list of tasks and tools is in

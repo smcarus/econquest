@@ -1,6 +1,6 @@
 # How EconQuest works, in plain words
 
-**Version 1.13, 28 November 2026.** Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not
+**Version 1.14, 29 November 2026.** Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not
 validated advice.
 
 This guide explains, without jargon, where EconQuest's figures come from, what its AI does and does
@@ -159,9 +159,10 @@ can be withdrawn. Every comment and link is written in the log.
   who has a bank account, commodity prices and what they mean for the country, food prices and
   natural disasters all come from the World Bank and other public sources, as do the weather series
   for the capital and the whole country. A few sources do not allow
-  the app to download or pass on their files; for those, you download the file yourself and put it in
-  a folder the [install guide](./INSTALL.md#files-you-save-yourself) names, and until then the parts
-  that need it read Missing.
+  the app to download or pass on their files; for those, you download the file yourself and add it in
+  Menu > Settings > Data files, which saves it on your computer and says at once whether the app could
+  read it ([install guide](./INSTALL.md#files-you-save-yourself)). Until then the parts that need it
+  read Missing.
 - **Fifteen lower-income countries on one list, and the poorest in every list.** The *Lower-income
   countries* watchlist holds the 15 largest by region, from India and Nigeria to Ghana and Bolivia.
   The 59 other countries on the IMF and World Bank low-income debt list, such as Malawi, Sierra
@@ -299,9 +300,29 @@ cases. Eight of the eleven passes still hold once luck is counted across all 39.
 - **Promising but not proven:** the currency carry rule (section 9 below) and two newer ways of
   estimating this quarter's growth (ridge and lasso). They passed their own tests but not once luck is
   counted, so they are Provisional until calls written down in advance confirm them.
-- **Passed, but no edge:** the "cycle clock" shows that central banks that have just raised rates tend
-  to raise them again. That's true, but every forecaster already expects it, so it is not counted as
-  a discovery.
+- **Passed, then failed a harder test:** the "cycle clock" showed that central banks that have just
+  raised rates tend to raise them again. That's true, but every forecaster already expects it. On 29
+  November 2026 a new version compared it with a forecaster who simply expects the last move to repeat,
+  and it failed: a lift of -0.6 points, with a p of 0.62. It adds nothing to that simple expectation,
+  so it no longer shows Validated. The first verdict stays on record.
+- **Passed a harder test too:** the same day, the currency-bets rule was compared with weeks when bets
+  were far from normal but not at an extreme, and the timing rule with weeks when bets turned the same
+  way without being at an extreme. Both passed again: by 9.3 points (p 0.0005) and 25.5 points
+  (p 0.0003). So being at an extreme adds something beyond ordinary drift back toward normal.
+
+These three newer verdicts come from the maintainer's computer on 29 November 2026. They join the
+published [Track record](./TRACK_RECORD.md) when that run is copied in by the import script; until
+then the count of 39 tests above stays as it is.
+
+**Scoring the council and the markets.** The app also keeps score on two things that are not its own
+rules. When an AI model writes the full council's report, the report ends with one forecast: the chance
+that the country's currency is weaker against the US dollar in 91 days. Each is written down and, when
+the 91 days are up, scored against how often the currency weakened in the five years before (with a
+Brier score, where lower is better). And each day the app saves the price of every open Polymarket
+contract on its events list (384 contracts on the first run, 29 November 2026). When a contract
+settles, its price from at least a week earlier is scored the same way. Both appear in Models &
+validation > Track record. For US inflation, the Kalshi market's figure is also set against the
+simplest guess, last month's figure.
 - **Failed:** most forecasting models did not beat the simplest guess, which matches what economists
   generally find. Rules based on the Taylor rule, leading indicators, growth-and-inflation phases,
   unrest in the news, and currency value and momentum all failed. They stay on the record.
@@ -575,6 +596,14 @@ written down and locked before it ran:
 The extra measures the tests now report (how good the whole range was, and how a forecast did against
 the latest value with its usual trend or season) are shown beside each verdict without changing it.
 
+**When a forecast failed, the simple rule is shown.** A forecast that did not beat the simple guess
+it was tested against is not shown as a forecast. Instead of a blank, the panel now shows that simple
+guess (the last figure carried on, or the long-run average for growth), worked out on the same data,
+as a dotted line with one sentence. Council chat does the same. The debt sustainability fan chart
+also says how often its band held the real outcome when it was rebuilt on past IMF forecasts: 66% of
+the time one year ahead and 48% five years ahead, against about 80% if the band were right. The band
+is too narrow, and most misses were above it.
+
 Passing models also **write down their calls before the figure comes out**. When a growth release is
 three days away or less, the daily run starts these models early so the call is on record first. Each
 call is scored when the figure appears, and Models & validation shows a month-by-month table. Only
@@ -699,5 +728,5 @@ other.
 
 ---
 
-*How EconQuest works, version 1.13 (28 November 2026). Text licensed under CC BY 4.0: you may share and
+*How EconQuest works, version 1.14 (29 November 2026). Text licensed under CC BY 4.0: you may share and
 adapt it with credit to "EconQuest Terminal contributors". Research, not validated advice.*

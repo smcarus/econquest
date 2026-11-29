@@ -105,7 +105,9 @@ costumam ser aqueles onde as escolhas de política mais importam.
 - **Cada número pode ser rastreado.** Cada valor mostra sua fonte e data; uma lacuna aparece como
   "Ausente", nunca como uma estimativa.
 - **Testado em público, falhas incluídas.** Cada regra de sinal e de previsão é escrita antes de ser
-  testada, e cada resultado fica registrado ([histórico](docs/TRACK_RECORD.md), em inglês).
+  testada, e cada resultado fica registrado ([histórico](docs/TRACK_RECORD.md), em inglês). As
+  previsões de câmbio do próprio conselho e os preços da Polymarket também são avaliados, e quando uma
+  previsão é reprovada no teste o app mostra a regra simples que foi pelo menos tão boa.
 - **A IA explica, nunca fornece números.** As respostas são conferidas com os números do próprio app
   e identificadas. Todos os números, gráficos e testes funcionam sem nenhuma IA.
 - **Feito também para países de renda mais baixa.** Remessas, ajuda externa, preços de alimentos,
@@ -173,6 +175,9 @@ seu computador.
   exemplos guiados.
 - **Praticar previsões com as Quests**: perguntas abertas resolvidas com números reais, um pacote
   inicial de 25 problemas e turmas para professores (ligue em Menu > Configurações > Quests e turmas).
+- **Adicionar conjuntos de dados que você mesmo baixa** (regras fiscais, desastres, preços dos
+  alimentos, previsões passadas do FMI e outros) em Menu > Configurações > Arquivos de dados, sem
+  terminal; o app confere cada arquivo na hora.
 - **Usar os números em R, Python, Stata ou Excel**, ou conectar outro programa ao app.
 
 Cada número, gráfico e teste funciona sem nenhum modelo de IA. A lista completa de tarefas e
