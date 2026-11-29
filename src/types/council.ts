@@ -201,6 +201,8 @@ export interface SupremeCouncilOutput {
   generatedAt: string;
   decisionVerdict: 'EXECUTE_TRADES' | 'DEFENSIVE_HEDGE' | 'HOLD_AND_MONITOR';
   compositeRiskScore: number;
+  /** The council's chance (0-100) that the currency is weaker against the US dollar in 91 days: the call it is scored on (src/utils/councilCalls.ts). Null = Missing. */
+  currencyWeakerChancePct?: number | null;
   /** How far the council agreed, 0-1. Nothing measures it yet, so it is null (shown as Missing). */
   globalCoherenceScore: number | null;
   executiveSummary: string;

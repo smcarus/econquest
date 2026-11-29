@@ -126,3 +126,21 @@ test('R10 test registered before the index, Today card loads on its own', () => 
   assert.match(fs.readFileSync('src/components/TodayPage.tsx', 'utf8'), /lazyNamed\(\(\) => import\('\.\/SurpriseIndexCard'\)/);
   assert.match(fs.readFileSync('src/server/routes/analysis.ts', 'utf8'), /\/api\/surprise-index/);
 });
+
+test('Kalshi CPI market raced against last month carried on (Wolfers lens W2)', async () => {
+  const { marketRace, MIN_RACE_CASES } = await import('../src/utils/dataSurprises');
+  const out = [
+    { period: '2026-01', value: 0.2 },
+    { period: '2026-02', value: 0.4 },
+    { period: '2026-03', value: 0.3 },
+  ];
+  const r = marketRace([{ period: '2026-02', expected: 0.3, actual: 0.4 }, { period: '2026-03', expected: 0.3, actual: 0.3 }], out)!;
+  assert.equal(r.cases, 2);
+  // Market misses 0.1 and 0; last month misses 0.2 and 0.1.
+  assert.equal(r.marketRmse, 0.071);
+  assert.equal(r.naiveRmse, 0.158);
+  assert.equal(r.marketCloser, 2);
+  assert.ok(r.relRmse! < 1);
+  assert.equal(r.tooFew, 2 < MIN_RACE_CASES);
+  assert.equal(marketRace([{ period: '2025-06', expected: 0.3, actual: 0.4 }], out), null, 'no published month before it: no case');
+});

@@ -662,7 +662,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'polymarket',
     name: 'Polymarket',
-    usedFor: 'Prediction-market odds; for Data surprises, daily snapshots of the US CPI market (KXCPI) kept on this computer, from which the app works out the mean it implies before each release',
+    usedFor: 'Prediction-market odds on country events; daily snapshots of the contracts the app pulls, kept on this computer and scored when each settles (how well calibrated the crowd is)',
     terms: [{ label: 'Terms of Use (effective 11 Aug 2026)', url: 'https://polymarket.com/tos' }],
     status: 'permission',
     display: 'Personal, limited licence only. Redistribution to capital-markets firms or data distributors needs written agreement.',
@@ -680,7 +680,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'kalshi',
     name: 'Kalshi',
-    usedFor: 'Prediction-market odds',
+    usedFor: 'Prediction-market odds; for Data surprises, daily snapshots of the US CPI market (KXCPI) kept on this computer, from which the app works out the mean it implies before each release and races it against last month\'s figure',
     terms: [
       { label: 'Developer Agreement v1.1', url: 'https://assets.kalshi.com/Kalshi-Developer-Agreement.pdf' },
       { label: 'Data Terms of Use', url: 'https://kalshi-public-docs.s3.amazonaws.com/kalshi-data-terms-of-service.pdf' },

@@ -56,7 +56,7 @@ export interface FullCouncilStep {
   deskState: CROOverrideState;
   draft: CROOverrideState;
   /** Set only for a report written in this session, never for the built-in example run. */
-  result?: { reportId: string; verdict: string; summary: string; figureCheck?: CouncilAssessmentRun['figureCheck']; timing?: CouncilTiming };
+  result?: { reportId: string; verdict: string; summary: string; figureCheck?: CouncilAssessmentRun['figureCheck']; timing?: CouncilTiming; weakerChancePct?: number | null; currency?: string };
   /** The run's id for live step progress; null until a run starts in this session. */
   progressId: string | null;
   onRun: () => void;

@@ -590,7 +590,7 @@ From the terms:
 
 ### Polymarket
 
-- **Used for:** Prediction-market odds; for Data surprises, daily snapshots of the US CPI market (KXCPI) kept on this computer, from which the app works out the mean it implies before each release
+- **Used for:** Prediction-market odds on country events; daily snapshots of the contracts the app pulls, kept on this computer and scored when each settles (how well calibrated the crowd is)
 - **Status:** Permission needed for client or commercial use
 - **Free non-commercial sharing:** Sharing unclear. A personal licence; redistribution is barred only to capital-markets firms and data distributors, and sharing with others is not addressed.
 - **Terms read:** [Terms of Use (effective 11 Aug 2026)](https://polymarket.com/tos) (checked 2026-11-06)
@@ -607,7 +607,7 @@ From the terms:
 
 ### Kalshi
 
-- **Used for:** Prediction-market odds
+- **Used for:** Prediction-market odds; for Data surprises, daily snapshots of the US CPI market (KXCPI) kept on this computer, from which the app works out the mean it implies before each release and races it against last month's figure
 - **Status:** Permission needed for client or commercial use
 - **Free non-commercial sharing:** Do not pass on. Sharing with third parties needs Kalshi's written authorization.
 - **Terms read:** [Developer Agreement v1.1](https://assets.kalshi.com/Kalshi-Developer-Agreement.pdf); [Data Terms of Use](https://kalshi-public-docs.s3.amazonaws.com/kalshi-data-terms-of-service.pdf) (checked 2026-11-06)

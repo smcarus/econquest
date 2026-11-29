@@ -264,7 +264,53 @@ export interface SurpriseInputs {
   problems: string[];
 }
 
+/**
+ * Market against the simplest rule (Wolfers lens W2, Sam 2026-11-28): for the Kalshi CPI series,
+ * each month's market-implied mean (saved before the release) set against last month's published
+ * figure carried on, both against the outturn. Rule fixed here before any case is scored: squared
+ * errors pooled over every scored month, relative RMSE = market / last month (below 1 = the market
+ * did better); under MIN_RACE_CASES months it says too few to lean on. Forward only: no snapshot
+ * exists from before the app started saving them. Kalshi's data terms allow personal,
+ * non-commercial use only.
+ */
+export const MIN_RACE_CASES = 12;
+
+export interface MarketRace {
+  cases: number;
+  marketRmse: number;
+  naiveRmse: number;
+  /** Market RMSE / last-month RMSE; below 1 = the market did better. */
+  relRmse: number | null;
+  /** Months in which the market was closer than last month's figure. */
+  marketCloser: number;
+  tooFew: boolean;
+}
+
+const prevMonth = (p: string): string => {
+  const [y, m] = p.split('-').map(Number);
+  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
+};
+
+export function marketRace(matches: Array<{ period: string; expected: number; actual: number }>, out: Outturn[]): MarketRace | null {
+  const byPeriod = new Map(out.map((o) => [o.period, o.value]));
+  const rows = matches.map((m) => ({ ...m, naive: byPeriod.get(prevMonth(m.period)) })).filter((r): r is typeof r & { naive: number } => typeof r.naive === 'number');
+  if (!rows.length) return null;
+  const rmse = (xs: number[]) => Math.sqrt(xs.reduce((a, b) => a + b * b, 0) / xs.length);
+  const marketRmse = rmse(rows.map((r) => r.actual - r.expected));
+  const naiveRmse = rmse(rows.map((r) => r.actual - r.naive));
+  return {
+    cases: rows.length,
+    marketRmse: r3(marketRmse),
+    naiveRmse: r3(naiveRmse),
+    relRmse: naiveRmse > 0 ? r3(marketRmse / naiveRmse) : null,
+    marketCloser: rows.filter((r) => Math.abs(r.actual - r.expected) < Math.abs(r.actual - r.naive)).length,
+    tooFew: rows.length < MIN_RACE_CASES,
+  };
+}
+
 export interface SurpriseSeries {
+  /** Kalshi only: the market against last month's figure. */
+  race?: MarketRace;
   source: SurpriseSource;
   sourceLabel: string;
   place: string;
@@ -291,7 +337,12 @@ export function surpriseSeriesFor(
   };
   if (iso === 'BRA') add('focus', 'Brazil', 'IPCA inflation, % on the month', 'pp', inp?.focus?.length && inp.ipca?.length ? focusMatches(inp.focus, inp.ipca) : null, !inp ? 'the surprise inputs have not been downloaded yet (daily step world:surprises)' : !inp.focus?.length ? 'the BCB Focus monthly survey has not been read' : !inp.ipca?.length ? 'the IPCA series (BCB SGS 433) has not been read' : 'no month has both a Focus median and an outturn');
   if (EURO_AREA_PLACES.includes(iso)) add('spf', 'Euro area', 'HICP inflation, % on the year', 'pp', spf?.length && inp?.eaHicp?.length ? spfMatches(spf, inp.eaHicp) : null, !spf?.length ? 'the ECB Survey of Professional Forecasters has not been read' : !inp?.eaHicp?.length ? 'the euro area HICP (Eurostat) has not been read' : 'no survey round has reached its target month yet');
-  if (iso === 'USA') add('kalshi', 'United States', 'CPI inflation, % on the month', 'pp', inp?.kalshi?.length && inp.usCpi?.length ? snapshotMatches(inp.kalshi, inp.usCpi) : null, !inp?.kalshi?.length ? 'no Kalshi CPI market snapshot saved yet; snapshots start with the first daily run and count only for releases after them' : !inp.usCpi?.length ? 'the BLS CPI series has not been read' : 'no release has come out since the first saved snapshot');
+  if (iso === 'USA') {
+    const m = inp?.kalshi?.length && inp.usCpi?.length ? snapshotMatches(inp.kalshi, inp.usCpi) : null;
+    add('kalshi', 'United States', 'CPI inflation, % on the month', 'pp', m, !inp?.kalshi?.length ? 'no Kalshi CPI market snapshot saved yet; snapshots start with the first daily run and count only for releases after them' : !inp.usCpi?.length ? 'the BLS CPI series has not been read' : 'no release has come out since the first saved snapshot');
+    const race = m?.length && inp?.usCpi ? marketRace(m, inp.usCpi) : null;
+    if (race) out[out.length - 1].race = race;
+  }
   if (nowcast) add('nowcast', iso, 'GDP growth, % on the quarter', 'pp', nowcast, 'no recorded nowcast for this country has been published yet');
   return out;
 }
