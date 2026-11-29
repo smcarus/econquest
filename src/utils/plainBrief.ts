@@ -14,6 +14,7 @@ import type { OptionsStep } from './reviewOptions';
 import type { EvidenceStep } from './reviewEvidence';
 import type { MemoInputs } from './reviewMemo';
 import { EXPORT_NOTICE } from './disclaimer';
+import { figureCitation, sourcesHeading } from './figureCitations';
 import { chainTally, costBenefitResults, councilPartsFor, currentCouncilInputs, marketScenarioResults, scenarioResults, type CouncilPart } from './policyCouncil';
 
 export const BRIEF_LANGS = ['en', 'es', 'fr', 'pt'] as const;
@@ -237,6 +238,8 @@ export interface BriefFigure {
   /** Source and period, empty when Missing. */
   source: string;
   missing: boolean;
+  /** The full citation (src/utils/figureCitations.ts), printed as a numbered note; empty when Missing. */
+  cite: string;
 }
 
 export interface PlainBrief {
@@ -287,14 +290,15 @@ export function briefFigures(d: Diagnosis, refs: number[], lang: BriefLang): Bri
     const f = byRef.get(r)!;
     const hi = LOW.test(f.label) ? d.figures.find((x) => x.label === f.label.replace(LOW, ', high end') && want.has(x.ref)) : undefined;
     const src = (x: DiagnosisFigure) => `${x.source}${x.period ? `, ${x.period}` : ''}`;
+    const cite = (x: DiagnosisFigure, label = x.label) => figureCitation({ field: x.field, label, source: x.source, period: x.period, pulledAt: d.pulledAt }, lang).text;
     if (hi && f.value !== null && hi.value !== null) {
       done.add(hi.ref);
       const unit = f.unit === '%' ? '%' : f.unit ? ` ${f.unit}` : '';
-      out.push({ refs: [f.ref, hi.ref], label: f.label.replace(LOW, ''), value: f.value === hi.value ? `${f.value}${unit}` : `${f.value} ${L.to} ${hi.value}${unit}`, source: src(f), missing: false });
+      out.push({ refs: [f.ref, hi.ref], label: f.label.replace(LOW, ''), value: f.value === hi.value ? `${f.value}${unit}` : `${f.value} ${L.to} ${hi.value}${unit}`, source: src(f), missing: false, cite: cite(f, f.label.replace(LOW, '')) });
     } else if (f.value === null) {
-      out.push({ refs: [f.ref], label: f.label, value: `${L.missing}: ${f.reason}`, source: '', missing: true });
+      out.push({ refs: [f.ref], label: f.label, value: `${L.missing}: ${f.reason}`, source: '', missing: true, cite: '' });
     } else {
-      out.push({ refs: [f.ref], label: f.label, value: valueText(f), source: src(f), missing: false });
+      out.push({ refs: [f.ref], label: f.label, value: valueText(f), source: src(f), missing: false, cite: cite(f) });
     }
     done.add(r);
   }
@@ -386,7 +390,8 @@ export function plainBrief(review: Pick<PolicyReview, 'title' | 'steps'> & Parti
 
 export interface BriefLine {
   text: string;
-  kind: 'title' | 'sub' | 'banner' | 'heading' | 'body' | 'bullet' | 'small';
+  /** 'note' is a numbered source note: printed in full at the foot with the notice, never cut. */
+  kind: 'title' | 'sub' | 'banner' | 'heading' | 'body' | 'bullet' | 'small' | 'note';
 }
 
 /** The brief as lines in reading order, for the PDF and for tests. */
@@ -408,7 +413,8 @@ export function briefLines(b: PlainBrief): BriefLine[] {
   out.push(...field(L.how, b.option.how), ...field(L.effect, b.option.effect), ...field(L.time, b.option.time), ...field(L.whoBears, b.option.whoBears), ...field(L.risks, b.option.risks), ...field(L.why, b.option.why));
   out.push({ text: L.figures, kind: 'heading' });
   if (!b.figures.length) out.push({ text: L.noFigures, kind: 'body' });
-  for (const f of b.figures) out.push({ text: `${f.refs.map((r) => `[${r}]`).join('')} ${f.label}: ${f.value}${f.source ? ` (${f.source})` : ''}`, kind: 'bullet' });
+  // Each figure carries its reference number; the full citation is a numbered note at the foot.
+  for (const f of b.figures) out.push({ text: `${f.refs.map((r) => `[${r}]`).join('')} ${f.label}: ${f.value}${f.source && !f.cite ? ` (${f.source})` : ''}`, kind: 'bullet' });
   out.push({ text: L.watch, kind: 'heading' });
   for (const w of b.watch) out.push({ text: w, kind: 'bullet' });
   out.push({ text: fill(L.lookAgain, { date: b.reviewDate }), kind: 'body' });
@@ -426,6 +432,11 @@ export function briefLines(b: PlainBrief): BriefLine[] {
   if (b.council) {
     out.push({ text: b.council.heading, kind: 'heading' });
     for (const l of b.council.lines) out.push({ text: l, kind: 'bullet' });
+  }
+  const notes = b.figures.filter((f) => f.cite);
+  if (notes.length) {
+    out.push({ text: `${sourcesHeading(b.lang)}:`, kind: 'note' });
+    for (const f of notes) out.push({ text: `[${f.refs[0]}] ${f.cite}`, kind: 'note' });
   }
   if (b.lang !== 'en') out.push({ text: L.savedText, kind: 'small' });
   out.push({ text: L.notice, kind: 'small' });

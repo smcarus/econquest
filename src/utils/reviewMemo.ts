@@ -10,12 +10,13 @@
  *
  * Browser-safe.
  */
+import { figureCitation } from './figureCitations';
 import type { ReviewFrame, PolicyReview } from './policyReview';
 import { figureText, type Diagnosis } from './reviewDiagnosis';
 import { LENSES, LENS_LABEL, LEVER_LABEL, warningText, type OptionsStep } from './reviewOptions';
 import type { EvidenceStep } from './reviewEvidence';
 
-export const MEMO_TEMPLATE_VERSION = 'review-memo-v2';
+export const MEMO_TEMPLATE_VERSION = 'review-memo-v3';
 
 export interface WatchItem {
   /** What to watch, e.g. "Inflation [1]". */
@@ -182,7 +183,12 @@ export function buildMemo(review: Pick<PolicyReview, 'title' | 'steps'>, inputs:
 
   sections.push({
     heading: 'References',
-    lines: d.figures.map((x) => `[${x.ref}] ${x.label}: ${x.value === null ? `Missing (${x.reason})` : `${x.value}${x.unit === '%' ? '%' : ` ${x.unit}`}, ${x.source}${x.period ? `, ${x.period}` : ''}`}; app pull of ${d.pullDate}.`),
+    // v3: each live figure also carries its full citation (publisher, series code, link, day read, licence).
+    lines: d.figures.map((x) =>
+      x.value === null
+        ? `[${x.ref}] ${x.label}: Missing (${x.reason}); app pull of ${d.pullDate}.`
+        : `[${x.ref}] ${x.label}: ${x.value}${x.unit === '%' ? '%' : ` ${x.unit}`}, ${x.source}${x.period ? `, ${x.period}` : ''}; app pull of ${d.pullDate}. Cite as: ${figureCitation({ field: x.field, label: x.label, source: x.source, period: x.period, pulledAt: d.pulledAt }).text}`,
+    ),
   });
 
   const title = `Policy memo: ${review.title}`;

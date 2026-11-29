@@ -47,6 +47,17 @@ cases with the odds-weighted result; parts not entered or out of date are named.
 outcome checks set a currency market council's cases against what happened (PK9, below), and the
 glossary explains present value, discount rate, incidence and second-order effect.
 
+**Source notes.** Every figure the brief cites carries its reference number, and a **Sources** list
+at the foot gives the full citation for each: the publisher and period as the figure carries them,
+the series code where the app reads one exact code (World Bank WDI and WGI, IMF World Economic
+Outlook), a link to the publisher's page for that series, the day the app read it and the licence
+class. Figures whose source changes by country (policy rate, 10-year yield, exchange rate) cite the
+source text and the publisher's page, with no single code. The notes always print in full; if the
+page runs long, the body is cut, not the notes. The memo's References list ends each live figure
+with the same citation after "Cite as:" (memo template v3). A part that is not known is left out,
+never guessed. The political stability figure says that the app rescales the World Bank estimate
+to 0-100, so it is not the published percentile rank.
+
 ### Market council (PK7)
 
 Instead of a measure, the frame can ask what an event means for one market of the country: pick

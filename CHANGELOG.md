@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Citations a reader can check: the one-page policy brief ends with a Sources list giving each cited
+  figure's publisher, period, series code (where the app reads one exact code), link to the
+  publisher's page, the day the app read it and the licence class; the notes always print in full.
+  The policy memo's References add the same citation after "Cite as:" (memo template v3). New
+  src/utils/figureCitations.ts; POLICY_REVIEW.md updated.
 - Markets and trading switch, for policy offices (Menu > Settings > On and off switches, renamed from
   Quests and classes): off hides the full council run and its trade verdict, the Markets & signals
   section, My holdings, investor and client memo templates, Data surprises, the surprise index card
