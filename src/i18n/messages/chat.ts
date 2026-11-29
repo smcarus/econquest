@@ -152,6 +152,8 @@ export const CHAT = defineMessages('chat', {
   wf_shock: "The change",
   wf_effects: "First effects",
   wf_spread: "How it spreads",
+  wf_gains: "Who gains and who loses",
+  wf_carry: "How it would be carried out",
   wf_history: "What history shows",
   wf_research: "What research finds",
   wf_trends: "Trends now",

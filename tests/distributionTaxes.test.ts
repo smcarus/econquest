@@ -159,3 +159,18 @@ test('the Fiscal & Debt Agent reads taxes, tariffs and the Gini when they are li
   const b = runCouncil(q, planCouncil(q, [none]), [none]).find((x) => x.id === 'fiscal')!;
   assert.ok(!b.findings[0].figures.some((f) => /Tax|tariff|Gini/.test(f.label)));
 });
+
+test('the capacity figures (income group tax, budget execution, informal work) are read for the council too', () => {
+  const d = distTaxFromSnapshot(
+    snap((s) => {
+      all(s);
+      Object.assign(s.worldBankIndicators, { taxRevenuePeerPctGdp: 15.2, budgetExecutionPct: 91.3, informalEmploymentPct: 77.1, incomeGroup: 'LMC' });
+      Object.assign(s.liveFields!, { 'wb.taxRevenuePeerPctGdp': 'World Bank, Lower middle income aggregate, 2023', 'wb.budgetExecutionPct': 'World Bank (PEFA PI-1), 2021', 'wb.informalEmploymentPct': 'ILOSTAT (SDG 8.3.1), 2022' });
+    })
+  )!;
+  assert.deepEqual(d.taxRevenuePeerPctGdp, { value: 15.2, year: '2023' });
+  assert.deepEqual(d.budgetExecutionPct, { value: 91.3, year: '2021' });
+  assert.deepEqual(d.informalEmploymentPct, { value: 77.1, year: '2022' });
+  assert.equal(d.incomeGroup, 'LMC');
+  assert.equal(distTaxFromSnapshot(snap(all))!.budgetExecutionPct, undefined, 'not live, not read');
+});

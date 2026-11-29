@@ -95,6 +95,12 @@ export interface DistTaxFigures {
   taxTradePctRevenue?: YearFigure;
   tariffWeightedPct?: YearFigure;
   tariffSimplePct?: YearFigure;
+  /** Can it be carried out (src/utils/stateCapacity.ts): read here so the council can use them too. */
+  taxRevenuePeerPctGdp?: YearFigure;
+  budgetExecutionPct?: YearFigure;
+  informalEmploymentPct?: YearFigure;
+  /** World Bank income group code (LIC, LMC, UMC, HIC). */
+  incomeGroup?: string;
 }
 
 const yearOf = (tag: string | undefined) => /((?:19|20)\d{2})/.exec(tag || '')?.[1];
@@ -103,7 +109,7 @@ const yearOf = (tag: string | undefined) => /((?:19|20)\d{2})/.exec(tag || '')?.
 export function distTaxFromSnapshot(snap: OpenDataSnapshot): DistTaxFigures | undefined {
   const lf = snap.liveFields || {};
   const wb = (snap.worldBankIndicators || {}) as unknown as Record<string, unknown>;
-  const get = (field: DistTaxField): YearFigure | undefined => {
+  const get = (field: DistTaxField | 'taxRevenuePeerPctGdp' | 'budgetExecutionPct' | 'informalEmploymentPct'): YearFigure | undefined => {
     const tag = lf[`wb.${field}`];
     const v = wb[field];
     const year = yearOf(tag);
@@ -112,10 +118,11 @@ export function distTaxFromSnapshot(snap: OpenDataSnapshot): DistTaxFigures | un
   const out: DistTaxFigures = {};
   const g = get('giniIndex');
   if (g) out.gini = { ...g, ...(snap.worldBankIndicators?.giniWelfare ? { welfare: snap.worldBankIndicators.giniWelfare } : {}) };
-  for (const f of ['taxRevenuePctGdp', 'taxIncomePctRevenue', 'taxGoodsPctRevenue', 'taxTradePctRevenue', 'tariffWeightedPct', 'tariffSimplePct'] as const) {
+  for (const f of ['taxRevenuePctGdp', 'taxIncomePctRevenue', 'taxGoodsPctRevenue', 'taxTradePctRevenue', 'tariffWeightedPct', 'tariffSimplePct', 'taxRevenuePeerPctGdp', 'budgetExecutionPct', 'informalEmploymentPct'] as const) {
     const x = get(f);
     if (x) out[f] = x;
   }
+  if (out.taxRevenuePeerPctGdp && typeof wb.incomeGroup === 'string') out.incomeGroup = wb.incomeGroup;
   return Object.keys(out).length ? out : undefined;
 }
 

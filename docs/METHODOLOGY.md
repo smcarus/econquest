@@ -412,9 +412,13 @@ policy reviews write their text in that language; field names, stances, ratings,
 source names stay as given, so the checks in 4.3 read every answer the same way. English sends
 nothing extra, so the English prompts and the recorded council replay are unchanged.
 
-For a what-if question the summary agent follows a separate instruction and writes eight sections in
-a fixed order: where things stand now, the change, first effects, how it spreads, what history shows,
-what research finds, trends now, and what would change the answer (`src/utils/whatIfAnswer.ts`).
+For a what-if question the summary agent follows a separate instruction and writes ten sections in
+a fixed order: where things stand now, the change, first effects, how it spreads, who gains and who
+loses, how it would be carried out, what history shows, what research finds, trends now, and what
+would change the answer (`src/utils/whatIfAnswer.ts`). Who gains and who loses reads only the
+inequality, poverty, tax mix, jobs and pay figures the agents brought; how it would be carried out
+reads only tax collected against countries at the same income level, the tax mix, budget execution
+and informal employment (the same figures as the Can it be carried out panel).
 Each section is written only from the findings that belong to it and is marked with its kind of
 evidence (data, app calculation, past, published study, interpretation). A section with no findings
 reads Missing with the reason; the model is not asked to fill it. Every sentence goes through the

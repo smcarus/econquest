@@ -149,6 +149,8 @@ export const CHAT_ES: Partial<Record<Keys, string>> = {
   wf_shock: "El cambio",
   wf_effects: "Primeros efectos",
   wf_spread: "Cómo se propaga",
+  wf_gains: "Quién gana y quién pierde",
+  wf_carry: "Cómo se llevaría a cabo",
   wf_history: "Lo que muestra la historia",
   wf_research: "Lo que halla la investigación",
   wf_trends: "Tendencias actuales",

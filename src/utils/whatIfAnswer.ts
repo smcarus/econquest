@@ -7,10 +7,12 @@
  *   2. The change                the shock as sized ("Shock:")
  *   3. First effects             the app's own calculations ("After the shock"), with their bands
  *   4. How it spreads            how the first effects carry to the rest of the economy, across agents
- *   5. What history shows        past episodes, cases elsewhere, record context
- *   6. What research finds       published studies, averages over many countries
- *   7. Trends now                where the other agents' figures point today
- *   8. What would change it      what in the figures would change the answer
+ *   5. Who gains and who loses   inequality, poverty, the tax mix, jobs and pay (fix 6, Sam 2026-11-29)
+ *   6. How it would be carried out  tax collected against peers, budget execution, informal work
+ *   7. What history shows        past episodes, cases elsewhere, record context
+ *   8. What research finds       published studies, averages over many countries
+ *   9. Trends now                where the other agents' figures point today
+ *  10. What would change it      what in the figures would change the answer
  *
  * The model writes each section only from the figures that belong to it, and every sentence is
  * checked like any summary sentence (sentenceCheck): a number that does not trace to an agent's
@@ -26,18 +28,20 @@ import { isDocFinding, sentenceCheck, type AgentAnswer, type AgentFigure, type C
 import type { Contradiction } from './stanceCheck';
 import { isCitable, References, type Reference } from './citations';
 
-export type WhatIfSectionId = 'start' | 'shock' | 'effects' | 'spread' | 'history' | 'research' | 'trends' | 'watch';
+export type WhatIfSectionId = 'start' | 'shock' | 'effects' | 'spread' | 'gains' | 'carry' | 'history' | 'research' | 'trends' | 'watch';
 
 /** What kind of evidence a section holds, shown beside its title. */
 export type WhatIfKind = 'data' | 'calc' | 'past' | 'study' | 'interp';
 
-export const WHATIF_ORDER: WhatIfSectionId[] = ['start', 'shock', 'effects', 'spread', 'history', 'research', 'trends', 'watch'];
+export const WHATIF_ORDER: WhatIfSectionId[] = ['start', 'shock', 'effects', 'spread', 'gains', 'carry', 'history', 'research', 'trends', 'watch'];
 
 export const WHATIF_SECTIONS: Record<WhatIfSectionId, { label: string; kind: WhatIfKind; asks: string; max: number }> = {
   start: { label: 'Where things stand now', kind: 'data', asks: 'today\'s figures the change starts from, quoted as written with their dates', max: 3 },
   shock: { label: 'The change', kind: 'data', asks: 'the change as sized, and where its size came from (the question, or a level set against today\'s figure)', max: 2 },
   effects: { label: 'First effects', kind: 'calc', asks: 'what the app\'s calculations give after the change, each with its band where there is one; say they are app calculations on a stated change, and that the engine and local projections show co-movement, not cause', max: 4 },
   spread: { label: 'How it spreads', kind: 'interp', asks: 'how the first effects carry to the rest of the economy (prices, borrowing costs, the budget, trade, households and firms), connecting the Scenario Agent\'s figures with the other agents\' findings. Reason from the figures; add no new numbers', max: 4 },
+  gains: { label: 'Who gains and who loses', kind: 'interp', asks: 'who is likely to gain and who to lose from the change, reading the inequality, poverty, tax mix, jobs and pay figures: for example taxes on goods fall harder on poorer households, and informal workers are missed by payroll measures. A reading of the figures, not a measured effect on any group; add no new numbers', max: 3 },
+  carry: { label: 'How it would be carried out', kind: 'data', asks: 'whether the state could carry the change out, from tax collected against countries at the same income level, the tax mix, budget execution (spending against the approved budget) and informal employment; say these describe capacity today, not a forecast of how the measure would go', max: 3 },
   history: { label: 'What history shows', kind: 'past', asks: 'what happened in past episodes and in cases elsewhere, and how today\'s level compares with the record; say it describes the past, not a forecast', max: 3 },
   research: { label: 'What research finds', kind: 'study', asks: 'what the published studies found, naming the authors and year; say each is an average over many countries and years, not an estimate for this country, and compare it with the app\'s own figures in words', max: 3 },
   trends: { label: 'Trends now', kind: 'interp', asks: 'where the other agents\' figures point today (policy stance, the currency, the budget, markets, politics) and whether that adds to or softens the change', max: 3 },
@@ -61,6 +65,11 @@ export function sectionOfFigure(label: string): WhatIfSectionId | null {
   return null;
 }
 
+/** Figures of the other agents that speak to who gains and who loses. */
+export const GAINS_LABEL = /^(Inequality \(Gini|Poverty rate|Taxes on goods and services|Informal employment|Youth unemployment|Wage growth, real)/;
+/** Figures of the other agents that speak to whether the state could carry the change out. */
+export const CARRY_LABEL = /^(Tax revenue, |Taxes on (income|goods|international)|Budget execution|Informal employment|Interest payments, central government)/;
+
 const HISTORY_MISSING = /past episode|cases elsewhere|record|replay|, [a-z0-9 ]+ \d{4}:/i;
 
 export interface WhatIfCoverage {
@@ -82,6 +91,10 @@ export function whatIfCoverage(answers: AgentAnswer[]): WhatIfCoverage[] {
         const s = sectionOfFigure(g.label);
         if (s) by.set(s, [...(by.get(s) || []), `${f.countryName}: ${g.label}`]);
       }
+  const labelled = (re: RegExp) =>
+    others.flatMap((a) => a.findings.filter((f) => !isDocFinding(f)).flatMap((f) => f.figures.filter((g) => re.test(g.label)).map((g) => `${a.name} Agent, ${f.countryName}: ${g.label}`)));
+  const gainsFigs = labelled(GAINS_LABEL);
+  const carryFigs = labelled(CARRY_LABEL);
   const otherFigs = others.flatMap((a) => a.findings.filter((f) => !isDocFinding(f)).map((f) => `${a.name} Agent, ${f.countryName}`));
   const scenMissing = scen.flatMap((a) => a.missing);
   const histMissing = scenMissing.filter((m) => HISTORY_MISSING.test(m));
@@ -102,6 +115,10 @@ export function whatIfCoverage(answers: AgentAnswer[]): WhatIfCoverage[] {
         return effects.length ? { section, figures: effects } : { section, figures: [], missing: why(calcMissing, 'none of the app\'s calculations had their inputs on file') };
       case 'spread':
         return effects.length ? { section, figures: [...effects, ...otherFigs] } : { section, figures: [], missing: 'there are no calculated first effects to follow through the economy' };
+      case 'gains':
+        return gainsFigs.length ? { section, figures: gainsFigs } : { section, figures: [], missing: 'no agent came back with inequality, poverty, tax mix, jobs or pay figures for this country' };
+      case 'carry':
+        return carryFigs.length ? { section, figures: carryFigs } : { section, figures: [], missing: 'no agent came back with tax collected, budget execution or informal employment figures for this country' };
       case 'history': {
         const figs = by.get('history') || [];
         return figs.length ? { section, figures: figs } : { section, figures: [], missing: why(histMissing, 'no past episode, case elsewhere or record figure for this change is on file') };
@@ -123,7 +140,7 @@ export function whatIfCoverage(answers: AgentAnswer[]): WhatIfCoverage[] {
 export const WHATIF_INSTRUCTION = [
   'You are the synthesis agent of a sovereign research council: a senior economist answering a what-if question for a policy reader who may have no training in economics.',
   'You receive one standard document per agent. The Scenario Agent starts from today\'s figures, applies the stated change with the app\'s own tools and sets "now" beside "after the shock"; it also brings past episodes, cases elsewhere and published research. The other agents bring today\'s readings on policy, the budget, the currency, markets and politics.',
-  'Answer in the order given: where things stand now, the change, first effects, how it spreads, what history shows, what research finds, trends now, and what would change the answer. Start from the "Now:" figures and carry the change through; do not just list figures.',
+  'Answer in the order given: where things stand now, the change, first effects, how it spreads, who gains and who loses, how it would be carried out, what history shows, what research finds, trends now, and what would change the answer. Start from the "Now:" figures and carry the change through; do not just list figures.',
   'Keep three kinds of evidence apart and say which is which: the app\'s calculations on a stated change ("After the shock"; the scenario engine and local projections show co-movement, not cause; each has a 90% band you should name), published studies ("Research:"; an average over many countries and years, not an estimate for this country), and past episodes ("Past episode", "When it happened before", "Record context"; a description of the past, not a forecast).',
   'Connect the channels across agents: for example a higher policy rate against inflation, the currency, dollar debt and the budget; or an oil price rise through the trade balance, inflation and the policy rate.',
   'Use ONLY the figures in the documents. Every number you write must appear there, written as it appears. Describe sizes and comparisons in words (larger than, within the band of, well above); never calculate new numbers, forecast, or add outside facts, dates or events.',

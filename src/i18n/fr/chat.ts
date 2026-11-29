@@ -149,6 +149,8 @@ export const CHAT_FR: Messages<typeof CHAT> = {
   wf_shock: "Le changement",
   wf_effects: "Premiers effets",
   wf_spread: "Comment il se propage",
+  wf_gains: "Qui gagne et qui perd",
+  wf_carry: "Comment le mettre en œuvre",
   wf_history: "Ce que montre l’histoire",
   wf_research: "Ce que trouve la recherche",
   wf_trends: "Tendances actuelles",

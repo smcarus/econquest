@@ -138,3 +138,42 @@ test('references: official figures by source, studies by citation with the DOI l
   assert.match(c.references[1].source, /^Iacoviello, M\. and Navarro, G\. \(2019\)/);
   assert.equal(c.references[1].url, 'https://doi.org/10.1016/j.jimonfin.2018.06.012');
 });
+
+test('who gains and who loses, and how it would be carried out, read only the figures that belong to them', () => {
+  const fiscal: AgentAnswer = {
+    id: 'fiscal',
+    name: 'Fiscal',
+    why: 'the question names the budget',
+    findings: [
+      {
+        iso3: 'GHA',
+        countryName: 'Ghana',
+        reading: 'Debt is high.',
+        weight: 0.7,
+        figures: [
+          { label: 'Tax revenue, central government', value: '13.1% of GDP', source: 'World Bank, 2022', tag: 'official' },
+          { label: 'Tax revenue, Lower middle income countries', value: '15.0% of GDP', source: 'World Bank income group aggregate, 2022', tag: 'official' },
+          { label: 'Budget execution (spending against the approved budget)', value: '88.0%', source: 'World Bank (PEFA PI-1), 2021', tag: 'official' },
+          { label: 'Informal employment', value: '77.2% of total employment', source: 'ILOSTAT (SDG 8.3.1), 2022', tag: 'official' },
+          { label: 'Taxes on goods and services', value: '40.0% of central government revenue', source: 'World Bank, 2022', tag: 'official' },
+          { label: 'Inequality (Gini index, 0 = equal, 100 = one person has all)', value: '43.5 (2016, consumption survey)', source: 'World Bank', tag: 'official' },
+          { label: 'Government debt', value: '80.0% of GDP', source: 'IMF WEO, 2025', tag: 'official' },
+        ],
+      },
+    ],
+    missing: [],
+  };
+  const by = Object.fromEntries(whatIfCoverage([scenario, fiscal]).map((x) => [x.section, x]));
+  assert.ok(!by.gains.missing && !by.carry.missing);
+  assert.ok(by.gains.figures.some((f) => /Gini/.test(f)) && by.gains.figures.some((f) => /Informal employment/.test(f)) && by.gains.figures.some((f) => /goods and services/.test(f)));
+  assert.ok(!by.gains.figures.some((f) => /Budget execution|Government debt/.test(f)));
+  assert.ok(by.carry.figures.some((f) => /Budget execution/.test(f)) && by.carry.figures.some((f) => /Lower middle income countries/.test(f)));
+  assert.ok(!by.carry.figures.some((f) => /Gini|Government debt/.test(f)));
+  // Without those figures both say Missing and why; the model is not asked to write them.
+  const none = Object.fromEntries(whatIfCoverage([scenario, cb]).map((x) => [x.section, x]));
+  assert.match(none.gains.missing!, /inequality, poverty, tax mix, jobs or pay/);
+  assert.match(none.carry.missing!, /tax collected, budget execution or informal employment/);
+  const task = whatIfTask('What if Ghana raised VAT by 2 points?', whatIfCoverage([scenario, fiscal]));
+  assert.ok(task.indexOf('- spread (') < task.indexOf('- gains (') && task.indexOf('- gains (') < task.indexOf('- carry (') && task.indexOf('- carry (') < task.indexOf('- history ('));
+  assert.match(WHATIF_INSTRUCTION, /who gains and who loses, how it would be carried out/);
+});
