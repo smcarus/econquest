@@ -118,13 +118,20 @@ unos minutos.
    Si no nombra ningún país, la pregunta cubre toda su lista de seguimiento.
 7. **Opciones**, bajo el cuadro, permite elegir países, adjuntar un documento de política para el agente
    de Documentos o **ejecutar el consejo completo**: nueve agentes en tres mesas debaten sobre un país, y
-   la aplicación pide su aprobación antes del informe final.
+   la aplicación pide su aprobación antes del informe final. El consejo completo se oculta cuando
+   Mercados y trading está desactivado (sección 9).
 8. Cuando un modelo de IA escribe el informe del consejo completo, el informe termina con una previsión
    que se puede comprobar después: la probabilidad, de 0 a 100 %, de que la moneda del país esté más
    débil frente al dólar estadounidense dentro de 91 días. La aplicación anota cada previsión (una por
    país y día) y la califica cuando pasan los 91 días, frente a la frecuencia con que la moneda se
    debilitó en los cinco años anteriores. Bajo el informe, una línea da el historial del consejo hasta
    ahora; **Menú > Modelos y validación > Track record** tiene la tabla completa.
+9. Para que otra persona compruebe una respuesta, abra la línea **Instantánea** bajo ella y pulse
+   **Descargar archivo de replicación**. El zip guarda cada cifra que usó la respuesta tal como se
+   guardó (fuente, periodo, el día en que se leyó), las reglas aplicadas y el texto de IA marcado con
+   su modelo. Cualquiera con una copia de la aplicación puede ejecutar `npm run replay -- archivo.zip`:
+   vuelve a calcular cada número obtenido sin IA y dice *Same* (igual) o *Different* (distinto). El texto de IA no se
+   vuelve a calcular; para eso está **Repetir con esta instantánea**.
 
 **Preguntar qué haría un cambio.** El Chat del consejo también responde preguntas del tipo «¿y si...?».
 
@@ -144,8 +151,8 @@ unos minutos.
    Croacia, Irak, Nepal, Pakistán o Turquía, un cambio en el petróleo, los alimentos o la tasa de
    política monetaria recibe también cifras del **modelo del Banco Mundial**, si los modelos de país
    del Banco Mundial están activados (vea la sección 5).
-4. Con un modelo de IA configurado, la respuesta llega en ocho partes, de *Dónde estamos hoy* a *Qué
-   cambiaría la respuesta*, cada una marcada con el tipo de evidencia en que se apoya: *Datos*, *Cálculo
+4. Con un modelo de IA configurado, la respuesta llega en diez partes, de *Dónde estamos hoy* a *Qué
+   cambiaría la respuesta* (entre ellas *Quién gana y quién pierde* y *Cómo se llevaría a cabo*), cada una marcada con el tipo de evidencia en que se apoya: *Datos*, *Cálculo
    de la app*, *Pasado*, *Estudio publicado* o *Interpretación*.
 5. Pulse **Cambiar los tamaños**, cambie un tamaño o quite un cambio, y pulse **Volver a preguntar con
    estos cambios**. La nueva respuesta llega como seguimiento, para comparar las dos. Una trayectoria de
@@ -203,7 +210,10 @@ indican lo recientes que son los datos. **Actualizar ahora** vuelve a traer las 
    gráfico y qué significa en la vida real.
 3. Debajo: **Descargar esta serie** (CSV o Excel), **Descargar todas las series** del país, **Citar**
    (texto, BibTeX o RIS), **Señalar** (avisar de un problema) y **Publicar el gráfico** (PNG o SVG).
-4. Debajo del gráfico, **Herramientas para <país>** enumera todas las herramientas de análisis en ocho
+4. Con Mercados y trading desactivado (sección 9), primero aparece una fila **Empiece aquí**: cuatro
+   botones, **Crecimiento**, **Inflación**, **Deuda pública** y **Tipo de cambio**, cada uno abre ese
+   gráfico con su fuente, y el menú de herramientas queda plegado en **Todas las herramientas**.
+   Debajo del gráfico, **Herramientas para <país>** enumera todas las herramientas de análisis en ocho
    grupos: Deuda y presupuesto, Tipos y precios, Sector externo y moneda, Crecimiento y previsiones,
    Personas y desarrollo, Riesgos y shocks, Mirar atrás, y Aprender y convertir. Pulse una y se abre
    debajo del gráfico. Para cambiar, elija otra en la lista **Herramienta**, o pulse **Todas las
@@ -221,6 +231,14 @@ indican lo recientes que son los datos. **Actualizar ahora** vuelve a traer las 
    sostenibilidad externa, alerta temprana de crisis, curva de rendimientos, factores de la inflación,
    contabilidad del crecimiento, reglas de política, «¿y si?» fiscales y un pequeño modelo de brecha que
    usted rellena.
+
+   **¿Se puede llevar a cabo?** (en Deuda y presupuesto) sirve a quien sopesa una medida de impuestos
+   o de gasto. Muestra cuánto recauda el gobierno central en % del PIB junto a la cifra que publica el
+   Banco Mundial para los países del mismo nivel de ingreso, sobre qué recaen los impuestos (renta y
+   ganancias, bienes y servicios, comercio), si el gobierno gasta el presupuesto que aprueba (PEFA) y
+   qué parte de los trabajadores es informal (ILOSTAT), y por tanto difícil de gravar o de alcanzar a
+   través de las nóminas. Cada fila lleva su fuente y su año, o «Faltante» con el motivo. Describe el
+   país; no estima cuánto más se podría recaudar.
 5. Herramientas para países de menores ingresos, en Personas y desarrollo y en Riesgos y shocks:
    **Remesas** (junto a exportaciones, inversión y
    ayuda, y el costo de enviar 200 US$ frente a la meta del 3 % de la ONU), **Inclusión financiera**
@@ -318,7 +336,8 @@ indican lo recientes que son los datos. **Actualizar ahora** vuelve a traer las 
     Mundial y discursos de banqueros centrales del BPI sobre el país, cada uno enlazado a la página
     del editor) y el **Laboratorio macro** para la enseñanza (demanda y oferta agregadas, y una
     trayectoria de deuda, con controles que empiezan en cero). **Descargar informe sin conexión**
-    guarda un archivo HTML de una página con las cifras del país que se abre sin la aplicación.
+    guarda un archivo HTML de una página con las cifras del país, cada una con su cita completa, que se
+    abre sin la aplicación.
 
 ![Brecha del producto de Brasil: el centro de tres estimaciones con una banda que muestra su dispersión, discontinua en los años de proyección del FMI](images/07-output-gap.png)
 
@@ -467,6 +486,24 @@ Para revisar una política:
     países en una situación parecida. Se escribe con frases fijas rellenadas con las cifras, no con IA,
     y se añade al resumen de una página.
 
+11. Cuando el paso Opciones ha terminado, aparecen tres botones debajo:
+    - **Nota de opciones (PDF)**: una página con hasta cuatro opciones lado a lado, las mismas filas
+      para cada una, en orden alfabético y sin orden de preferencia ni recomendación, para oficinas
+      que deben mantenerse neutrales. No la escribe ninguna IA. Está en inglés, español, francés y
+      portugués.
+    - **Página sin conexión (HTML)**: la nota de opciones y todas las cifras del país en un solo
+      archivo que se abre en cualquier navegador, sin scripts y sin instalar nada. Envíela a quien no
+      pueda usar la aplicación.
+    - **Descargar archivo de replicación**: cada cifra, paso y regla de la revisión en un zip, que se
+      comprueba con `npm run replay -- archivo.zip` (vea la sección 3, paso 9). Con la aplicación en
+      marcha, también vuelve a leer las cifras y dice *Same* (igual), *Revised* (revisada) o *No longer answers* (ya no responde).
+
+    El resumen de una página y la nota de opciones terminan con una lista de **Fuentes**: el editor de
+    cada cifra, el periodo, el código de la serie cuando la aplicación lee un código exacto, un enlace
+    a la página del editor, el día en que la aplicación la leyó y su licencia. Cada nota dice además
+    si una IA redactó las opciones y si esa IA funcionaba en este equipo o en línea. Las referencias
+    del memorando dan la misma cita después de «Cite as:».
+
 Para escribir un documento de trabajo que pueda comprobar más tarde:
 
 1. En el Chat del consejo, pida un gráfico («chart Brazil's policy rate since 2015»). Bajo el gráfico del
@@ -498,6 +535,14 @@ Para escribir un documento de trabajo que pueda comprobar más tarde:
    activa, cada respuesta que juzgue un árbitro de 14B indica «Árbitro pequeño». Un modelo de 8B o menos
    nunca es un buen árbitro.
 6. Pulse **Probar el modelo**. Envía una pregunta breve igual que el Chat del consejo.
+7. **Bloqueo de IA para esta copia de la aplicación**, para oficinas con reglas sobre herramientas de
+   IA. Elija *Cualquier proveedor de IA elegido abajo*, *Solo IA en este equipo o en la red propia de
+   la oficina* (Google Gemini y la búsqueda web del consejo se rechazan) o *Sin IA* (todas las
+   respuestas salen de las reglas declaradas de la aplicación). Se aplica a todos los que usan esta
+   copia, y cada nota indica si se usó IA. Solo el equipo que ejecuta la aplicación, o un
+   administrador cuando el inicio de sesión está activado, puede cambiarlo, y cada cambio queda en el
+   registro de auditoría. Si `AI_ALLOWED` está en el archivo `.env`, decide él, y este ajuste lo
+   muestra pero no lo puede cambiar.
 
 Qué modelo conviene a cada ordenador y los ajustes que usa la aplicación están en Funciones y detalles:
 [Modelos de IA](./FEATURES.es.md#modelos-de-ia-cuál-usar-tamaños-y-ajustes).
@@ -520,6 +565,14 @@ El **Menú** reúne todo lo que no es una página, en tres grupos después de **
   obtenerlo y su licencia. Pulse **Añadir archivo**, elija el archivo descargado, y la tarjeta dice si
   se leyó y qué encontró, o por qué no se leyó. **Quitar** retira un archivo. No hace falta terminal
   ni copiar carpetas.
+- **Configuración > Activar y desactivar**: Retos, Clases y **Mercados y trading**, cada uno
+  *Activado*, *Desactivado* o *Seguir .env*, para todos los que usan esta copia, sin reiniciar.
+  Desactive Mercados y trading para el trabajo de políticas, para que las ideas de operaciones no
+  estén junto al análisis de políticas: oculta el consejo completo y su veredicto de operaciones (el
+  Chat del consejo sigue funcionando), Mercados y señales, Mis posiciones, las plantillas de memorando
+  para inversores y clientes, las sorpresas de datos y las herramientas de trading. No se borra nada, y
+  los historiales de resultados se mantienen. `MARKETS_LOCK=on` en `.env` lo fija en el valor de
+  `.env` para que nadie lo cambie desde la aplicación.
 - **Configuración > Herramientas de investigación**: la dirección y la clave de un servidor de
   herramientas de investigación propio, para la mesa cuantitativa del Chat del consejo. Apagado hasta que
   ambas están puestas; **Probar la conexión** enumera las herramientas que la clave puede ver, y cada
@@ -569,12 +622,22 @@ El **Menú** reúne todo lo que no es una página, en tres grupos después de **
   que usted ejecuta e inicia sesión en su equipo. Desactivado por defecto; solo en pantalla y nunca
   se guarda.
 - **Modo examen**: desactiva todos los pasos de IA para un examen.
-- **Ejemplos resueltos**: cinco casos de una pregunta a un memorando.
+- **Ejemplos resueltos**: cinco casos de una pregunta a un memorando y, debajo, **Casos de decisiones
+  pasadas**: la reforma de los subsidios a los combustibles de Indonesia (2014-15), la Ley de Finanzas
+  2024 de Kenia y el impago de la deuda de Ghana y su programa con el FMI (2022-23). Cada caso cuenta
+  qué pasó y luego da las cifras de la época, cada una citada palabra por palabra de un documento del
+  FMI, del Banco Mundial o del gobierno, con su página y un enlace. **Abrir Ghana en esta pantalla**
+  (y lo mismo para los otros dos) abre las cifras de hoy del mismo país. **Descargar (.md)** guarda el
+  caso con todas las citas. Las citas quedan en inglés, como se publicaron.
 - **Qué significa para usted**: su propia tasa de inflación según cómo reparte su gasto entre los
   grupos oficiales de precios, frente a la tasa general, y lo que un cambio de tipos hace a la cuota de
   su préstamo. Lo que usted introduce se queda solo en su navegador.
 - **Acerca de y licencias de datos**: la versión, una nota breve sobre privacidad
-  ([PRIVACY.md](PRIVACY.md), en inglés) y si hay una versión más reciente, con los pasos para actualizar.
+  ([PRIVACY.md](PRIVACY.md), en inglés), si hay una versión más reciente, con los pasos para actualizar,
+  y **Quién está detrás**: quién hace la aplicación, quién la paga (nadie todavía), que es neutral y
+  cómo se informa y se corrige un error, con enlaces a [NEUTRALITY.md](NEUTRALITY.md),
+  [CORRECTIONS.md](CORRECTIONS.md) (el registro público de cada error confirmado),
+  [GOVERNANCE.md](../GOVERNANCE.md) y [ADVISORY_BOARD.md](ADVISORY_BOARD.md), en inglés.
   Cuando la hay, el Menú muestra **Nueva versión** junto a Acerca de.
 - **Informar de un problema**: abre una nueva incidencia en GitHub con la versión de la app ya escrita.
   Usted la lee y la envía. Si una pantalla no se puede dibujar, su nota también tiene **Copiar los
@@ -583,7 +646,7 @@ El **Menú** reúne todo lo que no es una página, en tres grupos después de **
 - **Atajos de teclado**: pulse **?** para ver la lista. **/** va al cuadro de pregunta del consejo,
   **Cmd+K** (Ctrl+K en Windows) busca en las herramientas, **Cmd+,** abre la configuración y **Esc**
   cierra una ventana. / y ? no hacen nada mientras escribe en un cuadro.
-- **Retos**: en gris, «Aún no disponible», hasta que los active en **Configuración > Retos y clases**
+- **Retos**: en gris, «Aún no disponible», hasta que los active en **Configuración > Activar y desactivar**
   ([sección 12](#12-probar-los-retos)).
 - **Cuenta**: cree aquí la primera cuenta de administrador cuando comparta la aplicación o dirija una
   clase; a partir de entonces todos inician sesión.
@@ -671,12 +734,12 @@ por ejemplo «¿Estará más baja la tasa de política monetaria de Brasil el 31
 desactivados para todos hasta que se complete la lista de lanzamiento de [QUESTS.md](./QUESTS.md),
 pero puede activarlos en su propia copia cuando quiera:
 
-1. Abra **Menú > Configuración > Retos y clases** y elija *Activado* para los retos. El cambio es
+1. Abra **Menú > Configuración > Activar y desactivar** y elija *Activado* para los retos. El cambio es
    inmediato, sin reiniciar. (La forma anterior sigue funcionando: añada `QUESTS_ENABLED=on` al
    archivo `.env` de su carpeta de EconQuest y reinicie.) Solo el ordenador donde se ejecuta la
    aplicación, o un administrador cuando el inicio de sesión está activado, puede cambiarlo.
 
-   ![Configuración > Retos y clases: Activado, Desactivado o Seguir .env para los retos y para las clases (captura en inglés)](images/23-settings-quests.png)
+   ![Configuración > Activar y desactivar: Activado, Desactivado o Seguir .env para los retos y para las clases (captura en inglés)](images/23-settings-quests.png)
 
 2. Abra **Menú > Retos**. La ventana está en español, inglés, francés y portugués, como el resto de
    la aplicación. Cada fila muestra la pregunta, su tipo (Pronóstico, Debate, Replicación o Señal), su
@@ -719,7 +782,7 @@ función:
 1. En el ordenador donde se ejecuta la aplicación, abra **Menú > Cuenta** y cree la primera cuenta de
    administrador. La contraseña debe tener al menos 12 caracteres (una frase corta es lo más fácil de
    recordar) y no puede contener el nombre de usuario. A partir de entonces todos inician sesión.
-2. En **Menú > Configuración > Retos y clases**, elija *Activado* para las clases.
+2. En **Menú > Configuración > Activar y desactivar**, elija *Activado* para las clases.
 3. En **Menú > Retos > Clases**, dé a la clase un nombre, una zona horaria y las fechas del curso y
    pulse *Crear la clase*. La tarjeta de la clase muestra un código para unirse; pegue una lista de
    apodos en *Crear cuentas de estudiante* para crear todas sus cuentas de una vez.

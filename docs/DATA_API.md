@@ -302,6 +302,39 @@ restored.
 `score`, `benchmark_score` and `skill` are empty when the Quest was unresolvable or withdrawn, or when
 there is no benchmark.
 
+## Added on 29 November: replication files, offline pages and the AI lock
+
+Three download addresses that the screens use, each a plain GET. They are not data addresses: they
+serve files made from an answer or review saved on this computer, and answer only on the copy that
+holds it.
+
+- `/api/council/replication/:id`: the replication file of one council or what-if answer, as a
+  zip. `:id` is the answer's snapshot id (shown in the answer's snapshot details). `404` when no
+  snapshot with that id is on this computer.
+- `/api/reviews/:id/replication`: the replication file of one policy review, as a zip.
+- `/api/reviews/:id/offline.html`: one HTML page with the options brief (or, with
+  `?brief=policy`, the one-page policy brief) and the country's figures, each with its full citation.
+  It opens in any browser and runs no scripts. `?lang=es`, `fr` or `pt` for another language. `409`
+  until the review's Options step has run.
+
+A replication file holds every figure the answer or review used as it was stored (source, period, the
+day it was read), the app version, the stated rules, the AI text marked with its model name, and a
+manifest with the SHA-256 of every file. Check one with `npm run replay -- file.zip`: it recomputes
+every number worked out without AI and says Same or Different, and, for a policy review with the app
+running, reads the figures again and says Same, Revised or No longer answers (`--url` for another
+address, `--token` when the app asks for one, `--offline` to read nothing, `--json` for machine
+output). It exits with 1 when anything recomputed is Different. AI text is not recomputed.
+
+**The AI lock applies to scripts too.** When the lock is set to `none` (Menu > Settings > AI model, or
+`AI_ALLOWED=none` in `.env`), `POST /api/v1/council/ask` asks no model: the reply carries the short
+answer by stated rules and the agents' findings, as when no model is set. With `local`, only Ollama or
+an OpenAI-compatible server on this computer or a private network address is asked, and Google Gemini
+and the council's web search are refused. The figures served by the addresses above never depend on
+AI and are the same under any lock.
+
+**Markets and trading switched off** (`MARKETS_ENABLED=off`) hides screens only. Every data address on
+this page, and the scored council calls and prediction-market prices, stay the same.
+
 ## How fast, and how often
 
 The addresses answer from the app's saved copies first; a first download that is slow finishes in

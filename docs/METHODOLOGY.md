@@ -1,6 +1,6 @@
 # EconQuest Terminal: Methodology
 
-**Version 1.15, 29 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 29 November 2026 (after release 0.3.0, through pull request #763, with Quests ready to try and Quests in the classroom, the council call record, prediction-market scoring and the Data files page).
+**Version 1.16, 29 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 29 November 2026 (after release 0.3.0, through pull request #771, with Quests ready to try and Quests in the classroom, the council call record, prediction-market scoring, the Data files page and the features for policy offices: the Markets and trading switch, the AI lock, full citations, the options brief, replication files and case studies).
 Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not validated advice.
 
 This document sets out how EconQuest, an open-source AI platform for economic and policy research
@@ -124,6 +124,18 @@ lower-income economies. It runs on the user's own computer (or a server they con
 It is a research and teaching tool. It does not place trades, size positions, issue ratings or give
 investment advice, and nothing it shows has been independently validated by a third party. Every
 export carries the notice "Research, not validated advice" (`src/utils/disclaimer.ts`).
+
+For offices that must keep market work apart from policy work, the market and trading screens can be
+switched off for everyone using a copy (Menu > Settings > On and off switches, or `MARKETS_ENABLED=off`;
+`MARKETS_LOCK=on` fixes the `.env` value). Off hides the full council run and its trade verdict, the
+Markets & signals section, holdings, the investor and client memo templates, data surprises and the
+trader tools (`src/utils/marketsSwitch.ts`). It changes no method: the scored council calls and
+prediction-market prices in section 10.1 stay on record. With it off, a country's History & data opens
+on four charts (growth, inflation, government debt, the exchange rate) with every other tool one
+click away. Menu > About states who builds the app, who funds it (no one yet), that it is neutral and
+how errors are corrected; the commitments are in [NEUTRALITY.md](./NEUTRALITY.md), every confirmed
+error is logged in [CORRECTIONS.md](./CORRECTIONS.md), and the terms for an outside advisory board are
+in [ADVISORY_BOARD.md](./ADVISORY_BOARD.md).
 
 ### 1.1 Where it runs
 
@@ -503,6 +515,25 @@ by an AI model at the time of reading. The one exception is **Explain** on a fig
 council what the figure means for that country: that answer is written by the AI model, labelled as
 such, and goes through the same number check as any council answer (section 4.3).
 
+### 4.8 The AI lock
+
+An office with rules on AI tools can limit every AI step for everyone using a copy
+(`src/utils/aiAllowed.ts`, `src/server/aiLock.ts`). The choice is made in Menu > Settings > AI model by
+the computer running the app, or an administrator when sign-in is on, is saved in
+`data/local/ai-lock.json` and written to the audit log; `AI_ALLOWED` in `.env`, when set, wins and
+cannot be changed from the screens.
+
+- **any** (default): every provider chosen in Settings.
+- **local**: only Ollama or an OpenAI-compatible server at localhost, a loopback or private (RFC 1918)
+  address, `*.local` or a Docker host name. Google Gemini and the council's web search are refused,
+  and a refused call is named in the answer's "no AI" note.
+- **none**: no model is asked at any step; every answer falls back to the stated rules, exactly as when
+  no model is set up (4.1).
+
+The policy brief and the options brief carry a line saying whether AI drafted the options and, if so,
+whether it ran on the computer or online. The lock changes which model may write text; it changes no
+figure, test or check.
+
 ## 5. The model and signal register
 
 Every rule that turns figures into a reading is listed in the register (`src/data/modelRegister.ts`,
@@ -574,6 +605,16 @@ the review's diagnosis (`src/utils/policyCouncil.ts`, `src/data/discountRates.ts
   entries. The same traceability checks as Council chat apply (4.3), and the council regression set
   (4.6) carries one policy and one market case. Outcome checks at 12 and 24 months set a currency
   market council's cases against the change in value for a holder in US dollars.
+- **Options brief.** For offices that must stay neutral, a one-page export sets up to four options
+  side by side with the same rows for each, sorted alphabetically, with no rank, score or
+  recommendation (`src/utils/optionsBrief.ts`). It is built from the saved steps by fixed text, with no
+  AI step, in English, Spanish, French and Portuguese.
+- **Citations.** The policy brief and the options brief end with a Sources list: each cited figure's
+  publisher, period, series code where the app reads one exact code, a link to the publisher's page,
+  the day the app read it and its licence class (`src/utils/figureCitations.ts`). The memo's
+  references give the same citation after "Cite as:" (memo template v3).
+- **Offline page.** The options brief (or the policy brief) and the country's figures, each with its
+  citation, can be saved as one HTML file with no scripts (`src/utils/offlineReport.ts`).
 - **Status.** Description, not a tested signal: arithmetic on stated figures, not a forecast or a
   recommendation. Sums of % of GDP across years treat each year's GDP as the same size.
 
@@ -1250,6 +1291,22 @@ advance exactly which feed and which value will settle it.
   GitHub, and code scanning (CodeQL) and the OpenSSF Scorecard run on every change
   ([SECURITY.md](./SECURITY.md#build-safety-and-checking-a-download)). Anyone can confirm that a
   release was built from the published code.
+- **Replication files.** Each council answer, what-if answer and policy review can be downloaded as
+  one zip (`src/utils/replicationFile.ts`, format `econquest-replication-v1`): every figure used as
+  stored (source, period, the day it was read), the app version with its commit, the stated rules,
+  the AI text marked with its model name, and a manifest of SHA-256 hashes. `npm run replay -- file.zip`
+  (`scripts/replay.ts`) checks every file against the manifest and recomputes, without AI, the step
+  hashes, the readings worked out by rule (the real policy rate, r minus g), every line of the policy
+  brief and options brief, the answer hashes, and whether each number in the AI text traces to a
+  figure; each check reads Same or Different, and the command exits with 1 if any is Different. For a
+  policy review, with the app running, it reads the figures again and reports Same, Revised or No
+  longer answers. AI text is not recomputed; *Re-run on this snapshot* sends the same figures to the
+  model again.
+- **Case studies checked against their quotes.** The three case studies in Menu > Worked examples
+  (Indonesia 2014-15, Kenya 2024, Ghana 2022-23; `src/data/caseStudies.ts`) quote every figure word
+  for word from an IMF, World Bank or government document with its printed page and a link; a test
+  fails if any number shown does not appear in its quote (`tests/caseStudies.test.ts`). Nothing in them
+  is worked out or read from the app's feeds.
 - **Point-in-time views.** *As of a past day* shows every figure the terminal held on a date;
   *Replicate a rate decision* shows the inputs a simple rule would have had before a central bank
   move, with its caveats.
@@ -1440,9 +1497,10 @@ Per-model references are given in the [Methods note](./METHODS.md).
 | 1.12 | 27 November 2026 | What this means for you (5.8): your own inflation rate from your split over the official price groups (Eurostat main groups and weights in one classification, food, energy and the rest elsewhere, IMF groups after a check), the gap to headline and its part that comes from the method, loan payments with your own rate change and the central bank's last move, and entries kept only in the browser; the limits of the personal rate (14) |
 | 1.13 | 28 November 2026 | Quests (12): the switch in Settings that turns Quests and Classes on for one copy, all 118 Quests approved and translated, practice and replays scored on what was known then, the Bohn replication with data and starter scripts only, settled results for scripts, and classes (roles, the gradebook's four parts, sealed hand-in files) |
 | 1.14 | 28 November 2026 | Introduction, the short version and section 1: EconQuest described as an open-source AI platform for economic and policy research and analysis, for students, academics, professors, policymakers, economists and everyone in between. No method changed |
+| 1.16 | 29 November 2026 | Features for policy offices: the Markets and trading switch, the four starting charts and who stands behind the app (1); the AI lock (4.8); the what-if answer in ten sections with who gains and who loses and how it would be carried out (4.1); the options brief, citations and offline page (5.2); Can it be carried out (5.5); replication files with `npm run replay` and the case studies checked against their quotes (13); two tests registered, not yet run, that score the app's yearly AR against the IMF's own WEO projection (7.3). No verdict changed |
 | 1.15 | 29 November 2026 | Tougher rivals for passed rules (7.1) and the 29 November results, imported: cycle_clock v2 and cpi_gap_model failed, cftc_crowding v3 and timing_agent v2 passed, 43 tests on record (11); the benchmark shown when a forecast fails (7.3); the debt fan's measured coverage on the chart (11); the council's scored currency forecast (4.4) and the council call record and Polymarket calibration (10.1); the Kalshi CPI race against last month's figure (5.5); the Data files page for files the user downloads (3.1) |
 
 ---
 
-*EconQuest Terminal methodology, version 1.15 (29 November 2026). Text licensed under CC BY 4.0: you may
+*EconQuest Terminal methodology, version 1.16 (29 November 2026). Text licensed under CC BY 4.0: you may
 share and adapt it with credit to "EconQuest Terminal contributors". Research, not validated advice.*

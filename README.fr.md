@@ -78,8 +78,8 @@ avec chaque méthode écrite pour que chacun puisse la vérifier.
   exemples guidés parcourent des cas réels, et les Quêtes vous permettent de faire une prévision et de la
   voir notée quand les données arrivent.
 - **Professeurs et enseignants** : vous faites cours sur des données en direct : classes, devoirs,
-  commentaires, évaluation par les pairs et carnet de notes (à activer dans Menu > Réglages > Quêtes et
-  classes), avec un guide pour les enseignants en anglais, espagnol et français
+  commentaires, évaluation par les pairs et carnet de notes (à activer dans Menu > Réglages > Activer ou
+  désactiver), avec un guide pour les enseignants en anglais, espagnol et français
   ([docs/TEACHING.fr.md](docs/TEACHING.fr.md)).
 - **Universitaires et chercheurs** : des séries sourcées et datées que vous pouvez citer (« Citer » sur
   chaque graphique, tableau et réponse), des carnets de recherche qui se téléchargent avec leurs données
@@ -88,7 +88,10 @@ avec chaque méthode écrite pour que chacun puisse la vérifier.
 - **Décideurs publics** dans les ministères des finances, les banques centrales et d'autres organismes
   publics : vous menez une question de politique du problème jusqu'à plusieurs options avec leurs coûts
   et leurs arbitrages, vous voyez comment d'autres pays s'en sont sortis après un changement du même type,
-  et vous finissez par une note et une synthèse d'une page pour les non-économistes.
+  et vous finissez par une note et une synthèse d'une page pour les non-économistes. Un service qui doit
+  rester neutre peut désactiver les écrans de marchés et de trading, limiter l'IA à son propre
+  ordinateur ou la désactiver, et remettre une note d'options sans recommandation, avec des citations
+  complètes et un fichier de réplication que chacun peut vérifier.
 - **Économistes et analystes** des banques centrales, des ministères, des institutions internationales
   et des marchés : des outils sur la soutenabilité de la dette, l'inflation, le change, le financement et
   les marchés, des prévisions avec des fourchettes, et un conseil d'agents qui raisonne à partir des
@@ -114,6 +117,10 @@ outils payants sont souvent ceux où les choix de politique comptent le plus.
   prévision échoue à son test, l'application montre la règle simple qui a fait au moins aussi bien.
 - **L'IA explique, elle ne fournit jamais de chiffres.** Les réponses sont vérifiées par rapport aux
   chiffres de l'application et étiquetées. Chaque chiffre, graphique et test fonctionne sans IA.
+- **Prête pour les services de politique publique.** Un interrupteur masque les écrans de trading, un
+  verrou d'IA garde les questions sur l'ordinateur du service ou désactive l'IA, et chaque note cite
+  chaque chiffre en entier. Menu > À propos du projet dit qui fait et qui finance l'application, avec
+  une déclaration de neutralité et un registre public des corrections.
 - **Conçue aussi pour les pays à faible revenu.** Envois de fonds, aide, prix alimentaires,
   catastrophes et les 59 pays de la liste des pays à faible revenu du FMI et de la Banque mondiale, à
   côté du G20.
@@ -166,7 +173,7 @@ choisir les séries voulues ; ces chiffres restent sur votre ordinateur.
 
 - **Poser une question en langage courant** dans l'Espace de travail, dans le Chat du conseil. Des
   agents spécialisés répondent à partir des chiffres de l'application, chacun avec sa source, et les
-  questions « et si » reçoivent une réponse en huit parties.
+  questions « et si » reçoivent une réponse en dix parties, dont qui gagne et qui perd et comment la mettre en œuvre.
 - **Étudier un pays** dans Recherche > Un pays : un résumé clair, les marchés et les signaux, des
   graphiques sur de longues années, des prévisions avec leurs marges et des outils pour la dette,
   l'inflation, la monnaie, la météo et les catastrophes.
@@ -174,15 +181,22 @@ choisir les séries voulues ; ces chiffres restent sur votre ordinateur.
   revenu.
 - **Tester un choix de politique** dans Revue de politique, du problème à une note et à un résumé
   d'une page pour les non-économistes, et voyez comment les pays ont évolué après le même type de
-  changement.
+  changement. Une note d'options présente les options côte à côte, sans classement, et *Est-ce
+  réalisable ?* montre combien l'État collecte d'impôts, s'il dépense son budget comme il a été
+  approuvé et quelle part de l'emploi est informelle.
+- **Vérifier n'importe quelle réponse** : un fichier de réplication sous chaque réponse et chaque revue
+  de politique contient tous les chiffres utilisés, et `npm run replay` recalcule chaque nombre obtenu
+  sans IA. Pour partager avec quelqu'un qui ne peut rien installer, enregistrez une revue de politique
+  en une seule page hors ligne.
 - **Rédiger un rapport** en Markdown ou en PDF, avec chaque source et chaque date.
 - **Voir ce que cela signifie pour vous** : votre propre taux d'inflation selon vos dépenses, et l'effet
   d'une variation des taux sur la mensualité de votre prêt, conservé uniquement dans votre navigateur.
-- **Apprendre en chemin** avec quatre niveaux d'aide, un glossaire en langage clair et cinq exemples
-  guidés.
+- **Apprendre en chemin** avec quatre niveaux d'aide, un glossaire en langage clair, cinq exemples
+  guidés et trois études de cas de décisions passées (Indonésie, Kenya et Ghana), chaque chiffre cité
+  de sa source.
 - **S'exercer à la prévision avec les Quêtes** : des questions ouvertes réglées par des chiffres réels,
   un pack de départ de 25 problèmes et des classes pour les enseignants (à activer dans Menu > Réglages
-  > Quêtes et classes).
+  > Activer ou désactiver).
 - **Ajouter des jeux de données que vous téléchargez vous-même** (règles budgétaires, catastrophes,
   prix alimentaires, anciennes prévisions du FMI et d'autres) dans Menu > Réglages > Fichiers de
   données, sans terminal ; l'application vérifie chaque fichier aussitôt.
@@ -207,7 +221,7 @@ l'usage sur téléphone et l'essai des Quêtes.
 | ![Comparer des pays : pistes pour la liste du G20](docs/images/10-compare.png) **Comparez des pays.** Pistes et écarts entre marchés et données. | ![Page Revue de politique avec le formulaire de nouvelle revue](docs/images/12-policy-review.png) **Examinez une politique.** Du problème à la note. |
 | ![Réglages > Modèle d'IA avec Ollama](docs/images/13-settings-ai.png) **Choisissez un modèle d'IA.** Modèle rapide pour les bureaux, grand modèle pour l'arbitre. | ![Page Recherche en français](docs/images/17-research-fr.png) **Changez de langue.** Bouton EN / ES / FR / PT dans l'en-tête. |
 
-Les captures ont été prises le 24 novembre 2026 (le menu, les Quêtes et Réglages > Quêtes et classes
+Les captures ont été prises le 24 novembre 2026 (le menu, les Quêtes et Réglages > Activer ou désactiver
 le 28 novembre ; Pairs le 13 novembre)
 sur une version locale de la branche principale, qui
 rejouait des réponses enregistrées le 5 novembre 2026, uniquement des sources dont les conditions
@@ -305,7 +319,7 @@ dans le journal d'audit).
   [DATA_LICENCES.md](./docs/DATA_LICENCES.md), [DATA_API.md](./docs/DATA_API.md), [DEPLOYMENT.md](./docs/DEPLOYMENT.md),
   [POLICY_REVIEW.md](./docs/POLICY_REVIEW.md), [QUESTS.md](./docs/QUESTS.md),
   [ROADMAP.md](./docs/ROADMAP.md), [HOME_SERVER.md](./docs/HOME_SERVER.md),
-  [PRIVACY.md](./docs/PRIVACY.md), [TESTING.md](./docs/TESTING.md), [ACCESSIBILITY.md](./docs/ACCESSIBILITY.md), [SECURITY.md](./docs/SECURITY.md), [ARCHITECTURE.md](./docs/ARCHITECTURE.md), [CONTRIBUTING.md](./CONTRIBUTING.md)
+  [PRIVACY.md](./docs/PRIVACY.md), [NEUTRALITY.md](./docs/NEUTRALITY.md), [CORRECTIONS.md](./docs/CORRECTIONS.md), [TESTING.md](./docs/TESTING.md), [ACCESSIBILITY.md](./docs/ACCESSIBILITY.md), [SECURITY.md](./docs/SECURITY.md), [ARCHITECTURE.md](./docs/ARCHITECTURE.md), [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Développeurs : [For developers, dans Fonctions et détails en anglais](./docs/FEATURES.md#for-developers)
 
 ---

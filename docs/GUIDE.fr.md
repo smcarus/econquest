@@ -120,7 +120,8 @@ quelques minutes.
    ne nommez aucun pays, la question couvre toute votre liste de suivi.
 7. **Options**, sous la zone, permet de choisir des pays, de joindre un document de politique pour l'agent
    Documents ou de **lancer le conseil complet** : neuf agents sur trois bureaux débattent d'un pays, et
-   l'application demande votre accord avant le rapport final.
+   l'application demande votre accord avant le rapport final. Le conseil complet est masqué quand
+   Marchés et trading est désactivé (section 9).
 8. Quand un modèle d'IA rédige le rapport du conseil complet, le rapport se termine par une prévision
    que l'on peut vérifier ensuite : la probabilité, de 0 à 100 %, que la monnaie du pays soit plus
    faible face au dollar américain 91 jours plus tard. L'application note chaque prévision (une par
@@ -128,6 +129,13 @@ quelques minutes.
    monnaie s'est affaiblie au cours des cinq années précédentes. Sous le rapport, une ligne donne le
    bilan du conseil à ce jour ; **Menu > Modèles et validation > Track record** donne le tableau
    complet.
+9. Pour qu'une autre personne vérifie une réponse, ouvrez la ligne **Instantané** sous la réponse et
+   appuyez sur **Télécharger le fichier de réplication**. Le zip contient chaque chiffre utilisé tel
+   qu'il a été enregistré (source, période, jour de lecture), les règles appliquées et le texte d'IA
+   marqué avec son modèle. Toute personne qui a une copie de l'application peut lancer
+   `npm run replay -- fichier.zip` : il recalcule chaque nombre obtenu sans IA et répond *Same*
+   (identique) ou *Different* (différent). Le texte d'IA n'est pas recalculé ; c'est le rôle de
+   **Relancer sur cet instantané**.
 
 **Demander ce que ferait un changement.** Le Chat du conseil répond aussi aux questions « et si... ? ».
 
@@ -148,8 +156,9 @@ quelques minutes.
    raison. Pour la Bolivie, la Croatie, l'Irak, le Népal, le Pakistan ou la Turquie, un changement du
    pétrole, des prix alimentaires ou du taux directeur reçoit aussi des chiffres du **modèle de la
    Banque mondiale**, si les modèles pays de la Banque mondiale sont activés (voir la section 5).
-4. Avec un modèle d'IA configuré, la réponse arrive en huit parties, de *Où en sont les choses
-   aujourd’hui* à *Ce qui changerait la réponse*, chacune marquée du type d'éléments sur lequel elle
+4. Avec un modèle d'IA configuré, la réponse arrive en dix parties, de *Où en sont les choses
+   aujourd’hui* à *Ce qui changerait la réponse* (dont *Qui gagne et qui perd* et *Comment le mettre
+   en œuvre*), chacune marquée du type d'éléments sur lequel elle
    repose : *Données*, *Calcul de l’application*, *Passé*, *Étude publiée* ou *Interprétation*.
 5. Appuyez sur **Modifier les ampleurs**, changez une ampleur ou retirez un changement, puis appuyez sur
    **Reposer la question avec ces changements**. La nouvelle réponse arrive comme une question de suivi,
@@ -207,7 +216,10 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
    comment lire le graphique et ce que cela signifie dans la vie réelle.
 3. En dessous : **Télécharger cette série** (CSV ou Excel), **Télécharger toutes les séries** du pays,
    **Citer** (texte, BibTeX ou RIS), **Signaler** (un problème) et **Publier le graphique** (PNG ou SVG).
-4. Sous le graphique, **Outils pour <pays>** liste tous les outils d'analyse en huit groupes : Dette et
+4. Quand Marchés et trading est désactivé (section 9), une ligne **Commencer ici** vient en premier :
+   quatre boutons, **Croissance**, **Inflation**, **Dette publique** et **Taux de change**, chacun
+   ouvrant ce graphique avec sa source, et le menu des outils est replié sous **Tous les outils**.
+   Sous le graphique, **Outils pour <pays>** liste tous les outils d'analyse en huit groupes : Dette et
    budget, Taux et prix, Extérieur et devise, Croissance et prévisions, Population et développement,
    Risques et chocs, Regard en arrière, et Apprendre et convertir. Appuyez sur un outil : il s'ouvre sous
    le graphique. Pour en changer, choisissez-en un autre dans la liste **Outil**, ou appuyez sur **Tous
@@ -225,6 +237,14 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
    soutenabilité extérieure, alerte précoce de crise, courbe des taux, moteurs de l'inflation,
    comptabilité de la croissance, règles de politique, « et si » budgétaires et un petit modèle d'écarts
    que vous remplissez vous-même.
+
+   **Est-ce réalisable ?** (dans Dette et budget) sert à qui pèse une mesure fiscale ou de dépense. Il
+   montre combien l'administration centrale collecte d'impôts en % du PIB à côté du chiffre publié par
+   la Banque mondiale pour les pays de même niveau de revenu, sur quoi portent les impôts (revenus et
+   bénéfices, biens et services, commerce), si l'État dépense le budget qu'il approuve (PEFA) et
+   quelle part des travailleurs est informelle (ILOSTAT), donc difficile à imposer ou à atteindre par
+   la paie. Chaque ligne a sa source et son année, ou « Manquant » avec la raison. Il décrit le pays ;
+   il n'estime pas combien d'impôts de plus pourraient être collectés.
 5. Outils pour les pays à revenu plus faible, dans Population et développement et dans Risques et chocs :
    **Envois de fonds** (à côté des
    exportations, des investissements et de l'aide, et le coût d'envoi de 200 $ US face à l'objectif de
@@ -325,7 +345,8 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
     discours de banquiers centraux de la BRI sur le pays, chacun relié à la page de l’éditeur) et le
     **Laboratoire macro** pour l’enseignement (demande et offre agrégées, et une trajectoire de dette,
     avec des curseurs qui partent de zéro). **Télécharger le rapport hors ligne** enregistre un fichier
-    HTML d’une page avec les chiffres du pays, qui s’ouvre sans l’application.
+    HTML d’une page avec les chiffres du pays, chacun avec sa citation complète, qui s’ouvre sans
+    l’application.
 
 ![Écart de production du Brésil : le milieu de trois estimations avec une bande qui montre leur dispersion, en pointillés pour les années de projection du FMI](images/07-output-gap.png)
 
@@ -478,6 +499,25 @@ Pour examiner une politique :
     pays dans une situation proche. Il est rédigé à partir de phrases fixes remplies avec les chiffres,
     pas par l'IA, et il est ajouté à la synthèse d'une page.
 
+11. Une fois l'étape Options terminée, trois boutons apparaissent dessous :
+    - **Note d'options (PDF)** : une page avec jusqu'à quatre options côte à côte, les mêmes lignes
+      pour chacune, dans l'ordre alphabétique et sans classement ni recommandation, pour les services
+      qui doivent rester neutres. Aucune IA ne la rédige. Elle existe en anglais, espagnol, français et
+      portugais.
+    - **Page hors ligne (HTML)** : la note d'options et tous les chiffres du pays dans un seul fichier
+      qui s'ouvre dans n'importe quel navigateur, sans scripts et sans rien installer. Envoyez-la à qui
+      ne peut pas utiliser l'application.
+    - **Télécharger le fichier de réplication** : chaque chiffre, étape et règle de la revue dans un
+      zip, vérifié avec `npm run replay -- fichier.zip` (voir la section 3, étape 9). Quand
+      l'application tourne, il relit aussi les chiffres et répond *Same* (identique), *Revised*
+      (révisé) ou *No longer answers* (ne répond plus).
+
+    La synthèse d'une page et la note d'options se terminent par une liste de **Sources** : l'éditeur
+    de chaque chiffre, la période, le code de la série quand l'application lit un code exact, un lien
+    vers la page de l'éditeur, le jour où l'application l'a lu et sa licence. Chaque note indique
+    aussi si une IA a rédigé les options, et si cette IA tournait sur cet ordinateur ou en ligne. Les
+    références de la note de politique donnent la même citation après « Cite as: ».
+
 Pour rédiger un document de travail que vous pourrez vérifier plus tard :
 
 1. Dans le Chat du conseil, demandez un graphique (« chart Brazil's policy rate since 2015 »). Sous le
@@ -510,6 +550,15 @@ Pour rédiger un document de travail que vous pourrez vérifier plus tard :
    32B. Activé, chaque réponse jugée par un arbitre 14B porte la mention « Arbitre réduit ». Un modèle de
    8B ou moins n'est jamais un bon arbitre.
 6. Appuyez sur **Tester le modèle**. Il envoie une courte question comme le fait le Chat du conseil.
+7. **Verrou d'IA pour cette copie de l'application**, pour les bureaux qui ont des règles sur les
+   outils d'IA. Choisissez *Tout fournisseur d'IA choisi ci-dessous*, *Uniquement l'IA sur cet
+   ordinateur ou sur le réseau propre du bureau* (Google Gemini et la recherche web du conseil sont
+   refusés) ou *Pas d'IA* (toutes les réponses viennent des règles déclarées de l'application). Il
+   s'applique à toutes les personnes qui utilisent cette copie, et chaque note indique si l'IA a été
+   utilisée. Seul l'ordinateur qui fait tourner l'application, ou un administrateur quand la
+   connexion est activée, peut le changer, et chaque changement est inscrit au journal d'audit. Si
+   `AI_ALLOWED` figure dans le fichier `.env`, c'est lui qui décide, et ce réglage l'affiche sans
+   pouvoir le changer.
 
 Quel modèle pour quel ordinateur, et les réglages utilisés par l'application, sont dans Fonctions et détails :
 [Modèles d'IA](./FEATURES.fr.md#modèles-dia--lequel-choisir-tailles-et-réglages).
@@ -532,6 +581,14 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   l'obtenir et sa licence. Appuyez sur **Ajouter un fichier**, choisissez le fichier téléchargé, et la
   carte dit s'il a été lu et ce qu'elle y a trouvé, ou pourquoi il ne s'est pas lu. **Retirer** enlève
   un fichier. Ni terminal ni copie de dossier ne sont nécessaires.
+- **Réglages > Activer ou désactiver** : les Quêtes, les Classes et **Marchés et trading**, chacun
+  *Activé*, *Désactivé* ou *Suivre .env*, pour toutes les personnes qui utilisent cette copie, sans
+  redémarrage. Désactivez Marchés et trading pour le travail de politique publique, afin que les idées
+  de transactions ne côtoient pas l'analyse : cela masque le conseil complet et son verdict de
+  transaction (le Chat du conseil continue de fonctionner), Marchés et signaux, Mes positions, les
+  modèles de note pour investisseurs et clients, les surprises de données et les outils de trading.
+  Rien n'est effacé, et les historiques de résultats restent. `MARKETS_LOCK=on` dans `.env` le fixe à
+  la valeur de `.env` pour que personne ne puisse le changer dans l'application.
 - **Réglages > Outils de recherche** : l'adresse et le jeton d'un serveur d'outils de recherche que vous
   faites tourner vous-même, pour le desk quantitatif du Chat du conseil. Éteint tant que les deux ne sont
   pas renseignés ; **Tester la connexion** liste les outils que le jeton peut voir, et chaque appel est
@@ -582,13 +639,24 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   lancez et auquel vous vous connectez sur votre ordinateur. Désactivé par défaut ; affichés à l’écran
   uniquement et jamais enregistrés.
 - **Mode examen** : désactive toutes les étapes d'IA pour un examen.
-- **Exemples guidés** : cinq cas, d'une question à une note.
+- **Exemples guidés** : cinq cas, d'une question à une note, et dessous **Études de cas de décisions
+  passées** : la réforme des subventions aux carburants en Indonésie (2014-15), la loi de finances
+  2024 du Kenya et le défaut de paiement du Ghana suivi de son programme avec le FMI (2022-23).
+  Chaque cas raconte ce qui s'est passé, puis donne les chiffres de l'époque, chacun cité mot pour
+  mot d'un document du FMI, de la Banque mondiale ou du gouvernement, avec sa page et un lien.
+  **Ouvrir Ghana sur cet écran** (et de même pour les deux autres) ouvre les chiffres d'aujourd'hui
+  du même pays. **Télécharger (.md)** enregistre le cas avec toutes les citations. Les citations
+  restent en anglais, telles que publiées.
 - **Ce que cela signifie pour vous** : votre propre taux d'inflation selon la répartition de vos
   dépenses entre les groupes de prix officiels, face au taux d'ensemble, et l'effet d'une variation des
   taux sur la mensualité de votre prêt. Ce que vous saisissez reste uniquement dans votre navigateur.
 - **À propos et licences des données** : la version, une courte note sur la confidentialité
-  ([PRIVACY.md](PRIVACY.md), en anglais) et l'existence d'une version plus récente, avec les étapes de
-  mise à jour. Quand il y en a une, le Menu affiche **Nouvelle version** à côté d'À propos.
+  ([PRIVACY.md](PRIVACY.md), en anglais), l'existence d'une version plus récente, avec les étapes de
+  mise à jour, et **Qui est derrière** : qui fait l'application, qui la finance (personne pour
+  l'instant), qu'elle est neutre, et comment une erreur est signalée et corrigée, avec des liens vers
+  [NEUTRALITY.md](NEUTRALITY.md), [CORRECTIONS.md](CORRECTIONS.md) (le registre public de chaque
+  erreur confirmée), [GOVERNANCE.md](../GOVERNANCE.md) et [ADVISORY_BOARD.md](ADVISORY_BOARD.md), en
+  anglais. Quand il y en a une, le Menu affiche **Nouvelle version** à côté d'À propos.
 - **Signaler un problème** : ouvre un nouveau ticket GitHub avec la version de l'application déjà
   remplie. Vous le lisez et l'envoyez vous-même. Si un écran ne peut pas s'afficher, sa note propose
   aussi **Copier les détails** et **Signaler ce problème**. Jusqu'à l'ouverture de la copie publique,
@@ -598,7 +666,7 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   **Cmd+K** (Ctrl+K sous Windows) cherche dans les outils, **Cmd+,** ouvre les réglages et **Échap**
   ferme une fenêtre. / et ? ne font rien pendant que vous écrivez dans une zone.
 - **Quêtes** : grisé, « Pas encore disponible », tant que vous ne les activez pas dans **Réglages >
-  Quêtes et classes** ([section 12](#12-essayer-les-quêtes)).
+  Activer ou désactiver** ([section 12](#12-essayer-les-quêtes)).
 - **Compte** : créez ici le premier compte administrateur quand vous partagez l'application ou animez
   une classe ; ensuite, tout le monde se connecte.
 
@@ -688,12 +756,12 @@ vérifiez avec des chiffres réels, par exemple « Le taux directeur du Brésil 
 31 mars ? ». Elles sont désactivées pour tous tant que la liste de lancement de [QUESTS.md](./QUESTS.md)
 n'est pas terminée, mais vous pouvez les activer sur votre propre copie quand vous voulez :
 
-1. Ouvrez **Menu > Réglages > Quêtes et classes** et choisissez *Activé* pour les quêtes. Le
+1. Ouvrez **Menu > Réglages > Activer ou désactiver** et choisissez *Activé* pour les quêtes. Le
    changement est immédiat, sans redémarrage. (L'ancienne méthode fonctionne toujours : ajoutez
    `QUESTS_ENABLED=on` au fichier `.env` de votre dossier EconQuest et redémarrez.) Seul l'ordinateur
    qui fait tourner l'application, ou un administrateur quand la connexion est activée, peut le changer.
 
-   ![Réglages > Quêtes et classes : Activé, Désactivé ou Suivre .env pour les quêtes et pour les classes (capture en anglais)](images/23-settings-quests.png)
+   ![Réglages > Activer ou désactiver : Activé, Désactivé ou Suivre .env pour les quêtes et pour les classes (capture en anglais)](images/23-settings-quests.png)
 
 2. Ouvrez **Menu > Quêtes**. La fenêtre est en français, en anglais, en espagnol et en portugais,
    comme le reste de l'application. Chaque ligne montre la question, son type (Prévision, Débat,
@@ -737,7 +805,7 @@ son propre rôle :
 1. Sur l'ordinateur qui fait tourner l'application, ouvrez **Menu > Compte** et créez le premier compte
    administrateur. Le mot de passe doit compter au moins 12 caractères (une courte phrase est le plus
    facile à retenir) et ne peut pas contenir le nom d'utilisateur. Ensuite, tout le monde se connecte.
-2. Dans **Menu > Réglages > Quêtes et classes**, choisissez *Activé* pour les classes.
+2. Dans **Menu > Réglages > Activer ou désactiver**, choisissez *Activé* pour les classes.
 3. Dans **Menu > Quêtes > Classes**, donnez à la classe un nom, un fuseau horaire et les dates du
    trimestre, puis appuyez sur *Créer la classe*. La carte de la classe montre un code pour la
    rejoindre ; collez une liste de pseudonymes sous *Créer des comptes étudiants* pour créer tous leurs

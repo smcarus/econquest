@@ -309,6 +309,11 @@ beside the manual (about 1 MB). The service is published on this computer only (
 names it `mfmod`. On 26 November 2026 it passed on the developer's Mac
 (`docs/validation/models/results.json`).
 
+**For an office with rules on AI.** Menu > Settings > AI model also has an **AI lock** for everyone
+using this copy: any provider, only AI on this computer or the office's own network (Google Gemini and
+the council's web search are refused), or no AI at all. To fix it so nobody can change it in the app,
+add `AI_ALLOWED=local` (or `none`) to the `.env` file in your `econquest` folder and restart.
+
 ## Your first few minutes
 
 1. **See which sources answer:** Menu > Tools > Data connections lists every source and whether it
@@ -324,6 +329,29 @@ names it `mfmod`. On 26 November 2026 it passed on the developer's Mac
    without explanations.
 
 The full guide to every screen is in Menu > User manual.
+
+## For a policy office
+
+If EconQuest is for a ministry, central bank, parliament or other public office, three settings help:
+
+1. **Turn off the market and trading screens**, so trade ideas do not sit beside policy analysis:
+   Menu > Settings > On and off switches, *Markets and trading*, choose *Off*. To fix it for everyone,
+   add these two lines to the `.env` file in your `econquest` folder and restart:
+
+   ```sh
+   MARKETS_ENABLED=off
+   MARKETS_LOCK=on
+   ```
+
+2. **Set the AI lock** in Menu > Settings > AI model (see [Choose your AI](#choose-your-ai)), or fix it
+   with `AI_ALLOWED=local` or `AI_ALLOWED=none` in `.env`. [PRIVACY.md](./PRIVACY.md) has a statement
+   for IT and records officers under "For IT and records officers".
+3. **Let staff use a browser only.** When staff cannot install anything, IT runs one copy on a server
+   it controls with sign-in turned on, and staff open its address
+   ([HOME_SERVER.md](./HOME_SERVER.md), "For an office"). To send a result to someone with no access
+   at all, use *Offline page (HTML)* in a policy review: one file that opens in any browser.
+
+Nothing is hosted by the project; each office runs its own copy.
 
 ## Everyday use
 
@@ -572,6 +600,7 @@ Useful commands in the code copy, on a computer that reaches the data sources:
 | `npm run forecast:evaluate` | Run the pre-registered forecast tests and write their verdicts to `data/local/validation/` |
 | `npm run track-record:import -- --where "<computer>"` | Copy verdicts from that run into docs/validation/ and rebuild the track record |
 | `npm run notebook:check` | Check every pinned figure in your research notebooks against the figures today, while the app runs (`--url`, `--token`, `--json`) |
+| `npm run replay -- file.zip` | Check a replication file from a council answer or policy review: recompute every number worked out without AI and, for a review with the app running, read its figures again (`--url`, `--token`, `--offline`, `--json`) |
 
 ## Your own cloud server
 

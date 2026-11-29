@@ -1,6 +1,6 @@
 # How EconQuest works, in plain words
 
-**Version 1.14, 29 November 2026.** Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not
+**Version 1.15, 29 November 2026.** Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not
 validated advice.
 
 This guide explains, without jargon, where EconQuest's figures come from, what its AI does and does
@@ -233,6 +233,14 @@ source names and the checks stay the same.
 The AI never supplies figures, and every AI-written answer is labelled as written by an AI model,
 with the name of the model. The checks catch made-up numbers and contradicted calls; they cannot catch
 poor emphasis or something important left out. Treat an AI answer as one interpretation.
+
+**An office can limit the AI or switch it off.** Some offices may not send questions to an online
+service, or may not use AI at all. In Menu > Settings > AI model, the **AI lock** has three choices:
+any AI provider, only AI that runs on this computer or the office's own network (Google Gemini and the
+council's web search are refused), or no AI (every answer comes from the app's stated rules, as when
+no model is set up). The office's IT can fix the choice in the app's settings file (`AI_ALLOWED`), so
+nobody can loosen it from the screens. Every policy brief and options brief says whether AI drafted
+the options, and whether that AI ran on the computer or online.
 
 ## 5. How a rule is tested
 
@@ -507,9 +515,13 @@ the Fed raised rates by 1 point and the dollar strengthened 5%?"
 - **What research finds.** It sets the app's numbers beside a short list of peer-reviewed studies kept
   in the app, each with the page the number comes from. A study's number is an average over many
   countries, not an estimate for yours.
-- **An answer in eight parts.** With an AI model set up, the answer comes in eight parts: where things
-  stand now, the change, first effects, how it spreads, what history shows, what research finds,
-  trends now, and what would change the answer. Each part says what kind of evidence it rests on
+- **An answer in ten parts.** With an AI model set up, the answer comes in ten parts: where things
+  stand now, the change, first effects, how it spreads, who gains and who loses, how it would be
+  carried out, what history shows, what research finds, trends now, and what would change the answer.
+  *Who gains and who loses* uses only the inequality, poverty, tax, jobs and pay figures the agents
+  brought; *How it would be carried out* uses only how much tax the government collects against
+  countries at the same income level, what the tax falls on, whether the budget is spent as approved,
+  and how many people work informally. Each part says what kind of evidence it rests on
   (today's data, the app's own sum, the past, a published study, or the AI model's reading), and a
   part with no figures reads Missing instead of being filled in. Every sentence goes through the same
   number check as any answer.
@@ -569,6 +581,35 @@ all under Research > One country > History & data unless noted:
   only after several years of releases.
 
 All of these describe; none is a tested forecast, and each says where its figures come from.
+
+On 29 November more was added for people who work in or advise government, where an analysis must
+be neutral, checkable and usable without installing anything:
+
+- **Can it be carried out.** Before a tax or spending measure, the first questions a public finance
+  economist asks: how much tax the government collects now, against the figure the World Bank
+  publishes for countries at the same income level; what the tax falls on; whether the government
+  spends the budget it approves; and how much of the workforce is informal, and so hard to tax or to
+  reach through payrolls. It describes; it does not guess how much more could be collected.
+- **An options brief with no recommendation.** One page with up to four options side by side, the
+  same rows for each, in alphabetical order. No AI writes it, and it ranks nothing, for offices that
+  must stay neutral.
+- **Citations a reader can check.** Each brief ends with a list of sources: who published each
+  figure, for which period, the series code, a link, the day the app read it and its licence.
+- **A file that lets anyone check an answer.** Under each council answer and policy review, a
+  replication file holds every figure used as it was stored, the rules applied and the AI text marked
+  with its model. Running `npm run replay` on it redoes every sum that did not need AI and says
+  whether each comes out the same.
+- **Share without installing.** A policy review can be saved as one web page, with the options brief
+  and the country's figures, that opens in any browser with nothing to install.
+- **A switch for the trading screens.** A policy office can turn off the market and trading parts
+  (trade ideas, positions, investor memos), so they do not sit beside policy work. A country page then
+  starts with four charts (growth, inflation, government debt, the exchange rate) and keeps every
+  other tool one click away.
+- **Who stands behind it.** Menu > About says who builds the app, who pays for it (no one yet), that
+  it takes no side, and how errors are fixed, with a public log of every confirmed error.
+- **Three case studies.** Indonesia's fuel subsidy reform (2014-15), Kenya's Finance Bill 2024 and
+  Ghana's debt default (2022-23), told from the documents of the time. Every figure is quoted word for
+  word from an IMF, World Bank or government document, with its page.
 
 On 23 November more tools were added in the same spirit: how a surprise in one big economy spreads to
 others through trade (a small "global VAR" of 16 economies), a small model of the output gap,
@@ -730,5 +771,5 @@ other.
 
 ---
 
-*How EconQuest works, version 1.14 (29 November 2026). Text licensed under CC BY 4.0: you may share and
+*How EconQuest works, version 1.15 (29 November 2026). Text licensed under CC BY 4.0: you may share and
 adapt it with credit to "EconQuest Terminal contributors". Research, not validated advice.*

@@ -1318,8 +1318,8 @@ hold no figures of their own; the handout reads them from the app's series when 
   (*Open Ghana at this screen*), and a short list of points says what to take from the case.
   *Download (.md)* saves the case with every quote and citation. Quotes stay in English, as
   published; the rest is in four languages.
-- **Quests** (switched off until an administrator turns them on in *Menu > Settings > Quests and
-  classes*, or with `QUESTS_ENABLED=on` in `.env`; until then
+- **Quests** (switched off until an administrator turns them on in *Menu > Settings > On and off
+  switches*, or with `QUESTS_ENABLED=on` in `.env`; until then
   the item is greyed and reads *Not yet available*): open economics and policy questions anyone can
   answer, argue and check, in English, Spanish, French and Portuguese. There are four kinds:
   *Forecast* (will a published figure be higher or lower, above or below a line, or what will it
