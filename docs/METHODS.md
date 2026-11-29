@@ -20,13 +20,13 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | --- | --- | --- | --- |
 | Policy rule check (Taylor gap) | Decision input | Backtest failed | v2, 2026-11-06, method 2 |
 | Leading-indicator turn to policy move | Decision input | Backtest failed | v1, 2026-11-05, method 1 |
-| Crowded futures positioning to unwind | Decision input | Backtest passed | v2, 2026-11-06, method 2 |
+| Crowded futures positioning to unwind | Decision input | Backtest passed | v3, 2026-11-29, method 2 |
 | Real exchange rate gap and carry-to-volatility | Decision input | Not validated | None |
 | Shock early warning | Decision input | Not validated | None |
 | Where data and price disagree (ranking) | Decision input | Not validated | None |
 | Growth and inflation quadrant | Research | Backtest failed | v1, 2026-11-06, method 2 |
-| Cycle clock | Research | Backtest passed | v1, 2026-11-06, method 2 |
-| Timing Agent | Research | Backtest passed | v1, 2026-11-06, method 2 |
+| Cycle clock | Research | Backtest failed | v2, 2026-11-29, method 2 |
+| Timing Agent | Research | Backtest passed | v2, 2026-11-29, method 2 |
 | Behavioural Finance Agent | Research | Not validated | None |
 | Household price expectations before inflation | Research | Backtest failed | v1, 2026-11-17, method 2 |
 | Council summary (AI synthesis) | Decision input | Model-assisted, not validated | None |
@@ -38,7 +38,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Forecasts with moving-average terms (ARMA) | Research | Forecast evaluation failed | gdp_forecast_arma v1, 2026-11-23 |
 | GDP nowcast from a common factor (Kalman filter) | Research | Forecast evaluation failed | gdp_nowcast_dfm v1, 2026-11-23 |
 | GDP nowcast from a random forest (tree ensemble) | Research | Forecast evaluation failed | gdp_nowcast_forest v1, 2026-11-23 |
-| Small gap model estimated from data (inflation projection) | Research | Not validated | None |
+| Small gap model estimated from data (inflation projection) | Research | Forecast evaluation failed | cpi_gap_model v1, 2026-11-29 |
 | Lopsided forecast bands (quantile regression) | Research | Forecast evaluation passed | gdp_forecast_quantile v1, 2026-11-23 |
 | Fiscal reaction (Bohn test) | Research | Description, not a tested signal | None |
 | Gross financing need | Research | Description, not a tested signal | None |
@@ -207,7 +207,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** CFTC Traders in Financial Futures, weekly
 - **Shows in:** Research > Markets & signals (Futures positioning, Signal track record), Timing Agent
 - **Use:** Decision input
-- **Status:** Backtest passed (version 2, recorded 2026-11-06)
+- **Status:** Backtest passed (version 3, recorded 2026-11-29)
 - **How it is tested:** Rolling bands built only from past weeks (no hindsight), unwind rate against the rate after any random week, on CFTC history back to 2006.
 - **Limits:** Bands use the whole 3-year sample today (hindsight); only currencies with CME futures.
 - **Code:** `src/utils/cftcPositioning.ts, src/utils/signalRecord.ts`
@@ -222,6 +222,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 
 - Version 1, 2026-11-05T22:36Z: **Passed** (method 1). 195 of 228 crowded weeks unwound (85.5%) against 65.8% after any week; lift 19.8 points, p 1.3e-11 with cases counted as independent; 6 currency futures, 2007-06 to 2026-09.
 - Version 2, 2026-11-06T02:31Z: **Passed** (method 2). Lift 19.8 points, 90% range 15.7 to 23.8, p 0.00025 (the smallest value 4,000 year-block redraws can give), positive in 6 of 6 currencies.
+- Version 3, 2026-11-29T00:44Z: **Passed** (method 2). Passes method 2 (the method this test was registered under). Lift 9.3 points, 90% range 5.4 to 13, p = 0.0005 with whole years resampled together (20 years). Positive in 5 of 6 series with 5 or more cases; dropping EUR leaves a lift of 7.7 points.
 
 **Known limits, stated before the run**
 
@@ -308,7 +309,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** BIS policy rates, OECD leading indicator, official central bank calendars
 - **Shows in:** Research > Markets & signals (Cycle clock), Timing Agent
 - **Use:** Research
-- **Status:** Backtest passed (version 1, recorded 2026-11-06)
+- **Status:** Backtest failed (version 2, recorded 2026-11-29)
 - **How it is tested:** Pre-registered backtest (docs/validation/preregistered/cycle_clock.json): once it reads hiking (cutting), another hike (cut) within 6 months, against the base rate, judged by method 2.
 - **Limits:** About two years of policy history; the calendar is updated by hand.
 - **Code:** `src/utils/cycleClock.ts`
@@ -321,6 +322,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 **Recorded verdicts**
 
 - Version 1, 2026-11-06T02:31Z: **Passed** (method 2). Lift 35.8 points, positive in 24 of 24 countries. Caveat: it confirms that rate moves come in runs; it is not an edge over a forecaster who already expects the next move.
+- Version 2, 2026-11-29T00:44Z: **Failed** (method 2). Fails method 2 (the method this test was registered under): the lift is below 5 points; p is above 0.05 once cases in the same year are not counted as independent. Lift -0.6 points, 90% range -3.8 to 2.6, p = 0.618 with whole years resampled together (32 years). Positive in 14 of 24 series with 5 or more cases; dropping BRA leaves a lift of -1.2 points.
 
 **Known limits, stated before the run**
 
@@ -340,7 +342,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** Official calendar, BIS, OECD, CFTC, GDELT, Polymarket, TIC, official 10Y yields
 - **Shows in:** Council chat
 - **Use:** Research
-- **Status:** Backtest passed (version 1, recorded 2026-11-06)
+- **Status:** Backtest passed (version 2, recorded 2026-11-29)
 - **How it is tested:** Pre-registered backtest of its one call, the unwind setup (docs/validation/preregistered/timing_agent.json): crowded and turning = a further 3-point unwind within 8 weeks, judged by method 2. The dated facts it lists make no call.
 - **Limits:** Only as current as each feed.
 - **Code:** `src/utils/timingAgent.ts`
@@ -353,6 +355,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 **Recorded verdicts**
 
 - Version 1, 2026-11-06T02:31Z: **Passed** (method 2). Lift 21.4 points, 90% range 13.4 to 29.0, positive in 6 of 6 currencies.
+- Version 2, 2026-11-29T00:44Z: **Passed** (method 2). Passes method 2 (the method this test was registered under). Lift 25.5 points, 90% range 17.1 to 33.1, p = 0.00025 with whole years resampled together (20 years). Positive in 6 of 6 series with 5 or more cases; dropping JPY leaves a lift of 22.4 points.
 
 **Known limits, stated before the run**
 
@@ -565,10 +568,14 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** OECD quarterly national accounts and consumer prices (via DBnomics), BIS policy rates
 - **Shows in:** Country Research > History & data > Small gap model (estimates and projection shown only if it passes)
 - **Use:** Research
-- **Status:** Not validated
+- **Status:** Forecast evaluation failed (cpi_gap_model version 1, recorded 2026-11-29)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/cpi_gap_model.json): inflation 4 and 8 quarters ahead against the last quarter carried on, from 2005, pass mark relative RMSE 0.95.
 - **Limits:** Today's data vintage; the gap is a filter, not estimated inside the model; no exchange-rate equation.
 - **Code:** `src/utils/gapModelEstimate.ts`
+
+**Recorded verdicts**
+
+- cpi_gap_model, version 1, 2026-11-29T00:45Z: **Failed** (forecast evaluation). Failed against the naive benchmark (last value carried on). 4 ahead: relative RMSE 2.225 (90% range 1.03 to 3.825, p 0.979), beat the naive benchmark in 4 of 16 series; 8 ahead: relative RMSE 7.566 (90% range 1.248 to 14.355, p 0.997), beat the naive benchmark in 2 of 16 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 
 ### Lopsided forecast bands (quantile regression)
 
