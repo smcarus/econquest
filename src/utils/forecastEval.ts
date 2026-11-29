@@ -39,8 +39,14 @@ export type BenchmarkKind = 'naive' | 'mean' | 'drift' | 'seasonal_naive';
 export const BENCHMARK_KINDS: BenchmarkKind[] = ['naive', 'mean', 'drift', 'seasonal_naive'];
 /** What a case can be compared with beside the verdict: the benchmarks, and the IMF projection of the same date. */
 export type OtherForecast = BenchmarkKind | 'imf';
+/**
+ * What a spec may register as its benchmark: a fitted benchmark, or (WEO real-time targets only) the
+ * IMF's own projection for the target year in the origin edition, to compare the app with the WEO.
+ */
+export type ForecastBenchmark = BenchmarkKind | 'imf';
 const OTHER_FORECASTS: OtherForecast[] = [...BENCHMARK_KINDS, 'imf'];
-export const BENCHMARK_LABEL: Record<BenchmarkKind, string> = {
+export const BENCHMARK_LABEL: Record<ForecastBenchmark, string> = {
+  imf: "the IMF projection (the same WEO edition's forecast for the target year)",
   naive: 'the naive benchmark (last value carried on)',
   mean: 'the historical-mean benchmark',
   drift: 'the random walk with drift',
@@ -58,7 +64,7 @@ export interface ForecastSpec {
   target: ForecastTarget;
   /** Model settings, fixed before the run (maxLag, d, window, release lags...). */
   params: Record<string, number>;
-  benchmark: BenchmarkKind;
+  benchmark: ForecastBenchmark;
   /** Steps ahead judged (periods of the target's own frequency). */
   horizons: number[];
   /** First and last origin (period keys). */
@@ -198,7 +204,8 @@ export function arForecastCases(series: PlainSeries[], spec: Pick<ForecastSpec, 
  * number of periods in a year; with too short a history for drift or seasonal naive, the naive
  * forecast stands in (the same rule every time, so no case is dropped).
  */
-export function benchmark(kind: BenchmarkKind, train: number[], h = 1, season = 1): Prediction {
+export function benchmark(kind: ForecastBenchmark, train: number[], h = 1, season = 1): Prediction {
+  if (kind === 'imf') throw new Error('the IMF projection is read from a WEO edition, not fitted; only the WEO real-time tests can use it');
   const n = train.length;
   const last = train[n - 1];
   if (kind === 'mean') return { mean: train.reduce((a, b) => a + b, 0) / n };

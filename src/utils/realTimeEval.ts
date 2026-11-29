@@ -183,7 +183,9 @@ export function realTimeCases(inputs: VintageSeriesInput[], spec: Pick<ForecastS
  * from spec.sample.from (YYYY-MM) on, the series is the unbroken run of years the edition marks as
  * actual data for `code`; the AR is fitted on it and forecasts 1..h years after the last actual year.
  * Each forecast is scored against the first edition that marks the target year as actual. The IMF's
- * own projection for the target year in the origin edition is kept as `others.imf` (reported only).
+ * own projection for the target year in the origin edition is kept as `others.imf` (reported only),
+ * unless the spec registers benchmark 'imf': then that projection is the benchmark, and a case the
+ * edition gives no projection for is left out.
  */
 export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pick<ForecastSpec, 'params' | 'benchmark' | 'horizons' | 'sample'>, keep: (iso3: string) => boolean = () => true): ForecastCase[] {
   const maxLag = spec.params.maxLag ?? 2;
@@ -229,6 +231,8 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
         const actual = firstActual.get(`${iso}|${target}`);
         if (actual === undefined) continue;
         const imf = row.years[target];
+        const againstImf = spec.benchmark === 'imf';
+        if (againstImf && !Number.isFinite(imf)) continue;
         out.push({
           where: iso,
           origin: e.vintage,
@@ -236,7 +240,7 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
           h,
           actual,
           model: f[h - 1],
-          bench: benchmark(spec.benchmark, train, h, 1),
+          bench: againstImf ? { mean: imf } : benchmark(spec.benchmark, train, h, 1),
           others: { ...allBenchmarks(train, h, 1), ...(Number.isFinite(imf) ? { imf } : {}) },
         });
       }

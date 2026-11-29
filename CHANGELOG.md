@@ -5,7 +5,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- Documentation brought up to date with #766 to #770: README, GUIDE and FEATURES in English, Spanish,
+- Documentation brought up to date with #766 to #771: README, GUIDE and FEATURES in English, Spanish,
   French and Portuguese (policy office features, the replication file, the options brief and offline
   page, the AI lock, Can it be carried out, case studies, ten-part what-if answers, the Settings tab
   renamed On and off switches); INSTALL (a "For a policy office" section, the AI lock, `npm run
@@ -13,7 +13,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
   citations in 5.2, replication files and case-study checks in 13); HOW_IT_WORKS 1.15; DATA_API (the
   replication and offline page downloads, and how the AI lock applies to scripts); ROADMAP; the
   quick-start and home-server `env.example` files list `MARKETS_ENABLED`, `MARKETS_LOCK` and
-  `AI_ALLOWED`.
+  `AI_ALLOWED`; FEATURES and ROADMAP note the two WEO comparison tests (#771), not yet run.
+- How the app compares with IMF WEO forecasts: two new pre-registered tests (`gdp_weo_vs_imf`,
+  `cpi_weo_vs_imf`) score the app's yearly growth and inflation AR against the IMF's own projection
+  in the same WEO edition, on data as first published. A spec may now register `"benchmark": "imf"`
+  for the WEO real-time targets only. Not yet run: the verdicts come from the next validation run on a
+  computer with the past WEO editions saved.
 - Case studies from past decisions (Menu > Worked examples): Indonesia's fuel subsidy reform
   (2014-15), Kenya's Finance Bill 2024 and Ghana's debt default and IMF programme (2022-23). Every
   figure is quoted from an IMF, World Bank or government document with its page and a link, checked

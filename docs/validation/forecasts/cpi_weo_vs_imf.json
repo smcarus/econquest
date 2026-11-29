@@ -1,0 +1,36 @@
+{
+  "id": "cpi_weo_vs_imf",
+  "version": 1,
+  "registeredOn": "2026-11-29",
+  "registeredBy": "Sam (owner); registered on his instruction (\"how this compares with IMF WEO forecasts\"), before any run of this test",
+  "hypothesis": "The same AR as cpi_weo_realtime v2 (yearly consumer price inflation, lag 0-2 by BIC, fitted at each past IMF WEO edition on the last 18 years that edition marks as actual data) has a lower RMSE than the IMF's own projection for the same country and target year in the same edition, one and two years after the last actual year, scored against the first edition that marks the target year as actual. Every country the saved editions cover; a case the edition gives no IMF projection for is left out.",
+  "target": "cpi_weo_realtime_a",
+  "params": {
+    "maxLag": 2,
+    "d": 0,
+    "intercept": 1,
+    "window": 18,
+    "minTrain": 18
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1,
+    2
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 500,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "The comparison favours the IMF: its staff see the year in progress (an April edition knows the first months, an October edition most of the year) and country information the AR does not. One year ahead is the current year for the IMF. A failure is the expected result; the relative RMSE says how much the WEO projection adds over a simple model on the same actual years.",
+    "High-inflation episodes weigh heavily in a pooled RMSE; the per-country relative RMSE and the share of countries where the AR wins are in the result.",
+    "The last value and the historical mean are reported beside the verdict, so the IMF projection can be read against the same simple rules as the app.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/."
+  ]
+}

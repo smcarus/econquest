@@ -1,6 +1,6 @@
 # EconQuest Terminal: Methodology
 
-**Version 1.16, 29 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 29 November 2026 (after release 0.3.0, through pull request #770, with Quests ready to try and Quests in the classroom, the council call record, prediction-market scoring, the Data files page and the features for policy offices: the Markets and trading switch, the AI lock, full citations, the options brief, replication files and case studies).
+**Version 1.16, 29 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 29 November 2026 (after release 0.3.0, through pull request #771, with Quests ready to try and Quests in the classroom, the council call record, prediction-market scoring, the Data files page and the features for policy offices: the Markets and trading switch, the AI lock, full citations, the options brief, replication files and case studies).
 Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not validated advice.
 
 This document sets out how EconQuest, an open-source AI platform for economic and policy research
@@ -941,6 +941,18 @@ country they cover: at each edition the series is the years it marks as actual d
 year's figure is taken from the first edition that marks it as actual. The IMF's own projection in
 the origin edition is reported beside the verdict, not used for it.
 
+**How the app compares with the IMF WEO.** Two further tests, registered on 29 November 2026 and not
+yet run (`gdp_weo_vs_imf.json`, `cpi_weo_vs_imf.json`), make that IMF projection the benchmark. They
+fit the same AR as `gdp_weo_realtime` v1 and `cpi_weo_realtime` v2 at each saved WEO edition and
+score it, and the IMF's projection for the same country and target year in the same edition, against
+the first edition that marks the target year as actual. The pass mark is the same as the source
+tests' (relative RMSE at most 0.95, p at most 0.1, better in at least half the countries). The
+comparison favours the IMF, whose staff see the year in progress and country information the AR does
+not, so a failure is the expected result. The value of the test is the relative RMSE itself: how much
+the WEO projection adds over a simple model on the same actual years, read beside the historical mean
+and the last value. A case the edition gives no projection for is left out. Like the other WEO
+real-time tests they run on a computer with the past editions saved (`npm run go -- --validate`).
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised
@@ -1485,7 +1497,7 @@ Per-model references are given in the [Methods note](./METHODS.md).
 | 1.12 | 27 November 2026 | What this means for you (5.8): your own inflation rate from your split over the official price groups (Eurostat main groups and weights in one classification, food, energy and the rest elsewhere, IMF groups after a check), the gap to headline and its part that comes from the method, loan payments with your own rate change and the central bank's last move, and entries kept only in the browser; the limits of the personal rate (14) |
 | 1.13 | 28 November 2026 | Quests (12): the switch in Settings that turns Quests and Classes on for one copy, all 118 Quests approved and translated, practice and replays scored on what was known then, the Bohn replication with data and starter scripts only, settled results for scripts, and classes (roles, the gradebook's four parts, sealed hand-in files) |
 | 1.14 | 28 November 2026 | Introduction, the short version and section 1: EconQuest described as an open-source AI platform for economic and policy research and analysis, for students, academics, professors, policymakers, economists and everyone in between. No method changed |
-| 1.16 | 29 November 2026 | Features for policy offices: the Markets and trading switch, the four starting charts and who stands behind the app (1); the AI lock (4.8); the what-if answer in ten sections with who gains and who loses and how it would be carried out (4.1); the options brief, citations and offline page (5.2); Can it be carried out (5.5); replication files with `npm run replay` and the case studies checked against their quotes (13). No test or verdict changed |
+| 1.16 | 29 November 2026 | Features for policy offices: the Markets and trading switch, the four starting charts and who stands behind the app (1); the AI lock (4.8); the what-if answer in ten sections with who gains and who loses and how it would be carried out (4.1); the options brief, citations and offline page (5.2); Can it be carried out (5.5); replication files with `npm run replay` and the case studies checked against their quotes (13); two tests registered, not yet run, that score the app's yearly AR against the IMF's own WEO projection (7.3). No verdict changed |
 | 1.15 | 29 November 2026 | Tougher rivals for passed rules (7.1) and the 29 November results, imported: cycle_clock v2 and cpi_gap_model failed, cftc_crowding v3 and timing_agent v2 passed, 43 tests on record (11); the benchmark shown when a forecast fails (7.3); the debt fan's measured coverage on the chart (11); the council's scored currency forecast (4.4) and the council call record and Polymarket calibration (10.1); the Kalshi CPI race against last month's figure (5.5); the Data files page for files the user downloads (3.1) |
 
 ---

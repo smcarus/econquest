@@ -512,6 +512,10 @@ Where things stand on 29 November 2026 (details and status in [docs/ROADMAP.md](
     execution, informal work); what-if answers in ten parts with *Who gains and who loses* and *How
     it would be carried out*; replication files with `npm run replay`; an offline page of a policy
     review; four starting charts when markets are off; and three case studies from past decisions.
+33. **The app against the IMF's own forecasts** (29 November, #771): two pre-registered tests score
+    the app's yearly growth and inflation model against the IMF's projection in the same WEO edition,
+    on data as first published. Not yet run; the IMF is expected to win, and the test measures by how
+    much.
 
 **Next**
 
