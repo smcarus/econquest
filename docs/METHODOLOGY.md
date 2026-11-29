@@ -900,6 +900,18 @@ country they cover: at each edition the series is the years it marks as actual d
 year's figure is taken from the first edition that marks it as actual. The IMF's own projection in
 the origin edition is reported beside the verdict, not used for it.
 
+**How the app compares with the IMF WEO.** Two further tests, registered on 29 November 2026 and not
+yet run (`gdp_weo_vs_imf.json`, `cpi_weo_vs_imf.json`), make that IMF projection the benchmark. They
+fit the same AR as `gdp_weo_realtime` v1 and `cpi_weo_realtime` v2 at each saved WEO edition and
+score it, and the IMF's projection for the same country and target year in the same edition, against
+the first edition that marks the target year as actual. The pass mark is the same as the source
+tests' (relative RMSE at most 0.95, p at most 0.1, better in at least half the countries). The
+comparison favours the IMF, whose staff see the year in progress and country information the AR does
+not, so a failure is the expected result. The value of the test is the relative RMSE itself: how much
+the WEO projection adds over a simple model on the same actual years, read beside the historical mean
+and the last value. A case the edition gives no projection for is left out. Like the other WEO
+real-time tests they run on a computer with the past editions saved (`npm run go -- --validate`).
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised

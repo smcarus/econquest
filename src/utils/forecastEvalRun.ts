@@ -244,6 +244,7 @@ const WEO_RT_CODE: Partial<Record<RealTimeTarget, string>> = { gdp_weo_realtime_
 /** Cases for one real-time spec, or the reason it cannot run. */
 export function realTimeRun(s: ForecastSpec, weoStore: WeoVintageStore | undefined, vintages: RealTimeVintages | undefined): { cases: import('./forecastEval').ForecastCase[]; data: string; empty?: string[] } | { problem: string } {
   const code = WEO_RT_CODE[s.target as RealTimeTarget];
+  if (s.benchmark === 'imf' && !code) return { problem: 'the IMF projection can be the benchmark only in the WEO real-time tests (gdp_weo_realtime_a, cpi_weo_realtime_a)' };
   if (code) {
     if (!weoStore?.editions.length) return { problem: 'no past WEO editions saved in data/local/weo-vintages/ (npm run weo:vintages)' };
     const cases = weoRealTimeCases(weoStore, code, s, isCountryIso3);

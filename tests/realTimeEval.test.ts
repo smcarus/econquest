@@ -4,7 +4,7 @@ import { seededRandom } from '../src/utils/backtest';
 import type { AlfredDef, AlfredRow } from '../src/utils/alfredVintages';
 import { figureAsOf, firstRelease, indexVintages, periodKeyOf, realTimeCases, seriesAsOf, weoRealTimeCases } from '../src/utils/realTimeEval';
 import { realTimeRun } from '../src/utils/forecastEvalRun';
-import type { ForecastSpec } from '../src/utils/forecastEval';
+import { benchmark, judgeForecast, type ForecastSpec } from '../src/utils/forecastEval';
 import type { WeoVintageStore } from '../src/utils/weoVintages';
 
 const Q: AlfredDef = { id: 'X', label: 'x', unit: '%', transform: 'level', freq: 'quarterly' };
@@ -128,4 +128,37 @@ test('the WEO inflation test: version 1 (15-year window) could never fit; versio
   const cases = weoRealTimeCases(store, 'PCPIPCH', v2);
   assert.ok(cases.length > 0);
   assert.ok(cases.every((c) => c.where === 'AAA' && Number.isFinite(c.model.mean)));
+});
+
+test('how the app compares with the IMF: benchmark imf scores the AR against the same edition\'s projection', async () => {
+  const store = weoStore();
+  // One edition gives no projection for AAA: those cases are left out, not filled.
+  const ed = store.editions.find((e) => e.vintage === '2012-04')!;
+  const years = { ...ed.rows.AAA.NGDP_RPCH.years };
+  delete years['2012'];
+  delete years['2013'];
+  ed.rows.AAA.NGDP_RPCH = { ...ed.rows.AAA.NGDP_RPCH, years };
+  const s = spec({ target: 'gdp_weo_realtime_a', benchmark: 'imf', horizons: [1, 2], params: { maxLag: 1, d: 0, intercept: 1, window: 0, minTrain: 10 }, sample: { from: '2010-01' } });
+  const cases = weoRealTimeCases(store, 'NGDP_RPCH', s, (iso) => iso === 'AAA');
+  assert.ok(cases.length > 0);
+  for (const c of cases) assert.equal(c.bench.mean, 2.5, `${c.origin} ${c.target}`);
+  assert.ok(!cases.some((c) => c.origin === '2012-04'));
+  const v = judgeForecast({ ...s, passMark: { ...s.passMark, minCasesPerHorizon: 1, minYears: 1 } }, 'h', cases, 'd');
+  assert.match(v.verdict, /against the IMF projection/);
+  // Only the WEO targets can use it.
+  assert.match((realTimeRun(spec({ benchmark: 'imf' }), undefined, { gdp: [], cpi: [], missing: [] }) as { problem: string }).problem, /only in the WEO real-time tests/);
+  assert.throws(() => benchmark('imf', [1, 2, 3]));
+  // The two registered comparisons read the WEO targets, are in the manifest, and repeat their source test's model.
+  const fs = await import('node:fs');
+  const read = (f: string) => JSON.parse(fs.readFileSync(new URL(`../docs/validation/forecasts/${f}`, import.meta.url), 'utf8'));
+  const manifest = read('manifest.json').files;
+  for (const [f, src] of [['gdp_weo_vs_imf.json', 'gdp_weo_realtime.json'], ['cpi_weo_vs_imf.json', 'cpi_weo_realtime.v2.json']]) {
+    const a = read(f);
+    const b = read(src);
+    assert.equal(a.benchmark, 'imf');
+    assert.equal(a.target, b.target);
+    assert.deepEqual([a.params, a.horizons, a.sample, a.passMark], [b.params, b.horizons, b.sample, b.passMark], f);
+    assert.ok(manifest[f], f);
+    assert.ok(a.knownLimits.some((k: string) => /year in progress/.test(k)), f);
+  }
 });
