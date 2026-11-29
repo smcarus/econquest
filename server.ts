@@ -157,6 +157,9 @@ import { ACLED_SHORT, acledCountryName } from './src/utils/acled';
 import { addBrief, addCouncilDoc, addDoc, addEpisode, addNotebook, briefId, isBrief, isDoc, removeBrief, removeCouncilDoc, removeDoc, removeEpisode, removeNotebook, summarise, updateEpisode, updateNotebook, addPin, removePin } from './src/utils/researchLibrary';
 import { isChart, makePin, pinFingerprintText, trimChart } from './src/utils/notebookPins';
 import { notebookBundleFiles, notebookBundleZip } from './src/utils/notebookBundle';
+import { councilReplication, replicationFileName, replicationFiles } from './src/utils/replicationFile';
+import { versionWithCommit } from './src/utils/buildInfo';
+import { APP_CITATION } from './src/utils/citation';
 import { sha256Hex as sha256Text } from './src/engine/ownSeries';
 import { episodeFileName, episodeMarkdown } from './src/utils/episodeHandout';
 import { notebookFileName, notebookMarkdown } from './src/utils/notebookExport';
@@ -6917,6 +6920,18 @@ Compute the post-cascade risk scores and exact transmission mechanisms for Step 
       ? compareRuns({ snapshot: summariseSnapshot(first), brief: first.output.brief, provider: first.output.provider }, { snapshot: out.snapshot, brief: out.brief, provider: out.provider })
       : null;
     res.json({ original: { snapshot: summariseSnapshot(first), brief: first.output.brief, provider: first.output.provider }, rerun: out, comparison });
+  });
+
+  // Replication file for a council or what-if answer (src/utils/replicationFile.ts; check it with npm run replay).
+  app.get('/api/council/replication/:id', async (req, res) => {
+    const snap = loadSnapshot(ANSWER_SNAPSHOT_DIR, req.params.id);
+    if (!snap) return res.status(404).json({ error: 'No answer snapshot with that id on this computer.' });
+    const rep = councilReplication(snap, versionWithCommit(APP_CITATION.version));
+    const stem = replicationFileName(rep);
+    const files = await replicationFiles(rep, sha256Text);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="${stem}.zip"`);
+    res.send(Buffer.from(notebookBundleZip(files, stem)));
   });
 
   // ---------------------------------------------------------------------------

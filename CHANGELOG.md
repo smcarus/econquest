@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Replication file: "Download replication file" under each council and what-if answer (in its
+  snapshot details) and beside the options brief in a policy review. One zip with every figure used
+  as stored (source, period, the day it was read), the app version, the stated rules, and the AI text
+  marked with the model name. `npm run replay -- file.zip` checks every file against its manifest,
+  recomputes every number worked out without AI (step hashes, the real policy rate and r minus g,
+  every line of the policy brief and options brief, the answer hashes, and whether each number in
+  the AI text traces to a figure) and says Same or Different, and, with the app running, reads a
+  review's figures again: Same, Revised or No longer answers.
 - Can it be carried out (Country Research > History & data > Debt and budget): before a tax or
   spending measure, central government tax revenue in % of GDP beside the World Bank's own published
   figure for countries at the same income level, the tax mix, budget execution (PEFA PI-1) and

@@ -1239,6 +1239,8 @@ A chart across countries, or one pinned without its request, reads *Cannot check
 (`--url` for another address, `--token` when the app asks for one, `--json` for machine output); it
 exits with 1 when anything was revised or no longer answers, and 2 when the app does not answer.
 
+**Replication file.** Under a council or what-if answer (open its snapshot details) and beside the options brief in a policy review, *Download replication file* saves one zip with every figure used as stored, the app version, the stated rules and the AI text marked with its model. Anyone with a copy of the app can run `npm run replay -- file.zip`: it recomputes every number the app works out without AI and says Same or Different, and for a policy review, with the app running, reads the figures again and says Same, Revised or No longer answers. It exits with 1 when anything recomputed is Different. AI text is not recomputed; use *Re-run on this snapshot* for that.
+
 **Teaching episodes.** Below the notebooks. Give an episode a title, a country and a past decision
 date (the moves listed under *Replicate a rate decision* make good dates), and write the questions,
 one per line. *Student handout* is a Markdown file with the data as it stood the week before (policy

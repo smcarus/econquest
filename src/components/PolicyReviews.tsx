@@ -1054,6 +1054,9 @@ export const PolicyReviews: React.FC<{ countries?: Country[]; otherCountries?: C
                   >
                     <Download className="w-3.5 h-3.5" /> {t('pr_optionsBrief')}
                   </button>
+                  <a className="ui-btn" href={`/api/reviews/${encodeURIComponent(r.id)}/replication`} download data-review-replication="true" title={t('pr_replicationTitle')}>
+                    <Download className="w-3.5 h-3.5" /> {t('pr_replication')}
+                  </a>
                 </div>
               )}
               {r.steps.options && (

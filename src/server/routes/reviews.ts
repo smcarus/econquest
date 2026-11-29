@@ -27,6 +27,10 @@ import { frameOf, parseFrame, summarise as summariseReview, stepStates, REVIEW_T
 import { appendOutcomeCheck, appendExpertReview, setExpertConsent, verifyExpertReviews, behaviourChanged, saveBehaviour, councilPartsChanged, saveCouncilPart, deleteReview, loadReviews, newReview, putReview, saveStep, verifyOutcomeChecks, verifyReview } from '../../utils/policyReviewStore';
 import { dueChecks, judgeCheck, nextCheck, tallyChecks, tallySentence, OUTCOME_CHECK_CAVEAT, VERDICT_LABEL } from '../../utils/outcomeChecks';
 import { figureRows } from '../../utils/csvExport';
+import { replicationFileName, replicationFiles, reviewReplication } from '../../utils/replicationFile';
+import { notebookBundleZip } from '../../utils/notebookBundle';
+import { versionWithCommit } from '../../utils/buildInfo';
+import { APP_CITATION } from '../../utils/citation';
 import { listArchivedDays } from '../../utils/pullArchive';
 import { parseEffects } from '../../utils/behaviouralCheck';
 import { buildMarketReadings, COUNCIL_PARTS, councilPartsFor, currentCouncilInputs, parseCouncilPart, type CouncilInputs, type CouncilPart } from '../../utils/policyCouncil';
@@ -211,6 +215,17 @@ export function registerReviewRoutes(app: express.Express, deps: ReviewDeps): vo
     const r = loadReviews(REVIEW_FILE).reviews.find((x) => x.id === req.params.id);
     if (!r) return res.status(404).json({ error: 'No policy review with that id.' });
     res.json({ review: r, states: stepStates(r), changed: verifyReview(r), changedChecks: verifyOutcomeChecks(r), changedBehaviour: behaviourChanged(r), changedCouncil: councilPartsChanged(r), changedExpert: verifyExpertReviews(r), nextCheck: nextCheck(r, new Date().toISOString().slice(0, 10)) });
+  });
+  // Replication file (src/utils/replicationFile.ts): the saved steps, figures, rules and AI text in one zip; check it with npm run replay.
+  app.get('/api/reviews/:id/replication', async (req, res) => {
+    const r = loadReviews(REVIEW_FILE).reviews.find((x) => x.id === req.params.id);
+    if (!r) return res.status(404).json({ error: 'No policy review with that id.' });
+    const rep = reviewReplication(r, versionWithCommit(APP_CITATION.version));
+    const stem = replicationFileName(rep);
+    const files = await replicationFiles(rep, (t) => crypto.createHash('sha256').update(t).digest('hex'));
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="${stem}.zip"`);
+    res.send(Buffer.from(notebookBundleZip(files, stem)));
   });
   const writeReview = (res: express.Response, review: Parameters<typeof putReview>[1]): boolean => {
     try {

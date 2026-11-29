@@ -60,6 +60,8 @@ export const CHAT = defineMessages('chat', {
   sn_rerunning: 'Re-running…',
   sn_rerunAgain: 'Re-run again',
   sn_rerun: 'Re-run on this snapshot',
+  sn_replication: "Download replication file",
+  sn_replicationTitle: "One zip with every figure used, the rules applied and the AI text marked with its model. Check it with npm run replay.",
   sn_rerunNote: 'Sends the same figures, documents and question to the model you have set now, and compares the answer.',
   sn_notSaved: 'The re-run could not be saved, so it was not compared.',
   sn_showChanged: 'Show what changed',

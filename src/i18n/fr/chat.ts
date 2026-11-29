@@ -58,6 +58,8 @@ export const CHAT_FR: Messages<typeof CHAT> = {
   sn_rerunning: 'Nouvelle exécution…',
   sn_rerunAgain: 'Relancer encore',
   sn_rerun: 'Relancer sur cet instantané',
+  sn_replication: "Télécharger le fichier de réplication",
+  sn_replicationTitle: "Un zip avec chaque chiffre utilisé, les règles appliquées et le texte d’IA marqué avec son modèle. Vérifiez-le avec npm run replay.",
   sn_rerunNote: 'Envoie les mêmes chiffres, documents et question au modèle que vous avez configuré maintenant, et compare la réponse.',
   sn_notSaved: "La nouvelle exécution n'a pas pu être enregistrée, elle n'a donc pas été comparée.",
   sn_showChanged: 'Afficher ce qui a changé',
