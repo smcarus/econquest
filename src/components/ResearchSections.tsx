@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useMarketsOn } from './MarketsContext';
+import { MARKET_SECTIONS, withoutMarkets } from '../utils/marketsSwitch';
 import type { LiveWatchlistItem } from '../types/council';
 import { RESEARCH_SECTIONS, sourcesGrid } from '../utils/researchSections';
 import { useOnlineStatus } from './OfflineData';
@@ -25,8 +27,10 @@ export const ResearchSectionNav: React.FC<{
   sections?: Array<{ id: string; label: string }>;
   extra?: Array<{ id: string; label: string; className?: string }>;
   ariaLabel?: string;
-}> = ({ active, onChange, sections = RESEARCH_SECTIONS, extra = [], ariaLabel }) => {
+}> = ({ active, onChange, sections: allSections = RESEARCH_SECTIONS, extra = [], ariaLabel }) => {
   const t = useT(RESEARCH);
+  // Markets & signals is hidden while Markets and trading is off (src/utils/marketsSwitch.ts).
+  const sections = withoutMarkets(allSections, useMarketsOn(), MARKET_SECTIONS, (s) => s.id);
   const ref = useRef<HTMLElement | null>(null);
   // On a phone the menu scrolls sideways: keep the open section in view.
   useEffect(() => {

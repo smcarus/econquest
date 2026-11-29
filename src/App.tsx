@@ -139,6 +139,8 @@ import { blankProblemUrl } from './utils/problemReport';
 import { shortcutFor } from './utils/shortcuts';
 import { scrollBehavior } from './utils/motion';
 import { FEATURES_CHANGED_EVENT } from './utils/featureSwitches';
+import { MarketsProvider } from './components/MarketsContext';
+import { MARKET_TEMPLATES, withoutMarkets } from './utils/marketsSwitch';
 
 /** Focus an element once its screen has drawn (lazy screens take a moment); gives up after 2 s. */
 function focusWhenReady(selector: string, tries = 20): void {
@@ -372,6 +374,8 @@ export default function App() {
   // Classes (Quests in the classroom) have their own switch, so Menu > Quests opens for a class even
   // while Quests are off for everyone (src/server/routes/classes.ts).
   const [classesOn, setClassesOn] = useState(false);
+  // Markets and trading screens (src/utils/marketsSwitch.ts): on until the server says otherwise.
+  const [marketsOn, setMarketsOn] = useState(true);
   // Asked again when an administrator switches them in Menu > Settings > Quests and classes.
   useEffect(() => {
     let live = true;
@@ -384,6 +388,10 @@ export default function App() {
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => live && setClassesOn(Boolean(j?.enabled)))
         .catch(() => live && setClassesOn(false));
+      fetch('/api/settings/features')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => live && j?.markets && setMarketsOn(j.markets.on !== false))
+        .catch(() => undefined);
     };
     look();
     window.addEventListener(FEATURES_CHANGED_EVENT, look);
@@ -498,6 +506,13 @@ export default function App() {
   // The section (Summary, Markets & signals, History & data, Sources) carries across scopes, so
   // switching from Brazil's markets to Compare shows markets for the whole watchlist.
   const [researchSection, setResearchSection] = useState<ResearchSectionId>('summary');
+  // Markets and trading off (src/utils/marketsSwitch.ts): leave any trading section for its nearest policy one.
+  useEffect(() => {
+    if (marketsOn) return;
+    setResearchSection((s) => (s === 'markets' ? 'summary' : s));
+    setCountryTab((t) => (t === 'macro' ? ('brief' as CountryTabId) : t));
+    setAppArea((a) => (a === 'portfolio' ? 'country' : a));
+  }, [marketsOn, researchSection, countryTab, appArea]);
   // Set when a country is opened from Compare or My holdings, for the "Back to" link.
   const [researchCameFrom, setResearchCameFrom] = useState<ResearchScope | null>(null);
   useEffect(() => {
@@ -1333,6 +1348,7 @@ export default function App() {
 
   return (
     <CouncilChatProvider items={councilItems}>
+    <MarketsProvider on={marketsOn}>
     <div className={`min-h-screen bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col ${chatDocked ? 'lg:pr-[30rem]' : ''}`}>
       <a
         href="#main-content"
@@ -2121,8 +2137,8 @@ export default function App() {
                     holdings={holdings}
                     riskLookup={liveRiskLookup}
                     peers={liveWatchlistItems}
-                    defaultAudience={visibleReport(requestedReport || openingReport)}
-                    audiences={CORE_REPORTS}
+                    defaultAudience={marketsOn || !MARKET_TEMPLATES.includes(visibleReport(requestedReport || openingReport)) ? visibleReport(requestedReport || openingReport) : 'official'}
+                    audiences={withoutMarkets(CORE_REPORTS, marketsOn, MARKET_TEMPLATES, (r) => r)}
                   />
                   )}
                   {reportsTab === 'notebooks' && (
@@ -2242,6 +2258,7 @@ export default function App() {
         </aside>
       )}
     </div>
+    </MarketsProvider>
     </CouncilChatProvider>
   );
 }

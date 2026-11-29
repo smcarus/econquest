@@ -6,7 +6,8 @@ import { FEATURE_IDS, FEATURES_CHANGED_EVENT, type FeatureId, type FeatureState 
 type Reply = Record<FeatureId, FeatureState> & { canChange: boolean; by?: string };
 
 /**
- * Menu > Settings > Quests and classes: switch Quests and Classes on or off for this copy of the app
+ * Menu > Settings > On and off switches: switch Quests, Classes and the Markets and trading
+ * screens on or off for this copy of the app
  * (src/utils/featureSwitches.ts). A choice here wins over .env; "Follow .env" removes it. Only the
  * computer running the app, or an administrator when sign-in is on, can change them. Lazy-loaded.
  */
@@ -61,9 +62,10 @@ const FeatureSettings: React.FC = () => {
           const s = reply[id];
           const current = s.source === 'env' ? 'env' : s.on ? 'on' : 'off';
           return (
-            <fieldset key={id} className="border border-slate-200 dark:border-slate-800 p-3" data-feature={id} disabled={!reply.canChange || busy !== null}>
-              <legend className="px-1 font-medium">{id === 'quests' ? t('fs_quests') : t('fs_classes')}</legend>
-              <p className="text-xs text-slate-600 dark:text-slate-400">{id === 'quests' ? t('fs_questsHelp') : t('fs_classesHelp')}</p>
+            <fieldset key={id} className="border border-slate-200 dark:border-slate-800 p-3" data-feature={id} disabled={!reply.canChange || busy !== null || Boolean(s.locked)}>
+              <legend className="px-1 font-medium">{id === 'quests' ? t('fs_quests') : id === 'classes' ? t('fs_classes') : t('fs_markets')}</legend>
+              <p className="text-xs text-slate-600 dark:text-slate-400">{id === 'quests' ? t('fs_questsHelp') : id === 'classes' ? t('fs_classesHelp') : t('fs_marketsHelp')}</p>
+              {s.locked && <p className="mt-1 text-xs text-amber-800 dark:text-amber-300" data-feature-fixed={id}>{t('fs_fixed', { state: st(s.on) })}</p>}
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
                 {(['on', 'off', 'env'] as const).map((v) => (
                   <label key={v} className="inline-flex items-center gap-1.5 cursor-pointer">
