@@ -26,7 +26,9 @@
     "cpi_weo_realtime.v2.json": "df901953d907b3b3005093def27f7230c45569ddd1db0659f31be3089a4ac17a",
     "cpi_gap_model.json": "2d918bc94d4697c153b63fdaf345cd87905746e1b88d39292635b4d9decc0d13",
     "gdp_forecast_realtime_oecd.json": "40e66b081e05bae2e2ada29e6035fad9e3c77fe9f0ac8552ef85fa323044ea4c",
-    "cpi_forecast_realtime_oecd.json": "92efe7e680dd9ecb5105189b0a9e9f81ce4599c2c088cdcdc5125784b4c6093a"
+    "cpi_forecast_realtime_oecd.json": "92efe7e680dd9ecb5105189b0a9e9f81ce4599c2c088cdcdc5125784b4c6093a",
+    "gdp_weo_vs_imf.json": "5b028f8fbc56f1bb214176f1b66671853dcdc0f22ac5d5d06929d35f145c0607",
+    "cpi_weo_vs_imf.json": "50dab88b76c183f99c17bdeabdaa7d3081bce9c6b34de23472ba0d960b43a2cc"
   },
   "amended": {
     "cpi_forecast.json": {

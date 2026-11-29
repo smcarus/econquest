@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- How the app compares with IMF WEO forecasts: two new pre-registered tests (`gdp_weo_vs_imf`,
+  `cpi_weo_vs_imf`) score the app's yearly growth and inflation AR against the IMF's own projection
+  in the same WEO edition, on data as first published. A spec may now register `"benchmark": "imf"`
+  for the WEO real-time targets only. Not yet run: the verdicts come from the next validation run on a
+  computer with the past WEO editions saved.
 - Case studies from past decisions (Menu > Worked examples): Indonesia's fuel subsidy reform
   (2014-15), Kenya's Finance Bill 2024 and Ghana's debt default and IMF programme (2022-23). Every
   figure is quoted from an IMF, World Bank or government document with its page and a link, checked
