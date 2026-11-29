@@ -4,6 +4,7 @@
  */
 
 import { DIST_TAX_CODES, GINI_CODE, pickDistTaxRow } from '../../utils/distributionTaxes';
+import { BUDGET_EXEC_CODE, ILO_INFORMAL_ENV, ILO_INFORMAL_ID, INCOME_GROUPS, TAX_GDP_CODE, iloInformalUrl, incomeGroupFromWb, parseIloInformal } from '../../utils/stateCapacity';
 import { PEOPLE_CODES, peopleTag, pickPeopleRow } from '../../utils/peopleLiving';
 import { INTEREST_REVENUE_CODE, debtStructureUrl, parseDebtStructure } from '../../utils/debtStructure';
 import { TRADE_MIX_CODES, pickTradeMixRow, tradeMixTag } from '../../utils/tradeMix';
@@ -141,6 +142,45 @@ export async function fetchLiveOpenDataSnapshotNetwork(
           }
         })
       );
+    })(),
+
+    // 1x. Can it be carried out (src/utils/stateCapacity.ts): budget execution (PEFA PI-1), the
+    // World Bank's own tax figure for the country's income group, and ILOSTAT informal employment.
+    (async () => {
+      await Promise.allSettled([
+        (async () => {
+          const res = await fetchWithTimeout(`https://api.worldbank.org/v2/country/${normalizedIso}/indicator/${BUDGET_EXEC_CODE}?format=json&per_page=12`);
+          if (!res.ok) return;
+          const data: any = await res.json();
+          const row = (Array.isArray(data?.[1]) ? data[1] : []).find((r: any) => typeof r?.value === 'number' && Number.isFinite(r.value) && r.value > 0 && r.value < 300);
+          if (!row) return;
+          baseline.worldBankIndicators.budgetExecutionPct = Number(Number(row.value).toFixed(1));
+          markLive('wb.budgetExecutionPct', `World Bank (PEFA PI-1), ${row.date}`);
+        })(),
+        (async () => {
+          const meta = await fetchWithTimeout(`https://api.worldbank.org/v2/country/${normalizedIso}?format=json`);
+          if (!meta.ok) return;
+          const group = incomeGroupFromWb(await meta.json());
+          if (!group) return;
+          baseline.worldBankIndicators.incomeGroup = group;
+          const res = await fetchWithTimeout(`https://api.worldbank.org/v2/country/${group}/indicator/${TAX_GDP_CODE}?format=json&per_page=8`);
+          if (!res.ok) return;
+          const data: any = await res.json();
+          const row = (Array.isArray(data?.[1]) ? data[1] : []).find((r: any) => typeof r?.value === 'number' && Number.isFinite(r.value) && r.value > 0 && r.value < 100);
+          if (!row) return;
+          baseline.worldBankIndicators.taxRevenuePeerPctGdp = Number(Number(row.value).toFixed(1));
+          markLive('wb.taxRevenuePeerPctGdp', `World Bank, ${INCOME_GROUPS[group]} aggregate, ${row.date}`);
+        })(),
+        (async () => {
+          const id = process.env[ILO_INFORMAL_ENV]?.trim() || ILO_INFORMAL_ID;
+          const res = await fetchWithTimeout(iloInformalUrl(normalizedIso, new Date().getUTCFullYear() - 12, id));
+          if (!res.ok) return;
+          const hit = parseIloInformal(await res.text(), normalizedIso);
+          if (!hit) return;
+          baseline.worldBankIndicators.informalEmploymentPct = hit.value;
+          markLive('wb.informalEmploymentPct', `ILOSTAT (SDG 8.3.1), ${hit.year}`);
+        })(),
+      ]);
     })(),
 
     // 1c. People and living standards (G17, src/utils/peopleLiving.ts): poverty at three lines from

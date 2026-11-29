@@ -21,6 +21,7 @@ import { CHINN_ITO_PAGE, chinnItoLinks } from './chinnIto';
 import { FX_REGIME_SETUP_HELP, fxRegimeReading, fxRegimeValue } from './fxRegime';
 import { parseFredCsvSeries } from './fedBalanceSheet';
 import { EMISSIONS_CODE, OWID_ENERGY_URL, energyColumns } from './climateEnergy';
+import { ILO_INFORMAL_ENV, ILO_INFORMAL_ID, INCOME_GROUPS, TAX_GDP_CODE, iloInformalUrl, incomeGroupFromWb, parseIloInformal } from './stateCapacity';
 import { DBNOMICS_GFSMAB_URL, dbnomicsGfsListUrl, dbnomicsLevelsUrl, GFS_DEFAULT, GFS_UNIT_ENV, type GfsCodes, gfsCodeSample, imfLevelSeriesId, pickGfsCodes } from './govLevels';
 import { ECB_RTD_SERIES, ecbRtdUrl, parseEcbHistory } from './ecbRealTime';
 import { latestEditionUri, ONS_TRIANGLE_PAGE } from './onsTriangles';
@@ -376,6 +377,8 @@ export const SOURCE_IDS = [
   'worldbank_climate',
   'owid_energy',
   'ilostat_wages',
+  'ilostat_informal',
+  'wb_income_group',
   'bis_property',
   'bis_private_debt',
   'bis_cb_assets',
@@ -539,6 +542,35 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
       'It answered, but the first line has no coal, oil and gas share columns. Our World in Data may have renamed them again.'
     )
   );
+
+  // Can it be carried out (src/utils/stateCapacity.ts): informal employment and the income-group tax figure.
+  add('ilostat_informal', () =>
+    httpCheck(
+      { id: 'ilostat_informal', name: 'ILOSTAT informal employment', group: 'free', feeds: 'Informal employment, % of total (Country Research > Can it be carried out)' },
+      fetchFn,
+      iloInformalUrl(SAMPLE_ISO3, new Date().getUTCFullYear() - 12, env[ILO_INFORMAL_ENV]?.trim() || ILO_INFORMAL_ID),
+      T,
+      (r) => {
+        const hit = parseIloInformal(r.text || '', SAMPLE_ISO3);
+        if (hit) return `${SAMPLE_NAME} informal employment ${fmt(hit.value)}% of total employment (${hit.year})`;
+        return /ref_area/i.test(r.text || '') ? `Answered (no informal employment figure for ${SAMPLE_NAME})` : null;
+      },
+      undefined,
+      'It answered, but not with the ILOSTAT columns the app reads (ref_area, time, obs_value). The indicator id may have changed: set ILO_INFORMAL_ID in .env (https://rplumber.ilo.org/).'
+    )
+  );
+  add('wb_income_group', async () => {
+    const def = { id: 'wb_income_group' as SourceId, name: 'World Bank income group and its tax figure', group: 'free' as const, feeds: 'Tax revenue of countries at the same income level (Country Research > Can it be carried out)' };
+    const meta = await probe(fetchFn, `https://api.worldbank.org/v2/country/${SAMPLE_ISO3}?format=json`, T);
+    const group = meta.ok ? incomeGroupFromWb(parseJson(meta.text)) : undefined;
+    if (!group) return httpCheck(def, fetchFn, `https://api.worldbank.org/v2/country/${SAMPLE_ISO3}?format=json`, T, () => null, undefined, 'It answered, but without the income group (incomeLevel) the app reads.');
+    return httpCheck(def, fetchFn, `https://api.worldbank.org/v2/country/${group}/indicator/${TAX_GDP_CODE}?format=json&per_page=8`, T, (r) => {
+      const rows = (parseJson(r.text) as unknown[])?.[1];
+      const row = Array.isArray(rows) ? (rows as Array<{ value?: unknown; date?: string }>).find((x) => typeof x?.value === 'number') : undefined;
+      if (row) return `${SAMPLE_NAME} is ${INCOME_GROUPS[group]}; that group's tax revenue ${fmt(Number(row.value))}% of GDP (${row.date})`;
+      return Array.isArray(rows) ? `Answered (no recent tax figure for ${INCOME_GROUPS[group]} countries)` : null;
+    });
+  });
 
   add('ilostat_wages', async () => {
     const def = { id: 'ilostat_wages' as SourceId, name: 'ILOSTAT earnings', group: 'free' as const, feeds: 'Nominal and real wage growth (country brief, Central Bank and Politics agents)' };

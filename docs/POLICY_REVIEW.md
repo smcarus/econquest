@@ -47,6 +47,20 @@ cases with the odds-weighted result; parts not entered or out of date are named.
 outcome checks set a currency market council's cases against what happened (PK9, below), and the
 glossary explains present value, discount rate, incidence and second-order effect.
 
+**Offline page.** *Offline page (HTML)*, beside the options brief, saves one HTML file with the
+options brief first and then every figure saved for the country, each with a full citation. It opens
+in any browser with nothing installed and no scripts, for a reader who cannot run the app.
+
+**Replication file.** *Download replication file*, beside the options brief, gives one zip an
+outsider can check: the saved steps with their hashes, every figure as stored (source, period, the
+day the app read it), the stated rules, and the AI-drafted options marked with the model name.
+`npm run replay -- file.zip` checks the files against their manifest, recomputes each step hash, the
+real policy rate and r minus g, and every line of the policy brief and options brief, and says Same
+or Different; with the app running it reads the country's figures again and says Same, Revised or
+No longer answers (`--url` for another address, `--offline` to skip, `--json` for machine output).
+Council and what-if answers have the same button in their snapshot details; there the replay checks
+the answer's hashes and that every number in the AI text traces to an agent's figure.
+
 **Options brief.** Once the Options step has run, *Options brief (PDF)* under it makes one page for
 offices that must stay neutral (a legislative office, a nonpartisan unit, a ministry that has not
 chosen). It sets out up to four options with the same rows for each (how it works, what it should

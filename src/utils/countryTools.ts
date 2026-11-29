@@ -31,6 +31,7 @@ export const COUNTRY_TOOL_GROUPS: CountryToolGroup[] = [
       { id: 'tool-gross-financing-need', label: 'tl_gross_financing_need' },
       { id: 'tool-fiscal-reaction', label: 'tl_fiscal_reaction' },
       { id: 'tool-fiscal-rules', label: 'tl_fiscal_rules' },
+      { id: 'tool-capacity', label: 'tl_capacity' },
       { id: 'tool-budget-credibility', label: 'tl_budget_credibility' },
       { id: 'tool-budget-execution', label: 'tl_budget_execution' },
       { id: 'tool-fiscal-multipliers', label: 'tl_fiscal_multipliers' },
@@ -159,3 +160,15 @@ export function saveToolPick(id: string | null): void {
     // storage blocked: the pick lasts until the page closes
   }
 }
+
+/**
+ * With Markets and trading off (policy offices), a country's History & data opens on these four
+ * charts, one click each, and the full tool menu folds behind "All tools" (policy-audience fix 11).
+ * Ids are History series (src/utils/seriesHistory.ts).
+ */
+export const KEY_CHARTS: Array<{ series: string; label: string }> = [
+  { series: 'gdp_growth', label: 'kc_growth' },
+  { series: 'cpi_imf', label: 'kc_inflation' },
+  { series: 'debt_gdp', label: 'kc_debt' },
+  { series: 'fx_per_usd', label: 'kc_fx' },
+];

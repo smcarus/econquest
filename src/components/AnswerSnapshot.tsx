@@ -91,6 +91,11 @@ export function AnswerSnapshotDetails({ snapshot, runtimeConfig }: { snapshot: S
         )}
         <p>{t('sn_saved', { id: s.id })}</p>
         <RerunSnapshot id={s.id} runtimeConfig={runtimeConfig} />
+        <p>
+          <a className="ui-btn text-xs inline-block" href={`/api/council/replication/${encodeURIComponent(s.id)}`} download data-council-replication={s.id} title={t('sn_replicationTitle')}>
+            {t('sn_replication')}
+          </a>
+        </p>
       </div>
     </details>
   );

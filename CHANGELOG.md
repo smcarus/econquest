@@ -5,6 +5,27 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Share without installing: *Offline page (HTML)* in a policy review puts the options brief (or,
+  with `?brief=policy`, the policy brief) and the country's figures, each with a full citation, in one
+  file that opens in any browser with no scripts. The country offline report now has the same
+  citations. docs/HOME_SERVER.md has a short section for office IT: one server, staff use a browser.
+- Fewer charts on first view for policy offices: with Markets and trading switched off, a country's
+  History & data starts with four charts (growth, inflation, government debt, exchange rate), one
+  click each with its source, and the full tool menu folds behind All tools.
+- Replication file: "Download replication file" under each council and what-if answer (in its
+  snapshot details) and beside the options brief in a policy review. One zip with every figure used
+  as stored (source, period, the day it was read), the app version, the stated rules, and the AI text
+  marked with the model name. `npm run replay -- file.zip` checks every file against its manifest,
+  recomputes every number worked out without AI (step hashes, the real policy rate and r minus g,
+  every line of the policy brief and options brief, the answer hashes, and whether each number in
+  the AI text traces to a figure) and says Same or Different, and, with the app running, reads a
+  review's figures again: Same, Revised or No longer answers.
+- Can it be carried out (Country Research > History & data > Debt and budget): before a tax or
+  spending measure, central government tax revenue in % of GDP beside the World Bank's own published
+  figure for countries at the same income level, the tax mix, budget execution (PEFA PI-1) and
+  informal employment (ILOSTAT, UN goal 8.3.1). Revenue by level of government (IMF GFS) and tax
+  administration (IMF ISORA) show as Missing with the reason. A description, not an estimate of tax
+  effort. New `npm run check:data` rows ilostat_informal and wb_income_group.
 - AI lock for offices, in Menu > Settings > AI model: any AI provider, only AI on this computer or a
   private network (Google Gemini and the council's web search refused), or no AI at all (every
   answer from stated rules). Set by this computer or an admin, for everyone, and audited.

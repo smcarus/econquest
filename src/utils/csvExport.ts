@@ -61,6 +61,10 @@ export const FIGURE_LIST: Array<{ field: string; label: string; unit: string }> 
   { field: 'wb.taxIncomePctRevenue', label: 'Taxes on income and profits', unit: '% of revenue' },
   { field: 'wb.taxGoodsPctRevenue', label: 'Taxes on goods and services', unit: '% of revenue' },
   { field: 'wb.taxTradePctRevenue', label: 'Taxes on trade', unit: '% of revenue' },
+  // Can it be carried out (src/utils/stateCapacity.ts): the year sits in the source column.
+  { field: 'wb.taxRevenuePeerPctGdp', label: 'Tax revenue, central government, income group countries', unit: '% of GDP' },
+  { field: 'wb.budgetExecutionPct', label: 'Budget execution (primary spending against the approved budget)', unit: '%' },
+  { field: 'wb.informalEmploymentPct', label: 'Informal employment', unit: '% of total employment' },
   { field: 'wb.tariffWeightedPct', label: 'Applied tariff, weighted mean', unit: '%' },
   { field: 'wb.tariffSimplePct', label: 'Applied tariff, simple mean', unit: '%' },
   // G17 (src/utils/peopleLiving.ts): the year of each sits in the source column; the survey year for poverty.
@@ -93,7 +97,7 @@ function periodFor(snapshot: OpenDataSnapshot, field: string): string {
   if (field === 'market.hcBondSpreadBps') return snapshot.hcBondSpread?.period ?? '';
   if (field === 'market.policyRatePct') return snapshot.bisPolicyRate?.date ?? '';
   // G16 figures carry their year in the source tag ("World Bank, 2022"); the survey year for the Gini.
-  if (/^wb\.(gini|tax|tariff|poverty|remittances|labour|youth|ageDependency|interest|export|import|netEnergy|ghg|renewable)/.test(field)) return /(?:19|20)\d{2}/.exec(snapshot.liveFields?.[field] || '')?.[0] ?? '';
+  if (/^wb\.(gini|tax|tariff|poverty|remittances|labour|youth|ageDependency|interest|export|import|netEnergy|ghg|renewable|budgetExecution|informal)/.test(field)) return /(?:19|20)\d{2}/.exec(snapshot.liveFields?.[field] || '')?.[0] ?? '';
   const years = (snapshot.imfIndicators as { years?: Record<string, string> })?.years;
   return years?.[field] ?? '';
 }

@@ -23,7 +23,7 @@ import { MarketsMacroPanel } from './MarketsMacroPanel';
 import { PanelBoundary } from './PanelBoundary';
 import { ResearchSectionNav } from './ResearchSections';
 import { lazyNamed, DeskLoading } from './LazyDesk';
-import { COUNTRY_TOOL_EVENT, isCountryTool, readToolPick, saveToolPick, toolGroupsFor } from '../utils/countryTools';
+import { KEY_CHARTS, COUNTRY_TOOL_EVENT, isCountryTool, readToolPick, saveToolPick, toolGroupsFor } from '../utils/countryTools';
 import { scrollBehavior } from '../utils/motion';
 // Charts (recharts) load only when History opens, keeping them out of the first download.
 const HistoryPanel = lazyNamed(() => import('./HistoryPanel'), 'HistoryPanel');
@@ -58,6 +58,7 @@ const AidPanel = lazyNamed(() => import('./AidPanel'), 'AidPanel');
 const WbProjectsPanel = lazyNamed(() => import('./WbProjectsPanel'), 'WbProjectsPanel');
 const RegionalPanel = lazyNamed(() => import('./RegionalPanel'), 'RegionalPanel');
 const BudgetExecutionPanel = lazyNamed(() => import('./BudgetExecutionPanel'), 'BudgetExecutionPanel');
+const CapacityPanel = lazyNamed(() => import('./CapacityPanel'), 'CapacityPanel');
 const BudgetCredibilityPanel = lazyNamed(() => import('./BudgetCredibilityPanel'), 'BudgetCredibilityPanel');
 const FoodPricesPanel = lazyNamed(() => import('./FoodPricesPanel'), 'FoodPricesPanel');
 const DisastersPanel = lazyNamed(() => import('./DisastersPanel'), 'DisastersPanel');
@@ -416,8 +417,10 @@ export const CountryPage: React.FC<{
           <React.Suspense fallback={<DeskLoading />}>
             <HistoryPanel key={run.iso3} iso3={run.iso3} countryName={run.countryName} pick={historyPick} />
           </React.Suspense>
+          {!marketsOn && <KeyCharts onPick={(series) => setHistoryPick(series)} />}
           <ToolMenu
             country={{ iso3: run.iso3, countryName: run.countryName, currencyCode: run.openData?.currencyCode }}
+            folded={!marketsOn}
             pick={toolPick}
             onPick={(id) => {
               pickTool(id);
@@ -604,6 +607,13 @@ export const CountryPage: React.FC<{
             <PanelBoundary name="Fiscal rules">
               <React.Suspense fallback={<DeskLoading />}>
                 <FiscalRulesPanel key={`fr-${run.iso3}`} iso3={run.iso3} countryName={run.countryName} />
+              </React.Suspense>
+            </PanelBoundary>
+          </ToolSlot>
+          <ToolSlot id="tool-capacity" pick={toolPick}>
+            <PanelBoundary name="Can it be carried out">
+              <React.Suspense fallback={<DeskLoading />}>
+                <CapacityPanel key={`cc-${run.iso3}`} countryName={run.countryName} snapshot={run.openData} />
               </React.Suspense>
             </PanelBoundary>
           </ToolSlot>
@@ -843,11 +853,31 @@ const ToolSlot: React.FC<{ id: string; pick: string | null; children: React.Reac
  * The History & data tool menu: every tool by group when none is open; a compact picker above the
  * open one, with "All tools" to go back to the full menu.
  */
+/** With Markets and trading off: the four charts a country opens on (src/utils/countryTools.ts KEY_CHARTS). */
+const KeyCharts: React.FC<{ onPick: (series: string) => void }> = ({ onPick }) => {
+  const t = useT(RESEARCH);
+  return (
+    <section className="ui-panel px-4 py-2" data-key-charts="true">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="ui-section-title">{t('kc_title')}</span>
+        {KEY_CHARTS.map((c) => (
+          <button key={c.series} type="button" className="ui-btn" onClick={() => onPick(c.series)} data-key-chart={c.series}>
+            {t(c.label as 'kc_growth')}
+          </button>
+        ))}
+      </div>
+      <p className="ui-label mt-1">{t('kc_note')}</p>
+    </section>
+  );
+};
+
 const ToolMenu: React.FC<{
   country: { iso3: string; countryName: string; currencyCode?: string };
   pick: string | null;
   onPick: (id: string | null) => void;
-}> = ({ country, pick, onPick }) => {
+  /** Fold the full menu behind All tools (Markets and trading off). */
+  folded?: boolean;
+}> = ({ country, pick, onPick, folded }) => {
   const t = useT(RESEARCH);
   const marketsOn = useMarketsOn();
   const groups = toolGroupsFor(country)
@@ -884,12 +914,7 @@ const ToolMenu: React.FC<{
       </div>
     );
   }
-  return (
-    <section className="ui-panel" data-tool-menu="full">
-      <header className="ui-panel-header">
-        <h2 className="ui-section-title">{t('tm_title', { name: country.countryName })}</h2>
-        <p className="ui-label">{t('tm_note')}</p>
-      </header>
+  const grid = (
       <div className="p-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-4">
         {groups.map((g) => (
           <div key={g.id} data-tool-group={g.id}>
@@ -911,6 +936,21 @@ const ToolMenu: React.FC<{
           </div>
         ))}
       </div>
+  );
+  return (
+    <section className="ui-panel" data-tool-menu="full">
+      <header className="ui-panel-header">
+        <h2 className="ui-section-title">{t('tm_title', { name: country.countryName })}</h2>
+        <p className="ui-label">{t('tm_note')}</p>
+      </header>
+      {folded ? (
+        <details data-tool-fold="true">
+          <summary className="cursor-pointer px-4 py-2 text-sm font-medium text-blue-700 dark:text-blue-300">{t('tm_allCount', { n: groups.reduce((n, g) => n + g.tools.length, 0) })}</summary>
+          {grid}
+        </details>
+      ) : (
+        grid
+      )}
     </section>
   );
 };

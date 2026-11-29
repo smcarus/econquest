@@ -403,6 +403,14 @@ export interface OpenDataSnapshot {
     giniWelfare?: 'income' | 'consumption';
     /** Tax revenue, central government, % of GDP (GC.TAX.TOTL.GD.ZS). */
     taxRevenuePctGdp?: number;
+    /** Can it be carried out (src/utils/stateCapacity.ts): the same tax figure for the country's World Bank income group (its published aggregate). */
+    taxRevenuePeerPctGdp?: number;
+    /** The World Bank income group the peer figure is for: LIC, LMC, UMC or HIC. */
+    incomeGroup?: string;
+    /** Primary government spending as % of the approved budget (GF.XPD.BUDG.ZS, PEFA PI-1). */
+    budgetExecutionPct?: number;
+    /** Informal employment, % of total employment (ILOSTAT, SDG 8.3.1). */
+    informalEmploymentPct?: number;
     /** Taxes on income, profits and capital gains, % of revenue (GC.TAX.YPKG.RV.ZS). */
     taxIncomePctRevenue?: number;
     /** Taxes on goods and services, % of revenue (GC.TAX.GSRV.RV.ZS). */

@@ -58,6 +58,8 @@ export const CHAT_ES: Partial<Record<Keys, string>> = {
   sn_rerunning: 'Repitiendo…',
   sn_rerunAgain: 'Repetir de nuevo',
   sn_rerun: 'Repetir con esta instantánea',
+  sn_replication: "Descargar archivo de replicación",
+  sn_replicationTitle: "Un zip con cada cifra usada, las reglas aplicadas y el texto de IA marcado con su modelo. Compruébelo con npm run replay.",
   sn_rerunNote: 'Envía las mismas cifras, documentos y pregunta al modelo que tiene configurado ahora y compara la respuesta.',
   sn_notSaved: 'La repetición no se pudo guardar, así que no se comparó.',
   sn_showChanged: 'Mostrar qué cambió',
