@@ -31,7 +31,7 @@ test('a new install shows the published verdicts instead of Not validated', () =
   assert.equal(effectiveStatus('cftc_crowding', 'not_validated', v), 'passed');
   assert.ok(fromProjectRecord('cftc_crowding', v));
   assert.equal(projectVerdicts('cftc_crowding', v.projectRecord).length, 1, 'only the latest version');
-  assert.equal(projectVerdicts('cftc_crowding', v.projectRecord)[0]!.version, 2);
+  assert.equal(projectVerdicts('cftc_crowding', v.projectRecord)[0]!.version, 3);
   const g = entryGrade('cftc_crowding', 'not_validated', v);
   assert.ok(g);
   assert.equal(g!.grade, 'validated');
