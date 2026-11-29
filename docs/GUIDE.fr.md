@@ -549,7 +549,7 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   chaque partie, ce qui a échoué et pourquoi, les sources qui demandent une clé ou un fichier, et ce
   qu'il faut télécharger à la main.
 - **Modèles et validation** : le registre des modèles, les résultats des tests, le **Bilan des
-  signaux** (39 tests au dossier le 23 novembre 2026 : 11 réussis, 25 échoués et 3 avec trop peu de
+  signaux** (43 tests au dossier le 29 novembre 2026 : 13 réussis, 27 échoués et 3 avec trop peu de
   cas ; chacun avec son p et s'il tient encore une fois le nombre de tests pris en compte, et un tableau
   mois par mois des prévisions notées avant la sortie du chiffre puis notées après) et **Vos tests**.
   Le bilan note aussi deux choses qui ne sont pas des règles de l'application :
@@ -566,7 +566,7 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   que « après n'importe quelle période ». La règle des positions concentrées de la CFTC (v3, face aux
   semaines loin du milieu mais sans concentration) a réussi avec un gain de 9,3 points (p 0,0005), et
   l'agent Timing (v2, face aux semaines qui ont tourné dans le même sens sans concentration) avec
-  25,5 points (p 0,0003). L'horloge du cycle (v2, face à un prévisionniste qui s'attend à ce que le
+  25,5 points (p 0,00025). L'horloge du cycle (v2, face à un prévisionniste qui s'attend à ce que le
   dernier mouvement de taux se répète) a échoué, avec un gain de -0,6 point (p 0,62) : elle n'affiche
   donc plus Validé, car elle traduit la persistance des taux sans rien y ajouter.
 - **Vos données** : chargez vos propres séries depuis un fichier CSV.

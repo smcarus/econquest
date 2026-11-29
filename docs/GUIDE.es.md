@@ -535,7 +535,7 @@ El **Menú** reúne todo lo que no es una página, en tres grupos después de **
   descarga y los intentos posteriores pasadas dos horas, las fuentes que necesitan una clave o un
   archivo, y qué descargar a mano.
 - **Modelos y validación**: el registro de modelos, los resultados de las pruebas, el **Historial de
-  aciertos** (39 pruebas registradas el 23 de noviembre de 2026: 11 superadas, 25 no superadas y 3 con
+  aciertos** (43 pruebas registradas el 29 de noviembre de 2026: 13 superadas, 27 no superadas y 3 con
   pocos casos; cada una con su p y si sigue en pie al contar el número de pruebas, y una tabla mes a
   mes de las previsiones anotadas antes de que saliera la cifra y calificadas después) y **Sus
   pruebas**. El historial también califica dos cosas que no son reglas de la aplicación:
@@ -552,7 +552,7 @@ El **Menú** reúne todo lo que no es una página, en tres grupos después de **
   que «después de cualquier periodo». La regla de posiciones concentradas de la CFTC (v3, frente a
   semanas lejos del centro pero sin concentración) superó la prueba con una mejora de 9,3 puntos
   (p 0,0005), y el agente Timing (v2, frente a semanas que giraron en el mismo sentido sin
-  concentración) la superó con 25,5 puntos (p 0,0003). El reloj del ciclo (v2, frente a un previsor que
+  concentración) la superó con 25,5 puntos (p 0,00025). El reloj del ciclo (v2, frente a un previsor que
   espera que se repita el último movimiento de tipos) no la superó, con una mejora de -0,6 puntos
   (p 0,62), así que ya no aparece como Validado: refleja la persistencia de los tipos y no le añade
   nada.

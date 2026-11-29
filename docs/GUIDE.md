@@ -494,8 +494,8 @@ data* and *Learn*. Items worth knowing first:
   asks that source again about once an hour). Its **Daily download** tab follows the daily download
   as it runs: each part, what failed and why, the second try at the end of the run and later tries
   after two hours, sources that need a key or a file, and what to download by hand.
-- **Models & validation**: the model register, test results, the **Track record** (39 tests on
-  record on 23 November 2026: 11 passed, 25 failed, 3 too few cases; each with its p and whether it
+- **Models & validation**: the model register, test results, the **Track record** (43 tests on
+  record on 29 November 2026: 13 passed, 27 failed, 3 too few cases; each with its p and whether it
   still holds once the number of tests is counted, and a month-by-month table of forecast calls
   written down before the figure came out and scored after) and **Your tests**. Track record also
   scores two things that are not the app's rules:
@@ -510,7 +510,7 @@ data* and *Learn*. Items worth knowing first:
   Three passed rules were tested again on 29 November 2026 against a tougher rival than "after any
   period". The CFTC crowding rule (v3, against weeks far from the middle but not crowded) passed with
   a lift of 9.3 points (p 0.0005), and the Timing Agent (v2, against weeks that turned the same way
-  without crowding) passed with 25.5 points (p 0.0003). The cycle clock (v2, against a forecaster who
+  without crowding) passed with 25.5 points (p 0.00025). The cycle clock (v2, against a forecaster who
   expects the last rate move to repeat) failed, with a lift of -0.6 points (p 0.62), so it no longer
   shows Validated: it reads rate persistence and adds nothing to it.
 - **Your data**: load your own series from a CSV file.
