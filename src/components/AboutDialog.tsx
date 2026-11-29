@@ -18,6 +18,15 @@ import { licenceCheckDue, DATA_LICENCES, LICENCE_STATUS_LABEL, openLicenceQuesti
 
 export { OPEN_ABOUT_EVENT, openDataLicences } from './aboutOpen';
 
+/** Who stands behind the app: the pages a policy office checks before citing it. */
+const DOCS_BASE = 'https://github.com/e-conquest/econquest/blob/main/';
+const ACCOUNTABILITY_LINKS = [
+  { key: 'ab_lnNeutral', path: 'docs/NEUTRALITY.md' },
+  { key: 'ab_lnCorrections', path: 'docs/CORRECTIONS.md' },
+  { key: 'ab_lnGovernance', path: 'GOVERNANCE.md' },
+  { key: 'ab_lnBoard', path: 'docs/ADVISORY_BOARD.md' },
+] as const;
+
 const STATUS_CLASS: Record<LicenceStatus, string> = {
   open: 'text-emerald-700 dark:text-emerald-400',
   conditions: 'text-blue-700 dark:text-blue-400',
@@ -78,6 +87,20 @@ export function AboutDialog({ focusId, onClose }: { focusId?: string | null; onC
           )}
           <p className="border border-amber-200 dark:border-amber-800 p-2 text-amber-800 dark:text-amber-300" data-research-notice>
             {t('ab_notice')}
+          </p>
+          <h3 className="ui-section-title">{t('ab_behind')}</h3>
+          <ul className="list-disc pl-5 space-y-1" data-about-behind>
+            <li>{t('ab_whoBuilds')}</li>
+            <li>{t('ab_whoFunds')}</li>
+            <li>{t('ab_neutral')}</li>
+            <li>{t('ab_errors')}</li>
+          </ul>
+          <p className="flex flex-wrap gap-x-3 gap-y-1">
+            {ACCOUNTABILITY_LINKS.map((l) => (
+              <a key={l.key} href={`${DOCS_BASE}${l.path}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-300 underline">
+                {t(l.key)} <ExternalLink className="w-3 h-3" aria-hidden />
+              </a>
+            ))}
           </p>
           <h3 className="ui-section-title">{t('ab_privacy')}</h3>
           <p data-about-privacy>{t('ab_privacyNote')}</p>

@@ -5,6 +5,25 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- AI lock for offices, in Menu > Settings > AI model: any AI provider, only AI on this computer or a
+  private network (Google Gemini and the council's web search refused), or no AI at all (every
+  answer from stated rules). Set by this computer or an admin, for everyone, and audited.
+  `AI_ALLOWED=none|local|any` in `.env` fixes it so it cannot be changed from the screens.
+  The policy brief and options brief now say whether AI drafted the options, and whether it was an
+  online service. PRIVACY.md has a new "For IT and records officers" statement.
+- Who stands behind it: Menu > About now says who builds the app, who pays for it (no one yet),
+  that it is neutral and how errors are fixed, with links to three new pages: docs/NEUTRALITY.md
+  (what the project commits to), docs/CORRECTIONS.md (a public log of every confirmed error) and
+  docs/ADVISORY_BOARD.md (terms for an outside board; nobody invited yet). GOVERNANCE.md links them.
+- Options brief (Policy review, under the Options step): one page with up to four options side by
+  side, the same rows for each, in alphabetical order and with no ranking or recommendation, for
+  offices that must stay neutral; no AI, four languages, with the same Sources notes as the policy
+  brief. POLICY_REVIEW.md updated.
+- Citations a reader can check: the one-page policy brief ends with a Sources list giving each cited
+  figure's publisher, period, series code (where the app reads one exact code), link to the
+  publisher's page, the day the app read it and the licence class; the notes always print in full.
+  The policy memo's References add the same citation after "Cite as:" (memo template v3). New
+  src/utils/figureCitations.ts; POLICY_REVIEW.md updated.
 - Markets and trading switch, for policy offices (Menu > Settings > On and off switches, renamed from
   Quests and classes): off hides the full council run and its trade verdict, the Markets & signals
   section, My holdings, investor and client memo templates, Data surprises, the surprise index card

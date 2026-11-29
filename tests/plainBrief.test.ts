@@ -32,9 +32,9 @@ const inputs = { recommended: 2, rationale: 'Room in the budget.', watch: [{ ind
 test('figures: a cited low end brings its high end and reads as one range; Missing keeps its reason', () => {
   const f = briefFigures(d, [3, 1, 2], 'en');
   assert.deepEqual(f, [
-    { refs: [1], label: 'Inflation (IMF WEO)', value: '4.4%', source: 'IMF WEO, 2026', missing: false },
-    { refs: [2], label: 'Policy rate', value: 'Missing: IMF did not answer', source: '', missing: true },
-    { refs: [3, 4], label: 'Fiscal multiplier, first year', value: '0.2 to 0.5 ratio', source: 'IMF WEO, 2026', missing: false },
+    { refs: [1], label: 'Inflation (IMF WEO)', value: '4.4%', source: 'IMF WEO, 2026', missing: false, cite: 'Inflation (IMF WEO). IMF WEO, 2026. https://www.imf.org/external/datamapper/. licence: Permission needed for client or commercial use.' },
+    { refs: [2], label: 'Policy rate', value: 'Missing: IMF did not answer', source: '', missing: true, cite: '' },
+    { refs: [3, 4], label: 'Fiscal multiplier, first year', value: '0.2 to 0.5 ratio', source: 'IMF WEO, 2026', missing: false, cite: 'Fiscal multiplier, first year. IMF WEO, 2026. https://www.imf.org/external/datamapper/. licence: Permission needed for client or commercial use.' },
   ]);
   assert.equal(briefFigures(d, [4], 'es')[0].value, '0.2 a 0.5 ratio');
   assert.deepEqual(briefFigures(d, [99], 'en'), []);
@@ -50,7 +50,7 @@ test('the brief: the question, the chosen option, its figures plus the watched o
   assert.deepEqual(b.watch, ['Policy rate [2]: early warning if it falls']);
   assert.deepEqual(plainBrief(review, inputs, 'en'), b);
   const text = briefLines(b).map((l) => l.text);
-  for (const s of ['The question', 'What is proposed', 'Who bears the cost: Public workers.', "Why this option (the principal's own words): Room in the budget.", '[3][4] Fiscal multiplier, first year: 0.2 to 0.5 ratio (IMF WEO, 2026)', 'Look again on 2027-05-01.', EXPORT_NOTICE]) assert.ok(text.includes(s), s);
+  for (const s of ['The question', 'What is proposed', 'Who bears the cost: Public workers.', "Why this option (the principal's own words): Room in the budget.", '[3][4] Fiscal multiplier, first year: 0.2 to 0.5 ratio', 'Sources:', `[3] ${'Fiscal multiplier, first year. IMF WEO, 2026. https://www.imf.org/external/datamapper/. licence: Permission needed for client or commercial use.'}`, 'Look again on 2027-05-01.', EXPORT_NOTICE]) assert.ok(text.includes(s), s);
   assert.ok(!text.includes(BRIEF_TEXT.en.savedText));
   assert.ok(!text.some((t) => t.includes('Unemployment')), 'figures not cited stay off');
 });
@@ -126,4 +126,31 @@ test('PK8: a policy council brief adds the up-to-date council parts last; a mark
   add('marketScenarios', { scenarios: [{ name: 'Base', story: 'Carry holds.', move: 4, odds: 55 }, { name: 'Bad', story: 'Holders leave.', move: -15, odds: 45 }] });
   const m = briefLines(plainBrief({ ...review, steps: { ...review.steps, frame: r.steps.frame! }, councilParts: r.councilParts }, inputs, 'en')).map((l) => l.text);
   for (const s of ['The event weighed (market council)', 'Market readings as of 2026-11-01: Policy rate 38% (2026-10-23).', 'Missing: Futures positioning.', 'Case Bad: change in value -15%, odds 45%', 'Odds-weighted change in value -4.55%; chance of a loss 45%.', 'Not entered or out of date: who gains and who loses, what follows.']) assert.ok(m.includes(s), s);
+});
+
+test('source notes: each cited figure has a full citation at the foot, printed with the notice', async () => {
+  const { figureCitation } = await import('../src/utils/figureCitations');
+  const c = figureCitation({ field: 'wb.taxRevenuePctGdp', label: 'Tax revenue, central government', source: 'World Bank, 2022', period: '2022', pulledAt: '2026-11-29T03:00:00Z' });
+  assert.equal(c.code, 'GC.TAX.TOTL.GD.ZS');
+  assert.equal(c.url, 'https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS');
+  assert.equal(c.readOn, '2026-11-29');
+  assert.match(c.text, /^Tax revenue, central government\. World Bank, 2022, series GC\.TAX\.TOTL\.GD\.ZS\. https:\/\/data\.worldbank\.org\/indicator\/GC\.TAX\.TOTL\.GD\.ZS\. read by the app on 2026-11-29\./);
+  // The rescaled stability figure says what the app did to the published number.
+  assert.match(figureCitation({ field: 'wb.politicalStabilityPercentile', label: 'Political stability', source: 'World Bank WGI, 2023' }).text, /rescaled by the app/);
+  // Unknown parts are left out, never guessed.
+  const bare = figureCitation({ label: 'Something', source: 'A ministry file' });
+  assert.equal(bare.code, undefined);
+  assert.equal(bare.readOn, undefined);
+  assert.equal(figureCitation({ field: 'wb.giniIndex', label: 'Gini', source: 'World Bank, 2021' }, 'es').text.includes('serie SI.POV.GINI'), true);
+  const lines = briefLines(plainBrief(review, inputs, 'en'));
+  const notes = lines.filter((l) => l.kind === 'note');
+  assert.equal(notes[0].text, 'Sources:');
+  assert.equal(notes.length, 3, 'heading plus the two cited figures; the Missing one has no note');
+});
+
+test('source notes: every listed series code belongs to a figure the app shows', async () => {
+  const { FIGURE_SERIES } = await import('../src/utils/figureCitations');
+  const { FIGURE_LIST } = await import('../src/utils/csvExport');
+  const fields = new Set(FIGURE_LIST.map((f) => f.field));
+  for (const k of Object.keys(FIGURE_SERIES)) assert.ok(fields.has(k), k);
 });

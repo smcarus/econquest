@@ -4,6 +4,8 @@
  * that retries, falls back across providers and reports which model answered.
  */
 
+import { aiRefusal, aiRouteAllowed } from '../utils/aiAllowed';
+import { currentAiPolicy } from './aiLock';
 import { answerLanguageNow, withAnswerLanguage } from '../utils/answerLanguage';
 import { AIRuntimeConfig, SubAgentReport } from '../types/council.ts';
 import { geminiModel } from '../utils/geminiModel';
@@ -425,6 +427,12 @@ export async function executeResilientLlmStep<T>(options: {
 
   const schemaKeysHint = options.responseSchema?.properties ? schemaKeyHints(options.responseSchema.properties) : undefined;
 
+  // AI lock (Settings > AI model, or AI_ALLOWED in .env; src/server/aiLock.ts): none means no model is asked at all.
+  const policy = currentAiPolicy();
+  if (policy === 'none') {
+    return { data: options.fallbackValue, latencyMs: 0, retriesUsed: 0, schemaVerified: true, usedFallback: true, providerUsed: 'Quantitative Anchor Deterministic Engine', failure: aiRefusal(policy) };
+  }
+
   // 1. Try Local / Self-Hosted Ollama or OpenAI-Compatible Runtime first when selected (or in hybrid mode)
   if (
     options.providerMode === 'ollama' ||
@@ -438,6 +446,8 @@ export async function executeResilientLlmStep<T>(options: {
       : options.runtimeConfig.openAiBaseUrl ||
         process.env.OPENAI_COMPATIBLE_BASE_URL ||
         'http://localhost:8000/v1';
+    const localBlocked = !aiRouteAllowed(policy, { kind: isOllama ? 'ollama' : 'openai_compatible', url: configuredBaseUrl });
+    if (localBlocked) attempts.push({ where: isOllama ? 'Ollama' : 'OpenAI-compatible server', error: new Error(aiRefusal(policy)) });
 
     const modelName = isOllama
       ? resolveStepModelFromGuiConfig(options.stepName, isDeepCouncilStep, options.runtimeConfig)
@@ -451,7 +461,9 @@ export async function executeResilientLlmStep<T>(options: {
     const stepTimeoutMs = localStepTimeoutMs(options.stepName, customTimeoutSec, isDeepCouncilStep);
 
     // Build candidate endpoints so Docker containers automatically resolve host.docker.internal or bundled ollama service
-    const candidateUrls = isOllama ? ollamaCandidateUrls(configuredBaseUrl) : [configuredBaseUrl];
+    const candidateUrls = (isOllama ? ollamaCandidateUrls(configuredBaseUrl) : [configuredBaseUrl]).filter(
+      (u) => !localBlocked && aiRouteAllowed(policy, { kind: isOllama ? 'ollama' : 'openai_compatible', url: u }),
+    );
 
     const wait = isOllama && isLongLocalStep(options.stepName) ? streamWaitFor(options.stepName, stepTimeoutMs) : undefined;
     const localTemperature = options.temperature ?? options.runtimeConfig.temperature ?? serverGuiRuntimeConfig.temperature ?? 0.2;
@@ -517,7 +529,7 @@ export async function executeResilientLlmStep<T>(options: {
   }
 
   // 2. Execute on Google Gemini with exponential backoff + jitter
-  if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY') {
+  if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY' && aiRouteAllowed(policy, { kind: 'gemini' })) {
     const geminiName = geminiModel(options.runtimeConfig, process.env, isDeepCouncilStep);
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
@@ -568,7 +580,7 @@ export async function executeResilientLlmStep<T>(options: {
     }
   }
 
-  const failure = describeFailures(attempts, Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'));
+  const failure = policy === 'local' && !attempts.length ? aiRefusal(policy) : describeFailures(attempts, Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY' && aiRouteAllowed(policy, { kind: 'gemini' })));
   console.warn(`[AI] ${options.stepName}: no model answered (${failure}).`);
   return {
     data: options.fallbackValue,

@@ -14,6 +14,7 @@ import type { OptionsStep } from './reviewOptions';
 import type { EvidenceStep } from './reviewEvidence';
 import type { MemoInputs } from './reviewMemo';
 import { EXPORT_NOTICE } from './disclaimer';
+import { figureCitation, sourcesHeading } from './figureCitations';
 import { chainTally, costBenefitResults, councilPartsFor, currentCouncilInputs, marketScenarioResults, scenarioResults, type CouncilPart } from './policyCouncil';
 
 export const BRIEF_LANGS = ['en', 'es', 'fr', 'pt'] as const;
@@ -51,6 +52,9 @@ export const BRIEF_TEXT = {
     cut: 'Cut to fit one page; the full memo has the rest.',
     notice: EXPORT_NOTICE,
     footer: 'EconQuest policy brief - memo saved {when} UTC - hash {hash}',
+    aiNone: "AI: none. The options were written by the person making the review.",
+    aiModel: "AI: the options were drafted by the AI model {model}{where}; every figure comes from the review's own data, not from the model.",
+    aiOnline: ", an online service (Google Gemini)",
     councilPolicy: "The measure weighed (policy council)",
     councilMarket: "The event weighed (market council)",
     cbAt: "At {rate}: costs {c}, benefits {b}, net {n} ({unit}); {pay}",
@@ -103,6 +107,9 @@ export const BRIEF_TEXT = {
     notice:
       'Investigación, no asesoramiento validado. Las cifras provienen solo de fuentes públicas, series oficiales o sus propios archivos, cada una con su fuente y fecha; ningún modelo de la aplicación ha sido validado de forma independiente. No es asesoramiento de inversión. Los términos de uso de cada fuente de datos siguen aplicándose (docs/DATA_LICENCES.md).',
     footer: 'Nota de política de EconQuest - memorando guardado {when} UTC - hash {hash}',
+    aiNone: "IA: ninguna. Las opciones las escribió la persona que hace la revisión.",
+    aiModel: "IA: las opciones las redactó el modelo de IA {model}{where}; cada cifra sale de los datos de la propia revisión, no del modelo.",
+    aiOnline: ", un servicio en línea (Google Gemini)",
     councilPolicy: "La medida ponderada (consejo de políticas)",
     councilMarket: "El evento ponderado (consejo de mercado)",
     cbAt: "A {rate}: costos {c}, beneficios {b}, neto {n} ({unit}); {pay}",
@@ -155,6 +162,9 @@ export const BRIEF_TEXT = {
     notice:
       'Recherche, pas un conseil validé. Les chiffres proviennent uniquement de sources publiques, de séries officielles ou de vos propres fichiers, chacun avec sa source et sa date ; aucun modèle de l’application n’a été validé de façon indépendante. Ce n’est pas un conseil en investissement. Les conditions d’utilisation de chaque source de données continuent de s’appliquer (docs/DATA_LICENCES.md).',
     footer: 'Note de politique EconQuest - mémo enregistré {when} UTC - hash {hash}',
+    aiNone: "IA : aucune. Les options ont été écrites par la personne qui fait la revue.",
+    aiModel: "IA : les options ont été rédigées par le modèle d’IA {model}{where} ; chaque chiffre vient des données de la revue elle-même, pas du modèle.",
+    aiOnline: ", un service en ligne (Google Gemini)",
     councilPolicy: "La mesure évaluée (conseil des politiques)",
     councilMarket: "L’événement évalué (conseil de marché)",
     cbAt: "À {rate} : coûts {c}, avantages {b}, net {n} ({unit}) ; {pay}",
@@ -207,6 +217,9 @@ export const BRIEF_TEXT = {
     notice:
       'Pesquisa, não aconselhamento validado. Os números vêm apenas de fontes públicas, séries oficiais ou seus próprios arquivos, cada um com sua fonte e data; nenhum modelo do aplicativo foi validado de forma independente. Não é aconselhamento de investimento. Os termos de uso de cada fonte de dados continuam valendo (docs/DATA_LICENCES.md).',
     footer: 'Nota de política EconQuest - memorando salvo {when} UTC - hash {hash}',
+    aiNone: "IA: nenhuma. As opções foram escritas pela pessoa que faz a revisão.",
+    aiModel: "IA: as opções foram redigidas pelo modelo de IA {model}{where}; cada número vem dos dados da própria revisão, não do modelo.",
+    aiOnline: ", um serviço online (Google Gemini)",
     councilPolicy: "A medida avaliada (conselho de políticas)",
     councilMarket: "O evento avaliado (conselho de mercado)",
     cbAt: "A {rate}: custos {c}, benefícios {b}, líquido {n} ({unit}); {pay}",
@@ -237,6 +250,8 @@ export interface BriefFigure {
   /** Source and period, empty when Missing. */
   source: string;
   missing: boolean;
+  /** The full citation (src/utils/figureCitations.ts), printed as a numbered note; empty when Missing. */
+  cite: string;
 }
 
 export interface PlainBrief {
@@ -251,6 +266,8 @@ export interface PlainBrief {
   watch: string[];
   reviewDate: string;
   researchOnly: boolean;
+  /** Whether AI drafted the options (aiLine). */
+  ai: string;
   /** PK8: the policy or market council parts that are up to date with the frame. */
   council?: { heading: string; lines: string[] };
   /** R7: what this means for people (src/utils/peopleSummary.ts), when it was worked out. */
@@ -260,6 +277,13 @@ export interface PlainBrief {
 }
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+/** One line saying whether AI drafted the options, and where it ran (from the saved Options step). */
+export function aiLine(model: string | null | undefined, lang: BriefLang): string {
+  const L = BRIEF_TEXT[lang];
+  if (!model) return L.aiNone;
+  return fill(L.aiModel, { model, where: /gemini/i.test(model) ? L.aiOnline : '' });
+}
 
 const LOW = /, low end$/;
 const HIGH = /, high end$/;
@@ -287,14 +311,15 @@ export function briefFigures(d: Diagnosis, refs: number[], lang: BriefLang): Bri
     const f = byRef.get(r)!;
     const hi = LOW.test(f.label) ? d.figures.find((x) => x.label === f.label.replace(LOW, ', high end') && want.has(x.ref)) : undefined;
     const src = (x: DiagnosisFigure) => `${x.source}${x.period ? `, ${x.period}` : ''}`;
+    const cite = (x: DiagnosisFigure, label = x.label) => figureCitation({ field: x.field, label, source: x.source, period: x.period, pulledAt: d.pulledAt }, lang).text;
     if (hi && f.value !== null && hi.value !== null) {
       done.add(hi.ref);
       const unit = f.unit === '%' ? '%' : f.unit ? ` ${f.unit}` : '';
-      out.push({ refs: [f.ref, hi.ref], label: f.label.replace(LOW, ''), value: f.value === hi.value ? `${f.value}${unit}` : `${f.value} ${L.to} ${hi.value}${unit}`, source: src(f), missing: false });
+      out.push({ refs: [f.ref, hi.ref], label: f.label.replace(LOW, ''), value: f.value === hi.value ? `${f.value}${unit}` : `${f.value} ${L.to} ${hi.value}${unit}`, source: src(f), missing: false, cite: cite(f, f.label.replace(LOW, '')) });
     } else if (f.value === null) {
-      out.push({ refs: [f.ref], label: f.label, value: `${L.missing}: ${f.reason}`, source: '', missing: true });
+      out.push({ refs: [f.ref], label: f.label, value: `${L.missing}: ${f.reason}`, source: '', missing: true, cite: '' });
     } else {
-      out.push({ refs: [f.ref], label: f.label, value: valueText(f), source: src(f), missing: false });
+      out.push({ refs: [f.ref], label: f.label, value: valueText(f), source: src(f), missing: false, cite: cite(f) });
     }
     done.add(r);
   }
@@ -378,6 +403,7 @@ export function plainBrief(review: Pick<PolicyReview, 'title' | 'steps'> & Parti
     watch: inputs.watch.map((w) => `${w.indicator}${w.trigger ? `: ${w.trigger}` : ''}`),
     reviewDate: inputs.reviewDate,
     researchOnly: e.researchOnly,
+    ai: aiLine(o.model, lang),
     ...(frame.council ? { council: councilBrief(review, lang) } : {}),
     ...(people ? { people } : {}),
     ...(whatHappened ? { whatHappened } : {}),
@@ -386,7 +412,8 @@ export function plainBrief(review: Pick<PolicyReview, 'title' | 'steps'> & Parti
 
 export interface BriefLine {
   text: string;
-  kind: 'title' | 'sub' | 'banner' | 'heading' | 'body' | 'bullet' | 'small';
+  /** 'note' is a numbered source note: printed in full at the foot with the notice, never cut. */
+  kind: 'title' | 'sub' | 'banner' | 'heading' | 'body' | 'bullet' | 'small' | 'note';
 }
 
 /** The brief as lines in reading order, for the PDF and for tests. */
@@ -408,7 +435,8 @@ export function briefLines(b: PlainBrief): BriefLine[] {
   out.push(...field(L.how, b.option.how), ...field(L.effect, b.option.effect), ...field(L.time, b.option.time), ...field(L.whoBears, b.option.whoBears), ...field(L.risks, b.option.risks), ...field(L.why, b.option.why));
   out.push({ text: L.figures, kind: 'heading' });
   if (!b.figures.length) out.push({ text: L.noFigures, kind: 'body' });
-  for (const f of b.figures) out.push({ text: `${f.refs.map((r) => `[${r}]`).join('')} ${f.label}: ${f.value}${f.source ? ` (${f.source})` : ''}`, kind: 'bullet' });
+  // Each figure carries its reference number; the full citation is a numbered note at the foot.
+  for (const f of b.figures) out.push({ text: `${f.refs.map((r) => `[${r}]`).join('')} ${f.label}: ${f.value}${f.source && !f.cite ? ` (${f.source})` : ''}`, kind: 'bullet' });
   out.push({ text: L.watch, kind: 'heading' });
   for (const w of b.watch) out.push({ text: w, kind: 'bullet' });
   out.push({ text: fill(L.lookAgain, { date: b.reviewDate }), kind: 'body' });
@@ -427,6 +455,12 @@ export function briefLines(b: PlainBrief): BriefLine[] {
     out.push({ text: b.council.heading, kind: 'heading' });
     for (const l of b.council.lines) out.push({ text: l, kind: 'bullet' });
   }
+  const notes = b.figures.filter((f) => f.cite);
+  if (notes.length) {
+    out.push({ text: `${sourcesHeading(b.lang)}:`, kind: 'note' });
+    for (const f of notes) out.push({ text: `[${f.refs[0]}] ${f.cite}`, kind: 'note' });
+  }
+  out.push({ text: b.ai, kind: 'small' });
   if (b.lang !== 'en') out.push({ text: L.savedText, kind: 'small' });
   out.push({ text: L.notice, kind: 'small' });
   return out;

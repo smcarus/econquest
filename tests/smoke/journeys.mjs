@@ -376,6 +376,20 @@ try {
     await page.locator('[data-scope="portfolio"]').first().waitFor({ timeout: 15_000 });
   });
 
+  await step('AI lock in Settings: pick No AI, see it applied, back to any', async () => {
+    await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 });
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    await page.getByRole('menuitem', { name: /^Settings/ }).first().click();
+    await page.locator('[data-settings-tab="ai"]').click();
+    await page.locator('[data-ai-lock-option="none"]').click({ timeout: 15_000 });
+    await page.locator('[data-settings-ai-lock="none"]').waitFor({ timeout: 15_000 });
+    const lock = await (await page.request.get(`${base}/api/settings/ai-lock`)).json();
+    if (lock.policy !== 'none') throw new Error(`the lock was not saved: ${JSON.stringify(lock)}`);
+    await page.locator('[data-ai-lock-option="any"]').click();
+    await page.locator('[data-settings-ai-lock-control="any"]').waitFor({ timeout: 15_000 });
+    await page.keyboard.press('Escape');
+  });
+
   await step('sign-in: first account, then everyone signs in', async () => {
     const password = 'a long journey test passphrase';
     const made = await page.request.post(`${base}/api/auth/setup`, { data: { username: 'tester', displayName: 'Journey Test', password } });
