@@ -46,6 +46,14 @@ export function listDataFiles(dataDir: string, set: DataFileSet): DataFileEntry[
   return out.sort((a, b) => b.modified.localeCompare(a.modified));
 }
 
+/** Removes one file the folder lists (matched by name against the listing, never joined as given). Null when there is none. */
+export function removeDataFile(dataDir: string, set: DataFileSet, name: string): DataFileEntry | null {
+  const hit = listDataFiles(dataDir, set).find((f) => f.name === name);
+  if (!hit) return null;
+  fs.unlinkSync(path.join(dataFileDir(dataDir, set), hit.name));
+  return hit;
+}
+
 const notRead = (skipped: Array<{ file: string; reason: string }> | undefined): string =>
   skipped?.length ? `Not read: ${skipped.map((s) => `${s.file} (${s.reason})`).join('; ')}.` : 'The file did not read.';
 

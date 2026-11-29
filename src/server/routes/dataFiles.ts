@@ -1,5 +1,4 @@
 import crypto from 'crypto';
-import fs from 'fs';
 import path from 'path';
 import express from 'express';
 import { appendAudit } from '../../utils/auditStore';
@@ -7,7 +6,7 @@ import { RateLimiter, type Bucket } from '../../utils/requestLimits';
 import { writeFileAtomic } from '../../utils/atomicWrite';
 import { AUDIT_FILES, DATA_DIR } from '../config';
 import { DATA_FILE_MAX_MB, DATA_FILE_SETS, dataFileSet, uploadName, type DataFilesReply } from '../../data/dataFiles';
-import { dataFileDir, dataFileStatus, listDataFiles } from '../dataFileStatus';
+import { dataFileDir, dataFileStatus, removeDataFile } from '../dataFileStatus';
 
 /**
  * Menu > Settings > Data files (src/data/dataFiles.ts): list the files in each dataset's folder under
@@ -94,13 +93,13 @@ export function registerDataFileRoutes(app: express.Express, deps: DataFilesDeps
     const set = dataFileSet(req.params.id);
     if (!set) return res.status(400).json({ error: `Unknown dataset "${req.params.id}".` });
     // Only a file the page listed: the name is matched against the folder, never joined as given.
-    const hit = listDataFiles(dataDir, set).find((f) => f.name === req.params.name);
-    if (!hit) return res.status(404).json({ error: `No file named "${req.params.name}" in data/local/${set.folder}/.` });
+    let hit: ReturnType<typeof removeDataFile>;
     try {
-      fs.unlinkSync(path.join(dataFileDir(dataDir, set), hit.name));
+      hit = removeDataFile(dataDir, set, req.params.name);
     } catch (e: any) {
       return res.status(500).json({ error: `Could not remove the file (${e?.code || e?.message || 'unknown error'}).` });
     }
+    if (!hit) return res.status(404).json({ error: `No file named "${req.params.name}" in data/local/${set.folder}/.` });
     appendAudit(AUDIT_FILES, { kind: 'own_data', summary: `Removed ${hit.name} from data/local/${set.folder}/ (${set.name}) by ${deps.who(res)}`, detail: { dataset: set.id, file: hit.name, bytes: hit.bytes } });
     deps.onChanged?.(set.id);
     res.json(await reply(req, res));
