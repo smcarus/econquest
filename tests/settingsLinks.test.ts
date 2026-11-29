@@ -12,6 +12,8 @@ test('settings paths in help text become links to their page', () => {
   assert.deepEqual(splitSettingsLinks('Open Settings > AI model to fix it.'), ['Open ', { text: 'Settings > AI model', page: 'ai' }, ' to fix it.']);
   assert.deepEqual(splitSettingsLinks('Check Menu > AI model and data connections.'), ['Check ', { text: 'Menu > AI model and data connections', page: 'ai' }, '.']);
   assert.deepEqual(splitSettingsLinks('Menu > Settings > Data API keys'), [{ text: 'Menu > Settings > Data API keys', page: 'keys' }]);
+  assert.deepEqual(splitSettingsLinks('Add it in Menu > Settings > Data files.'), ['Add it in ', { text: 'Menu > Settings > Data files', page: 'files' }, '.']);
+  assert.deepEqual(splitSettingsLinks('Menú > Configuración > Archivos de datos'), [{ text: 'Menú > Configuración > Archivos de datos', page: 'files' }]);
 });
 
 test('an ordinary word "Settings" stays text', () => {

@@ -1,6 +1,6 @@
 import { CDS_HIDDEN } from '../utils/cdsHidden';
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { Archive, Bell, FlaskConical, Plug, CheckCircle2, CreditCard, Sunrise, Cpu, ExternalLink, Eye, EyeOff, KeyRound, Lock, Settings2, X, XCircle, Wrench, GraduationCap } from 'lucide-react';
+import { Archive, Bell, FileUp, FlaskConical, Plug, CheckCircle2, CreditCard, Sunrise, Cpu, ExternalLink, Eye, EyeOff, KeyRound, Lock, Settings2, X, XCircle, Wrench, GraduationCap } from 'lucide-react';
 import type { AIRuntimeConfig } from '../types/council';
 import { AiModelSettings } from './AiModelSettings';
 import { BackupSettings } from './BackupSettings';
@@ -17,6 +17,7 @@ const ApiTokenSettings = lazy(() => import('./ApiTokenSettings'));
 const HiddenNamesSettings = lazy(() => import('./HiddenNamesSettings'));
 const FeatureSettings = lazy(() => import('./FeatureSettings'));
 const ResearchToolsTest = lazy(() => import('./ResearchToolsTest'));
+const DataFilesSettings = lazy(() => import('./DataFilesSettings'));
 
 /**
  * Settings (Menu > Settings, or Cmd/Ctrl + comma). The "Free data keys" section lets you paste your
@@ -27,7 +28,7 @@ const ResearchToolsTest = lazy(() => import('./ResearchToolsTest'));
 
 /**
  * Any part of the app can open Settings with openSettings('ai') (or the raw event, whose detail
- * may name the page: { tab: 'ai' | 'keys' | 'paid' | 'subscriptions' | 'alerts' | 'research' | 'morning' | 'backup' | 'tokens' | 'hidden' | 'tools' }).
+ * may name the page: { tab: 'ai' | 'keys' | 'files' | 'paid' | 'subscriptions' | 'alerts' | 'research' | 'morning' | 'backup' | 'tokens' | 'hidden' | 'tools' }).
  */
 export const OPEN_SETTINGS_EVENT = 'econquest:open-settings';
 
@@ -197,12 +198,14 @@ const KeyRow: React.FC<{ k: ApiKeyStatus; canEdit: boolean; onChanged: (r: KeysR
   );
 };
 
-export type SettingsTab = 'ai' | 'keys' | 'paid' | 'subscriptions' | 'alerts' | 'research' | 'morning' | 'backup' | 'tokens' | 'hidden' | 'quests' | 'tools';
+export type SettingsTab = 'ai' | 'keys' | 'files' | 'paid' | 'subscriptions' | 'alerts' | 'research' | 'morning' | 'backup' | 'tokens' | 'hidden' | 'quests' | 'tools';
 
 /** The pages of Settings, in order, and which key sections each one shows. */
 const PAGES: Array<{ id: SettingsTab; sections: KeySection[] }> = [
   { id: 'ai', sections: [] },
   { id: 'keys', sections: ['free_key'] },
+  // Datasets added as files you download yourself (src/data/dataFiles.ts).
+  { id: 'files', sections: [] },
   // Holds only the own-data CDS switch, hidden for now (src/utils/cdsHidden.ts).
   ...(CDS_HIDDEN ? [] : [{ id: 'paid' as const, sections: ['own_account' as const] }]),
   // Your paid data subscription (src/engine/paidData.ts): the switch, sign-in details and your series.
@@ -223,6 +226,7 @@ const PAGES: Array<{ id: SettingsTab; sections: KeySection[] }> = [
 const PAGE_ICON: Record<SettingsTab, React.ReactNode> = {
   ai: <Cpu className="w-3.5 h-3.5" aria-hidden />,
   keys: <KeyRound className="w-3.5 h-3.5" aria-hidden />,
+  files: <FileUp className="w-3.5 h-3.5" aria-hidden />,
   paid: <Lock className="w-3.5 h-3.5" aria-hidden />,
   subscriptions: <CreditCard className="w-3.5 h-3.5" aria-hidden />,
   alerts: <Bell className="w-3.5 h-3.5" aria-hidden />,
@@ -341,6 +345,15 @@ export const SettingsDialog: React.FC<{
               <h3 id="settings-morning-title" className="ui-section-title">{t('set_p_morning')}</h3>
               <div className="mt-3">
                 <MorningBriefSettings />
+              </div>
+            </section>
+          ) : tab === 'files' ? (
+            <section className="flex-1 min-w-0 overflow-y-auto px-4 py-3" aria-labelledby="settings-files-title" data-settings-files="true">
+              <h3 id="settings-files-title" className="ui-section-title">{t('set_p_files')}</h3>
+              <div className="mt-3">
+                <Suspense fallback={<p className="text-xs text-slate-500">{t('c_loading')}</p>}>
+                  <DataFilesSettings />
+                </Suspense>
               </div>
             </section>
           ) : tab === 'backup' ? (

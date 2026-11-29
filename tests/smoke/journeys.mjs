@@ -10,7 +10,7 @@
  * Policy review: the What happened after card takes your own change and, with no saved histories,
  *    says why it shows no twin.
  * 4. Settings > Free data keys: save a key, see it masked, check it is not in the keys reply or
- *    the audit log, then remove it.
+ *    the audit log, then remove it. Settings > Data files: add a file, see it read, remove it.
  * Quests off: Menu > Quests is greyed, the settled forecasts table answers 404, Models & validation
  *    has no Quests view.
  * 5. Sign-in: create the first admin account; the app then asks everyone to sign in; a wrong
@@ -272,6 +272,27 @@ try {
     if (audit.includes(fakeKey)) throw new Error('the audit log holds the key');
     await row.getByRole('button', { name: 'Remove', exact: true }).click();
     await page.waitForSelector('[data-settings-key="FRED_API_KEY"][data-source="none"]', { timeout: 15_000 });
+    await page.keyboard.press('Escape');
+  });
+
+  await step('settings: add a data file from the browser, see it read, remove it', async () => {
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    await page.getByRole('menuitem', { name: /^Settings/ }).first().click();
+    await page.locator('[data-settings-tab="files"]').click();
+    const card = page.locator('[data-data-file="dpi"]');
+    await card.waitFor({ timeout: 15_000 });
+    if ((await card.getAttribute('data-data-file-state')) !== 'empty') throw new Error('the DPI card does not start empty');
+    const csv = ['countryname,ifs,year,system,checks,frac,polariz,yrcurnt', 'Brazil,BRA,2019,0,5,0.95,0,3', 'Brazil,BRA,2020,0,5,0.94,0,2'].join('\n');
+    await card.locator('[data-data-file-input="dpi"]').setInputFiles({ name: 'DPI2020.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+    await page.waitForSelector('[data-data-file="dpi"][data-data-file-state="read"]', { timeout: 15_000 }).catch(async (e) => {
+      throw new Error(`${e.message.split('\n')[0]}; the card says: ${(await card.innerText()).replace(/\s+/g, ' ').slice(-300)}`);
+    });
+    if (!(await card.innerText()).includes('DPI2020.csv')) throw new Error('the added file is not listed');
+    await card.locator('[data-data-file-remove="DPI2020.csv"]').click();
+    await card.getByRole('button', { name: 'Yes, remove', exact: true }).click();
+    await page.waitForSelector('[data-data-file="dpi"][data-data-file-state="empty"]', { timeout: 15_000 });
+    await noCrash(page);
     await page.keyboard.press('Escape');
   });
 

@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Settings > Data files: a page for the twelve datasets the app may not download or ship (IMF Fiscal
+  Rules, IMF investor base, IRR regimes, DPI2020, EM-DAT, FAOSTAT consumer prices, past WEO
+  editions, ACLED, UCDP, AidData, Global Data Lab, Philadelphia Fed). Each card says what the
+  dataset feeds, where to get it and its licence; *Add file* saves the file in the folder the app
+  reads (data/local/...) and checks it at once with the same reader the panels use; *Remove* takes
+  it out. Only this computer, or an administrator when sign-in is on, can add or remove files, and
+  each add and remove goes to the audit log with the file's SHA-256. Data connections rows for these
+  files link to the page.
 - Prediction-market calibration: a new daily step (world:market_odds) saves the price of every open
   Polymarket contract on the events list and checks which have settled; Menu > Models & validation
   > Track record scores each settled contract on its price from at least a week before, with a

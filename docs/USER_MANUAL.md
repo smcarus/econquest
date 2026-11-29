@@ -1374,6 +1374,16 @@ hold no figures of their own; the handout reads them from the app's series when 
 - **Settings** (⌘, or Ctrl+,): free keys (FRED, EIA, UN Comtrade, Turkey EVDS), your own paid data
   (CDS source Off, My CSV or My LSEG), and the Gemini key. Each key has a Test button. Keys are
   saved on this computer, shown masked, and can be changed only from this computer.
+- **Data files** (Settings > Data files): the datasets the app may not download or ship, so it waits
+  for a file you download from the source yourself: the IMF Fiscal Rules Dataset, the IMF investor
+  base (wp1439.zip), the Ilzetzki-Reinhart-Rogoff regime classification, DPI2020, EM-DAT, FAOSTAT
+  consumer prices, past IMF WEO editions, ACLED regional files, a newer UCDP release, the AidData
+  file, the Global Data Lab HDI table and the Philadelphia Fed forecasts. Each card says what the
+  dataset feeds, where to get it and its licence. *Add file* saves the file in the folder under
+  data/local/ that the app reads and checks it at once: *Read* with what it found, or why it did not
+  read. *Remove* takes a file out. Files stay on this computer and are left out of downloads and
+  backups. Only this computer, or an administrator when sign-in is on, can add or remove files.
+  Data connections rows for these files link here.
 - **Your subscriptions** (Settings > Your subscriptions; off unless you switch it on): for a data
   service you already pay for: Macrobond, Trading Economics or EODHD (Haver and Moody's later). One
   service at a time. Pick the service, enter your sign-in details (Macrobond: Web API client ID and

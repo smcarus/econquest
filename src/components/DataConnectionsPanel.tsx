@@ -2,6 +2,7 @@ import { CDS_HIDDEN } from '../utils/cdsHidden';
 import React, { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, CircleDashed, CircleOff, RefreshCw, Settings2, XCircle } from 'lucide-react';
 import { API_KEY_FIELDS } from '../data/apiKeyFields';
+import { dataFileSetForCheck } from '../data/dataFiles';
 import { STATE_LABEL, isFailure, type ConnectionGroup, type ConnectionReport, type ConnectionResult, type ConnectionState } from '../utils/connectionCheck';
 import { useLang, useT, useTx } from '../i18n/useLang';
 import { MENU } from '../i18n/messages/menu';
@@ -64,7 +65,13 @@ const Row: React.FC<{ r: ConnectionResult }> = ({ r }) => {
             <span>{r.warning}</span>
           </div>
         )}
-        {SETTINGS_CHECK_IDS.has(r.id) ? (
+        {dataFileSetForCheck(r.id) ? (
+          <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+            <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('econquest:open-settings', { detail: { tab: 'files' } }))} className="text-blue-700 dark:text-blue-400 hover:underline" data-connection-files={r.id}>
+              {r.state === 'connected' ? t('dc_changeFile') : t('dc_addFile')}
+            </button>
+          </div>
+        ) : SETTINGS_CHECK_IDS.has(r.id) ? (
           <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
             <button type="button" onClick={() => openSettingsFor(r.id)} className="text-blue-700 dark:text-blue-400 hover:underline">
               {r.state === 'optional' ? t('dc_addKey') : t('dc_changeKey')}
