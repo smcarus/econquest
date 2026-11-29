@@ -5,9 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- AI lock for offices: `AI_ALLOWED=none` in `.env` switches AI off completely (every answer from
-  stated rules); `AI_ALLOWED=local` allows only a model on this computer or a private network
-  address, refusing Google Gemini and the council's web search. Settings > AI model shows the lock.
+- AI lock for offices, in Menu > Settings > AI model: any AI provider, only AI on this computer or a
+  private network (Google Gemini and the council's web search refused), or no AI at all (every
+  answer from stated rules). Set by this computer or an admin, for everyone, and audited.
+  `AI_ALLOWED=none|local|any` in `.env` fixes it so it cannot be changed from the screens.
   The policy brief and options brief now say whether AI drafted the options, and whether it was an
   online service. PRIVACY.md has a new "For IT and records officers" statement.
 - Who stands behind it: Menu > About now says who builds the app, who pays for it (no one yet),

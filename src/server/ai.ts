@@ -4,7 +4,8 @@
  * that retries, falls back across providers and reports which model answered.
  */
 
-import { aiPolicy, aiRefusal, aiRouteAllowed } from '../utils/aiAllowed';
+import { aiRefusal, aiRouteAllowed } from '../utils/aiAllowed';
+import { currentAiPolicy } from './aiLock';
 import { answerLanguageNow, withAnswerLanguage } from '../utils/answerLanguage';
 import { AIRuntimeConfig, SubAgentReport } from '../types/council.ts';
 import { geminiModel } from '../utils/geminiModel';
@@ -426,8 +427,8 @@ export async function executeResilientLlmStep<T>(options: {
 
   const schemaKeysHint = options.responseSchema?.properties ? schemaKeyHints(options.responseSchema.properties) : undefined;
 
-  // AI lock (AI_ALLOWED in .env, src/utils/aiAllowed.ts): none means no model is asked at all.
-  const policy = aiPolicy(process.env.AI_ALLOWED);
+  // AI lock (Settings > AI model, or AI_ALLOWED in .env; src/server/aiLock.ts): none means no model is asked at all.
+  const policy = currentAiPolicy();
   if (policy === 'none') {
     return { data: options.fallbackValue, latencyMs: 0, retriesUsed: 0, schemaVerified: true, usedFallback: true, providerUsed: 'Quantitative Anchor Deterministic Engine', failure: aiRefusal(policy) };
   }

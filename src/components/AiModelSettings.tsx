@@ -55,18 +55,31 @@ export const AiModelSettings: React.FC<{
   // Gemini is the stored default, but with no Gemini key nothing works yet: show no choice made until one is picked here.
   const [picked, setPicked] = useState(false);
   const noneYet = !picked && config.providerMode === 'gemini' && geminiKeySet === false;
-  // AI lock set in .env by whoever runs the app (src/utils/aiAllowed.ts); shown here, never changed here.
-  const [policy, setPolicy] = useState<AiPolicy>('any');
+  // AI lock (src/server/aiLock.ts): chosen here by this computer or an admin; AI_ALLOWED in .env fixes it.
+  const [lock, setLock] = useState<{ policy: AiPolicy; fixed: boolean; canChange: boolean; since?: string; by?: string }>({ policy: 'any', fixed: false, canChange: false });
+  const [lockError, setLockError] = useState<string | null>(null);
+  const policy = lock.policy;
   useEffect(() => {
     let live = true;
-    fetch('/api/ai/runtime-defaults')
+    fetch('/api/settings/ai-lock')
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => live && j?.aiAllowed && setPolicy(j.aiAllowed as AiPolicy))
+      .then((j) => live && j?.policy && setLock(j))
       .catch(() => undefined);
     return () => {
       live = false;
     };
   }, []);
+  const saveLock = async (next: AiPolicy) => {
+    setLockError(null);
+    try {
+      const r = await fetch('/api/settings/ai-lock', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ policy: next }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return setLockError(j?.error || t('ai_serverHttp', { status: r.status }));
+      setLock(j);
+    } catch {
+      setLockError(t('ai_serverDown'));
+    }
+  };
 
   const update = (patch: Partial<AIRuntimeConfig>) => {
     const next = { ...config, ...patch };
@@ -130,6 +143,34 @@ export const AiModelSettings: React.FC<{
 
   return (
     <div className="space-y-5" data-settings-ai="true">
+      <fieldset className="border border-slate-200 dark:border-slate-700 p-3" data-settings-ai-lock-control={policy}>
+        <legend className="px-1 text-sm font-semibold text-slate-800 dark:text-slate-100">{t('ai_lockTitle')}</legend>
+        <p className="text-xs text-slate-500 dark:text-slate-400">{t('ai_lockIntro')}</p>
+        <div className="mt-2 space-y-1">
+          {(['any', 'local', 'none'] as AiPolicy[]).map((p) => (
+            <label key={p} className="flex items-start gap-2 text-sm">
+              <input
+                type="radio"
+                name="ai-lock"
+                value={p}
+                checked={policy === p}
+                disabled={lock.fixed || !lock.canChange}
+                onChange={() => void saveLock(p)}
+                data-ai-lock-option={p}
+              />
+              <span>{p === 'any' ? t('ai_lockAnyOpt') : p === 'local' ? t('ai_lockLocalOpt') : t('ai_lockNoneOpt')}</span>
+            </label>
+          ))}
+        </div>
+        {lock.fixed ? (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" data-ai-lock-fixed="true">{t('ai_lockFixed')}</p>
+        ) : !lock.canChange ? (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t('ai_lockNoRight')}</p>
+        ) : lock.since && lock.by ? (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t('ai_lockSince', { when: lock.since.slice(0, 16).replace('T', ' '), by: lock.by })}</p>
+        ) : null}
+        {lockError && <p className="mt-2 text-xs text-red-700 dark:text-red-400">{lockError}</p>}
+      </fieldset>
       {policy !== 'any' && (
         <p className="border border-amber-200 dark:border-amber-800 p-2 text-sm text-amber-800 dark:text-amber-300" data-settings-ai-lock={policy}>
           {policy === 'none' ? t('ai_lockNone') : t('ai_lockLocal')}

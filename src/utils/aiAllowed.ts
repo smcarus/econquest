@@ -1,6 +1,7 @@
 /**
- * AI lock for offices that restrict AI tools (AI_ALLOWED in .env). Whoever runs the app sets it;
- * nobody can change it from the screens.
+ * AI lock for offices that restrict AI tools. Set in Menu > Settings > AI model (by this computer, or
+ * an admin when sign-in is on), saved in data/local/ai-lock.json. AI_ALLOWED in .env, when set, wins
+ * and fixes the choice so nobody can loosen it from the screens.
  *
  * - any (default): every provider the person picks in Settings > AI model.
  * - local: only a model that runs on this computer or this network's own server (Ollama, or an
@@ -18,6 +19,34 @@ export function aiPolicy(v: string | undefined): AiPolicy {
   if (/^(none|off|no|false|0)$/.test(s)) return 'none';
   if (/^(local|local-only|localonly)$/.test(s)) return 'local';
   return 'any';
+}
+
+export const AI_POLICIES: AiPolicy[] = ['any', 'local', 'none'];
+
+export interface AiLockFile {
+  policy?: AiPolicy;
+  since?: string;
+  by?: string;
+}
+
+export function parseAiLockFile(v: unknown): AiLockFile {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  const policy = AI_POLICIES.includes(o.policy as AiPolicy) ? (o.policy as AiPolicy) : undefined;
+  return { ...(policy ? { policy } : {}), ...(typeof o.since === 'string' ? { since: o.since } : {}), ...(typeof o.by === 'string' ? { by: o.by } : {}) };
+}
+
+export interface AiLockState {
+  policy: AiPolicy;
+  /** True when AI_ALLOWED in .env decides: the screen shows it and cannot change it. */
+  fixed: boolean;
+  since?: string;
+  by?: string;
+}
+
+/** .env wins when AI_ALLOWED is set; otherwise the choice saved in Settings; otherwise any. */
+export function aiLockState(envValue: string | undefined, file: AiLockFile): AiLockState {
+  if ((envValue ?? '').trim()) return { policy: aiPolicy(envValue), fixed: true };
+  return { policy: file.policy ?? 'any', fixed: false, ...(file.since ? { since: file.since } : {}), ...(file.by ? { by: file.by } : {}) };
 }
 
 /** True for localhost, a loopback address, a private (RFC 1918) address, *.local or a Docker host name. */
@@ -50,6 +79,6 @@ export function aiRouteAllowed(policy: AiPolicy, route: AiRoute): boolean {
 /** Why a call was refused, in plain words, for the answer's "no AI" note. */
 export function aiRefusal(policy: AiPolicy): string {
   return policy === 'none'
-    ? 'AI is switched off for this copy of the app (AI_ALLOWED=none), so the answer comes from stated rules only'
-    : 'This copy of the app allows only AI that runs on this computer or its own network (AI_ALLOWED=local)';
+    ? 'AI is switched off for this copy of the app (AI lock: none, in Settings > AI model or AI_ALLOWED in .env), so the answer comes from stated rules only'
+    : 'This copy of the app allows only AI that runs on this computer or its own network (AI lock: local, in Settings > AI model or AI_ALLOWED in .env)';
 }

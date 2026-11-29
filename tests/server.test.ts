@@ -1162,6 +1162,24 @@ test('Quests and Classes switches in Settings: a choice here wins over .env, Fol
   }
 });
 
+test('AI lock in Settings: saved for everyone, refuses online AI at once, back to any', async () => {
+  const put = (body: unknown) => fetch(`${base}/api/settings/ai-lock`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const before = await (await fetch(`${base}/api/settings/ai-lock`)).json();
+  assert.deepEqual({ policy: before.policy, fixed: before.fixed, canChange: before.canChange }, { policy: 'any', fixed: false, canChange: true });
+  try {
+    const j = await (await put({ policy: 'local' })).json();
+    assert.equal(j.policy, 'local');
+    assert.equal(j.by, 'this computer');
+    const t = await (await fetch(`${base}/api/ai/ollama-test`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ollamaBaseUrl: 'https://api.example.com' }) })).json();
+    assert.match(t.message || '', /AI lock: local/);
+    assert.equal((await put({ policy: 'some' })).status, 400);
+    assert.equal((await (await put({ policy: 'none' })).json()).policy, 'none');
+    assert.match(await (await fetch(`${base}/api/audit?q=AI%20lock`)).text(), /AI lock: AI switched off, by this computer/);
+  } finally {
+    assert.equal((await (await put({ policy: 'any' })).json()).policy, 'any');
+  }
+});
+
 test('correlation IDs: sent back on every reply and written into the audit entries a call makes', async () => {
   const none = await fetch(`${base}/healthz`);
   assert.match(none.headers.get('x-correlation-id') || '', /^[0-9a-f-]{36}$/, 'one is made when none is sent');

@@ -20,11 +20,14 @@ A short statement for offices that restrict AI tools or how data is handled.
 
 - **Where it runs.** The app runs on a computer or server the office controls. The project runs no
   server and receives nothing from it.
-- **AI can be locked.** Whoever runs the app sets `AI_ALLOWED` in `.env`. `none` switches AI off
-  completely: no AI provider is ever asked, and every answer comes from the app's stated rules.
-  `local` allows only a model on the same computer or the office's own network (Ollama, or an
-  OpenAI-compatible server at a private address); Google Gemini and the council's web search are
-  refused. Settings > AI model shows the lock and cannot change it.
+- **AI can be locked.** In Menu > Settings > AI model, under "AI lock", the computer running the
+  app (or an admin, when sign-in is on) picks one of three: any AI provider, only AI on this
+  computer or the office's own network, or no AI. No AI means no AI provider is ever asked, and every
+  answer comes from the app's stated rules. Local allows only a model on the same computer or the
+  office's own network (Ollama, or an OpenAI-compatible server at a private address); Google Gemini
+  and the council's web search are refused. The choice applies to everyone using that copy and is
+  written to the audit log. To fix it so nobody can change it from the screens, set `AI_ALLOWED`
+  (`none`, `local` or `any`) in `.env`; Settings then shows it and cannot change it.
 - **AI is labelled.** Answers and briefs say whether an AI model wrote any part, and which one.
   Figures never come from the AI model: they come from official sources, with their source and date.
 - **What goes out with AI off and no keys set:** only requests for public figures (the series and

@@ -35,7 +35,8 @@ import { forwardFilePath, loadForward } from './src/utils/forwardRecordStore';
 import { fetchWithTimeout } from './src/server/http';
 import crypto from 'crypto';
 import { writeFileAtomic } from './src/utils/atomicWrite';
-import { aiPolicy, aiRefusal, aiRouteAllowed } from './src/utils/aiAllowed';
+import { AI_POLICIES, aiRefusal, aiRouteAllowed, type AiPolicy } from './src/utils/aiAllowed';
+import { AI_LOCK_FILE, currentAiLock, currentAiPolicy } from './src/server/aiLock';
 import { applyFeatureChange, featureState, FEATURE_IDS, parseFeatureFile, type FeatureFile, type FeatureId, marketsEnabled, marketsLocked } from './src/utils/featureSwitches';
 import { questsEnabled } from './src/utils/quests';
 import { classesEnabled } from './src/utils/classes';
@@ -4228,6 +4229,22 @@ async function startServer() {
     appendAudit(AUDIT_FILES, { kind: 'settings', summary: `${said.join('; ')} by ${by}.` });
     res.json(featuresReply(req, res));
   });
+  // AI lock (Menu > Settings > AI model, src/server/aiLock.ts): same rule as exam mode for who can change it;
+  // AI_ALLOWED in .env, when set, fixes it.
+  const aiLockReply = (req: express.Request, res: express.Response) => ({ ...currentAiLock(), canChange: canSwitchExam(req, res) });
+  app.get('/api/settings/ai-lock', (req, res) => res.json(aiLockReply(req, res)));
+  app.put('/api/settings/ai-lock', (req, res) => {
+    if (!canSwitchExam(req, res)) return res.status(403).json({ error: 'Only the computer running the app, or an admin when sign-in is on, can change the AI lock.' });
+    if (currentAiLock().fixed) return res.status(409).json({ error: 'The AI lock is set by AI_ALLOWED in .env; change it there.' });
+    const policy = req.body?.policy as AiPolicy;
+    if (!AI_POLICIES.includes(policy)) return res.status(400).json({ error: 'policy must be any, local or none.' });
+    const by = signedIn(res) ? accountName(signedIn(res)) : 'this computer';
+    fs.mkdirSync(path.dirname(AI_LOCK_FILE), { recursive: true });
+    writeFileAtomic(AI_LOCK_FILE, JSON.stringify({ policy, since: new Date().toISOString(), by }), 0o600);
+    const said = policy === 'none' ? 'AI switched off' : policy === 'local' ? 'AI limited to this computer or its own network' : 'any AI provider allowed';
+    appendAudit(AUDIT_FILES, { kind: 'settings', summary: `AI lock: ${said}, by ${by}.` });
+    res.json(aiLockReply(req, res));
+  });
   // Data files you add yourself (Menu > Settings > Data files, src/server/routes/dataFiles.ts): same rule as API keys.
   registerDataFileRoutes(app, {
     canChange: (req, res) => trusted(req, res) && (!signedIn(res) || signedIn(res)!.role === 'admin'),
@@ -5298,8 +5315,8 @@ async function startServer() {
     res.json({
       providerMode: (serverGuiRuntimeConfig.providerMode || defaultProvider(process.env)) as AIRuntimeConfig['providerMode'],
       lightMode: isLightMode(process.env),
-      // AI lock set in .env (src/utils/aiAllowed.ts): Settings > AI model shows it and cannot change it.
-      aiAllowed: aiPolicy(process.env.AI_ALLOWED),
+      // AI lock (src/server/aiLock.ts): .env when AI_ALLOWED is set, else Settings > AI model.
+      aiAllowed: currentAiPolicy(),
       ollamaBaseUrl:
         serverGuiRuntimeConfig.ollamaBaseUrl ||
         process.env.OLLAMA_BASE_URL ||
@@ -5573,7 +5590,7 @@ async function startServer() {
     } = req.body || {};
     const cleanUrl = String(ollamaBaseUrl).replace(/\/+$/, '');
     const t0 = Date.now();
-    if (!aiRouteAllowed(aiPolicy(process.env.AI_ALLOWED), { kind: 'ollama', url: cleanUrl })) return res.status(403).json({ success: false, modelName, endpoint: cleanUrl, message: aiRefusal(aiPolicy(process.env.AI_ALLOWED)) });
+    if (!aiRouteAllowed(currentAiPolicy(), { kind: 'ollama', url: cleanUrl })) return res.status(403).json({ success: false, modelName, endpoint: cleanUrl, message: aiRefusal(currentAiPolicy()) });
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 120000);
@@ -5623,6 +5640,7 @@ async function startServer() {
       phase = 'PHASE_1_2_SUB_AGENTS',
     } = req.body || {};
     const cleanUrl = String(ollamaBaseUrl).replace(/\/+$/, '');
+    if (!aiRouteAllowed(currentAiPolicy(), { kind: 'ollama', url: cleanUrl })) return res.status(403).json({ success: false, modelName, endpoint: cleanUrl, message: aiRefusal(currentAiPolicy()) });
     const t0 = Date.now();
     try {
       const rawText = await callOllamaOrOpenAICompatible(
@@ -5921,8 +5939,8 @@ ${MISSING_FIGURES_RULE}`;
           },
         })),
         (async () => {
-          if (!enableSearch || !process.env.GEMINI_API_KEY || !aiRouteAllowed(aiPolicy(process.env.AI_ALLOWED), { kind: 'web_search' })) {
-            const why = !enableSearch ? 'Web search is turned off' : !process.env.GEMINI_API_KEY ? 'Needs a Gemini key' : aiRefusal(aiPolicy(process.env.AI_ALLOWED));
+          if (!enableSearch || !process.env.GEMINI_API_KEY || !aiRouteAllowed(currentAiPolicy(), { kind: 'web_search' })) {
+            const why = !enableSearch ? 'Web search is turned off' : !process.env.GEMINI_API_KEY ? 'Needs a Gemini key' : aiRefusal(currentAiPolicy());
             searchTiming.reason = why;
             progress.skip('search', why);
             return [];
