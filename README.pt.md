@@ -76,7 +76,7 @@ conferir.
   níveis de ajuda e um glossário em linguagem simples explicam os termos, cinco exemplos guiados
   percorrem casos reais, e as Quests deixam você fazer uma previsão e ver a nota quando os dados chegam.
 - **Professores**: dão aula com dados ao vivo: turmas, tarefas, comentários, avaliação entre colegas e
-  boletim de notas (ligue em Menu > Configurações > Quests e turmas), com um guia para professores em
+  boletim de notas (ligue em Menu > Configurações > Ligar e desligar), com um guia para professores em
   inglês, espanhol e francês ([docs/TEACHING.md](docs/TEACHING.md)).
 - **Acadêmicos e pesquisadores**: séries com fonte e data que você pode citar ("Citar" em cada gráfico,
   tabela e resposta), cadernos de pesquisa que são baixados com seus dados e scripts de R, Python e
@@ -85,7 +85,10 @@ conferir.
 - **Formuladores de políticas públicas** em ministérios da fazenda, bancos centrais e outros órgãos
   públicos: levam uma questão de política do problema até várias opções com seus custos e trade-offs,
   veem como outros países se saíram depois de fazer uma mudança parecida e terminam com um memorando e um
-  resumo de uma página para quem não é economista.
+  resumo de uma página para quem não é economista. Um escritório que precisa manter a neutralidade
+  pode desligar as telas de mercados e trading, limitar a IA ao próprio computador ou desligá-la, e
+  entregar uma nota de opções sem recomendação, com citações completas e um arquivo de replicação que
+  qualquer pessoa pode conferir.
 - **Economistas e analistas** de bancos centrais, ministérios, instituições internacionais e mercados:
   ferramentas de sustentabilidade da dívida, inflação, câmbio, financiamento e mercados, previsões com
   faixas e um conselho de agentes que raciocina a partir dos números e cita suas fontes.
@@ -110,6 +113,10 @@ costumam ser aqueles onde as escolhas de política mais importam.
   previsão é reprovada no teste o app mostra a regra simples que foi pelo menos tão boa.
 - **A IA explica, nunca fornece números.** As respostas são conferidas com os números do próprio app
   e identificadas. Todos os números, gráficos e testes funcionam sem nenhuma IA.
+- **Pronto para escritórios de políticas.** Uma chave esconde as telas de trading, uma trava de IA
+  mantém as perguntas no computador do escritório ou desliga a IA, e cada nota cita cada número por
+  completo. Menu > Sobre o projeto diz quem faz e quem paga o app, com uma declaração de neutralidade
+  e um registro público de correções.
 - **Feito também para países de renda mais baixa.** Remessas, ajuda externa, preços de alimentos,
   desastres e os 59 países da lista de baixa renda do FMI e do Banco Mundial, ao lado do G20.
 - **Da pergunta ao resumo de política.** Uma revisão de políticas vai do problema às opções, aos
@@ -161,20 +168,27 @@ seu computador.
 
 - **Fazer uma pergunta com palavras simples** na Área de trabalho, no Chat do conselho. Agentes
   especializados respondem com os números do app, cada um com sua fonte, e perguntas do tipo "e se"
-  recebem uma resposta em oito partes.
+  recebem uma resposta em dez partes, entre elas quem ganha e quem perde e como seria executado.
 - **Estudar um país** em Pesquisa > Um país: um resumo claro, mercados e sinais, gráficos de muitos
   anos, previsões com margens e ferramentas de dívida, inflação, moeda, clima e desastres.
 - **Comparar países** lado a lado, começando pelo G20 ou pelos 15 maiores países de baixa renda.
 - **Testar uma decisão de política** em Revisão de políticas, do problema a um memorando e a um resumo
   de uma página para quem não é economista, e veja como os países se saíram depois de fazer o mesmo
-  tipo de mudança.
+  tipo de mudança. Uma nota de opções coloca as opções lado a lado, sem ordenar, e *Dá para executar?*
+  mostra quanto o governo arrecada, se gasta o orçamento como foi aprovado e que parte do emprego é
+  informal.
+- **Conferir qualquer resposta**: um arquivo de replicação sob cada resposta e cada revisão de
+  políticas guarda todos os números usados, e `npm run replay` recalcula cada número obtido sem IA.
+  Para compartilhar com quem não pode instalar nada, salve uma revisão de políticas como uma única
+  página offline.
 - **Escrever um relatório** em Markdown ou PDF, com cada fonte e data.
 - **Ver o que isso significa para você**: sua própria taxa de inflação a partir do que você gasta, e o
   que uma mudança de juros faz com a parcela do seu empréstimo, guardado apenas no seu navegador.
-- **Aprender no caminho** com quatro níveis de ajuda, um glossário em linguagem simples e cinco
-  exemplos guiados.
+- **Aprender no caminho** com quatro níveis de ajuda, um glossário em linguagem simples, cinco
+  exemplos guiados e três estudos de caso de decisões passadas (Indonésia, Quênia e Gana), com cada
+  número citado da fonte.
 - **Praticar previsões com as Quests**: perguntas abertas resolvidas com números reais, um pacote
-  inicial de 25 problemas e turmas para professores (ligue em Menu > Configurações > Quests e turmas).
+  inicial de 25 problemas e turmas para professores (ligue em Menu > Configurações > Ligar e desligar).
 - **Adicionar conjuntos de dados que você mesmo baixa** (regras fiscais, desastres, preços dos
   alimentos, previsões passadas do FMI e outros) em Menu > Configurações > Arquivos de dados, sem
   terminal; o app confere cada arquivo na hora.
@@ -199,8 +213,8 @@ níveis de ajuda, as ferramentas de clima e seguros, uso no celular e como exper
 | ![Comparar países: pautas para a lista do G20](docs/images/10-compare.png) **Compare países.** Pautas e onde mercados e dados discordam. | ![Página Revisão de políticas com o formulário de nova revisão](docs/images/12-policy-review.png) **Revise uma política.** Do problema ao memorando. |
 | ![Configurações > Modelo de IA com Ollama](docs/images/13-settings-ai.png) **Escolha um modelo de IA.** Modelo rápido para as mesas, modelo grande para o árbitro. | ![Página de Pesquisa em português](docs/images/17-research-pt.png) **Troque o idioma.** Botão EN / ES / FR / PT no cabeçalho. |
 
-As capturas foram feitas em 24 de novembro de 2026 (o menu, as Quests e Configurações > Quests e
-turmas em 28 de novembro; Pares em 13 de novembro) a partir de uma compilação local do branch principal,
+As capturas foram feitas em 24 de novembro de 2026 (o menu, as Quests e Configurações > Ligar e
+desligar em 28 de novembro; Pares em 13 de novembro) a partir de uma compilação local do branch principal,
 reproduzindo respostas gravadas em 5 de novembro de 2026, apenas das fontes cujos termos permitem repassar
 os dados. Por isso muitos números aparecem como "Ausente"; num computador que alcança as fontes, mais
 números são preenchidos. A maioria está em inglês; a última mostra o app em português.
@@ -293,7 +307,7 @@ As chaves ficam em `data/local/settings.json` (nunca no git, nos backups ou no l
   [DATA_LICENCES.md](./docs/DATA_LICENCES.md), [DATA_API.md](./docs/DATA_API.md), [DEPLOYMENT.md](./docs/DEPLOYMENT.md),
   [POLICY_REVIEW.md](./docs/POLICY_REVIEW.md), [QUESTS.md](./docs/QUESTS.md),
   [ROADMAP.md](./docs/ROADMAP.md), [HOME_SERVER.md](./docs/HOME_SERVER.md),
-  [PRIVACY.md](./docs/PRIVACY.md), [TESTING.md](./docs/TESTING.md), [ACCESSIBILITY.md](./docs/ACCESSIBILITY.md), [SECURITY.md](./docs/SECURITY.md), [ARCHITECTURE.md](./docs/ARCHITECTURE.md), [CONTRIBUTING.md](./CONTRIBUTING.md)
+  [PRIVACY.md](./docs/PRIVACY.md), [NEUTRALITY.md](./docs/NEUTRALITY.md), [CORRECTIONS.md](./docs/CORRECTIONS.md), [TESTING.md](./docs/TESTING.md), [ACCESSIBILITY.md](./docs/ACCESSIBILITY.md), [SECURITY.md](./docs/SECURITY.md), [ARCHITECTURE.md](./docs/ARCHITECTURE.md), [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Desenvolvedores: [For developers, em Recursos e detalhes em inglês](./docs/FEATURES.md#for-developers)
 
 ---

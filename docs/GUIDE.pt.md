@@ -115,13 +115,20 @@ minutos.
    você não citar nenhum país, a pergunta cobre toda a sua lista de acompanhamento.
 7. **Opções**, abaixo da caixa, permite escolher países, anexar um documento de política para o agente de
    Documentos ou **executar o conselho completo**: nove agentes em três mesas debatem um país, e o app pede
-   a sua aprovação antes do relatório final.
+   a sua aprovação antes do relatório final. O conselho completo fica escondido quando Mercados e
+   trading está desligado (seção 9).
 8. Quando um modelo de IA escreve o relatório do conselho completo, o relatório termina com uma
    previsão que pode ser conferida depois: a chance, de 0 a 100%, de a moeda do país estar mais fraca
    diante do dólar americano daqui a 91 dias. O app anota cada previsão (uma por país por dia) e a
    avalia quando os 91 dias passam, diante da frequência com que a moeda se enfraqueceu nos cinco anos
    anteriores. Abaixo do relatório, uma linha dá o histórico do conselho até agora; **Menu > Modelos e
    validação > Track record** tem a tabela completa.
+9. Para que outra pessoa confira uma resposta, abra a linha **Instantâneo** abaixo dela e clique em
+   **Baixar arquivo de replicação**. O zip guarda cada número que a resposta usou como foi salvo
+   (fonte, período, o dia em que foi lido), as regras aplicadas e o texto de IA marcado com seu
+   modelo. Qualquer pessoa com uma cópia do app pode rodar `npm run replay -- arquivo.zip`: ele
+   recalcula cada número obtido sem IA e diz *Same* (igual) ou *Different* (diferente). O texto de IA
+   não é recalculado; para isso existe **Executar de novo com este instantâneo**.
 
 **Perguntar o que uma mudança faria.** O Chat do conselho também responde perguntas do tipo "e se...?".
 
@@ -141,8 +148,8 @@ minutos.
    Croácia, Iraque, Nepal, Paquistão ou Turquia, uma mudança no petróleo, nos alimentos ou na taxa
    básica de juros recebe também números do **modelo do Banco Mundial**, se os modelos de país do
    Banco Mundial estiverem ligados (veja a seção 5).
-4. Com um modelo de IA configurado, a resposta vem em oito partes, de *Onde as coisas estão hoje* a *O que
-   mudaria a resposta*, cada uma marcada com o tipo de evidência em que se apoia: *Dados*, *Cálculo do
+4. Com um modelo de IA configurado, a resposta vem em dez partes, de *Onde as coisas estão hoje* a *O que
+   mudaria a resposta* (entre elas *Quem ganha e quem perde* e *Como seria executado*), cada uma marcada com o tipo de evidência em que se apoia: *Dados*, *Cálculo do
    app*, *Passado*, *Estudo publicado* ou *Interpretação*.
 5. Clique em **Mudar os tamanhos**, mude um tamanho ou tire uma mudança, e clique em **Perguntar de novo
    com estas mudanças**. A nova resposta vem como continuação, para você comparar as duas. Uma trajetória
@@ -200,7 +207,10 @@ dados. **Atualizar agora** busca de novo os números daquele país.
    o que significa na vida real.
 3. Abaixo: **Baixar esta série** (CSV ou Excel), **Baixar todas as séries** do país, **Citar** (texto,
    BibTeX ou RIS), **Sinalizar** (avisar de um problema) e **Publicar gráfico** (PNG ou SVG).
-4. Abaixo do gráfico, **Ferramentas para <país>** lista todas as ferramentas de análise em oito grupos:
+4. Com Mercados e trading desligado (seção 9), uma linha **Comece aqui** vem primeiro: quatro botões,
+   **Crescimento**, **Inflação**, **Dívida pública** e **Câmbio**, cada um abrindo esse gráfico com sua
+   fonte, e o menu de ferramentas fica recolhido em **Todas as ferramentas**.
+   Abaixo do gráfico, **Ferramentas para <país>** lista todas as ferramentas de análise em oito grupos:
    Dívida e orçamento, Juros e preços, Setor externo e moeda, Crescimento e previsões, Pessoas e
    desenvolvimento, Riscos e choques, Olhar para trás, e Aprender e converter. Clique numa e ela abre
    abaixo do gráfico. Para trocar, escolha outra na lista **Ferramenta**, ou clique em **Todas as
@@ -218,6 +228,14 @@ dados. **Atualizar agora** busca de novo os números daquele país.
    sustentabilidade externa, alerta antecipado de crise, curva de juros, fatores da inflação,
    contabilidade do crescimento, regras de política, "e se" fiscais e um pequeno modelo de hiatos que
    você preenche.
+
+   **Dá para executar?** (em Dívida e orçamento) serve a quem avalia uma medida de impostos ou de
+   gastos. Mostra quanto o governo central arrecada em % do PIB ao lado do número que o Banco Mundial
+   publica para países do mesmo nível de renda, sobre o que recaem os impostos (renda e lucros, bens e
+   serviços, comércio), se o governo gasta o orçamento que aprova (PEFA) e que parte dos trabalhadores
+   é informal (ILOSTAT), e por isso difícil de tributar ou de alcançar pela folha de pagamento. Cada
+   linha traz sua fonte e seu ano, ou "Faltando" com o motivo. Descreve o país; não estima quanto
+   mais poderia ser arrecadado.
 5. Ferramentas para países de renda mais baixa, em Pessoas e desenvolvimento e em Riscos e choques:
    **Remessas** (ao lado de exportações, investimento e
    ajuda, e o custo de enviar US$ 200 frente à meta de 3% da ONU), **Inclusão financeira** (quem tem
@@ -312,7 +330,7 @@ dados. **Atualizar agora** busca de novo os números daquele país.
     discursos de banqueiros centrais do BIS sobre o país, cada um com link para a página do editor) e
     o **Laboratório macro** para o ensino (demanda e oferta agregadas, e uma trajetória da dívida, com
     controles que começam em zero). **Baixar relatório offline** salva um arquivo HTML de uma página
-    com os números do país, que abre sem o app.
+    com os números do país, cada um com sua citação completa, que abre sem o app.
 
 ![Hiato do produto do Brasil: o meio de três estimativas com uma faixa que mostra a dispersão, tracejado nos anos de projeção do FMI](images/07-output-gap.png)
 
@@ -458,6 +476,24 @@ Para revisar uma política:
     viram depois. É escrito com frases fixas preenchidas com os números, não por IA, e entra no resumo de
     uma página.
 
+11. Quando o passo Opções termina, aparecem três botões abaixo dele:
+    - **Nota de opções (PDF)**: uma página com até quatro opções lado a lado, as mesmas linhas para
+      cada uma, em ordem alfabética e sem classificação nem recomendação, para escritórios que
+      precisam manter a neutralidade. Nenhuma IA a escreve. Está em inglês, espanhol, francês e
+      português.
+    - **Página offline (HTML)**: a nota de opções e todos os números do país em um só arquivo que abre
+      em qualquer navegador, sem scripts e sem instalar nada. Envie a quem não pode usar o app.
+    - **Baixar arquivo de replicação**: cada número, passo e regra da revisão em um zip, conferido com
+      `npm run replay -- arquivo.zip` (veja a seção 3, passo 9). Com o app rodando, ele também lê os
+      números de novo e diz *Same* (igual), *Revised* (revisado) ou *No longer answers* (não responde
+      mais).
+
+    O resumo de uma página e a nota de opções terminam com uma lista de **Fontes**: o editor de cada
+    número, o período, o código da série quando o app lê um código exato, um link para a página do
+    editor, o dia em que o app o leu e a licença. Cada nota também diz se uma IA redigiu as opções e
+    se essa IA rodava neste computador ou online. As referências do memorando trazem a mesma citação
+    depois de "Cite as:".
+
 Para escrever um texto para discussão que você possa conferir depois:
 
 1. No Chat do conselho, peça um gráfico ("chart Brazil's policy rate since 2015"). Abaixo do gráfico do
@@ -490,6 +526,13 @@ Para escrever um texto para discussão que você possa conferir depois:
    Ligado, toda resposta julgada por um árbitro de 14B diz "Árbitro pequeno". Um modelo de 8B ou menos
    nunca é um bom árbitro.
 6. Clique em **Testar o modelo**. Ele envia uma pergunta curta do jeito que o Chat do conselho faz.
+7. **Trava de IA para esta cópia do app**, para escritórios com regras sobre ferramentas de IA.
+   Escolha *Qualquer provedor de IA escolhido abaixo*, *Só IA neste computador ou na rede própria do
+   escritório* (o Google Gemini e a busca na web do conselho são recusados) ou *Sem IA* (todas as
+   respostas vêm das regras declaradas do app). Vale para todos que usam esta cópia, e cada nota diz
+   se a IA foi usada. Só o computador que roda o app, ou um administrador quando o login está ligado,
+   pode mudar isso, e cada mudança fica no log de auditoria. Se `AI_ALLOWED` estiver no arquivo
+   `.env`, ele decide, e esta configuração o mostra mas não pode mudá-lo.
 
 Qual modelo serve para qual computador, e os ajustes que o app usa, estão em Recursos e detalhes:
 [Modelos de IA](./FEATURES.pt.md#modelos-de-ia-qual-usar-tamanhos-e-ajustes).
@@ -510,6 +553,14 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
   cartão diz o que o conjunto de dados alimenta, onde obtê-lo e a licença. Clique em **Adicionar
   arquivo**, escolha o arquivo baixado, e o cartão diz se ele foi lido e o que encontrou, ou por que
   não foi lido. **Remover** tira um arquivo. Não é preciso terminal nem copiar pastas.
+- **Configurações > Ligar e desligar**: Quests, turmas e **Mercados e trading**, cada um *Ativado*,
+  *Desativado* ou *Seguir o .env*, para todos que usam esta cópia, sem reiniciar. Desligue Mercados e
+  trading para o trabalho de políticas, para que ideias de operações não fiquem ao lado da análise de
+  políticas: isso esconde o conselho completo e seu veredito de operações (o Chat do conselho continua
+  funcionando), Mercados e sinais, Minhas posições, os modelos de memorando para investidores e
+  clientes, as surpresas de dados e as ferramentas de trading. Nada é apagado, e os históricos de
+  resultados continuam. `MARKETS_LOCK=on` no `.env` o fixa no valor do `.env` para que ninguém possa
+  mudá-lo no app.
 - **Configurações > Ferramentas de pesquisa**: o endereço e o token de um servidor de ferramentas de
   pesquisa que você roda, para a mesa quantitativa do Chat do conselho. Desligado até os dois estarem
   preenchidos; **Testar a conexão** lista as ferramentas que o token enxerga, e cada chamada vai para o
@@ -557,12 +608,22 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
   você listar, da sua própria conta na Interactive Brokers, pelo IBKR Client Portal Gateway que você
   executa e no qual entra no seu computador. Desligado por padrão; só na tela e nunca salvos.
 - **Modo prova**: desliga todos os passos de IA para uma prova.
-- **Exemplos resolvidos**: cinco casos, de uma pergunta a um memorando.
+- **Exemplos resolvidos**: cinco casos, de uma pergunta a um memorando, e abaixo deles **Estudos de
+  caso de decisões passadas**: a reforma dos subsídios aos combustíveis da Indonésia (2014-15), a Lei
+  de Finanças 2024 do Quênia e o calote da dívida de Gana com seu programa no FMI (2022-23). Cada caso
+  conta o que aconteceu e depois traz os números da época, cada um citado palavra por palavra de um
+  documento do FMI, do Banco Mundial ou do governo, com a página e um link. **Abrir Gana nesta tela**
+  (e o mesmo para os outros dois) abre os números de hoje do mesmo país. **Baixar (.md)** salva o caso
+  com todas as citações. As citações ficam em inglês, como foram publicadas.
 - **O que isso significa para você**: sua própria taxa de inflação a partir de como você divide seus
   gastos entre os grupos oficiais de preços, contra a taxa geral, e o que uma mudança de juros faz com
   a parcela do seu empréstimo. O que você digita fica apenas no seu navegador.
 - **Sobre e licenças de dados**: a versão, uma nota curta sobre privacidade ([PRIVACY.md](PRIVACY.md),
-  em inglês) e se há uma versão mais nova, com os passos para atualizar. Quando há, o Menu mostra **Nova
+  em inglês), se há uma versão mais nova, com os passos para atualizar, e **Quem está por trás**: quem
+  faz o app, quem paga (ninguém por enquanto), que ele é neutro e como um erro é informado e corrigido,
+  com links para [NEUTRALITY.md](NEUTRALITY.md), [CORRECTIONS.md](CORRECTIONS.md) (o registro público
+  de cada erro confirmado), [GOVERNANCE.md](../GOVERNANCE.md) e [ADVISORY_BOARD.md](ADVISORY_BOARD.md),
+  em inglês. Quando há, o Menu mostra **Nova
   versão** ao lado de Sobre.
 - **Relatar um problema**: abre um novo issue no GitHub com a versão do app já preenchida. Você lê e
   envia. Se uma tela não puder ser desenhada, a nota dela também tem **Copiar os detalhes** e
@@ -571,8 +632,8 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
 - **Atalhos de teclado**: aperte **?** para ver a lista. **/** vai para a caixa de pergunta do
   conselho, **Cmd+K** (Ctrl+K no Windows) busca nas ferramentas, **Cmd+,** abre as configurações e
   **Esc** fecha uma janela. / e ? não fazem nada enquanto você digita numa caixa.
-- **Quests**: em cinza, "Ainda não disponível", até você ligá-las em **Configurações > Quests e
-  turmas** ([seção 12](#12-experimentar-as-quests)).
+- **Quests**: em cinza, "Ainda não disponível", até você ligá-las em **Configurações > Ligar e
+  desligar** ([seção 12](#12-experimentar-as-quests)).
 - **Conta**: crie aqui a primeira conta de administrador quando compartilhar o app ou conduzir uma
   turma; a partir daí, todos entram com login.
 
@@ -660,12 +721,12 @@ exemplo "A taxa básica de juros do Brasil estará mais baixa em 31 de março?".
 para todos até que a lista de lançamento em [QUESTS.md](./QUESTS.md) esteja completa, mas você pode
 ligá-las na sua própria cópia quando quiser:
 
-1. Abra **Menu > Configurações > Quests e turmas** e escolha *Ativado* para as Quests. A mudança vale
+1. Abra **Menu > Configurações > Ligar e desligar** e escolha *Ativado* para as Quests. A mudança vale
    na hora, sem reiniciar. (O jeito antigo continua funcionando: adicione `QUESTS_ENABLED=on` ao
    arquivo `.env` da sua pasta do EconQuest e reinicie.) Só o computador que roda o app, ou um
    administrador quando o login está ligado, pode mudar isso.
 
-   ![Configurações > Quests e turmas: Ativado, Desativado ou Seguir o .env para as Quests e para as turmas (captura em inglês)](images/23-settings-quests.png)
+   ![Configurações > Ligar e desligar: Ativado, Desativado ou Seguir o .env para as Quests e para as turmas (captura em inglês)](images/23-settings-quests.png)
 
 2. Abra **Menu > Quests**. A janela está em português, inglês, espanhol e francês, como o resto do
    app. Cada linha mostra a pergunta, o tipo (Previsão, Debate, Replicação ou Sinal), o nível
@@ -707,7 +768,7 @@ função:
 1. No computador que roda o app, abra **Menu > Conta** e crie a primeira conta de administrador. A
    senha precisa ter pelo menos 12 caracteres (uma frase curta é o mais fácil de lembrar) e não pode
    conter o nome de usuário. A partir daí, todos entram com login.
-2. Em **Menu > Configurações > Quests e turmas**, escolha *Ativado* para as turmas.
+2. Em **Menu > Configurações > Ligar e desligar**, escolha *Ativado* para as turmas.
 3. Em **Menu > Quests > Turmas**, dê à turma um nome, um fuso horário e as datas do período e clique
    em *Criar a turma*. O cartão da turma mostra um código de entrada; cole uma lista de apelidos em
    *Criar contas de aluno* para criar todas as contas de uma vez.

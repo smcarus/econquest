@@ -28,16 +28,18 @@ roadmap and the developer notes. The short introduction and the install steps ar
 | Task | Where | What you get |
 | --- | --- | --- |
 | Ask a question in plain words | **Workspace** (Council chat) | Specialist agents answer from the app's figures, each naming its source; without an AI model a short answer by the app's stated rules comes first; with an AI model, a summary agent writes a short brief that may quote only their figures, and a number check flags any figure it cannot trace |
-| Ask what a change would do | **Workspace** (Council chat) | Ask "what would happen to Turkey if the Fed raised rates by 1 point?" The app reads the change back to you (you can edit the sizes and ask again), the Scenario Agent sets today's figures beside the figures after the change, lists what happened in past episodes of the same kind and what published studies found, and the answer comes in eight parts, each marked with the kind of evidence it rests on |
+| Ask what a change would do | **Workspace** (Council chat) | Ask "what would happen to Turkey if the Fed raised rates by 1 point?" The app reads the change back to you (you can edit the sizes and ask again), the Scenario Agent sets today's figures beside the figures after the change, lists what happened in past episodes of the same kind and what published studies found, and the answer comes in ten parts (among them who gains and who loses, and how it would be carried out), each marked with the kind of evidence it rests on |
 | Run the World Bank's own country model | **History & data > IMF forecasts by edition**, and Council chat what-ifs | For Bolivia, Croatia, Iraq, Nepal, Pakistan and Turkiye, with the optional models service turned on ([install guide](./INSTALL.md#add-the-world-bank-country-models-optional)): the baseline stored in the World Bank's public MFMod model, and *Try a shock in the model* (world oil or food prices, government purchases, or the policy rate where the model has one), shown as the difference from the model's own path because the public copies carry old data. The Scenario Agent adds the model's answer to oil, food and policy rate questions. A check written down before the real run tests that the app reproduces the World Bank's own results |
-| Study one country | **Research > One country** | Summary, Markets & signals, History & data and Sources. History & data shows the history chart, then a menu of tools in eight groups that open one at a time: charts going back years, nowcasts and forecasts with ranges, output gap, debt sustainability, reserve adequacy, policy rules, crisis early-warning, yield curve, inflation drivers, growth accounting, IMF forecasts by edition, and "as of" views of what was known on a past day. For lower-income countries: remittances, aid received, financial inclusion, commodity prices and terms of trade, food prices and food security, and natural disasters. Weather at the capital since 1981 and across the country since 1901, rice, wheat, maize and soybean prices since 1960, a parametric insurance designer (burn cost, fair price, return periods, basis risk), a disaster loss model and tropical cyclone tracks. How the currency is run in fact, central bank assets and dollar funding stress. For public administrators and politicians: budget credibility (how much of the approved budget was spent, with PEFA grade bands), a budget execution tracker from your own file, World Bank projects and how fast they pay out, and regional figures. For economists and traders: ranges from past forecast misses, full US and euro area yield curves, and data surprises with an inflation surprise index |
+| Study one country | **Research > One country** | Summary, Markets & signals, History & data and Sources. History & data shows the history chart, then a menu of tools in eight groups that open one at a time: charts going back years, nowcasts and forecasts with ranges, output gap, debt sustainability, reserve adequacy, policy rules, crisis early-warning, yield curve, inflation drivers, growth accounting, IMF forecasts by edition, and "as of" views of what was known on a past day. For lower-income countries: remittances, aid received, financial inclusion, commodity prices and terms of trade, food prices and food security, and natural disasters. Weather at the capital since 1981 and across the country since 1901, rice, wheat, maize and soybean prices since 1960, a parametric insurance designer (burn cost, fair price, return periods, basis risk), a disaster loss model and tropical cyclone tracks. How the currency is run in fact, central bank assets and dollar funding stress. For public administrators and politicians: budget credibility (how much of the approved budget was spent, with PEFA grade bands), a budget execution tracker from your own file, World Bank projects and how fast they pay out, regional figures, and *Can it be carried out* (tax collected against countries at the same income level, the tax mix, budget execution and informal employment, before a tax or spending measure). For economists and traders: ranges from past forecast misses, full US and euro area yield curves, and data surprises with an inflation surprise index |
 | Compare countries | **Research > Compare countries** | Your watchlist side by side (the 19 G20 member countries to start with, or the 15 largest lower-income countries by region), story leads and where market prices and the data disagree |
 | Follow your holdings | **Research > My holdings** | A list of bonds or positions you load, against the risks and signals |
-| Test a policy choice | **Policy review** (its own page in the header) | A step-by-step case file: frame the problem, diagnose, rank options, check the evidence and precedents (including **What happened after**: the country against a twin of countries that did not make the same change), write a recommendation memo and a one-page brief for non-economists, then track what happened. Compare the diagnosis with up to six peer countries, get a warning on the start page when a watched figure crosses its trigger, and see what changed when you review the same policy again. The policy council weighs one measure (costs and benefits at official discount rates, who gains and who loses, what follows, scenarios) or what an event means for one market. **For people** turns a review into a plain summary for constituents: what changes, the cost per person, who gains and who pays, and the regions furthest behind |
+| Test a policy choice | **Policy review** (its own page in the header) | A step-by-step case file: frame the problem, diagnose, rank options, check the evidence and precedents (including **What happened after**: the country against a twin of countries that did not make the same change), write a recommendation memo and a one-page brief for non-economists, then track what happened. Compare the diagnosis with up to six peer countries, get a warning on the start page when a watched figure crosses its trigger, and see what changed when you review the same policy again. The policy council weighs one measure (costs and benefits at official discount rates, who gains and who loses, what follows, scenarios) or what an event means for one market. **For people** turns a review into a plain summary for constituents: what changes, the cost per person, who gains and who pays, and the regions furthest behind. Under the Options step: an **options brief** (the options side by side, no ranking or recommendation, for offices that must stay neutral), an **offline page** that opens in any browser, and a **replication file**. Every brief ends with full citations (publisher, period, series code, link, the day read, licence) and says whether AI drafted the options |
+| Set it up for a policy office | **Menu > Settings > On and off switches**, **Menu > Settings > AI model**, **Menu > About** | Switch off the markets and trading screens so trade ideas do not sit beside policy work; lock the AI to this computer or the office's own network, or switch it off; and read who builds and pays for the app, its neutrality statement and the public log of corrections. Both switches can be fixed in `.env` (`MARKETS_ENABLED`, `MARKETS_LOCK`, `AI_ALLOWED`) so nobody can change them in the app |
+| Let others check an answer | **Download replication file** under each council or what-if answer and policy review | One zip with every figure used as stored, the rules and the AI text marked with its model; `npm run replay -- file.zip` recomputes every number worked out without AI and says Same or Different |
 | Try a fiscal what-if | **History & data**, or from Council chat | Change government spending or taxes and see the likely effect on growth and debt, using published multipliers and budget elasticities, with a range |
 | Write a report | **Reports** (tabs: Write a note, Council documents, Notebooks, Teaching) | Country notes, issuer notes, debt sustainability assessments, portfolio and client reviews and council briefs, as Markdown or PDF with sources and dates |
 | Write a working paper | **Council chat** charts, **Reports > Notebooks** | Pin a chart to a research notebook with the date its figures run to and a fingerprint of the figures; download the notebook as one zip (draft, data, Python, R and Stata scripts, citation file); later, *Check it still holds* says whether each figure is the same, revised or gone |
-| Learn as you go | Header buttons, **Menu > User manual**, **Menu > Worked examples** | Four help levels (Help off, Key help, Full help, Expert), a plain-language glossary, five worked case studies, teaching episodes and exam mode |
+| Learn as you go | Header buttons, **Menu > User manual**, **Menu > Worked examples** | Four help levels (Help off, Key help, Full help, Expert), a plain-language glossary, five worked case studies, three case studies from past decisions (Indonesia's fuel subsidy reform, Kenya's Finance Bill 2024, Ghana's default and IMF programme) with every figure quoted from its document and page, teaching episodes and exam mode |
 | Practise forecasting, teach a class | **Menu > Quests**, **Menu > Settings > On and off switches** | Open questions settled from real figures and scored against a simple guess, a Starter pack of 25 problems, replays of past questions, a published study to reproduce, and classes with due times, feedback and a gradebook ([how to try them](./GUIDE.md#12-try-quests), [teacher guide](./TEACHING.md)). Switched off until you turn them on |
 | See what it means for you | **Menu > What this means for you** | Your own inflation rate from how your spending splits over the official price groups (starting from the official basket weights where the source publishes them), set against the headline rate, and what a rate change does to your loan payment, including the central bank's last move for a variable loan. What you enter stays in your browser only |
 | Bring your own data and tests | **Menu > Your data**, **Menu > Models & validation** | Load your own CSV series; register your own signal or model test under the same strict rules as the app's own |
@@ -159,7 +161,8 @@ model > Advanced AI set-up.
 
 In `.env` (see [deploy/quick-start/env.example](../deploy/quick-start/env.example)):
 `DEFAULT_AI_PROVIDER` (`ollama` or `gemini`), `OLLAMA_BASE_URL`, `OLLAMA_QUICK_MODEL`,
-`OLLAMA_DEEP_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `LIGHT_MODE`.
+`OLLAMA_DEEP_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `LIGHT_MODE`, and `AI_ALLOWED` (`any`, `local`
+or `none`: the AI lock, which otherwise is set in Menu > Settings > AI model).
 
 ---
 
@@ -195,8 +198,8 @@ Quests turn open economic questions into a public, scored game anyone can join, 
 can work on a country's problems, test each other's reasoning against the data, and build a record of
 who forecasts well. **Quests are built but switched off.** Menu > Quests is greyed out ("Not yet
 available") until every item on the checklist in [docs/QUESTS.md](./QUESTS.md) is ticked and the
-project has gone public. To try them on your own computer, turn them on in Menu > Settings > Quests
-and classes, or add `QUESTS_ENABLED=on` to `.env` and restart.
+project has gone public. To try them on your own computer, turn them on in Menu > Settings > On and off
+switches, or add `QUESTS_ENABLED=on` to `.env` and restart.
 
 ![Menu > Quests switched on: the Starter pack, with each Quest's kind, level and result date](./images/18-quests.png)
 
@@ -318,6 +321,12 @@ settings, without the keys, as one file.
   written down and scored after 91 days against the five-year base rate, and Polymarket prices are
   scored when each contract settles. Where an app forecast failed its test, the panel shows the simple
   rule it was tested against instead of a blank.
+- **Any answer can be checked again.** A replication file under each council answer, what-if answer
+  and policy review holds every figure used, the rules and the AI text marked with its model;
+  `npm run replay` recomputes every number worked out without AI.
+- **Errors are logged in public.** Every confirmed error, what changed and in which version, goes in
+  [CORRECTIONS.md](./CORRECTIONS.md); [NEUTRALITY.md](./NEUTRALITY.md) says what the project commits
+  to.
 - **An audit log** records what was asked, which figures were used and who signed off a report.
 
 The full method is in [docs/METHODOLOGY.md](./METHODOLOGY.md); the same in plain words is
@@ -345,6 +354,7 @@ The full method is in [docs/METHODOLOGY.md](./METHODOLOGY.md); the same in plain
 | `npm run forecast:evaluate` | Re-run the pre-registered forecast tests (nowcasts, forecasts, GARCH, quantile bands, tests on figures as first published) |
 | `npm run track-record:import` | Copy verdicts and forward-record counts from a real run into docs/validation/ and rebuild the track record |
 | `npm run oecd:vintages` | Save the OECD's monthly real-time editions (only new ones on later runs) |
+| `npm run replay -- file.zip` | Check a replication file: recompute every number worked out without AI (Same or Different) and, for a policy review with the app running, read the figures again (Same, Revised or No longer answers) |
 | `npm run notebook:check` | Check every pinned figure in your research notebooks against today's figures (Same, Revised or no longer answers) |
 | `npm run tokens -- list` | List, make (`create "<name>" <scopes>`) or revoke (`revoke <id>`) API tokens from the command line |
 | `npm run check:success` | Print the public success measures (stars, issues, downloads) and keep each run |
@@ -494,6 +504,14 @@ Where things stand on 29 November 2026 (details and status in [docs/ROADMAP.md](
     consumer prices, past WEO editions, ACLED, UCDP, AidData, Global Data Lab, Philadelphia Fed) from
     the browser, checks each file at once and logs each change with the file's SHA-256. No terminal or
     folder copying.
+32. **Ready for policy offices** (29 November, #766 to #770): a Markets and trading switch in
+    Settings > On and off switches; full citations on the policy brief and memo; an options brief
+    with no ranking; a neutrality statement, a public corrections log, advisory board terms and *Who
+    stands behind it* in About; an AI lock (any, local only, or none) in Settings > AI model or
+    `AI_ALLOWED` in `.env`; *Can it be carried out* (tax against the income group, tax mix, budget
+    execution, informal work); what-if answers in ten parts with *Who gains and who loses* and *How
+    it would be carried out*; replication files with `npm run replay`; an offline page of a policy
+    review; four starting charts when markets are off; and three case studies from past decisions.
 
 **Next**
 

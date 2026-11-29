@@ -27,17 +27,19 @@ de referencia; las órdenes y las notas para desarrolladores solo están en ingl
 | Tarea | Dónde | Qué obtiene |
 | --- | --- | --- |
 | Hacer una pregunta con palabras sencillas | **Espacio de trabajo** (Chat del consejo) | Agentes especializados responden con las cifras de la aplicación, cada uno con su fuente; sin modelo de IA, primero llega una respuesta breve según las reglas declaradas de la aplicación; con un modelo de IA, un agente de síntesis escribe un breve resumen que solo puede citar sus cifras, y un control numérico señala cualquier cifra que no pueda rastrear |
-| Preguntar qué haría un cambio | **Espacio de trabajo** (Chat del consejo) | Pregunte «¿qué pasaría con Turquía si la Fed subiera los tipos 1 punto?». La aplicación le muestra el cambio que entendió (puede editar los tamaños y volver a preguntar), el Scenario Agent pone las cifras de hoy junto a las cifras después del cambio, enumera lo que ocurrió en episodios pasados del mismo tipo y lo que hallaron estudios publicados, y la respuesta llega en ocho partes, cada una marcada con el tipo de evidencia en que se apoya |
+| Preguntar qué haría un cambio | **Espacio de trabajo** (Chat del consejo) | Pregunte «¿qué pasaría con Turquía si la Fed subiera los tipos 1 punto?». La aplicación le muestra el cambio que entendió (puede editar los tamaños y volver a preguntar), el Scenario Agent pone las cifras de hoy junto a las cifras después del cambio, enumera lo que ocurrió en episodios pasados del mismo tipo y lo que hallaron estudios publicados, y la respuesta llega en diez partes (entre ellas quién gana y quién pierde, y cómo se llevaría a cabo), cada una marcada con el tipo de evidencia en que se apoya |
 | Usar el modelo de país del propio Banco Mundial | **Historia y datos > Previsiones del FMI por edición**, y las preguntas «¿y si...?» del Chat del consejo | Para Bolivia, Croacia, Irak, Nepal, Pakistán y Turquía, con el servicio opcional de modelos activado ([guía de instalación](./INSTALL.md#add-the-world-bank-country-models-optional), en inglés): la trayectoria base guardada en el modelo público MFMod del Banco Mundial y *Pruebe un choque en el modelo* (precios mundiales del petróleo o de los alimentos, compras del gobierno, o la tasa de política monetaria donde el modelo la tiene), mostrado como la diferencia con la trayectoria propia del modelo, porque las copias públicas tienen datos antiguos. El Scenario Agent añade la respuesta del modelo a las preguntas sobre petróleo, alimentos y tasa de política monetaria. Una comprobación escrita antes de la ejecución real verifica que la aplicación reproduce los resultados del propio Banco Mundial |
-| Estudiar un país | **Investigación > Un país** | Resumen, Mercados y señales, Historia y datos, y Fuentes. Historia y datos muestra el gráfico de la historia y después un menú de herramientas en ocho grupos que se abren de una en una: gráficos de muchos años, estimaciones del presente y previsiones con rangos, brecha del producto, sostenibilidad de la deuda, suficiencia de reservas, reglas de política, alerta temprana de crisis, curva de rendimientos, factores de la inflación, contabilidad del crecimiento, previsiones del FMI por edición y vistas «a una fecha pasada». Para países de menores ingresos: remesas, ayuda recibida, inclusión financiera, precios de materias primas y términos de intercambio, precios de los alimentos y seguridad alimentaria, y desastres naturales. Clima en la capital desde 1981 y en todo el país desde 1901, precios del arroz, el trigo, el maíz y la soja desde 1960, un diseñador de seguros paramétricos (costo de siniestralidad, precio justo, períodos de retorno, riesgo de base), un modelo de pérdidas por desastres y trayectorias de ciclones tropicales. Cómo se maneja la moneda de hecho, activos del banco central y tensión de financiación en dólares. Para administraciones públicas y políticos: credibilidad del presupuesto (cuánto del presupuesto aprobado se gastó, con las bandas de nota PEFA), un seguimiento de la ejecución del presupuesto con su propio archivo, los proyectos del Banco Mundial y a qué ritmo desembolsan, y cifras regionales. Para economistas y operadores: rangos según errores pasados de las previsiones, curvas de rendimiento completas de EE. UU. y la zona del euro, y sorpresas en los datos con un índice de sorpresas de inflación |
+| Estudiar un país | **Investigación > Un país** | Resumen, Mercados y señales, Historia y datos, y Fuentes. Historia y datos muestra el gráfico de la historia y después un menú de herramientas en ocho grupos que se abren de una en una: gráficos de muchos años, estimaciones del presente y previsiones con rangos, brecha del producto, sostenibilidad de la deuda, suficiencia de reservas, reglas de política, alerta temprana de crisis, curva de rendimientos, factores de la inflación, contabilidad del crecimiento, previsiones del FMI por edición y vistas «a una fecha pasada». Para países de menores ingresos: remesas, ayuda recibida, inclusión financiera, precios de materias primas y términos de intercambio, precios de los alimentos y seguridad alimentaria, y desastres naturales. Clima en la capital desde 1981 y en todo el país desde 1901, precios del arroz, el trigo, el maíz y la soja desde 1960, un diseñador de seguros paramétricos (costo de siniestralidad, precio justo, períodos de retorno, riesgo de base), un modelo de pérdidas por desastres y trayectorias de ciclones tropicales. Cómo se maneja la moneda de hecho, activos del banco central y tensión de financiación en dólares. Para administraciones públicas y políticos: credibilidad del presupuesto (cuánto del presupuesto aprobado se gastó, con las bandas de nota PEFA), un seguimiento de la ejecución del presupuesto con su propio archivo, los proyectos del Banco Mundial y a qué ritmo desembolsan, cifras regionales y *¿Se puede llevar a cabo?* (la recaudación frente a los países del mismo nivel de ingreso, la composición de los impuestos, la ejecución del presupuesto y el empleo informal, antes de una medida de impuestos o de gasto). Para economistas y operadores: rangos según errores pasados de las previsiones, curvas de rendimiento completas de EE. UU. y la zona del euro, y sorpresas en los datos con un índice de sorpresas de inflación |
 | Comparar países | **Investigación > Comparar países** | Su lista de seguimiento lado a lado (los 19 países miembros del G20 al empezar, o los 15 mayores países de ingreso bajo por región), pistas para investigar y dónde discrepan los precios de mercado y los datos |
 | Seguir sus posiciones | **Investigación > Mis posiciones** | Una lista de bonos o posiciones que usted carga, frente a los riesgos y las señales |
-| Evaluar una decisión de política | **Revisión de políticas** (su propia página en la cabecera) | Un expediente paso a paso: plantear el problema, diagnosticar, ordenar opciones, revisar la evidencia y los precedentes (incluido **Qué pasó después**: el país frente a un gemelo de países que no hicieron el mismo cambio), redactar un memorando de recomendación y un resumen de una página para no economistas, y después seguir lo que ocurrió. Compare el diagnóstico con hasta seis países pares, reciba un aviso en la página de inicio cuando una cifra vigilada cruce su umbral, y vea qué cambió al revisar de nuevo la misma política. El consejo de políticas sopesa una medida (costos y beneficios a tasas de descuento oficiales, quién gana y quién pierde, lo que sigue, escenarios) o lo que un evento significa para un mercado. **Para las personas** convierte una revisión en un resumen sencillo para la ciudadanía: qué cambia, el costo por persona, quién gana y quién paga, y las regiones más rezagadas |
+| Evaluar una decisión de política | **Revisión de políticas** (su propia página en la cabecera) | Un expediente paso a paso: plantear el problema, diagnosticar, ordenar opciones, revisar la evidencia y los precedentes (incluido **Qué pasó después**: el país frente a un gemelo de países que no hicieron el mismo cambio), redactar un memorando de recomendación y un resumen de una página para no economistas, y después seguir lo que ocurrió. Compare el diagnóstico con hasta seis países pares, reciba un aviso en la página de inicio cuando una cifra vigilada cruce su umbral, y vea qué cambió al revisar de nuevo la misma política. El consejo de políticas sopesa una medida (costos y beneficios a tasas de descuento oficiales, quién gana y quién pierde, lo que sigue, escenarios) o lo que un evento significa para un mercado. **Para las personas** convierte una revisión en un resumen sencillo para la ciudadanía: qué cambia, el costo por persona, quién gana y quién paga, y las regiones más rezagadas. Bajo el paso Opciones: una **nota de opciones** (las opciones lado a lado, sin orden de preferencia ni recomendación, para oficinas que deben mantenerse neutrales), una **página sin conexión** que se abre en cualquier navegador y un **archivo de replicación**. Cada nota termina con citas completas (editor, periodo, código de serie, enlace, día de lectura, licencia) y dice si una IA redactó las opciones |
+| Preparar la aplicación para una oficina de políticas | **Menú > Configuración > Activar y desactivar**, **Menú > Configuración > Modelo de IA**, **Menú > Sobre el proyecto** | Desactive las pantallas de mercados y trading para que las ideas de operaciones no estén junto al trabajo de políticas; limite la IA a este equipo o a la red propia de la oficina, o desactívela; y lea quién hace y quién paga la aplicación, su declaración de neutralidad y el registro público de correcciones. Ambos interruptores se pueden fijar en `.env` (`MARKETS_ENABLED`, `MARKETS_LOCK`, `AI_ALLOWED`) para que nadie los cambie desde la aplicación |
+| Dejar que otros comprueben una respuesta | **Descargar archivo de replicación** bajo cada respuesta del consejo o de «¿y si?» y en cada revisión de políticas | Un zip con cada cifra usada tal como se guardó, las reglas y el texto de IA marcado con su modelo; `npm run replay -- archivo.zip` vuelve a calcular cada número obtenido sin IA y dice Same (igual) o Different (distinto) |
 | Probar un «¿y si?» fiscal | **Historia y datos**, o desde el Chat del consejo | Cambie el gasto público o los impuestos y vea el efecto probable en el crecimiento y la deuda, con multiplicadores y elasticidades publicados y un rango |
 | Escribir un informe | **Informes** (pestañas: Escribir una nota, Documentos del consejo, Cuadernos, Docencia) | Notas de país y de emisor, evaluaciones de sostenibilidad, revisiones de cartera e informes del consejo, en Markdown o PDF con fuentes y fechas |
 | Escribir un documento de trabajo | Gráficos del **Chat del consejo**, **Informes > Cuadernos** | Fije un gráfico en un cuaderno de investigación con la fecha hasta la que llegan sus cifras y una huella de las cifras; descargue el cuaderno como un solo zip (borrador, datos, scripts de Python, R y Stata, archivo de cita); más tarde, *Comprobar que se mantiene* dice si cada cifra sigue igual, se revisó o ya no está |
-| Aprender sobre la marcha | Botones de la cabecera, **Menú > Manual de usuario**, **Menú > Ejemplos resueltos** | Cuatro niveles de ayuda (Ayuda desactivada, Ayuda clave, Ayuda completa, Experto), un glosario en lenguaje sencillo, cinco casos resueltos, episodios didácticos y modo examen |
-| Practicar pronósticos, dar clase | **Menú > Retos**, **Menú > Configuración > Retos y clases** | Preguntas abiertas que se resuelven con cifras reales y se puntúan frente a la suposición más simple, un Paquete de inicio de 25 problemas, repeticiones de preguntas pasadas, un estudio publicado para reproducir, y clases con hora de entrega, comentarios y libro de calificaciones ([cómo probarlos](./GUIDE.es.md#12-probar-los-retos), [guía para docentes](./TEACHING.es.md)). Desactivados hasta que usted los active |
+| Aprender sobre la marcha | Botones de la cabecera, **Menú > Manual de usuario**, **Menú > Ejemplos resueltos** | Cuatro niveles de ayuda (Ayuda desactivada, Ayuda clave, Ayuda completa, Experto), un glosario en lenguaje sencillo, cinco casos resueltos, tres casos de decisiones pasadas (los subsidios a los combustibles de Indonesia, la Ley de Finanzas 2024 de Kenia, el impago y el programa con el FMI de Ghana) con cada cifra citada de su documento y su página, episodios didácticos y modo examen |
+| Practicar pronósticos, dar clase | **Menú > Retos**, **Menú > Configuración > Activar y desactivar** | Preguntas abiertas que se resuelven con cifras reales y se puntúan frente a la suposición más simple, un Paquete de inicio de 25 problemas, repeticiones de preguntas pasadas, un estudio publicado para reproducir, y clases con hora de entrega, comentarios y libro de calificaciones ([cómo probarlos](./GUIDE.es.md#12-probar-los-retos), [guía para docentes](./TEACHING.es.md)). Desactivados hasta que usted los active |
 | Ver qué significa para usted | **Menú > Qué significa para usted** | Su propia tasa de inflación según cómo se reparte su gasto entre los grupos oficiales de precios (partiendo de las ponderaciones oficiales de la cesta cuando la fuente las publica), frente a la tasa general, y lo que un cambio de tipos hace a la cuota de su préstamo, incluido el último movimiento del banco central para un préstamo variable. Lo que usted introduce se queda solo en su navegador |
 | Usar sus propios datos y pruebas | **Menú > Sus datos**, **Menú > Modelos y validación** | Cargue sus propias series CSV; registre su propia prueba de señal o modelo con las mismas reglas estrictas que las de la aplicación |
 | Usar las cifras en R, Python o Stata | [docs/DATA_API.md](./DATA_API.md) (en inglés) | Las mismas series, paneles y tablas que muestran las pantallas, con fuente y fecha en cada valor |
@@ -161,7 +163,8 @@ Configuración avanzada de IA.
 | Formato | JSON comprobado con un esquema; nivel de razonamiento de Gemini bajo | La aplicación lee cada campo y comprueba cada cifra con su fuente |
 
 En `.env`: `DEFAULT_AI_PROVIDER` (`ollama` o `gemini`), `OLLAMA_BASE_URL`, `OLLAMA_QUICK_MODEL`,
-`OLLAMA_DEEP_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `LIGHT_MODE`.
+`OLLAMA_DEEP_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `LIGHT_MODE` y `AI_ALLOWED` (`any`, `local` o
+`none`: el bloqueo de IA, que si no se fija aquí se elige en Menú > Configuración > Modelo de IA).
 
 ---
 
@@ -198,7 +201,7 @@ cualquiera puede participar, para que muchas personas trabajen sobre los problem
 prueba sus razonamientos con los datos y construyan un historial de quién prevé bien. **Los Retos están
 construidos pero desactivados.** Menú > Retos aparece en gris («Aún no disponible») hasta que se marque
 cada punto de la lista de [docs/QUESTS.md](./QUESTS.md) y el proyecto sea público. Para probarlos
-en su ordenador, actívelos en Menú > Configuración > Retos y clases, o añada `QUESTS_ENABLED=on` a
+en su ordenador, actívelos en Menú > Configuración > Activar y desactivar, o añada `QUESTS_ENABLED=on` a
 `.env` y reinicie.
 
 ![Menú > Retos activado: el Paquete de inicio, con el tipo, el nivel y la fecha de resultado de cada Reto (captura en inglés)](./images/18-quests.png)
@@ -247,7 +250,7 @@ con las propias fuentes de la aplicación. Hay cuatro tipos:
   Retos sobre ese país, y los resultados registrados están junto al historial de resultados en Menú >
   Modelos y validación. Los investigadores pueden leer los pronósticos resueltos y sus puntuaciones
   desde R, Python o Stata ([DATA_API.md](./DATA_API.md)).
-- **En el aula.** Con las clases activadas (Menú > Configuración > Retos y clases) y el inicio de
+- **En el aula.** Con las clases activadas (Menú > Configuración > Activar y desactivar) y el inicio de
   sesión en marcha, un docente crea una clase con un código para unirse, asigna Retos con hora de
   entrega en la zona horaria de la clase y una regla sobre herramientas de IA, escribe comentarios,
   organiza revisión anónima entre compañeros en los debates y descarga un libro de calificaciones con
@@ -316,6 +319,13 @@ La lista completa está en [docs/DATA_SOURCES.md](./DATA_SOURCES.md) y lo que pe
   anteriores, y los precios de Polymarket se califican cuando cada contrato se resuelve. Cuando una
   previsión de la aplicación no superó su prueba, el panel muestra la regla simple con la que se
   comparó en lugar de quedar en blanco.
+- **Cualquier respuesta se puede volver a comprobar.** Un archivo de replicación bajo cada respuesta
+  del consejo, cada respuesta de «¿y si?» y cada revisión de políticas guarda cada cifra usada, las
+  reglas y el texto de IA marcado con su modelo; `npm run replay` vuelve a calcular cada número
+  obtenido sin IA.
+- **Los errores se anotan en público.** Cada error confirmado, qué cambió y en qué versión, va a
+  [CORRECTIONS.md](./CORRECTIONS.md); [NEUTRALITY.md](./NEUTRALITY.md) dice a qué se compromete el
+  proyecto (ambos en inglés).
 - **Un registro de auditoría** guarda qué se preguntó, qué cifras se usaron y quién aprobó un informe.
 - **Herramientas de investigación externas** (opcional, apagado por defecto): si usted tiene su propio
   servidor de herramientas de investigación, puede indicar su dirección y su clave en **Menú > Configuración >
@@ -474,7 +484,7 @@ Situación al 29 de noviembre de 2026 (detalle en [docs/ROADMAP.md](./ROADMAP.md
     junto al historial de resultados; enlaces desde las páginas de país y el chat del Consejo; una
     pestaña de Mantenimiento; y los 118 Retos en archivo aprobados, incluido un curso de enero a mayo
     de 2027. Siguen desactivados para todos hasta la publicación; actívelos en su propia copia en
-    Menú > Configuración > Retos y clases.
+    Menú > Configuración > Activar y desactivar.
 29. **Retos en el aula** (28 de noviembre): clases con código para unirse y funciones de docente,
     corrector y estudiante; preparación con una sola orden (`npm run class:setup`); Retos asignados con
     hora de entrega, una regla sobre herramientas de IA y prórrogas; Retos de clase escritos por el
@@ -484,7 +494,7 @@ Situación al 29 de noviembre de 2026 (detalle en [docs/ROADMAP.md](./ROADMAP.md
     revisión de accesibilidad de las pantallas del aula en el ancho de un teléfono; una prueba de carga
     para 40 estudiantes; y una guía para docentes en inglés, español y francés
     ([TEACHING.es.md](./TEACHING.es.md)). Las clases necesitan inicio de sesión; actívelas en Menú >
-    Configuración > Retos y clases.
+    Configuración > Activar y desactivar.
 30. **Calificar frente a reglas simples y mercados** (28 y 29 de noviembre): una previsión que no
     superó su prueba muestra la regla simple con la que se comparó; el abanico de la deuda dice con qué
     frecuencia su banda contuvo los resultados pasados (66 % a 1 año, 48 % a 5 años, frente a cerca del
@@ -498,6 +508,16 @@ Situación al 29 de noviembre de 2026 (detalle en [docs/ROADMAP.md](./ROADMAP.md
     inversores del FMI, regímenes IRR, DPI2020, EM-DAT, precios al consumidor de FAOSTAT, ediciones
     pasadas del WEO, ACLED, UCDP, AidData, Global Data Lab, Fed de Filadelfia), comprueba cada archivo
     al momento y anota cada cambio con el SHA-256 del archivo. Sin terminal ni copiar carpetas.
+32. **Lista para oficinas de políticas** (29 de noviembre, #766 a #770): un interruptor de Mercados y
+    trading en Configuración > Activar y desactivar; citas completas en el resumen de política y el
+    memorando; una nota de opciones sin orden de preferencia; una declaración de neutralidad, un
+    registro público de correcciones, las condiciones de un consejo asesor y *Quién está detrás* en
+    Sobre el proyecto; un bloqueo de IA (cualquiera, solo local o ninguna) en Configuración > Modelo de
+    IA o `AI_ALLOWED` en `.env`; *¿Se puede llevar a cabo?* (recaudación frente al grupo de ingreso,
+    composición de los impuestos, ejecución del presupuesto, empleo informal); respuestas de «¿y si?»
+    en diez partes con *Quién gana y quién pierde* y *Cómo se llevaría a cabo*; archivos de replicación
+    con `npm run replay`; una página sin conexión de una revisión de políticas; cuatro gráficos para
+    empezar cuando los mercados están desactivados; y tres casos de decisiones pasadas.
 
 **Siguiente**
 

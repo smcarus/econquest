@@ -5,6 +5,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Documentation brought up to date with #766 to #770: README, GUIDE and FEATURES in English, Spanish,
+  French and Portuguese (policy office features, the replication file, the options brief and offline
+  page, the AI lock, Can it be carried out, case studies, ten-part what-if answers, the Settings tab
+  renamed On and off switches); INSTALL (a "For a policy office" section, the AI lock, `npm run
+  replay`); METHODOLOGY 1.16 (new 4.8 The AI lock, policy office features in 1, options brief and
+  citations in 5.2, replication files and case-study checks in 13); HOW_IT_WORKS 1.15; DATA_API (the
+  replication and offline page downloads, and how the AI lock applies to scripts); ROADMAP; the
+  quick-start and home-server `env.example` files list `MARKETS_ENABLED`, `MARKETS_LOCK` and
+  `AI_ALLOWED`.
 - Case studies from past decisions (Menu > Worked examples): Indonesia's fuel subsidy reform
   (2014-15), Kenya's Finance Bill 2024 and Ghana's debt default and IMF programme (2022-23). Every
   figure is quoted from an IMF, World Bank or government document with its page and a link, checked
@@ -14,7 +23,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   poverty, tax mix, jobs and pay figures the agents brought) and *How it would be carried out* (tax
   collected against countries at the same income level, tax mix, budget execution, informal
   employment). The Fiscal Agent now brings the income group tax figure, budget execution and informal
-  employment. This changes the council prompt, so the recorded council replay needs a new recording.
+  employment. The recorded council replay still passes, because none of its ten cases asks a what-if
+  question.
 - Share without installing: *Offline page (HTML)* in a policy review puts the options brief (or,
   with `?brief=policy`, the policy brief) and the country's figures, each with a full citation, in one
   file that opens in any browser with no scripts. The country offline report now has the same

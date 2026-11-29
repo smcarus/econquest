@@ -73,6 +73,9 @@ data, with every method written down so anyone can check it.
 - **Policymakers** at finance ministries, central banks and other public bodies work a policy question
   from the problem to several options with their costs and trade-offs, see how other countries went
   after making the same kind of change, and finish with a memo and a one-page brief for non-economists.
+  An office that must stay neutral can switch off the markets and trading screens, keep the AI on its
+  own computer or switch it off, and hand out an options brief with no recommendation, full citations
+  and a replication file anyone can check.
 - **Economists and analysts** at central banks, ministries, international institutions and in markets
   get debt sustainability, inflation, currency, financing and market tools, forecasts with ranges, and a
   council of agents that argues from the figures and names its sources.
@@ -96,6 +99,9 @@ policy choices matter most.
   shows the simple rule that did at least as well.
 - **AI explains, it never supplies figures.** Answers are checked against the app's own numbers and
   labelled. Every figure, chart and test works with no AI at all.
+- **Ready for policy offices.** A switch hides the trading screens, an AI lock keeps questions on the
+  office's own computer or turns AI off, and every brief cites each figure in full. Menu > About says
+  who builds and pays for the app, with a neutrality statement and a public log of corrections.
 - **Built for lower-income countries too.** Remittances, aid, food prices, disasters and the 59
   countries on the IMF and World Bank low-income list sit beside the G20.
 - **From question to policy brief.** A policy review runs from the problem to options, precedents, a
@@ -143,16 +149,22 @@ connect it with your own key and pick the series you want; those figures stay on
 ## What you can do with it
 
 - **Ask a question in plain words** on Workspace, in Council chat. Specialist agents answer from the
-  app's figures, each naming its source, and "what if" questions get an answer in eight parts.
+  app's figures, each naming its source, and "what if" questions get an answer in ten parts, including who gains and who loses and how it would be carried out.
 - **Study one country** in Research > One country: a plain summary, markets and signals, charts going
   back years, forecasts with ranges, and tools for debt, inflation, the currency, weather and disasters.
 - **Compare countries** side by side, starting with the G20 or the 15 largest lower-income countries.
 - **Test a policy choice** in Policy review, from the problem to a memo and a one-page brief for
-  non-economists, and see how countries went after making the same kind of change.
+  non-economists, and see how countries went after making the same kind of change. An options brief
+  sets the options side by side with no ranking, and *Can it be carried out* shows how much tax the
+  government collects, whether it spends its budget as approved and how much work is informal.
+- **Check any answer again**: a replication file under each answer and policy review holds every
+  figure used, and `npm run replay` recomputes each number worked out without AI. To share with
+  someone who cannot install anything, save a policy review as one offline page.
 - **Write a report** as Markdown or PDF, with every source and date.
 - **See what it means for you**: your own inflation rate from what you spend, and what a rate change
   does to your loan payment, kept in your browser only.
-- **Learn as you go** with four help levels, a plain-language glossary and five worked examples.
+- **Learn as you go** with four help levels, a plain-language glossary, five worked examples and three
+  case studies from past decisions (Indonesia, Kenya and Ghana), every figure quoted from its source.
 - **Practise forecasting with Quests**: open questions settled from real figures, a starter pack of
   25 problems, and classes for teachers (switched on in Menu > Settings > On and off switches).
 - **Add datasets you download yourself** (fiscal rules, disasters, food prices, past IMF forecasts and
@@ -179,7 +191,7 @@ the weather and insurance tools, using it on a phone, and trying Quests.
 | ![Compare countries: story leads for the G20 watchlist](docs/images/10-compare.png) **Compare countries.** Story leads and where markets and the data disagree. | ![Policy review page with the new review form](docs/images/12-policy-review.png) **Review a policy.** Frame a problem and work it through to a memo. |
 | ![Settings > AI model with Ollama selected and the referee model fields](docs/images/13-settings-ai.png) **Choose an AI model.** Fast model for the desks, large model for the referee. | ![Research page in Spanish](docs/images/17-research-es.png) **Switch language.** The EN / ES / FR / PT button in the header. |
 
-The screenshots were taken on 24 November 2026 (the menu, Quests and Settings > Quests and classes
+The screenshots were taken on 24 November 2026 (the menu, Quests and Settings > On and off switches
 on 28 November; Peers on 13 November) from a local build of the main branch, replaying feed
 replies recorded on 5 November 2026 from the sources whose terms allow passing data on. That is why
 many figures read Missing in them; on a computer that reaches the feeds, more fill in.
@@ -284,7 +296,7 @@ log) and take effect without a restart.
 | [docs/DATA_API.md](./docs/DATA_API.md), [docs/openapi.json](./docs/openapi.json) | Reading the app's figures from R, Python and Stata, and connecting an outside system (tokens, events, webhooks, snapshots, holdings, hidden names, scenarios) |
 | [docs/RESEARCH_TOOLS.md](./docs/RESEARCH_TOOLS.md) | Council chat calling a research-tools server you run (MCP): settings, what is sent, the audit log |
 | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) | Running it as a service for another system: reverse proxy and TLS, service tokens, health checks, the daily-download deadline |
-| [docs/POLICY_REVIEW.md](./docs/POLICY_REVIEW.md) | The policy review steps |
+| [docs/POLICY_REVIEW.md](./docs/POLICY_REVIEW.md) | The policy review steps, the policy brief, the options brief and their citations |
 | [docs/QUESTS.md](./docs/QUESTS.md) | Quests, their rules and the checklist before they are turned on |
 | [docs/TEACHING.md](./docs/TEACHING.md) | Teaching a class with Quests, one term from setup to the gradebook (also [ES](./docs/TEACHING.es.md), [FR](./docs/TEACHING.fr.md)); [docs/SCHOOL_IT.md](./docs/SCHOOL_IT.md) for school IT staff |
 | [docs/ROADMAP.md](./docs/ROADMAP.md) | What is planned next, in order |
@@ -293,6 +305,7 @@ log) and take effect without a restart.
 | [docs/BACKUP_AND_RESTORE.md](./docs/BACKUP_AND_RESTORE.md) | Backups and moving to another computer |
 | [docs/HOME_SERVER.md](./docs/HOME_SERVER.md), [docs/KUBERNETES.md](./docs/KUBERNETES.md) | Running it for a household, team or class |
 | [docs/PRIVACY.md](./docs/PRIVACY.md) | What stays on your computer, what leaves it, and when |
+| [docs/NEUTRALITY.md](./docs/NEUTRALITY.md), [docs/CORRECTIONS.md](./docs/CORRECTIONS.md), [docs/ADVISORY_BOARD.md](./docs/ADVISORY_BOARD.md) | What the project commits to on neutrality, the public log of every confirmed error, and the terms for an outside advisory board |
 | [docs/TESTING.md](./docs/TESTING.md) | For testers before the public release: installing from the code in light mode, what to try, and how to report a problem |
 | [docs/ACCESSIBILITY.md](./docs/ACCESSIBILITY.md) | How EconQuest works with a keyboard, a screen reader and reduce motion, what is checked (WCAG 2.2 AA), known gaps |
 | [docs/SECURITY.md](./docs/SECURITY.md), [docs/SECURITY_REVIEW.md](./docs/SECURITY_REVIEW.md) | Accounts, sign-in (including OpenID Connect), sessions, the audit seal, and the security review |
