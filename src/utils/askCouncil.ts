@@ -51,7 +51,8 @@ import { PRIVATE_DEBT_SOURCE, SECTOR_RULE, balanceValue, quarterText } from './s
 import { HOUSE_PRICES_SOURCE, REAL_WAGES_SOURCE, WAGES_SOURCE, housePriceValue, wageGrowthValue } from './wagesHousing';
 import { ENERGY_MIX_SOURCE, ENERGY_MIX_TERMS_NOTE, energyMixValue } from './climateEnergy';
 import { CONCENTRATION_SOURCE, ENERGY_SOURCE, EXPORT_FIELDS, GROUP_LABEL, TRADE_GROUPS_NOTE, TRADE_MIX_SOURCE, concentrationValue, netEnergyValue, shareSplitValue, topPartnersValue } from './tradeMix';
-import { GINI_SOURCE, TARIFF_LAG_NOTE, TARIFF_SOURCE, TAX_CENTRAL_NOTE, TAX_SOURCE, giniValue, type DistTaxFigures } from './distributionTaxes';
+import { INCOME_GROUPS } from './stateCapacity';
+import { GINI_SOURCE, TARIFF_LAG_NOTE, TARIFF_SOURCE, TAX_CENTRAL_NOTE, TAX_SOURCE, giniValue } from './distributionTaxes';
 import { BIS_SECURITIES_SHORT, IDS_SHORT, QEDS_SHORT, WEO_LABEL, coverLabel, debtPath, formatQuarter, stabilisingPrimaryBalance } from './fiscalDebt';
 import { IMF_ADVANCED, TNM_CITATION, multiplierView } from './fiscalMultipliers';
 import { parseWhatIf, runWhatIf, whatIfSentence, whatIfSetup } from './fiscalWhatIf';
@@ -737,7 +738,7 @@ function fiscalAgent(countries: LiveWatchlistItem[], question = ''): Omit<AgentA
     // Distribution and taxes (src/utils/distributionTaxes.ts): World Bank figures, each with its year; only when live.
     const dt = it.distTax;
     if (dt?.taxRevenuePctGdp) figures.push({ label: 'Tax revenue, central government', value: `${p1(dt.taxRevenuePctGdp.value)} of GDP`, source: `${TAX_SOURCE}, ${dt.taxRevenuePctGdp.year}; ${TAX_CENTRAL_NOTE}`, tag: 'official' });
-    const split: Array<[keyof DistTaxFigures, string]> = [
+    const split: Array<['taxIncomePctRevenue' | 'taxGoodsPctRevenue' | 'taxTradePctRevenue', string]> = [
       ['taxIncomePctRevenue', 'Taxes on income, profits and capital gains'],
       ['taxGoodsPctRevenue', 'Taxes on goods and services'],
       ['taxTradePctRevenue', 'Taxes on international trade'],
@@ -748,6 +749,10 @@ function fiscalAgent(countries: LiveWatchlistItem[], question = ''): Omit<AgentA
     }
     if (dt?.tariffWeightedPct) figures.push({ label: 'Applied tariff, weighted by imports', value: p2(dt.tariffWeightedPct.value), source: `${TARIFF_SOURCE}, ${dt.tariffWeightedPct.year}; ${TARIFF_LAG_NOTE}`, tag: 'official' });
     if (dt?.tariffSimplePct) figures.push({ label: 'Applied tariff, simple mean', value: p2(dt.tariffSimplePct.value), source: `${TARIFF_SOURCE}, ${dt.tariffSimplePct.year}; ${TARIFF_LAG_NOTE}`, tag: 'official' });
+    // Can it be carried out (src/utils/stateCapacity.ts): the same World Bank and ILOSTAT figures as the Country Research panel.
+    if (dt?.taxRevenuePeerPctGdp) figures.push({ label: `Tax revenue, ${dt.incomeGroup ? INCOME_GROUPS[dt.incomeGroup] ?? 'income group' : 'income group'} countries`, value: `${p1(dt.taxRevenuePeerPctGdp.value)} of GDP`, source: `World Bank income group aggregate, ${dt.taxRevenuePeerPctGdp.year}; a description of peers, not what this country could collect`, tag: 'official' });
+    if (dt?.budgetExecutionPct) figures.push({ label: 'Budget execution (spending against the approved budget)', value: `${p1(dt.budgetExecutionPct.value)}`, source: `World Bank (PEFA PI-1), ${dt.budgetExecutionPct.year}; PEFA grades A within 5% of 100, B within 10%, C within 15%`, tag: 'official' });
+    if (dt?.informalEmploymentPct) figures.push({ label: 'Informal employment', value: `${p1(dt.informalEmploymentPct.value)} of total employment`, source: `ILOSTAT (SDG 8.3.1), ${dt.informalEmploymentPct.year}`, tag: 'official' });
     if (dt?.gini) figures.push({ label: 'Inequality (Gini index, 0 = equal, 100 = one person has all)', value: giniValue(dt.gini), source: `${GINI_SOURCE}; income and consumption Ginis are not directly comparable`, tag: 'official' });
     // Low-income country debt (src/utils/lowIncomeDebt.ts): typed facts with source and date, AidData sums; only what is on hand.
     const lic = it.licDebt;
@@ -1379,7 +1384,7 @@ export interface CouncilBrief {
   gaps: string[];
   /** An explanation (src/utils/explain.ts): facts apart from interpretation, by lens. `points` holds the same sentences, flat. */
   explain?: import('./explain').ExplainBrief;
-  /** A what-if answer (src/utils/whatIfAnswer.ts): eight sections from now to what would change it. `points` holds the same sentences, flat. */
+  /** A what-if answer (src/utils/whatIfAnswer.ts): ten sections from now to what would change it. `points` holds the same sentences, flat. */
   whatIf?: import('./whatIfAnswer').WhatIfBrief;
 }
 

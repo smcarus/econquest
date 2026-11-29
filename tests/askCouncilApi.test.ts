@@ -402,7 +402,7 @@ test('Scenario Agent (WI2): the server applies the stated shocks; a what-if ques
   }
   const w = syn.brief?.whatIf;
   assert.ok(w, JSON.stringify(syn).slice(0, 800));
-  assert.deepEqual(w!.sections.map((x) => x.id), ['start', 'shock', 'effects', 'spread', 'history', 'research', 'trends', 'watch']);
+  assert.deepEqual(w!.sections.map((x) => x.id), ['start', 'shock', 'effects', 'spread', 'gains', 'carry', 'history', 'research', 'trends', 'watch']);
   for (const x of w!.sections) assert.ok(x.sentences.length ? !x.missing : typeof x.missing === 'string', JSON.stringify(x));
   assert.ok(!w!.sections.some((x) => x.sentences.includes('Written although Missing.')));
   assert.deepEqual(syn.brief!.points, w!.sections.flatMap((x) => x.sentences.map((t) => `${x.label}: ${t}`)));

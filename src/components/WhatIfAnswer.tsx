@@ -9,6 +9,8 @@ const TITLE: Record<WhatIfSectionId, keyof typeof CHAT.en> = {
   shock: 'wf_shock',
   effects: 'wf_effects',
   spread: 'wf_spread',
+  gains: 'wf_gains',
+  carry: 'wf_carry',
   history: 'wf_history',
   research: 'wf_research',
   trends: 'wf_trends',
@@ -17,7 +19,7 @@ const TITLE: Record<WhatIfSectionId, keyof typeof CHAT.en> = {
 const KIND: Record<WhatIfKind, keyof typeof CHAT.en> = { data: 'wf_kData', calc: 'wf_kCalc', past: 'wf_kPast', study: 'wf_kStudy', interp: 'wf_kInterp' };
 
 /**
- * A what-if answer in Council chat (src/utils/whatIfAnswer.ts): eight sections from where things
+ * A what-if answer in Council chat (src/utils/whatIfAnswer.ts): ten sections from where things
  * stand now to what would change the answer, each marked with the kind of evidence it rests on.
  * Sentences that quote a figure carry its reference number; a section with no figures says Missing and why.
  */

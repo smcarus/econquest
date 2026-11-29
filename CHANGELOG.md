@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- What-if answers gain two parts: *Who gains and who loses* (read only from the inequality,
+  poverty, tax mix, jobs and pay figures the agents brought) and *How it would be carried out* (tax
+  collected against countries at the same income level, tax mix, budget execution, informal
+  employment). The Fiscal Agent now brings the income group tax figure, budget execution and informal
+  employment. This changes the council prompt, so the recorded council replay needs a new recording.
 - Share without installing: *Offline page (HTML)* in a policy review puts the options brief (or,
   with `?brief=policy`, the policy brief) and the country's figures, each with a full citation, in one
   file that opens in any browser with no scripts. The country offline report now has the same

@@ -252,9 +252,10 @@ full council and saved research.
   country, and the answer adds *World Bank model* figures: the difference from the model's own
   baseline in year 1 and year 3 (see *World Bank country model* under One country). A change the model
   cannot take (a policy rate in Bolivia, Nepal or Croatia) reads Missing with the reason.
-  When the Scenario Agent has answered, the AI model writes the answer in eight parts, in this
-  order: *Where things stand now*, *The change*, *First effects*, *How it spreads*, *What history
-  shows*, *What research finds*, *Trends now* and *What would change the answer*. Each part is marked
+  When the Scenario Agent has answered, the AI model writes the answer in ten parts, in this
+  order: *Where things stand now*, *The change*, *First effects*, *How it spreads*, *Who gains and
+  who loses* (from inequality, poverty, tax mix, jobs and pay figures), *How it would be carried out*
+  (tax collected against peers, budget execution, informal work), *What history shows*, *What research finds*, *Trends now* and *What would change the answer*. Each part is marked
   with the kind of evidence it rests on: *Data* (today's figures), *App calculation* (the app's own
   sum on your change; the scenario engine and local projections show co-movement, not cause),
   *Past* (what happened before), *Published study* (an average over many countries) or
