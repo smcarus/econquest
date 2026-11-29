@@ -525,7 +525,7 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
   **Daily download** (em inglês) acompanha o download diário enquanto ele roda: cada parte, o que
   falhou e por quê, as fontes que pedem uma chave ou um arquivo, e o que baixar à mão.
 - **Modelos e validação**: o registro de modelos, os resultados dos testes, o **Histórico de acertos**
-  (39 testes registrados em 23 de novembro de 2026: 11 aprovados, 25 reprovados e 3 com poucos casos;
+  (43 testes registrados em 29 de novembro de 2026: 13 aprovados, 27 reprovados e 3 com poucos casos;
   cada um com seu p e se continua de pé quando o número de testes é levado em conta, e uma tabela mês a
   mês das previsões anotadas antes de o número sair e avaliadas depois) e **Seus testes**. O histórico
   também avalia duas coisas que não são regras do app:
@@ -542,7 +542,7 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
   exigente que "depois de qualquer período". A regra de posições concentradas da CFTC (v3, diante de
   semanas longe do meio mas sem concentração) foi aprovada com um ganho de 9,3 pontos (p 0,0005), e o
   agente Timing (v2, diante de semanas que viraram no mesmo sentido sem concentração) com 25,5 pontos
-  (p 0,0003). O relógio do ciclo (v2, diante de um previsor que espera que o último movimento de juros
+  (p 0,00025). O relógio do ciclo (v2, diante de um previsor que espera que o último movimento de juros
   se repita) foi reprovado, com um ganho de -0,6 ponto (p 0,62), por isso não aparece mais como
   Validado: ele reflete a persistência dos juros e não acrescenta nada a ela.
 - **Seus dados**: carregue suas próprias séries a partir de um arquivo CSV.

@@ -40,7 +40,7 @@ tests whether simple rules built on them say anything useful about what comes ne
   possible guess.
 - **Luck is counted.** When many rules are tested, some pass by chance. The app applies a standard
   correction (the Holm method) across every test on record and says which passes survive it.
-- **Failures are kept.** Most rules tested so far failed (25 of 39 on 23 November 2026; 11 passed
+- **Failures are kept.** Most rules tested so far failed (27 of 43 on 29 November 2026; 13 passed
   and 3 had too few cases). Their results stay on the record,
   unchanged, beside the few that passed, in the [Track record](./TRACK_RECORD.md).
 - **Labels say how much weight a reading can bear:** Validated, Provisional, Under review,
@@ -1063,21 +1063,23 @@ validation > Track record. Neither feeds a grade.
 ## 11. Results on record
 
 The verdicts below were recorded from runs of the open code on the maintainer's computer between
-5 and 23 November 2026 and copied by `npm run track-record:import`, never by hand
+5 and 29 November 2026 and copied by `npm run track-record:import`, never by hand
 ([recorded-verdicts.json](./validation/recorded-verdicts.json); every row, with its p and Holm p, is
 in the [Track record](./TRACK_RECORD.md)). Live verdicts on any computer that reruns the tests are
 shown in the terminal and take precedence. Results are hypothetical and, for trading signals, net of
 the registered costs.
 
-**39 tests on record: 11 passed, 25 failed, 3 too few cases.**
+**43 tests on record: 13 passed, 27 failed, 3 too few cases.**
 
-**Passed (6 backtests or signal tests, 5 forecast evaluations)**
+**Passed (8 backtests or signal tests, 5 forecast evaluations)**
 
 | Test | Result |
 | --- | --- |
 | Crowded futures positioning to unwind (CFTC), v2, method 2 | Lift 19.8 points over the base rate (90% range 15.7 to 23.8), p 0.00025, positive in 6 of 6 currencies |
 | Timing Agent, method 2 | Lift 21.4 points (90% range 13.4 to 29.0), positive in 6 of 6 currencies |
-| Cycle clock, method 2 | Lift 35.8 points, positive in 24 of 24 countries. It confirms that rate moves come in runs; it is not an edge over a forecaster who already expects the next move |
+| Cycle clock, method 2 | Lift 35.8 points, positive in 24 of 24 countries. It confirms that rate moves come in runs; it is not an edge over a forecaster who already expects the next move, and version 2 (below) failed against that forecaster |
+| Crowded futures positioning (CFTC), v3, against weeks far from the middle but not crowded (29 November) | Lift 9.3 points (90% range 5.4 to 13), p 0.0005 |
+| Timing Agent, v2, against weeks that turned the same way without crowding (29 November) | Lift 25.5 points (90% range 17.1 to 33.1), p 0.00025 |
 | Currency carry (25 currencies, 2000 to 2026) | 3.34% a year net of costs (3.65% gross), 90% range 0.58% to 6.04%, Sharpe 0.45, p 0.026. Carry is known for crash risk, which the average does not show |
 | GDP nowcast (bridge equation), 1 quarter ahead | Relative RMSE 0.896 against the historical mean (90% range 0.876 to 0.924), better in 28 of 35 series |
 | Governance reading and sovereign default (scorecard_default), method 2 | Lift 25.7 points (90% range 20.2 to 31.4), p 0.00025 with whole years resampled, positive in 8 of 10 series with 5 or more cases. As registered, a pass does not turn the scorecard into an overall score |
@@ -1090,7 +1092,7 @@ the registered costs.
 move, growth and inflation quadrant, unrest spikes to conflict onset, inflation expectations lead, yield
 curve and recession, currency value, currency momentum, CPI nowcast and forecast (both versions), GDP
 forecast (AR), policy rate forecast, debt forecast (both versions), ARIMA growth and inflation
-forecasts, the random forest and dynamic factor nowcasts, and the four tests on data as first
+forecasts, the random forest and dynamic factor nowcasts, the cycle clock v2 against persistence (29 November: lift -0.6 points, p 0.618; the clock adds nothing to expecting the last move to repeat, so it no longer shows Validated), the three-equation gap model's inflation forecast (cpi_gap_model, 29 November: relative RMSE 2.2 at 4 quarters and 7.6 at 8 against last quarter's inflation carried on), and the four tests on data as first
 published (GDP and CPI from ALFRED and the ECB, and the IMF WEO editions; cpi_weo_realtime v2 failed on
 its first run and stays failed).
 
@@ -1100,24 +1102,12 @@ the registered minimum sample was not reached; the fan chart now states this mea
 the chart); cpi_weo_realtime v1 (15 years with 2 lags left the AR with too few rows; version 2 widened
 the window).
 
-**After the multiple-testing correction.** Not every pass survives. Across all 39 tests, eight passes
-hold at their own pass mark: the CFTC positioning test (both versions), the Timing Agent, the cycle
-clock, the bridge GDP nowcast, GARCH volatility, the quantile growth bands and the governance default
-test. Currency carry (Holm p 0.771) and the ridge and lasso nowcasts do not, so their grade is
+**After the multiple-testing correction.** Not every pass survives. Across all 43 tests, ten passes
+hold at their own pass mark: the CFTC positioning test (all three versions), the Timing Agent (both
+versions), the cycle clock v1, the bridge GDP nowcast, GARCH volatility, the quantile growth bands and
+the governance default test. Currency carry (Holm p 0.822) and the ridge and lasso nowcasts do not, so their grade is
 Provisional pass, and the terminal shows the adjusted p-value beside the verdict.
 The grade shown in the terminal is computed from all tests on record at the time it is read.
-
-**Newer versions run on 29 November 2026, not yet in the published record.** The three tougher-rival
-versions (section 7.1) were run with `npm run mac:validate` on the maintainer's computer on 29
-November 2026. They are listed here as that run reported them; they enter
-[recorded-verdicts.json](./validation/recorded-verdicts.json) and the counts above only when the run
-is copied in by `npm run track-record:import`.
-
-| Test | Result |
-| --- | --- |
-| Crowded futures positioning (CFTC), v3, against weeks far from the middle but not crowded | Passed: lift 9.3 points, p 0.0005 |
-| Timing Agent, v2, against weeks that turned the same way without crowding | Passed: lift 25.5 points, p 0.0003 |
-| Cycle clock, v2, against persistence after any move | Failed: lift -0.6 points, p 0.62. The clock reads rate persistence and adds nothing to it; it no longer shows Validated where this run is on record. Version 1's pass stays on record |
 
 A failed result is a result. Most of the forecasting models fail to beat naive benchmarks, which is
 consistent with the wider literature on macroeconomic forecasting, and they are shown that way.
@@ -1432,7 +1422,7 @@ Per-model references are given in the [Methods note](./METHODS.md).
 | 1.12 | 27 November 2026 | What this means for you (5.8): your own inflation rate from your split over the official price groups (Eurostat main groups and weights in one classification, food, energy and the rest elsewhere, IMF groups after a check), the gap to headline and its part that comes from the method, loan payments with your own rate change and the central bank's last move, and entries kept only in the browser; the limits of the personal rate (14) |
 | 1.13 | 28 November 2026 | Quests (12): the switch in Settings that turns Quests and Classes on for one copy, all 118 Quests approved and translated, practice and replays scored on what was known then, the Bohn replication with data and starter scripts only, settled results for scripts, and classes (roles, the gradebook's four parts, sealed hand-in files) |
 | 1.14 | 28 November 2026 | Introduction, the short version and section 1: EconQuest described as an open-source AI platform for economic and policy research and analysis, for students, academics, professors, policymakers, economists and everyone in between. No method changed |
-| 1.15 | 29 November 2026 | Tougher rivals for passed rules (7.1) and the 29 November results for cycle_clock v2 (failed), cftc_crowding v3 and timing_agent v2 (passed), not yet imported (11); the benchmark shown when a forecast fails (7.3); the debt fan's measured coverage on the chart (11); the council's scored currency forecast (4.4) and the council call record and Polymarket calibration (10.1); the Kalshi CPI race against last month's figure (5.5); the Data files page for files the user downloads (3.1) |
+| 1.15 | 29 November 2026 | Tougher rivals for passed rules (7.1) and the 29 November results, imported: cycle_clock v2 and cpi_gap_model failed, cftc_crowding v3 and timing_agent v2 passed, 43 tests on record (11); the benchmark shown when a forecast fails (7.3); the debt fan's measured coverage on the chart (11); the council's scored currency forecast (4.4) and the council call record and Polymarket calibration (10.1); the Kalshi CPI race against last month's figure (5.5); the Data files page for files the user downloads (3.1) |
 
 ---
 

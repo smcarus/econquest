@@ -281,13 +281,14 @@ or regulator would do.
 
 ## 8. What has been found so far
 
-Of 39 tests on record on 23 November 2026, eleven passed, twenty-five failed and three had too few
-cases. Eight of the eleven passes still hold once luck is counted across all 39. The full list is the
+Of 43 tests on record on 29 November 2026, thirteen passed, twenty-seven failed and three had too few
+cases. Ten of the thirteen passes still hold once luck is counted across all 43. The full list is the
 [Track record](./TRACK_RECORD.md); each verdict is copied from a real run by a script, never typed in.
 
 - **The strongest finding:** when speculators' bets on a currency future are at an extreme, those bets
   usually shrink within eight weeks (in 85.5% of cases, against 65.8% normally). This holds after
-  counting luck. It was tested twice, in two ways, on the same data, so it is one finding, not two.
+  counting luck. It was tested three times on the same data (the third time against a tougher rival,
+  below), so it is one finding, not three.
   Note that it is about the bets shrinking, not about which way the currency then moves.
 - **Also holding after counting luck:** a timing rule for those same currency bets; a model that
   estimates this quarter's economic growth before the official figure is out; a volatility model
@@ -308,11 +309,12 @@ cases. Eight of the eleven passes still hold once luck is counted across all 39.
 - **Passed a harder test too:** the same day, the currency-bets rule was compared with weeks when bets
   were far from normal but not at an extreme, and the timing rule with weeks when bets turned the same
   way without being at an extreme. Both passed again: by 9.3 points (p 0.0005) and 25.5 points
-  (p 0.0003). So being at an extreme adds something beyond ordinary drift back toward normal.
+  (p 0.00025). So being at an extreme adds something beyond ordinary drift back toward normal.
 
-These three newer verdicts come from the maintainer's computer on 29 November 2026. They join the
-published [Track record](./TRACK_RECORD.md) when that run is copied in by the import script; until
-then the count of 39 tests above stays as it is.
+These three verdicts come from the maintainer's computer on 29 November 2026 and are in the
+[Track record](./TRACK_RECORD.md). The same run added one more failure: a small three-equation model
+of the economy (output gap, inflation and the policy rate) forecast inflation one and two years ahead
+far worse than simply carrying last quarter's inflation forward.
 
 **Scoring the council and the markets.** The app also keeps score on two things that are not its own
 rules. When an AI model writes the full council's report, the report ends with one forecast: the chance
@@ -334,7 +336,7 @@ simplest guess, last month's figure.
 ## 9. Reading one result, step by step
 
 Take the currency carry line: *3.34% a year net of costs (3.65% gross), 90% range 0.58% to 6.04%,
-Sharpe 0.45, p 0.026, Holm-adjusted p 0.77, Provisional pass.*
+Sharpe 0.45, p 0.026, Holm-adjusted p 0.82, Provisional pass.*
 
 - **The rule.** Each month, imagine borrowing in the currencies that pay the lowest interest and
   holding the currencies that pay the highest (the top third against the bottom third of 25
@@ -349,9 +351,9 @@ Sharpe 0.45, p 0.026, Holm-adjusted p 0.77, Provisional pass.*
   twice the average return, so an ordinary bad year could wipe out more than a year of average gains.
 - **p 0.026.** If carry really earned nothing, a result at least this good would come up by luck about
   2.6 times in 100. The pass mark was 5 in 100, so on its own the test passed.
-- **Holm-adjusted p 0.77.** But 39 tests have been run, and with that many tries, one result this
-  good is quite likely to appear by luck somewhere. After allowing for all 39, the chance rises to
-  about 77 in 100, far above the pass mark.
+- **Holm-adjusted p 0.82.** But 43 tests have been run, and with that many tries, one result this
+  good is quite likely to appear by luck somewhere. After allowing for all 43, the chance rises to
+  about 82 in 100, far above the pass mark.
 - **So: Provisional pass.** The recorded verdict stays "passed", because it met its own locked pass
   mark. Its grade is Provisional until either at least two years of calls written down in advance
   confirm it, or a new locked version passes with luck counted. Until then it is a lead worth watching,

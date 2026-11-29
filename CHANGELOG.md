@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Track record: the 29 November run on the maintainer's computer imported with
+  `npm run track-record:import`. Added cftc_crowding v3 and timing_agent v2 (passed, both holding
+  after the Holm correction), cycle_clock v2 (failed against persistence) and cpi_gap_model v1
+  (failed). 43 tests on record: 13 passed, 27 failed, 3 too few cases; currency carry's Holm p is now
+  0.822. TRACK_RECORD.md, METHODS.md, METHODOLOGY 11, HOW_IT_WORKS 8 and 9, GUIDE x4, FEATURES x4
+  and ROADMAP updated to match.
 - Documents brought up to date with #761 to #763 and the 29 November checks on the maintainer's
   computer: README (English, Spanish, French, Portuguese), GUIDE and FEATURES in all four languages,
   HOW_IT_WORKS 1.14, METHODOLOGY 1.15 (tougher rivals in 7.1, what a failed forecast shows in 7.3,
@@ -13,9 +19,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   `data/local/...` folder now point to Menu > Settings > Data files for the twelve datasets it covers;
   INSTALL keeps a separate table for the four files still copied by hand. Results recorded: cycle
   clock v2 failed (lift -0.6 points, p 0.62; no longer Validated), CFTC crowding v3 passed (9.3
-  points, p 0.0005), Timing Agent v2 passed (25.5 points, p 0.0003), and the first daily Polymarket
-  save held 384 contracts. TRACK_RECORD.md is unchanged until that run is imported with
-  `npm run track-record:import`.
+  points, p 0.0005), Timing Agent v2 passed (25.5 points, p 0.00025), and the first daily Polymarket
+  save held 384 contracts.
 - Settings > Data files: a page for the twelve datasets the app may not download or ship (IMF Fiscal
   Rules, IMF investor base, IRR regimes, DPI2020, EM-DAT, FAOSTAT consumer prices, past WEO
   editions, ACLED, UCDP, AidData, Global Data Lab, Philadelphia Fed). Each card says what the

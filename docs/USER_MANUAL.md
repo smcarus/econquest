@@ -1548,7 +1548,7 @@ hold no figures of their own; the handout reads them from the app's series when 
   weeks far from the middle but not crowded) and `timing_agent.v2.json` (against weeks that turned the
   same way without crowding). Same calls and samples, pass mark a 5-point lift; the verdict sentence
   names the rival. On the maintainer's computer on 29 November 2026, cftc_crowding v3 passed (lift
-  9.3 points, p 0.0005) and timing_agent v2 passed (25.5 points, p 0.0003); cycle_clock v2 failed
+  9.3 points, p 0.0005) and timing_agent v2 passed (25.5 points, p 0.00025); cycle_clock v2 failed
   (lift -0.6 points, p 0.62), so the cycle clock no longer shows *Validated* there.
   *Track record* also has two tables that are not the app's rules: the **council call record** (each
   full council report written by a model states the chance the currency is weaker against the US
