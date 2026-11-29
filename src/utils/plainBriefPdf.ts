@@ -28,8 +28,12 @@ export interface BriefPdf {
 }
 
 export async function plainBriefPdf(b: PlainBrief, savedAt: string, hash: string): Promise<BriefPdf> {
+  return linesPdf(briefLines(b), BRIEF_TEXT[b.lang].cut, briefFooter(b.lang, savedAt, hash));
+}
+
+/** One A4 page from brief lines (also the options brief, src/utils/optionsBrief.ts). */
+export async function linesPdf(all: BriefLine[], cutText: string, footer: string): Promise<BriefPdf> {
   const { jsPDF } = await import('jspdf');
-  const all = briefLines(b);
   // The source notes and the notice at the end always print in full; only the body above them is ever cut.
   const footKind = (l: BriefLine) => l.kind === 'small' || l.kind === 'note';
   const tail = all.filter(footKind);
@@ -77,11 +81,11 @@ export async function plainBriefPdf(b: PlainBrief, savedAt: string, hash: string
   if (cut) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
-    doc.text(pdfSafe(BRIEF_TEXT[b.lang].cut), margin, tailTop - 2);
+    doc.text(pdfSafe(cutText), margin, tailTop - 2);
   }
   layout(tail, size, doc, true, tailTop + 3, Infinity);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.5);
-  doc.text(pdfSafe(briefFooter(b.lang, savedAt, hash)), margin, 297 - 7);
+  doc.text(pdfSafe(footer), margin, 297 - 7);
   return { bytes: doc.output('arraybuffer'), size, cut, pages: doc.getNumberOfPages() };
 }

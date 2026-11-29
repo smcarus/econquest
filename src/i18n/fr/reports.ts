@@ -515,6 +515,8 @@ export const REPORTS_FR: Messages<typeof REPORTS> = {
   pr_memoEnglish: "La note est rédigée en anglais, afin qu'elle se lise de la même façon pour tous ceux qui la valident.",
   pr_brief: "Note d’une page (PDF)",
   pr_briefTitle: "Un résumé d’une page pour les lecteurs qui ne sont pas économistes : la question, l’option choisie, ses chiffres avec leurs sources et ce qu’il faut surveiller, dans la langue que vous utilisez.",
+  pr_optionsBrief: "Note d’options (PDF)",
+  pr_optionsBriefTitle: "Une page avec toutes les options côte à côte, les mêmes lignes pour chacune, dans l’ordre alphabétique et sans recommandation, pour les services qui doivent rester neutres. Chaque chiffre a sa source complète en bas de page.",
   pr_people: "Pour les gens",
   pr_peopleTitle: "Un résumé simple pour les citoyens et d’autres lecteurs : ce qui change, le coût par habitant, qui gagne et qui paie, les régions les plus en retard et ce qu’ont connu ensuite des pays dans une situation semblable. Il est aussi ajouté à la note d’une page.",
   pr_peopleNote: "Phrases fixes remplies avec les chiffres de la revue ; Manquant là où un chiffre n’existe pas. Coût par habitant = le tableau des coûts divisé par la population avant l’année de la date de référence. Les précédents disent ce qui s’est passé ailleurs, pas ce qui se passera ici.",

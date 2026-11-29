@@ -519,6 +519,8 @@ export const REPORTS_ES: Partial<Record<Keys, string>> = {
   pr_memoEnglish: 'El memorando se redacta en inglés, para que se lea igual para todos los que lo firman.',
   pr_brief: "Nota de una página (PDF)",
   pr_briefTitle: "Un resumen de una página para lectores que no son economistas: la pregunta, la opción elegida, sus cifras con fuentes y qué vigilar, en el idioma que usted está usando.",
+  pr_optionsBrief: "Nota de opciones (PDF)",
+  pr_optionsBriefTitle: "Una página con todas las opciones lado a lado, las mismas filas para cada una, en orden alfabético y sin recomendación, para oficinas que deben mantenerse neutrales. Cada cifra lleva su fuente completa al pie.",
   pr_people: "Para las personas",
   pr_peopleTitle: "Un resumen sencillo para la ciudadanía y otros lectores: qué cambia, el costo por persona, quién gana y quién paga, las regiones más rezagadas y qué vieron después países en una situación parecida. También se añade a la nota de una página.",
   pr_peopleNote: "Frases fijas con las cifras de la propia revisión; Falta donde no hay una cifra. Costo por persona = la tabla de costos dividida por la población antes del año de la fecha de referencia. Los precedentes dicen lo que pasó en otros lugares, no lo que pasará aquí.",

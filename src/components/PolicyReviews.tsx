@@ -1036,6 +1036,26 @@ export const PolicyReviews: React.FC<{ countries?: Country[]; otherCountries?: C
                 </p>
               )}
               {options && <OptionsView s={options} d={diagnosis} />}
+              {options && opened!.states.options === 'done' && options.options.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    className="ui-btn"
+                    data-review-options-brief="true"
+                    title={t('pr_optionsBriefTitle')}
+                    disabled={Boolean(busy)}
+                    onClick={() =>
+                      run('options-brief', async () => {
+                        const [{ optionsBriefPdf, optionsBriefFileName }, { asBriefLang }] = await Promise.all([import('../utils/optionsBrief'), import('../utils/plainBrief')]);
+                        const pdf = await optionsBriefPdf(r, asBriefLang(lang));
+                        saveFile(optionsBriefFileName(r.title, asBriefLang(lang)), pdf.bytes, 'application/pdf');
+                      })
+                    }
+                  >
+                    <Download className="w-3.5 h-3.5" /> {t('pr_optionsBrief')}
+                  </button>
+                </div>
+              )}
               {r.steps.options && (
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {t('pr_savedLine', { when: r.steps.options.savedAt.slice(0, 16).replace('T', ' ') })}{t('pr_hash')}<span className="font-code">{short(r.steps.options.hash)}</span>

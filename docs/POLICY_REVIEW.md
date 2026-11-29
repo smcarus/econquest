@@ -47,6 +47,16 @@ cases with the odds-weighted result; parts not entered or out of date are named.
 outcome checks set a currency market council's cases against what happened (PK9, below), and the
 glossary explains present value, discount rate, incidence and second-order effect.
 
+**Options brief.** Once the Options step has run, *Options brief (PDF)* under it makes one page for
+offices that must stay neutral (a legislative office, a nonpartisan unit, a ministry that has not
+chosen). It sets out up to four options with the same rows for each (how it works, what it should
+do, how long it takes, trade-offs, who bears the cost, main risks, what has to be true, and the
+figures it rests on), in alphabetical order, and says that it recommends none. It has no ranking, no
+chosen option and no reasoning from the principal, and needs neither the evidence nor the memo step
+(without the evidence step it says research, not validated). Figures carry their reference numbers
+and the same Sources notes as the policy brief. Built from the saved steps with no AI; English,
+Spanish, French or Portuguese, following the app's language.
+
 **Source notes.** Every figure the brief cites carries its reference number, and a **Sources** list
 at the foot gives the full citation for each: the publisher and period as the figure carries them,
 the series code where the app reads one exact code (World Bank WDI and WGI, IMF World Economic

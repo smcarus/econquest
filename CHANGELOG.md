@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Options brief (Policy review, under the Options step): one page with up to four options side by
+  side, the same rows for each, in alphabetical order and with no ranking or recommendation, for
+  offices that must stay neutral; no AI, four languages, with the same Sources notes as the policy
+  brief. POLICY_REVIEW.md updated.
 - Citations a reader can check: the one-page policy brief ends with a Sources list giving each cited
   figure's publisher, period, series code (where the app reads one exact code), link to the
   publisher's page, the day the app read it and the licence class; the notes always print in full.
