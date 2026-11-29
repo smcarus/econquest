@@ -58,6 +58,7 @@ const AidPanel = lazyNamed(() => import('./AidPanel'), 'AidPanel');
 const WbProjectsPanel = lazyNamed(() => import('./WbProjectsPanel'), 'WbProjectsPanel');
 const RegionalPanel = lazyNamed(() => import('./RegionalPanel'), 'RegionalPanel');
 const BudgetExecutionPanel = lazyNamed(() => import('./BudgetExecutionPanel'), 'BudgetExecutionPanel');
+const CapacityPanel = lazyNamed(() => import('./CapacityPanel'), 'CapacityPanel');
 const BudgetCredibilityPanel = lazyNamed(() => import('./BudgetCredibilityPanel'), 'BudgetCredibilityPanel');
 const FoodPricesPanel = lazyNamed(() => import('./FoodPricesPanel'), 'FoodPricesPanel');
 const DisastersPanel = lazyNamed(() => import('./DisastersPanel'), 'DisastersPanel');
@@ -604,6 +605,13 @@ export const CountryPage: React.FC<{
             <PanelBoundary name="Fiscal rules">
               <React.Suspense fallback={<DeskLoading />}>
                 <FiscalRulesPanel key={`fr-${run.iso3}`} iso3={run.iso3} countryName={run.countryName} />
+              </React.Suspense>
+            </PanelBoundary>
+          </ToolSlot>
+          <ToolSlot id="tool-capacity" pick={toolPick}>
+            <PanelBoundary name="Can it be carried out">
+              <React.Suspense fallback={<DeskLoading />}>
+                <CapacityPanel key={`cc-${run.iso3}`} countryName={run.countryName} snapshot={run.openData} />
               </React.Suspense>
             </PanelBoundary>
           </ToolSlot>

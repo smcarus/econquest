@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Can it be carried out (Country Research > History & data > Debt and budget): before a tax or
+  spending measure, central government tax revenue in % of GDP beside the World Bank's own published
+  figure for countries at the same income level, the tax mix, budget execution (PEFA PI-1) and
+  informal employment (ILOSTAT, UN goal 8.3.1). Revenue by level of government (IMF GFS) and tax
+  administration (IMF ISORA) show as Missing with the reason. A description, not an estimate of tax
+  effort. New `npm run check:data` rows ilostat_informal and wb_income_group.
 - AI lock for offices, in Menu > Settings > AI model: any AI provider, only AI on this computer or a
   private network (Google Gemini and the council's web search refused), or no AI at all (every
   answer from stated rules). Set by this computer or an admin, for everyone, and audited.

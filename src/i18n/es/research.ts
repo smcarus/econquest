@@ -97,6 +97,7 @@ export const RESEARCH_ES: Messages<typeof RESEARCH> = {
   tl_gross_financing_need: "Necesidad bruta de financiamiento",
   tl_fiscal_reaction: "Reacción fiscal",
   tl_fiscal_rules: "Reglas fiscales",
+  tl_capacity: "¿Se puede llevar a cabo?",
   tl_budget_credibility: "Credibilidad del presupuesto",
   tl_budget_execution: "Ejecución del presupuesto (su archivo)",
   tl_fiscal_multipliers: "Multiplicadores fiscales",

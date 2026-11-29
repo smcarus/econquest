@@ -297,6 +297,14 @@ export const READY_TOOLS: ReadyTool[] = [
     target: { area: 'country', tab: 'history', anchor: 'tool-fiscal-rules' },
   },
   {
+    id: 'capacity',
+    category: 'debt',
+    title: "Can it be carried out",
+    what: "Before a tax or spending measure: central government tax revenue in % of GDP beside the World Bank's published figure for countries at the same income level, the tax mix (income, goods and services, trade), budget execution (PEFA PI-1) and informal employment. Revenue by level of government and tax administration show as Missing with the reason. A description, not an estimate of tax effort.",
+    sources: "World Bank WDI (incl. income-group aggregates and PEFA); ILOSTAT (SDG 8.3.1)",
+    target: { area: 'country', tab: 'history', anchor: 'tool-capacity' },
+  },
+  {
     id: 'budget_credibility',
     category: 'debt',
     title: "Budget credibility",

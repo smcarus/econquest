@@ -110,6 +110,7 @@ export const RESEARCH = defineMessages('research', {
   tl_gross_financing_need: "Gross financing need",
   tl_fiscal_reaction: "Fiscal reaction",
   tl_fiscal_rules: "Fiscal rules",
+  tl_capacity: "Can it be carried out",
   tl_budget_credibility: "Budget credibility",
   tl_budget_execution: "Budget execution (your file)",
   tl_fiscal_multipliers: "Fiscal multipliers",

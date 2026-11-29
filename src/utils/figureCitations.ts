@@ -36,6 +36,8 @@ export const FIGURE_SERIES: Record<string, FigureSeries> = {
   'wb.politicalStabilityPercentile': { code: 'PV.EST', dataset: 'wdi', note: 'the published estimate (-2.5 to 2.5) rescaled by the app to 0-100; not the published percentile rank' },
   'wb.giniIndex': { code: 'SI.POV.GINI', dataset: 'wdi' },
   'wb.taxRevenuePctGdp': { code: 'GC.TAX.TOTL.GD.ZS', dataset: 'wdi' },
+  'wb.taxRevenuePeerPctGdp': { code: 'GC.TAX.TOTL.GD.ZS', dataset: 'wdi', note: "the World Bank's published aggregate for the country's income group" },
+  'wb.budgetExecutionPct': { code: 'GF.XPD.BUDG.ZS', dataset: 'wdi' },
   'wb.taxIncomePctRevenue': { code: 'GC.TAX.YPKG.RV.ZS', dataset: 'wdi' },
   'wb.taxGoodsPctRevenue': { code: 'GC.TAX.GSRV.RV.ZS', dataset: 'wdi' },
   'wb.taxTradePctRevenue': { code: 'GC.TAX.INTT.RV.ZS', dataset: 'wdi' },
