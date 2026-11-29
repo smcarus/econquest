@@ -65,3 +65,14 @@ test('the tool is in the Debt and budget menu and the Tools catalogue, and its f
   assert.ok(READY_TOOLS.some((t) => t.target?.anchor === 'tool-capacity'));
   assert.equal(figureCitation({ field: 'wb.budgetExecutionPct', label: 'Budget execution', source: 'World Bank (PEFA PI-1), 2021' }).code, 'GF.XPD.BUDG.ZS');
 });
+
+test('with Markets and trading off, a country opens on four History charts that exist', async () => {
+  const { KEY_CHARTS } = await import('../src/utils/countryTools');
+  const { ARCHIVE_FIGURES } = await import('../src/utils/seriesHistory');
+  const { RESEARCH } = await import('../src/i18n/messages/research');
+  assert.equal(KEY_CHARTS.length, 4);
+  for (const c of KEY_CHARTS) {
+    assert.ok(ARCHIVE_FIGURES.some((f) => f.id === c.series), c.series);
+    assert.ok(c.label in RESEARCH.en, c.label);
+  }
+});

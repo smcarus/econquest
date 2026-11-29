@@ -5,6 +5,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Fewer charts on first view for policy offices: with Markets and trading switched off, a country's
+  History & data starts with four charts (growth, inflation, government debt, exchange rate), one
+  click each with its source, and the full tool menu folds behind All tools.
 - Replication file: "Download replication file" under each council and what-if answer (in its
   snapshot details) and beside the options brief in a policy review. One zip with every figure used
   as stored (source, period, the day it was read), the app version, the stated rules, and the AI text

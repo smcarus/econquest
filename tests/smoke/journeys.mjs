@@ -103,7 +103,7 @@ const step = async (name, fn) => {
   try {
     await fn();
   } catch (err) {
-    failures.push(`${name}: ${String(err?.message || err).split('\n')[0]}`);
+    failures.push(`${name}: ${where !== name ? `(at ${where}) ` : ""}${String(err?.message || err).split("\n")[0]}`);
   }
   if (failures.length === before) passed.push(name);
 };
@@ -369,6 +369,23 @@ try {
     if (await page.locator('[data-scope="portfolio"]').count()) throw new Error('My holdings shows while markets are off');
     const sections = await page.locator('[data-research-sections]').first().innerText();
     if (/Markets & signals/.test(sections)) throw new Error(`Markets & signals shows while markets are off: ${sections.replace(/\s+/g, ' ')}`);
+    // A country opens History & data on four charts; the full tool menu is folded behind All tools.
+    where = 'markets off: open one country';
+    await page.locator('[data-research-scope] button[data-scope="country"]').click({ timeout: 10_000 });
+    await page.waitForSelector('[data-country-page]', { timeout: 15_000 });
+    where = 'markets off: History & data';
+    await page.locator('[data-country-page] button.ui-tab', { hasText: 'History & data' }).first().click({ timeout: 10_000 });
+    where = 'markets off: four charts';
+    await page.locator('[data-key-charts]').waitFor({ timeout: 15_000 });
+    if ((await page.locator('[data-key-chart]').count()) !== 4) throw new Error('the four starting charts are not all there');
+    await page.locator('[data-key-chart="debt_gdp"]').click({ timeout: 10_000 });
+    where = 'markets off: All tools';
+    // A tool picked earlier opens the short menu; All tools goes back to the full one.
+    if (await page.locator('[data-tool-all]').count()) await page.locator('[data-tool-all]').click();
+    await page.locator('[data-tool-fold]').waitFor({ timeout: 10_000 });
+    if (await page.locator('[data-tool-open]').first().isVisible()) throw new Error('the full tool menu is not folded while markets are off');
+    await page.locator('[data-tool-fold] summary').click({ timeout: 10_000 });
+    await page.locator('[data-tool-open]').first().waitFor({ timeout: 5_000 });
     const back = await page.request.put(`${base}/api/settings/features`, { data: { markets: 'env' } });
     if (!back.ok()) throw new Error(`could not set markets back: HTTP ${back.status()}`);
     await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 });

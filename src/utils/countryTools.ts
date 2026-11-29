@@ -160,3 +160,15 @@ export function saveToolPick(id: string | null): void {
     // storage blocked: the pick lasts until the page closes
   }
 }
+
+/**
+ * With Markets and trading off (policy offices), a country's History & data opens on these four
+ * charts, one click each, and the full tool menu folds behind "All tools" (policy-audience fix 11).
+ * Ids are History series (src/utils/seriesHistory.ts).
+ */
+export const KEY_CHARTS: Array<{ series: string; label: string }> = [
+  { series: 'gdp_growth', label: 'kc_growth' },
+  { series: 'cpi_imf', label: 'kc_inflation' },
+  { series: 'debt_gdp', label: 'kc_debt' },
+  { series: 'fx_per_usd', label: 'kc_fx' },
+];
