@@ -649,7 +649,7 @@ is listed in [ACCESSIBILITY.md](./ACCESSIBILITY.md).
 ## 18. Quests: questions you answer, and classes
 
 Quests are built and tested, but **switched off for everyone** until the project goes public. You can
-turn them on for your own copy in Menu > Settings > Quests and classes; nothing is sent anywhere
+turn them on for your own copy in Menu > Settings > On and off switches; nothing is sent anywhere
 until you choose to enter in public.
 
 A Quest is an open question that anyone can answer, for example "Will Brazil's policy rate be lower

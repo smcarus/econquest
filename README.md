@@ -66,7 +66,7 @@ data, with every method written down so anyone can check it.
   four help levels and a plain-language glossary explain the terms, five worked examples walk through
   real cases, and Quests let you make a forecast and see it scored when the data comes in.
 - **Professors and teachers** run a class on live data: classes, assignments, feedback, peer review and
-  a gradebook (switched on in Menu > Settings > Quests and classes), with a teaching guide in English, Spanish and French ([docs/TEACHING.md](docs/TEACHING.md)).
+  a gradebook (switched on in Menu > Settings > On and off switches), with a teaching guide in English, Spanish and French ([docs/TEACHING.md](docs/TEACHING.md)).
 - **Academics and researchers** get sourced, dated series they can cite ("Cite this" on every chart,
   table and answer), research notebooks that download with their data and R, Python and Stata scripts,
   a methods note for each model, and pre-registered tests with every verdict on record, passed or failed.
@@ -154,7 +154,7 @@ connect it with your own key and pick the series you want; those figures stay on
   does to your loan payment, kept in your browser only.
 - **Learn as you go** with four help levels, a plain-language glossary and five worked examples.
 - **Practise forecasting with Quests**: open questions settled from real figures, a starter pack of
-  25 problems, and classes for teachers (switched on in Menu > Settings > Quests and classes).
+  25 problems, and classes for teachers (switched on in Menu > Settings > On and off switches).
 - **Add datasets you download yourself** (fiscal rules, disasters, food prices, past IMF forecasts and
   others) in Menu > Settings > Data files, with no terminal; the app checks each file at once.
 - **Use the figures in R, Python, Stata or Excel**, or connect another program to the app.

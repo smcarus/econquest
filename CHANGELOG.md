@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Markets and trading switch, for policy offices (Menu > Settings > On and off switches, renamed from
+  Quests and classes): off hides the full council run and its trade verdict, the Markets & signals
+  section, My holdings, investor and client memo templates, Data surprises, the surprise index card
+  and the trader tools on the Tools page, so trading does not sit beside policy work. On by default;
+  `MARKETS_ENABLED=off` turns it off from `.env`, and `MARKETS_LOCK=on` keeps it fixed there. Track
+  records stay. USER_MANUAL and `.env.example` updated.
 - Track record: the 29 November run on the maintainer's computer imported with
   `npm run track-record:import`. Added cftc_crowding v3 and timing_agent v2 (passed, both holding
   after the Holm correction), cycle_clock v2 (failed against persistence) and cpi_gap_model v1

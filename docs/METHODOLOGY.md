@@ -1143,7 +1143,7 @@ test; a test that covers them needs a new pre-registration.
 
 **Status: built and tested, off by default.** Quests are not open to the public yet: they stay off for
 everyone until every item on the go-live checklist in [QUESTS.md](./QUESTS.md) is ticked. Whoever runs
-a copy can turn them on for that copy in Menu > Settings > Quests and classes (only the computer
+a copy can turn them on for that copy in Menu > Settings > On and off switches (only the computer
 running the app, or an administrator when sign-in is on; the choice is kept in
 `data/local/features.json`, wins over `QUESTS_ENABLED` in `.env`, and is written to the audit log).
 While they are off, the menu item is greyed and every Quests route answers only that they are off.

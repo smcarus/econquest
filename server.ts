@@ -35,7 +35,7 @@ import { forwardFilePath, loadForward } from './src/utils/forwardRecordStore';
 import { fetchWithTimeout } from './src/server/http';
 import crypto from 'crypto';
 import { writeFileAtomic } from './src/utils/atomicWrite';
-import { applyFeatureChange, featureState, FEATURE_IDS, parseFeatureFile, type FeatureFile, type FeatureId } from './src/utils/featureSwitches';
+import { applyFeatureChange, featureState, FEATURE_IDS, parseFeatureFile, type FeatureFile, type FeatureId, marketsEnabled, marketsLocked } from './src/utils/featureSwitches';
 import { questsEnabled } from './src/utils/quests';
 import { classesEnabled } from './src/utils/classes';
 import { EXAM_CHOICE_REASON, EXAM_DEBATE_REASON, EXAM_REASON, examOpenedSummary, parseExamMode, type ExamModeState } from './src/utils/examMode';
@@ -2480,8 +2480,11 @@ function loadFeatures(): FeatureFile {
     return {};
   }
 }
-const featureEnvOn = (id: FeatureId) => (id === 'quests' ? questsEnabled(process.env.QUESTS_ENABLED) : classesEnabled(process.env.CLASSES_ENABLED));
-const featureOn = (id: FeatureId) => featureState(loadFeatures(), id, featureEnvOn(id)).on;
+const featureEnvOn = (id: FeatureId) =>
+  id === 'quests' ? questsEnabled(process.env.QUESTS_ENABLED) : id === 'classes' ? classesEnabled(process.env.CLASSES_ENABLED) : marketsEnabled(process.env.MARKETS_ENABLED);
+// MARKETS_LOCK=on: the Markets and trading switch follows .env only (an office keeps it off for everyone).
+const featureLocked = (id: FeatureId) => id === 'markets' && marketsLocked(process.env.MARKETS_LOCK);
+const featureOn = (id: FeatureId) => featureState(loadFeatures(), id, featureEnvOn(id), featureLocked(id)).on;
 let morningRunning = false;
 
 function loadMorning(): MorningBriefFile {
@@ -4210,17 +4213,17 @@ async function startServer() {
   // Quests and Classes switches (Menu > Settings > Quests and classes): same rule as exam mode for who can change them.
   const featuresReply = (req: express.Request, res: express.Response) => {
     const file = loadFeatures();
-    return { ...Object.fromEntries(FEATURE_IDS.map((id) => [id, featureState(file, id, featureEnvOn(id))])), since: file.since, by: file.by, canChange: canSwitchExam(req, res) };
+    return { ...Object.fromEntries(FEATURE_IDS.map((id) => [id, featureState(file, id, featureEnvOn(id), featureLocked(id))])), since: file.since, by: file.by, canChange: canSwitchExam(req, res) };
   };
   app.get('/api/settings/features', (req, res) => res.json(featuresReply(req, res)));
   app.put('/api/settings/features', (req, res) => {
-    if (!canSwitchExam(req, res)) return res.status(403).json({ error: 'Only the computer running the app, or an admin when sign-in is on, can switch Quests and Classes.' });
+    if (!canSwitchExam(req, res)) return res.status(403).json({ error: 'Only the computer running the app, or an admin when sign-in is on, can switch Quests, Classes and Markets.' });
     const by = signedIn(res) ? accountName(signedIn(res)) : 'this computer';
-    const { file, problems } = applyFeatureChange(loadFeatures(), req.body, by, new Date().toISOString());
+    const { file, problems } = applyFeatureChange(loadFeatures(), req.body, by, new Date().toISOString(), FEATURE_IDS.filter(featureLocked));
     if (problems.length) return res.status(400).json({ error: problems.join('; ') });
     fs.mkdirSync(path.dirname(FEATURES_FILE), { recursive: true });
     writeFileAtomic(FEATURES_FILE, JSON.stringify(file), 0o600);
-    const said = FEATURE_IDS.filter((id) => id in (req.body || {})).map((id) => `${id === 'quests' ? 'Quests' : 'Classes'} ${req.body[id] === 'env' ? 'set to follow .env' : `turned ${req.body[id]}`}`);
+    const said = FEATURE_IDS.filter((id) => id in (req.body || {})).map((id) => `${id === 'quests' ? 'Quests' : id === 'classes' ? 'Classes' : 'Markets and trading'} ${req.body[id] === 'env' ? 'set to follow .env' : `turned ${req.body[id]}`}`);
     appendAudit(AUDIT_FILES, { kind: 'settings', summary: `${said.join('; ')} by ${by}.` });
     res.json(featuresReply(req, res));
   });

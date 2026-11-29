@@ -1338,7 +1338,7 @@ hold no figures of their own; the handout reads them from the app's series when 
   - *Replays*: questions about the past, in packs of four weeks for the start of a term. Press *Try*,
     give your answer, and see at once what happened and how you did against the base rate (or against
     "no change" for a number). Your results are kept on this computer.
-  - *Classes* (only when the administrator turns classes on in *Menu > Settings > Quests and classes*
+  - *Classes* (only when the administrator turns classes on in *Menu > Settings > On and off switches*
     or with `CLASSES_ENABLED=on`, and only with
     sign-in, which starts when the first administrator account is made in *Menu > Account*): join a class with the code your teacher gives you, or, with an Analyst or Admin account,
     make a class for a term. The teacher sees the join code, adds markers and students, makes student
@@ -1424,10 +1424,18 @@ hold no figures of their own; the handout reads them from the app's series when 
   does not reveal what is hidden. *Show again* removes one; *Clear the list* removes all. Each change
   is written to the audit log as counts. A program with a token that may set hidden names can change
   the list too.
-- **Quests and classes** (Settings > Quests and classes): turns Quests and Classes on or off for
-  everyone using this copy, with no restart. Each has *On*, *Off* and *Follow .env* (which goes back to
-  `QUESTS_ENABLED` and `CLASSES_ENABLED` in `.env`). Only the computer running the app, or an
-  administrator when sign-in is on, can change them; each change is written to the audit log.
+- **On and off switches** (Settings > On and off switches): turns Quests, Classes and the markets
+  and trading screens on or off for everyone using this copy, with no restart. Each has *On*, *Off*
+  and *Follow .env* (which goes back to `QUESTS_ENABLED`, `CLASSES_ENABLED` and `MARKETS_ENABLED` in
+  `.env`). Only the computer running the app, or an administrator when sign-in is on, can change them;
+  each change is written to the audit log.
+  - **Markets and trading** is on unless `MARKETS_ENABLED=off`. Turn it off for policy work, so trade
+    ideas do not sit beside policy analysis. Off hides the full council run and its trade verdict
+    (Council chat keeps working), the Markets & signals section, My holdings, the investor and client
+    memo templates, Data surprises, the surprise index card on Workspace, and the trader tools on the
+    Tools page. Nothing is deleted, and track records (including the scored Polymarket and Kalshi
+    prices in Models & validation) stay. `MARKETS_LOCK=on` in `.env` fixes it at the `.env` value,
+    so an office can keep the trading screens off and nobody can turn them on in the app.
 - **Your data**: load your own series from a CSV file, for figures the app does not have (for
   example a series from your country's statistics office or a central bank report). Pick the file,
   give it a name, unit, frequency, country (or *Not about one country*) and say where the figures came

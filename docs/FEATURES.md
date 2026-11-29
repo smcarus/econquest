@@ -38,7 +38,7 @@ roadmap and the developer notes. The short introduction and the install steps ar
 | Write a report | **Reports** (tabs: Write a note, Council documents, Notebooks, Teaching) | Country notes, issuer notes, debt sustainability assessments, portfolio and client reviews and council briefs, as Markdown or PDF with sources and dates |
 | Write a working paper | **Council chat** charts, **Reports > Notebooks** | Pin a chart to a research notebook with the date its figures run to and a fingerprint of the figures; download the notebook as one zip (draft, data, Python, R and Stata scripts, citation file); later, *Check it still holds* says whether each figure is the same, revised or gone |
 | Learn as you go | Header buttons, **Menu > User manual**, **Menu > Worked examples** | Four help levels (Help off, Key help, Full help, Expert), a plain-language glossary, five worked case studies, teaching episodes and exam mode |
-| Practise forecasting, teach a class | **Menu > Quests**, **Menu > Settings > Quests and classes** | Open questions settled from real figures and scored against a simple guess, a Starter pack of 25 problems, replays of past questions, a published study to reproduce, and classes with due times, feedback and a gradebook ([how to try them](./GUIDE.md#12-try-quests), [teacher guide](./TEACHING.md)). Switched off until you turn them on |
+| Practise forecasting, teach a class | **Menu > Quests**, **Menu > Settings > On and off switches** | Open questions settled from real figures and scored against a simple guess, a Starter pack of 25 problems, replays of past questions, a published study to reproduce, and classes with due times, feedback and a gradebook ([how to try them](./GUIDE.md#12-try-quests), [teacher guide](./TEACHING.md)). Switched off until you turn them on |
 | See what it means for you | **Menu > What this means for you** | Your own inflation rate from how your spending splits over the official price groups (starting from the official basket weights where the source publishes them), set against the headline rate, and what a rate change does to your loan payment, including the central bank's last move for a variable loan. What you enter stays in your browser only |
 | Bring your own data and tests | **Menu > Your data**, **Menu > Models & validation** | Load your own CSV series; register your own signal or model test under the same strict rules as the app's own |
 | Use the figures in R, Python or Stata | [docs/DATA_API.md](./DATA_API.md) | The same series, panels and tables the screens show, with source and date on every value |
@@ -240,7 +240,7 @@ from the app's own feeds. There are four kinds:
   that country, and settled results sit beside Track record in Menu > Models & validation.
   Researchers can read settled forecasts and their scores from R, Python or Stata
   ([DATA_API.md](./DATA_API.md)).
-- **In the classroom.** With Classes switched on (Menu > Settings > Quests and classes) and sign-in
+- **In the classroom.** With Classes switched on (Menu > Settings > On and off switches) and sign-in
   set up, a teacher makes a class with a join code, sets Quests with due times in the class's time
   zone and a rule on AI tools, writes feedback, runs anonymous peer review on debates, and downloads
   a weighted gradebook. Students who work on their own copy hand in sealed files. The
@@ -474,7 +474,7 @@ Where things stand on 29 November 2026 (details and status in [docs/ROADMAP.md](
     scripts; settled forecasts in the researcher data API; results beside Track record; links from
     country pages and Council chat; a Maintainer tab; and all 118 Quests on file approved, including
     a January to May 2027 term. Still switched off for everyone until the public release; turn them on
-    for your own copy in Menu > Settings > Quests and classes.
+    for your own copy in Menu > Settings > On and off switches.
 29. **Quests in the classroom** (28 November): classes with a join code and teacher, marker and
     student roles; one-command setup (`npm run class:setup`); Quests set with due times, a rule on AI
     tools and extensions; class Quests written by the teacher, with levels; replays and term packs;
@@ -482,7 +482,7 @@ Where things stand on 29 November 2026 (details and status in [docs/ROADMAP.md](
     one-page report per student; a weighted gradebook; sealed hand-in files; an accessibility check of
     the classroom screens at phone width; a load test for 40 students; and a teacher guide in English,
     Spanish and French ([TEACHING.md](./TEACHING.md)). Classes need sign-in; switch them on in
-    Menu > Settings > Quests and classes.
+    Menu > Settings > On and off switches.
 30. **Scoring against simple rules and markets** (28 and 29 November): a failed forecast shows the
     simple rule it was tested against; the debt fan says how often its band held past outcomes (66% at
     1 year, 48% at 5 years, against about 80% if it were right); three passed rules got tougher rivals

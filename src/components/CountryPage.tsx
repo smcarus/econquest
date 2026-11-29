@@ -1,4 +1,6 @@
 import { HC_SPREAD_LABEL, HC_SPREAD_LONG, HC_SPREAD_NOT_CDS, HC_SPREAD_SOURCE, hcSpreadWhen } from '../utils/hardCurrencySpread';
+import { useMarketsOn } from './MarketsContext';
+import { MARKET_COUNTRY_TOOLS, MARKET_SECTIONS, withoutMarkets } from '../utils/marketsSwitch';
 import React, { useEffect, useMemo, useState } from 'react';
 import { noteExamOpened } from '../utils/examMode';
 import { openDataLicences } from './aboutOpen';
@@ -182,8 +184,9 @@ export const CountryPage: React.FC<{
   // Exam mode: what was opened goes to the audit log for the teacher.
   useEffect(() => noteExamOpened('country', `${run.countryName}, ${activeTab}`), [run.countryName, activeTab]);
   const item = watchlistItems.find((w) => w.iso3 === run.iso3);
-  const tabs = COUNTRY_TABS;
-  const tab = tabs.find((t) => t.id === activeTab) || DEFAULT_COUNTRY_TAB;
+  const marketsOn = useMarketsOn();
+  const tabs = withoutMarkets(COUNTRY_TABS, marketsOn, MARKET_SECTIONS, (t) => t.id);
+  const tab = tabs.find((t) => t.id === activeTab) || (marketsOn ? DEFAULT_COUNTRY_TAB : tabs[0]);
   const open = run.openData;
   const status = useMemo(() => getSnapshotDataStatus(open), [open]);
   const events = useMemo(() => upcomingOfficialEvents([run.iso3], 120), [run.iso3]);
@@ -846,7 +849,10 @@ const ToolMenu: React.FC<{
   onPick: (id: string | null) => void;
 }> = ({ country, pick, onPick }) => {
   const t = useT(RESEARCH);
-  const groups = toolGroupsFor(country);
+  const marketsOn = useMarketsOn();
+  const groups = toolGroupsFor(country)
+    .map((g) => ({ ...g, tools: withoutMarkets(g.tools, marketsOn, MARKET_COUNTRY_TOOLS, (x) => x.id) }))
+    .filter((g) => g.tools.length > 0);
   const open = groups.some((g) => g.tools.some((x) => x.id === pick));
   if (open) {
     return (

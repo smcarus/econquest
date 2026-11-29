@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useMarketsOn } from './MarketsContext';
 import { DigestPanel } from './DigestPanel';
 import { CalendarClock, ExternalLink, PanelLeft, PanelRight, X } from 'lucide-react';
 import type { CouncilAssessmentRun, LiveWatchlistItem } from '../types/council';
@@ -189,6 +190,7 @@ export const TodayPage: React.FC<{
   // Your inputs, and the "Uses:" line on each panel that links back to them.
   const server = useServerInputs();
   const t = useT(WORKSPACE);
+  const marketsOn = useMarketsOn();
   const chips = workspaceInputs({
     watchlistName,
     watchlistCount: watchlistItems.length,
@@ -524,6 +526,7 @@ export const TodayPage: React.FC<{
             </React.Suspense>
           </PanelBoundary>
         </div>
+        {marketsOn && (
         <div id="tool-surprise-index" className="scroll-mt-4">
           <PanelBoundary name="Inflation surprise index">
             <React.Suspense fallback={null}>
@@ -531,6 +534,7 @@ export const TodayPage: React.FC<{
             </React.Suspense>
           </PanelBoundary>
         </div>
+        )}
           </aside>
         )}
       </div>

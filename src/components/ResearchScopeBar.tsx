@@ -1,4 +1,5 @@
 import React from 'react';
+import { useMarketsOn } from './MarketsContext';
 import { ArrowLeft, Briefcase, Globe2, Layers } from 'lucide-react';
 import { useT } from '../i18n/useLang';
 import { RESEARCH } from '../i18n/messages/research';
@@ -44,6 +45,9 @@ export const ResearchScopeBar: React.FC<{
   cameFrom?: ResearchScope | null;
 }> = ({ scope, countryName, holdingsCount, onChange, cameFrom }) => {
   const t = useT(RESEARCH);
+  // My holdings is a trading view: hidden while Markets and trading is off (src/utils/marketsSwitch.ts).
+  const marketsOn = useMarketsOn();
+  const scopes = marketsOn ? RESEARCH_SCOPES : RESEARCH_SCOPES.filter((s) => s !== 'portfolio');
   const label = (s: ResearchScope) =>
     s === 'country' ? t('scopeCountry', { name: countryName }) : s === 'compare' ? t('scopeCompare') : holdingsCount ? t('scopeHoldingsN', { n: holdingsCount }) : t('scopeHoldings');
   const short = (s: ResearchScope) => (s === 'country' ? shortScopeLabel(s, countryName) : s === 'compare' ? t('shortCompare') : t('shortHoldings'));
@@ -51,7 +55,7 @@ export const ResearchScopeBar: React.FC<{
   <div className="flex flex-wrap items-center gap-x-3 gap-y-2" data-research-scope={scope}>
     <h1 className="ui-section-title text-base mr-1">{t('research')}</h1>
     <div role="group" aria-label={t('scopeGroup')} className="flex flex-wrap gap-1.5">
-      {RESEARCH_SCOPES.map((s) => {
+      {scopes.map((s) => {
         const Icon = ICON[s];
         return (
           <button

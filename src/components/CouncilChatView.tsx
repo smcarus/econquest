@@ -1,4 +1,5 @@
 /** Council chat and the Agents panel, drawn from the conversation in CouncilChatState.tsx. Loaded on first show. */
+import { useMarketsOn } from './MarketsContext';
 import { SettingsText } from './SettingsText';
 import { CiteButton } from './CiteButton';
 import { FlagButton, RateAnswer } from './FeedbackControls';
@@ -77,7 +78,9 @@ export const AskCouncilPanel: React.FC<{
   const phase = fullCouncilPhase(fc);
   // On Workspace the agents sit in their own side panel (CouncilAgentsPanel), which does the polling.
   const steps = useCouncilProgress(page ? null : fc?.progressId ?? null, Boolean(!page && fc && (fc.isRunning || fc.isApproving)));
-  const fullCouncilInChat = Boolean(fc && (phase !== 'idle' || fc.result));
+  // The full council ends in a trade verdict: not offered while Markets and trading is off.
+  const marketsOn = useMarketsOn();
+  const fullCouncilInChat = Boolean(fc && marketsOn && (phase !== 'idle' || fc.result));
   const busy = writing || choosing;
   // The council document open over the page, if any (a card in the chat opens it).
   const [openDoc, setOpenDoc] = useState<CouncilDocument | null>(null);
@@ -808,7 +811,7 @@ export const AskCouncilPanel: React.FC<{
               </select>
             </label>
           )}
-          {fc && !fc.isRunning && !fc.isApproving && fc.stage !== 'AWAITING_CRO_APPROVAL' && (
+          {fc && marketsOn && !fc.isRunning && !fc.isApproving && fc.stage !== 'AWAITING_CRO_APPROVAL' && (
             <button type="button" className="ui-btn" onClick={fc.onRun} title={tr('runFullTitle', { country: fc.countryName })}>
               {fc.result ? tr('runFullAgain', { country: fc.countryName }) : tr('runFullMessage', { country: fc.countryName })}
             </button>

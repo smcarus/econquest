@@ -359,6 +359,23 @@ try {
     if ((await (await page.request.get(`${base}/api/quests`)).json()).enabled !== false) throw new Error('Quests stayed on after Follow .env');
   });
 
+  await step('markets switch off: no Markets & signals, no My holdings, no trader tools, then back on', async () => {
+    const off = await page.request.put(`${base}/api/settings/features`, { data: { markets: 'off' } });
+    if (!off.ok()) throw new Error(`could not switch markets off: HTTP ${off.status()}`);
+    await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 });
+    await page.getByRole('button', { name: 'Research', exact: true }).first().click();
+    await page.locator('[data-research-scope]').first().waitFor({ timeout: 15_000 });
+    await page.locator('[data-research-sections]').first().waitFor({ timeout: 15_000 });
+    if (await page.locator('[data-scope="portfolio"]').count()) throw new Error('My holdings shows while markets are off');
+    const sections = await page.locator('[data-research-sections]').first().innerText();
+    if (/Markets & signals/.test(sections)) throw new Error(`Markets & signals shows while markets are off: ${sections.replace(/\s+/g, ' ')}`);
+    const back = await page.request.put(`${base}/api/settings/features`, { data: { markets: 'env' } });
+    if (!back.ok()) throw new Error(`could not set markets back: HTTP ${back.status()}`);
+    await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 });
+    await page.getByRole('button', { name: 'Research', exact: true }).first().click();
+    await page.locator('[data-scope="portfolio"]').first().waitFor({ timeout: 15_000 });
+  });
+
   await step('sign-in: first account, then everyone signs in', async () => {
     const password = 'a long journey test passphrase';
     const made = await page.request.post(`${base}/api/auth/setup`, { data: { username: 'tester', displayName: 'Journey Test', password } });

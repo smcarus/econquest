@@ -2,7 +2,9 @@ import { CDS_HIDDEN } from '../utils/cdsHidden';
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronRight, CircleDashed } from 'lucide-react';
 import type { CouncilAssessmentRun, LiveWatchlistItem } from '../types/council';
-import { HIDDEN_GROUPS, READY_BY_ID, READY_TOOLS, TOOL_CATEGORIES, type ReadyTool, type ToolTarget } from '../data/toolsCatalog';
+import { HIDDEN_GROUPS as ALL_HIDDEN_GROUPS, READY_BY_ID, READY_TOOLS as ALL_READY_TOOLS, TOOL_CATEGORIES as ALL_TOOL_CATEGORIES, type ReadyTool, type ToolTarget } from '../data/toolsCatalog';
+import { useMarketsOn } from './MarketsContext';
+import { MARKET_HIDDEN_GROUPS, MARKET_TOOL_CATEGORIES, MARKET_TOOL_IDS, withoutMarkets } from '../utils/marketsSwitch';
 import { getSnapshotDataStatus } from '../utils/dataStatus';
 import { DSA_INPUTS } from '../utils/officialNote';
 import { DataConnectionsPanel } from './DataConnectionsPanel';
@@ -115,14 +117,22 @@ export const ToolsPage: React.FC<{
 }> = ({ run, items, watchlistName, onOpen, inDialog = false }) => {
   const t = useT(TOOLS);
   const tx = useTx();
-  const statuses = useMemo(() => Object.fromEntries(READY_TOOLS.map((tool) => [tool.id, toolStatus(tool, items, run, t)])), [items, run, t]);
+  // Trading tools are hidden while Markets and trading is off (src/utils/marketsSwitch.ts).
+  const marketsOn = useMarketsOn();
+  const TOOL_CATEGORIES = useMemo(() => withoutMarkets(ALL_TOOL_CATEGORIES, marketsOn, MARKET_TOOL_CATEGORIES, (c) => c.id), [marketsOn]);
+  const READY_TOOLS = useMemo(
+    () => withoutMarkets(ALL_READY_TOOLS, marketsOn, MARKET_TOOL_IDS, (x) => x.id).filter((x) => marketsOn || !MARKET_TOOL_CATEGORIES.includes(x.category)),
+    [marketsOn],
+  );
+  const HIDDEN_GROUPS = useMemo(() => withoutMarkets(ALL_HIDDEN_GROUPS, marketsOn, MARKET_HIDDEN_GROUPS, (g) => g.title), [marketsOn]);
+  const statuses = useMemo(() => Object.fromEntries(READY_TOOLS.map((tool) => [tool.id, toolStatus(tool, items, run, t)])), [READY_TOOLS, items, run, t]);
   const hiddenCount = HIDDEN_GROUPS.reduce((a, g) => a + g.desks.length, 0);
   const [showSources, setShowSources] = useState(false);
   const [query, setQuery] = useState('');
-  const catTitle = useMemo(() => Object.fromEntries(TOOL_CATEGORIES.map((c) => [c.id, c.title])), []);
+  const catTitle = useMemo(() => Object.fromEntries(TOOL_CATEGORIES.map((c) => [c.id, c.title])), [TOOL_CATEGORIES]);
   const found = useMemo(
     () => searchTools(READY_TOOLS, query, (tool) => `${tx(tool.title)} ${tx(tool.what)} ${catTitle[tool.category]} ${tx(catTitle[tool.category])}`),
-    [query, tx, catTitle]
+    [READY_TOOLS, query, tx, catTitle]
   );
   const [open, setOpen] = useState<Set<string>>(loadOpenGroups);
   const toggle = (id: string) =>

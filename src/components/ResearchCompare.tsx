@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useMarketsOn } from './MarketsContext';
 import type { CouncilAssessmentRun, LiveWatchlistItem } from '../types/council';
 import { lazyNamed, DeskLoading } from './LazyDesk';
 import { PanelBoundary } from './PanelBoundary';
@@ -54,8 +55,11 @@ export const ResearchCompare: React.FC<{
   watchlists?: Array<{ id: string; name: string; items: unknown[] }>;
   activeWatchlistId?: string;
   onSelectWatchlist?: (id: string) => void;
-}> = ({ run, watchlistName, watchlistItems, section, onSection, onOpenCountry, watchlists = [], activeWatchlistId, onSelectWatchlist }) => {
+}> = ({ run, watchlistName, watchlistItems, section: sectionIn, onSection, onOpenCountry, watchlists = [], activeWatchlistId, onSelectWatchlist }) => {
   const t = useT(RESEARCH);
+  // Markets and trading off (src/utils/marketsSwitch.ts): no MarketEdge or data-against-price views.
+  const marketsOn = useMarketsOn();
+  const section = marketsOn || sectionIn !== 'markets' ? sectionIn : 'summary';
   const [lastLook] = useState(loadLastVisitRows);
   const anchors = useMarketEdgeAnchors();
   const edgeItems = useMemo(() => marketEdgePeers(watchlistItems, anchors?.peers || []), [watchlistItems, anchors]);
@@ -108,15 +112,17 @@ export const ResearchCompare: React.FC<{
               <StoryLeadsPanel items={watchlistItems} onOpenCountry={open('history')} />
             </PanelBoundary>
           </div>
+          {marketsOn && (
           <div id="tool-divergences" className="scroll-mt-4">
             <PanelBoundary name="Where data and price disagree">
               <DivergenceList items={edgeItems} lastLook={lastLook} onOpenCountry={open('macro')} collapsed={4} />
             </PanelBoundary>
           </div>
+          )}
           <div id="tool-regime" className="scroll-mt-4">
             <PanelBoundary name="Growth and inflation">
               <React.Suspense fallback={<DeskLoading />}>
-                <RegimeQuadrant items={edgeItems} onOpenCountry={open('macro')} />
+                <RegimeQuadrant items={edgeItems} onOpenCountry={open(marketsOn ? 'macro' : 'brief')} />
               </React.Suspense>
             </PanelBoundary>
           </div>

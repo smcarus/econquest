@@ -625,12 +625,12 @@ example "Will Brazil's policy rate be lower on 31 March?". They are switched off
 the launch checklist in [QUESTS.md](./QUESTS.md) is done, but you can turn them on for your own copy
 at any time:
 
-1. Open **Menu > Settings > Quests and classes** and choose *On* for Quests. It takes effect at
+1. Open **Menu > Settings > On and off switches** and choose *On* for Quests. It takes effect at
    once, with no restart. (The old way still works: add `QUESTS_ENABLED=on` to the `.env` file in
    your EconQuest folder and restart.) Only the computer running the app, or an administrator when
    sign-in is on, can change this.
 
-   ![Settings > Quests and classes: On, Off or Follow .env for Quests and for Classes](images/23-settings-quests.png)
+   ![Settings > On and off switches: On, Off or Follow .env for Quests and for Classes](images/23-settings-quests.png)
 
 2. Open **Menu > Quests**. The screen is in English, Spanish, French and Portuguese, like the rest
    of the app. Each row shows the question, its kind (Forecast, Debate, Replication or Signal), its
@@ -670,7 +670,7 @@ browser. Classes need accounts, so that each person has their own role:
 1. On the computer running the app, open **Menu > Account** and make the first administrator
    account. The password must be at least 12 characters (a short sentence is easiest) and may not
    contain the username. From then on everyone signs in.
-2. In **Menu > Settings > Quests and classes**, choose *On* for Classes.
+2. In **Menu > Settings > On and off switches**, choose *On* for Classes.
 3. In **Menu > Quests > Classes**, give the class a name, time zone and term dates and press *Make
    the class*. The class card shows a join code; paste a list of nicknames under *Make student
    accounts* to make their accounts at once.

@@ -1147,9 +1147,15 @@ test('Quests and Classes switches in Settings: a choice here wins over .env, Fol
     assert.notEqual((await (await fetch(`${base}/api/classes`)).json()).reason, CLASSES_OFF_REASON);
     assert.equal((await put({ quests: 'maybe' })).status, 400);
     assert.equal((await put({ exam: 'on' })).status, 400);
+    // Markets and trading: on by default, can be switched off for policy work.
+    assert.equal(before.markets.on, true);
+    const mk = await (await put({ markets: 'off' })).json();
+    assert.deepEqual(mk.markets, { on: false, source: 'app', envOn: true });
+    assert.match(await (await fetch(`${base}/api/audit?q=Markets`)).text(), /Markets and trading turned off by/);
     assert.match(await (await fetch(`${base}/api/audit?q=Quests`)).text(), /Quests turned (on|off) by/);
   } finally {
-    const back = await (await put({ quests: 'env', classes: 'env' })).json();
+    const back = await (await put({ quests: 'env', classes: 'env', markets: 'env' })).json();
+    assert.equal(back.markets.on, true);
     assert.equal(back.quests.source, 'env');
     assert.equal(back.quests.on, envOn);
     assert.equal(back.classes.source, 'env');
