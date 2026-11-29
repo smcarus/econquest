@@ -74,6 +74,9 @@ exceto a da seção 10; os nomes dos botões aparecem aqui como no app em portug
    motivo).
 5. Escolha um modelo de IA se quiser resumos escritos ([seção 8](#8-escolher-um-modelo-de-ia)). Todo o
    resto funciona sem ele.
+6. Opcional: alguns conjuntos de dados precisam de um arquivo que você mesmo baixa (preços dos
+   alimentos, desastres, regras fiscais, previsões passadas do FMI e outros). Adicione-os depois em
+   **Menu > Configurações > Arquivos de dados** ([seção 9](#9-ferramentas-checagem-dos-dados-e-o-menu)).
 
 Uma instalação nova mostra traços até terminar o primeiro download de dados, o que pode levar alguns
 minutos.
@@ -113,6 +116,12 @@ minutos.
 7. **Opções**, abaixo da caixa, permite escolher países, anexar um documento de política para o agente de
    Documentos ou **executar o conselho completo**: nove agentes em três mesas debatem um país, e o app pede
    a sua aprovação antes do relatório final.
+8. Quando um modelo de IA escreve o relatório do conselho completo, o relatório termina com uma
+   previsão que pode ser conferida depois: a chance, de 0 a 100%, de a moeda do país estar mais fraca
+   diante do dólar americano daqui a 91 dias. O app anota cada previsão (uma por país por dia) e a
+   avalia quando os 91 dias passam, diante da frequência com que a moeda se enfraqueceu nos cinco anos
+   anteriores. Abaixo do relatório, uma linha dá o histórico do conselho até agora; **Menu > Modelos e
+   validação > Track record** tem a tabela completa.
 
 **Perguntar o que uma mudança faria.** O Chat do conselho também responde perguntas do tipo "e se...?".
 
@@ -196,7 +205,11 @@ dados. **Atualizar agora** busca de novo os números daquele país.
    desenvolvimento, Riscos e choques, Olhar para trás, e Aprender e converter. Clique numa e ela abre
    abaixo do gráfico. Para trocar, escolha outra na lista **Ferramenta**, ou clique em **Todas as
    ferramentas** para voltar ao menu. Os números que ainda não têm histórico ficam agrupados numa linha
-   (**Ainda sem histórico**) na lista da direita.
+   (**Ainda sem histórico**) na lista da direita. Abaixo do gráfico em leque de **Sustentabilidade da
+   dívida**, uma frase diz com que frequência a faixa do percentil 10 ao 90 conteve o resultado real
+   quando o leque foi refeito com edições passadas do FMI: de 66% em 1 ano a 48% em 5 anos no teste
+   publicado, contra cerca de 80% se a faixa estivesse certa, com a maioria dos erros acima dela. Leia a
+   faixa como estreita demais.
 
    ![Ferramentas para o Brasil: o menu de ferramentas de Histórico e dados em oito grupos, de Dívida e orçamento a Aprender e converter](images/21-history-tools.png)
 
@@ -211,14 +224,15 @@ dados. **Atualizar agora** busca de novo os números daquele país.
    conta, por sexo e renda), **Preços de commodities e termos de troca** (o que os últimos movimentos dos
    preços mundiais significam para o país, em % do PIB), **Ajuda recebida**, **Preços dos alimentos e
    segurança alimentar** e **Desastres naturais**. A inflação de alimentos e os desastres são lidos de
-   arquivos que você mesmo salva em `data/local/fao-cpi/` e `data/local/emdat/`; até lá essas partes
+   arquivos que você mesmo baixa e adiciona em **Menu > Configurações > Arquivos de dados** (preços ao
+   consumidor da FAOSTAT e EM-DAT); até lá essas partes
    mostram Ausente e dizem onde obter o arquivo ([INSTALL.md](./INSTALL.md#files-you-save-yourself), em
    inglês). Em Desastres naturais, **Modelo de perdas** separa o dano de cada ano em quantos eventos
    danosos ocorrem num ano e o tamanho de cada um, e simula 20.000 anos para dar a perda anual média e
    a perda superada 1 ano em 10, 50 e 100, também em % do PIB.
 6. **Números com histórico** também mostra como a moeda e o financiamento em dólares funcionam na
    prática: o **regime cambial** (como a moeda é administrada de fato, mês a mês, pela planilha de
-   Ilzetzki, Reinhart e Rogoff que você salva em `data/local/irr/`), os **ativos do banco central** (o
+   Ilzetzki, Reinhart e Rogoff que você adiciona em **Menu > Configurações > Arquivos de dados**), os **ativos do banco central** (o
    balanço do banco central em % do PIB, do BIS) e a **pressão no financiamento em dólares**
    (empréstimos e títulos em dólares devidos pelos não bancos do país, do BIS, e as linhas de swap em
    dólares do Federal Reserve, do Fed de Nova York).
@@ -259,8 +273,8 @@ dados. **Atualizar agora** busca de novo os números daquele país.
       olhar de perto.
     - **Números regionais**: a produção por pessoa em cada região, a distância para o número nacional e
       se as regiões se aproximaram em dez anos; para os países da UE e da AELC, o PIB por pessoa e o
-      desemprego por região; e o Índice de Desenvolvimento Humano por região se você salvar o arquivo do
-      Global Data Lab em `data/local/gdl/`.
+      desemprego por região; e o Índice de Desenvolvimento Humano por região se você adicionar o arquivo
+      do Global Data Lab em **Menu > Configurações > Arquivos de dados**.
 11. Ferramentas para economistas e operadores de mercado, em **Juros e preços** e **Crescimento e
     previsões**:
     - **Curvas de juros completas (EUA, zona do euro)**: cada prazo das curvas do Tesouro dos EUA e da
@@ -270,10 +284,19 @@ dados. **Atualizar agora** busca de novo os números daquele país.
       Brasil, a pesquisa de previsores do BCE, o mercado de CPI da Kalshi para os Estados Unidos ou o
       nowcast do PIB do próprio app), e o **Índice de surpresas de inflação**, que resume as surpresas
       recentes de inflação (também um cartão em Hoje para o Brasil, a zona do euro e os Estados Unidos).
-      Uma descrição, não um sinal.
+      Uma descrição, não um sinal. Para os Estados Unidos, o painel também põe o mercado de CPI da
+      Kalshi para competir com a regra mais simples, repetir o número do mês anterior: o erro médio de
+      cada um e com que frequência o mercado chegou mais perto. Com menos de 12 meses avaliados, diz
+      que são poucos demais para confiar.
     - **Nowcast e previsões** ganha **Faixas a partir de erros passados**: uma faixa de 70% e de 90% em
       cada passo testado, a partir de quanto a previsão errou para este país no teste. Com menos de 8
       casos passados, mostra **Ausente**.
+    - Quando a previsão do próprio app **foi reprovada** no teste registrado de antemão, o painel não
+      fica mais em branco: mostra o número da regra simples com que ela foi comparada (o último valor
+      repetido, ou a média de todos os números passados para o crescimento do PIB), calculado com os
+      mesmos dados, como uma linha verde pontilhada com uma frase. Um nowcast de inflação reprovado diz
+      que o último número publicado foi pelo menos tão bom. O Chat do conselho dá o mesmo número ao
+      lado de uma previsão reprovada.
 12. O **Painel de risco-país** coloca lado a lado a governança, os conflitos armados, a agitação social,
     o risco geopolítico, a abertura da conta de capital (o índice de Chinn e Ito, citado como Chinn e Ito
     2006) e a economia, cada dado com sua fonte e seu ano. Ele não dá uma nota geral. Em 13 de novembro
@@ -480,6 +503,13 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
 
 - **Ferramentas**: todas as ferramentas agrupadas pelo que você quer fazer, e **Conexões de dados**.
 - **Dados offline**: baixe os dados de todos os países para usar sem internet e veja quanto espaço ocupam.
+- **Configurações > Arquivos de dados**: doze conjuntos de dados que o app não pode baixar nem incluir
+  (a base de regras fiscais e a base de investidores do FMI, a planilha de regimes cambiais, DPI2020,
+  EM-DAT, os preços ao consumidor da FAOSTAT, edições passadas do WEO do FMI, ACLED, uma versão mais
+  nova do UCDP, AidData, a tabela do IDH do Global Data Lab e as previsões do Fed da Filadélfia). Cada
+  cartão diz o que o conjunto de dados alimenta, onde obtê-lo e a licença. Clique em **Adicionar
+  arquivo**, escolha o arquivo baixado, e o cartão diz se ele foi lido e o que encontrou, ou por que
+  não foi lido. **Remover** tira um arquivo. Não é preciso terminal nem copiar pastas.
 - **Configurações > Ferramentas de pesquisa**: o endereço e o token de um servidor de ferramentas de
   pesquisa que você roda, para a mesa quantitativa do Chat do conselho. Desligado até os dois estarem
   preenchidos; **Testar a conexão** lista as ferramentas que o token enxerga, e cada chamada vai para o
@@ -497,7 +527,24 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
 - **Modelos e validação**: o registro de modelos, os resultados dos testes, o **Histórico de acertos**
   (39 testes registrados em 23 de novembro de 2026: 11 aprovados, 25 reprovados e 3 com poucos casos;
   cada um com seu p e se continua de pé quando o número de testes é levado em conta, e uma tabela mês a
-  mês das previsões anotadas antes de o número sair e avaliadas depois) e **Seus testes**.
+  mês das previsões anotadas antes de o número sair e avaliadas depois) e **Seus testes**. O histórico
+  também avalia duas coisas que não são regras do app:
+  - **As previsões do próprio conselho**: cada previsão de câmbio que o relatório do conselho completo
+    dá (seção 3), com um escore de Brier diante da frequência dos cinco anos anteriores quando os 91
+    dias passam.
+  - **Os mercados de previsão**: o download diário salva um preço por dia de cada contrato aberto da
+    Polymarket na lista de eventos (384 contratos na primeira execução no computador do responsável,
+    em 29 de novembro de 2026). Quando um contrato é resolvido, ele é avaliado pelo preço de pelo menos
+    uma semana antes, com um escore de Brier diante de 50% fixo e uma tabela de faixas de preço diante
+    da parcela que aconteceu.
+
+  Três regras aprovadas foram testadas de novo em 29 de novembro de 2026 diante de um rival mais
+  exigente que "depois de qualquer período". A regra de posições concentradas da CFTC (v3, diante de
+  semanas longe do meio mas sem concentração) foi aprovada com um ganho de 9,3 pontos (p 0,0005), e o
+  agente Timing (v2, diante de semanas que viraram no mesmo sentido sem concentração) com 25,5 pontos
+  (p 0,0003). O relógio do ciclo (v2, diante de um previsor que espera que o último movimento de juros
+  se repita) foi reprovado, com um ganho de -0,6 ponto (p 0,62), por isso não aparece mais como
+  Validado: ele reflete a persistência dos juros e não acrescenta nada a ela.
 - **Seus dados**: carregue suas próprias séries a partir de um arquivo CSV.
 - **Buscar dados**: uma busca nos catálogos gratuitos (DBnomics, o FMI, o Banco Mundial e o
   Eurostat), cada resultado com seu provedor e um link.

@@ -77,6 +77,10 @@ tels qu'ils apparaissent avec l'application en français.
    pays ajoutés ; les autres sont nommés dans **Menu > Données hors ligne** avec la raison).
 5. Choisissez un modèle d'IA si vous voulez des synthèses rédigées ([section 8](#8-choisir-un-modèle-dia)).
    Tout le reste fonctionne sans.
+6. Facultatif : certains jeux de données demandent un fichier que vous téléchargez vous-même (prix
+   alimentaires, catastrophes, règles budgétaires, anciennes prévisions du FMI et d'autres).
+   Ajoutez-les plus tard dans **Menu > Réglages > Fichiers de données**
+   ([section 9](#9-outils-vérification-des-données-et-menu)).
 
 Une installation neuve affiche des tirets jusqu'à la fin du premier téléchargement, ce qui peut prendre
 quelques minutes.
@@ -117,6 +121,13 @@ quelques minutes.
 7. **Options**, sous la zone, permet de choisir des pays, de joindre un document de politique pour l'agent
    Documents ou de **lancer le conseil complet** : neuf agents sur trois bureaux débattent d'un pays, et
    l'application demande votre accord avant le rapport final.
+8. Quand un modèle d'IA rédige le rapport du conseil complet, le rapport se termine par une prévision
+   que l'on peut vérifier ensuite : la probabilité, de 0 à 100 %, que la monnaie du pays soit plus
+   faible face au dollar américain 91 jours plus tard. L'application note chaque prévision (une par
+   pays et par jour) et la note quand les 91 jours sont passés, face à la fréquence à laquelle la
+   monnaie s'est affaiblie au cours des cinq années précédentes. Sous le rapport, une ligne donne le
+   bilan du conseil à ce jour ; **Menu > Modèles et validation > Track record** donne le tableau
+   complet.
 
 **Demander ce que ferait un changement.** Le Chat du conseil répond aussi aux questions « et si... ? ».
 
@@ -201,7 +212,11 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
    Risques et chocs, Regard en arrière, et Apprendre et convertir. Appuyez sur un outil : il s'ouvre sous
    le graphique. Pour en changer, choisissez-en un autre dans la liste **Outil**, ou appuyez sur **Tous
    les outils** pour revenir au menu. Les chiffres qui n'ont pas encore d'historique sont regroupés sur
-   une ligne (**Pas encore d'historique**) dans la liste de droite.
+   une ligne (**Pas encore d'historique**) dans la liste de droite. Sous le graphique en éventail de
+   **Soutenabilité de la dette**, une phrase dit à quelle fréquence sa bande du 10e au 90e centile a
+   contenu le résultat réel quand l'éventail a été refait sur d'anciennes éditions du FMI : de 66 % à
+   1 an à 48 % à 5 ans dans le test publié, contre environ 80 % si la bande était juste, la plupart des
+   écarts étant au-dessus. Lisez la bande comme trop étroite.
 
    ![Outils pour le Brésil : le menu des outils d'Historique et données en huit groupes, de Dette et budget à Apprendre et convertir](images/21-history-tools.png)
 
@@ -217,7 +232,8 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
    premières et termes de l’échange** (ce que les derniers mouvements des prix mondiaux signifient pour
    le pays, en % du PIB), **Aide reçue**, **Prix alimentaires et sécurité alimentaire** et
    **Catastrophes naturelles**. L'inflation alimentaire et les catastrophes sont lues dans des fichiers
-   que vous enregistrez vous-même dans `data/local/fao-cpi/` et `data/local/emdat/` ; d'ici là, ces
+   que vous téléchargez vous-même et ajoutez dans **Menu > Réglages > Fichiers de données** (prix à la
+   consommation de FAOSTAT et EM-DAT) ; d'ici là, ces
    parties affichent Manquant et disent où obtenir le fichier
    ([INSTALL.md](./INSTALL.md#files-you-save-yourself), en anglais). Sous Catastrophes naturelles,
    **Modèle de pertes** sépare les dégâts de chaque année entre le nombre d'événements dommageables
@@ -225,8 +241,8 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
    perte dépassée 1 année sur 10, 50 et 100, aussi en % du PIB.
 6. **Chiffres avec un historique** montre aussi comment la monnaie et le financement en dollars
    fonctionnent en pratique : le **régime de change** (comment la monnaie est gérée dans les faits,
-   mois par mois, d'après le classeur d'Ilzetzki, Reinhart et Rogoff que vous enregistrez dans
-   `data/local/irr/`), les **actifs de la banque centrale** (son bilan en % du PIB, de la BRI) et la
+   mois par mois, d'après le classeur d'Ilzetzki, Reinhart et Rogoff que vous ajoutez dans
+   **Menu > Réglages > Fichiers de données**), les **actifs de la banque centrale** (son bilan en % du PIB, de la BRI) et la
    **tension sur le financement en dollars** (prêts et obligations en dollars dus par les agents non
    bancaires du pays, de la BRI, et les lignes de swap en dollars de la Réserve fédérale, de la Fed de
    New York).
@@ -269,7 +285,7 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
     - **Chiffres régionaux** : la production par habitant de chaque région, l'écart au chiffre national
       et si les régions se sont rapprochées en dix ans ; pour les pays de l'UE et de l'AELE, le PIB par
       habitant et le chômage par région ; et l'indice de développement humain par région si vous
-      enregistrez le fichier de Global Data Lab dans `data/local/gdl/`.
+      ajoutez le fichier de Global Data Lab dans **Menu > Réglages > Fichiers de données**.
 11. Outils pour les économistes et les opérateurs de marché, dans **Taux et prix** et **Croissance et
     prévisions** :
     - **Courbes de taux complètes (États-Unis, zone euro)** : chaque échéance des courbes du Trésor
@@ -280,10 +296,19 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
       (l'enquête Focus du Brésil, l'enquête des prévisionnistes de la BCE, le marché de l'IPC de Kalshi
       pour les États-Unis ou le nowcast du PIB de l'application), et l'**Indice de surprises
       d'inflation**, qui résume les surprises récentes d'inflation (aussi une carte dans Aujourd'hui pour
-      le Brésil, la zone euro et les États-Unis). Une description, pas un signal.
+      le Brésil, la zone euro et les États-Unis). Une description, pas un signal. Pour les États-Unis,
+      le panneau met aussi en concurrence le marché de l'IPC de Kalshi et la règle la plus simple,
+      reprendre le chiffre du mois précédent : l'erreur moyenne de chacun et la fréquence à laquelle le
+      marché a été plus proche. Avec moins de 12 mois notés, il dit que c'est trop peu pour s'y fier.
     - **Nowcast et prévisions** ajoute **Fourchettes tirées des erreurs passées** : une fourchette à 70 %
       et à 90 % pour chaque étape testée, selon l'ampleur des erreurs de la prévision pour ce pays lors
       de son test. Avec moins de 8 cas passés, elle affiche **Manquant**.
+    - Quand la prévision de l'application a **échoué** à son test enregistré à l'avance, le panneau ne
+      reste plus vide : il montre le chiffre de la règle simple à laquelle elle a été comparée (la
+      dernière valeur reprise, ou la moyenne de tous les chiffres passés pour la croissance du PIB),
+      calculé sur les mêmes données, en ligne verte pointillée avec une phrase. Un nowcast d'inflation
+      qui a échoué dit que le dernier chiffre publié a fait au moins aussi bien. Le Chat du conseil
+      donne le même chiffre à côté d'une prévision qui a échoué.
 12. La **Fiche de risque pays** met côte à côte la gouvernance, les conflits armés, les troubles, le
     risque géopolitique, l’ouverture du compte de capital (l’indice de Chinn et Ito, cité comme Chinn et
     Ito 2006) et l’économie, chaque donnée avec sa source et son année. Elle ne donne pas de note
@@ -499,6 +524,14 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
 - **Outils** : tous les outils regroupés selon ce que vous voulez faire, et **Connexions de données**.
 - **Données hors ligne** : téléchargez les données de tous les pays pour un usage sans internet et voyez
   la place qu'elles prennent.
+- **Réglages > Fichiers de données** : douze jeux de données que l'application ne peut ni télécharger
+  ni fournir (la base des règles budgétaires et la base des investisseurs du FMI, le classeur des
+  régimes de change, DPI2020, EM-DAT, les prix à la consommation de FAOSTAT, d'anciennes éditions du
+  WEO du FMI, ACLED, une version plus récente de l'UCDP, AidData, la table de l'IDH de Global Data Lab
+  et les prévisions de la Fed de Philadelphie). Chaque carte dit ce que le jeu de données alimente, où
+  l'obtenir et sa licence. Appuyez sur **Ajouter un fichier**, choisissez le fichier téléchargé, et la
+  carte dit s'il a été lu et ce qu'elle y a trouvé, ou pourquoi il ne s'est pas lu. **Retirer** enlève
+  un fichier. Ni terminal ni copie de dossier ne sont nécessaires.
 - **Réglages > Outils de recherche** : l'adresse et le jeton d'un serveur d'outils de recherche que vous
   faites tourner vous-même, pour le desk quantitatif du Chat du conseil. Éteint tant que les deux ne sont
   pas renseignés ; **Tester la connexion** liste les outils que le jeton peut voir, et chaque appel est
@@ -519,6 +552,23 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   signaux** (39 tests au dossier le 23 novembre 2026 : 11 réussis, 25 échoués et 3 avec trop peu de
   cas ; chacun avec son p et s'il tient encore une fois le nombre de tests pris en compte, et un tableau
   mois par mois des prévisions notées avant la sortie du chiffre puis notées après) et **Vos tests**.
+  Le bilan note aussi deux choses qui ne sont pas des règles de l'application :
+  - **Les prévisions du conseil lui-même** : chaque prévision de change que donne le rapport du conseil
+    complet (section 3), avec un score de Brier face à la fréquence des cinq années précédentes une fois
+    ses 91 jours passés.
+  - **Les marchés de prédiction** : le téléchargement quotidien enregistre un prix par jour pour chaque
+    contrat Polymarket ouvert de la liste des événements (384 contrats au premier passage sur
+    l'ordinateur du responsable, le 29 novembre 2026). Quand un contrat est réglé, il est noté sur son
+    prix d'au moins une semaine plus tôt, avec un score de Brier face à un 50 % fixe et un tableau des
+    tranches de prix face à la part des événements qui se sont produits.
+
+  Trois règles réussies ont été testées de nouveau le 29 novembre 2026 face à un rival plus exigeant
+  que « après n'importe quelle période ». La règle des positions concentrées de la CFTC (v3, face aux
+  semaines loin du milieu mais sans concentration) a réussi avec un gain de 9,3 points (p 0,0005), et
+  l'agent Timing (v2, face aux semaines qui ont tourné dans le même sens sans concentration) avec
+  25,5 points (p 0,0003). L'horloge du cycle (v2, face à un prévisionniste qui s'attend à ce que le
+  dernier mouvement de taux se répète) a échoué, avec un gain de -0,6 point (p 0,62) : elle n'affiche
+  donc plus Validé, car elle traduit la persistance des taux sans rien y ajouter.
 - **Vos données** : chargez vos propres séries depuis un fichier CSV.
 - **Chercher des données** : une recherche dans les catalogues gratuits (DBnomics, le FMI, la Banque
   mondiale et Eurostat), chaque résultat avec son fournisseur et un lien.

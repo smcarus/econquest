@@ -1,6 +1,6 @@
 # EconQuest Terminal: Methodology
 
-**Version 1.14, 28 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 28 November 2026 (after release 0.3.0, through pull request #758, with Quests ready to try and Quests in the classroom).
+**Version 1.15, 29 November 2026** (changes since version 1.0 are listed at the end). Describes the software as of the main branch on 29 November 2026 (after release 0.3.0, through pull request #763, with Quests ready to try and Quests in the classroom, the council call record, prediction-market scoring and the Data files page).
 Licensed under [CC BY 4.0](../LICENSE-docs.md). Research, not validated advice.
 
 This document sets out how EconQuest, an open-source AI platform for economic and policy research
@@ -197,7 +197,7 @@ what each fills, its address, how long it is cached and how to set it up is in
 | --- | --- |
 | Free feeds, no key | World Bank (indicators, governance, debt statistics, Pink Sheet commodity prices, remittances and remittance prices, Global Findex, aid received as republished from the OECD DAC, food security), IMF (World Economic Outlook, reserves and balance of payments, COFER, monthly exchange rates and monthly policy rates where no daily or BIS figure exists), BIS (policy rates, real exchange rates, debt securities, credit gap, central bank total assets, US dollar credit to non-banks), OECD (via DBnomics), ECB reference rates, Eurostat, CFTC Commitments of Traders, US Treasury, New York Fed (rates and dollar swap lines), NASA POWER (weather at each capital since 1981), World Bank Climate Change Knowledge Portal (CRU TS country weather since 1901), UN Comtrade, WITS, national central banks (for example BCB, BCRP), GDELT, Polymarket and Kalshi odds (Kalshi CPI market snapshots saved before each US CPI release for the data surprises), World Bank Projects and Operations API and the IDA statement of credits, World Bank budget outturn from PEFA assessments (GF.XPD.BUDG.ZS), the DOSE regional output dataset (Zenodo, CC BY 4.0), Eurostat regional accounts and labour force survey (NUTS 2), the US Treasury daily par yield curve, the ECB euro area government yield curve, BLS consumer prices, IMF Monetary and Financial Statistics market rates (Treasury bill, government bond and money market rates), IMF International Trade in Goods by partner (trade weights for the global VAR), World Bank Global Economic Prospects, OECD Economic Outlook, OECD Main Economic Indicators original-release editions since 1999, the ECB Real-Time Database, the World Bank Documents and Reports API and BIS central bankers' speeches (titles and links only), the DBnomics, IMF DataMapper, World Development Indicators and Eurostat catalogues (search only, each with its licence note), and the World Bank's six public MFMod country model files (downloaded once by the optional models service, section 5.6) |
 | Free with the user's own key | FRED and ALFRED (St. Louis Fed), US EIA |
-| Free files the user downloads | IMF WEO past editions, Caldara-Iacoviello Geopolitical Risk index, Chinn-Ito capital account openness index, OFAC and UN sanctions lists, UCDP conflict data (one release ships with the code under CC BY 4.0), ACLED aggregated files, NOAA IBTrACS tropical cyclone tracks (downloaded only when the user presses the button, or read from a file the user saves). Read from `data/local/` and never shipped, because their terms are unconfirmed or forbid passing them on: FAOSTAT Consumer Price Indices, EM-DAT disasters (each user's own account), IMF Fiscal Rules Dataset, Database of Political Institutions 2020, IMF investor base workbook, the Ilzetzki-Reinhart-Rogoff exchange rate regime workbook, the Global Data Lab subnational Human Development Index (non-commercial terms), central bank statements the user saves, the Philadelphia Fed Survey of Professional Forecasters (medianLevel.xlsx in `data/local/philly-spf/`; no terms of use found, so never downloaded), and the user's own budget execution file. The full table is in [INSTALL.md](./INSTALL.md#files-you-save-yourself) |
+| Free files the user downloads | IMF WEO past editions, Caldara-Iacoviello Geopolitical Risk index, Chinn-Ito capital account openness index, OFAC and UN sanctions lists, UCDP conflict data (one release ships with the code under CC BY 4.0), ACLED aggregated files, NOAA IBTrACS tropical cyclone tracks (downloaded only when the user presses the button, or read from a file the user saves). Read from `data/local/` and never shipped, because their terms are unconfirmed or forbid passing them on: FAOSTAT Consumer Price Indices, EM-DAT disasters (each user's own account), IMF Fiscal Rules Dataset, Database of Political Institutions 2020, IMF investor base workbook, the Ilzetzki-Reinhart-Rogoff exchange rate regime workbook, the Global Data Lab subnational Human Development Index (non-commercial terms), central bank statements the user saves, the Philadelphia Fed Survey of Professional Forecasters (medianLevel.xlsx in `data/local/philly-spf/`; no terms of use found, so never downloaded), and the user's own budget execution file. Twelve of these (the IMF Fiscal Rules Dataset and investor base, the IRR workbook, DPI2020, EM-DAT, FAOSTAT consumer prices, past WEO editions, ACLED, a newer UCDP release, AidData, the Global Data Lab table and the Philadelphia Fed workbook) can be added from Menu > Settings > Data files, which saves the file in its folder under `data/local/`, reads it at once with the same reader the panels use and writes each add or remove to the audit log with the file's SHA-256 (`src/data/dataFiles.ts`, `src/server/routes/dataFiles.ts`); only this computer, or an administrator when sign-in is on, may change them. The full table is in [INSTALL.md](./INSTALL.md#files-you-save-yourself) |
 | The user's own paid data (off by default) | Their own CDS file, their own LSEG account, or live prices from their own Interactive Brokers account through the IBKR Client Portal Gateway they run (held in memory for 10 seconds, shown on screen only, never saved, downloaded, backed up, shared, served to scripts or sent to the AI model) |
 
 Prediction-market odds (Polymarket, Kalshi) are shown as market prices, labelled as such, and are
@@ -454,6 +454,10 @@ the risk assumptions before the final report is written. If no desk model answer
 with an error rather than showing template output. Every number in the debates and the report goes
 through the number check.
 
+The final step also states one forecast that can be scored: `currencyWeakerChancePct`, the chance
+(0 to 100%) that the country's currency is weaker against the US dollar 91 days later. Section 10.1
+describes how it is recorded and scored. Agent stances are kept with each call but not scored.
+
 ### 4.5 Audit log
 
 Every council answer (the question, the AI model, each figure with source and period, and what was
@@ -654,7 +658,7 @@ politician, an economist and a market trader need, and eleven tools were added (
 | Working-paper bundle and replication check | Pinned Chart Agent figures with their As of day and a SHA-256 fingerprint; a zip with the draft, data, Python, R and Stata scripts, `CITATION.cff` and a manifest; a later check reads the series again and reports Same, Revised or Source no longer answers (`npm run notebook:check`) | Stated method |
 | Ranges from past misses | 70% and 90% ranges from the 15th-85th and 5th-95th percentiles of past misses: IMF WEO editions (same season, same horizon) against the newest edition's outturn, and the app's forecasts against their out-of-sample misses for the country; fewer than 8 cases reads Missing | Description |
 | Full yield curves | US Treasury par curve and ECB euro area spot curve each day; a Nelson-Siegel-Svensson fit (decay times on a grid, weights by least squares); level, slope, curvature and their moves; three-month carry and roll-down before costs | Description |
-| Data surprises | Each release against an expectation published before it (BCB Focus for Brazil's IPCA, ECB SPF for euro area HICP, the Kalshi CPI market for US CPI, the app's own GDP nowcast on the forward record), scaled by the spread of earlier surprises once there are 8 | Description |
+| Data surprises | Each release against an expectation published before it (BCB Focus for Brazil's IPCA, ECB SPF for euro area HICP, the Kalshi CPI market for US CPI, the app's own GDP nowcast on the forward record), scaled by the spread of earlier surprises once there are 8. For US CPI, each scored month also sets the Kalshi market-implied mean against the previous month's BLS figure carried on, with the root mean square error of each and the share of months the market was closer; under 12 months it is labelled too few to lean on (`src/utils/dataSurprises.ts`) | Description |
 | Inflation surprise index | The scaled inflation surprises with a 90-day half-life, a year at most and 3 needed. Its test (a reading above +0.5 followed by a policy rate rise within three months more often than usual) was registered and hashed before any run (`docs/validation/pending/surprise_index.json`) and runs once 60 month ends qualify | Not validated |
 
 ### 5.6 World Bank country models
@@ -834,6 +838,17 @@ at least the registered number of points over the base rate, and a p-value at or
 level. Below the minimum sample, the verdict is "too few cases", not a pass or a fail
 (`src/utils/backtest.ts`).
 
+**Tougher rivals.** "After any period" is the weakest base rate: part of what a rule catches may be
+something any forecaster already expects. A passed rule can therefore get a new pre-registered version
+whose base rate is a named rival, with the same calls, sample and window, and only the base rate
+changed. Three such versions were registered on 28 November 2026: `cycle_clock.v2` (rival: another
+move the same way after *any* hike or cut, that is, persistence), `cftc_crowding.v3` (rival: weeks
+far from the middle but not crowded, the 75th to 90th or 10th to 25th percentile) and
+`timing_agent.v2` (rival: weeks that turned by the same amount without being crowded). Their pass
+mark is a 5-point lift rather than 10, because the rival already holds most of what the earlier
+version measured. Earlier versions keep their recorded verdicts; once a new version has run, its
+verdict sets the grade, and the verdict sentence names the rival.
+
 ### 7.2 Signal tests (portfolio returns net of costs)
 
 Currency factor signals (carry, value, momentum) are tested as monthly long-short portfolios against
@@ -924,6 +939,13 @@ split, fixed seed), because 30 to 70 past quarters per country are too few to tu
 ahead on growth now and a quarter ago, for the 5th to 95th percentiles, sorted if they cross
 (Chernozhukov, Fernandez-Val and Galichon 2010). It is scored by mean pinball loss against the same
 percentiles of the AR forecast's normal band (`src/utils/lossEval.ts`, years resampled).
+
+**What is shown when a forecast fails.** A forecast whose pre-registered evaluation failed is not
+drawn as a forecast. The panel shows instead the registered benchmark it lost to (the last value
+carried on, or the historical mean for GDP growth), computed on the same data, as a dotted line and
+one sentence; a failed CPI nowcast names the last published figure. Council chat gives the same
+benchmark beside a failed forecast. A test checks that every spec file's benchmark has a match
+(`src/utils/forecasts.ts`). No verdict or model changes.
 
 ### 7.4 Conventions in the charts and tables
 
@@ -1016,6 +1038,28 @@ own content, so a changed, removed or reordered line breaks the chain from that 
 (`src/utils/forwardRecord.ts`). The forward record feeds the Validated, Under review and Withdrawn
 grades.
 
+### 10.1 Calls that are not the app's rules: the council and prediction markets
+
+Two more records are kept the same way, on the user's computer only, and shown in Models &
+validation > Track record. Neither feeds a grade.
+
+- **The council call record.** Each full council report written by a model is appended to
+  `data/local/validation/council-calls.jsonl`, at most one per country per day, each line chained by
+  SHA-256 to the one before (`src/utils/councilCalls.ts`, `src/utils/councilCallsStore.ts`). When
+  91 days have passed, the stated `currencyWeakerChancePct` is scored with a Brier score and set
+  against the Brier score of the base rate: the share of 91-day windows in the previous five years in
+  which the currency weakened against the US dollar (skill = base-rate Brier minus council Brier). The
+  chance shows under the report with one line on the
+  council's record so far. The prompt change that added this forecast required a new council
+  recording (section 4.6), made on 29 November 2026.
+- **Prediction-market calibration.** The daily step `world:market_odds` saves one price per open
+  Polymarket contract on the events list per day, in `data/local/validation/market-odds.json`, and
+  asks Polymarket's Gamma interface which saved contracts have settled (`src/server/feeds/marketOdds.ts`,
+  `src/utils/marketOdds.ts`). Each settled contract is scored on its price from at least 7 days
+  before settlement, with a Brier score against a flat 50% and a calibration table of price bands
+  against the share that happened. The first run on the maintainer's computer, on 29 November 2026,
+  saved 384 contracts.
+
 ## 11. Results on record
 
 The verdicts below were recorded from runs of the open code on the maintainer's computer between
@@ -1051,8 +1095,9 @@ published (GDP and CPI from ALFRED and the ECB, and the IMF WEO editions; cpi_we
 its first run and stays failed).
 
 **Too few cases**: policy rule family; debt fan chart coverage (its bands held the outcome less often
-than their nominal 80%, with misses mostly above the band, but the registered minimum sample was not
-reached); cpi_weo_realtime v1 (15 years with 2 lags left the AR with too few rows; version 2 widened
+than their nominal 80%, 66% at 1 year down to 48% at 5 years, with misses mostly above the band, but
+the registered minimum sample was not reached; the fan chart now states this measured coverage under
+the chart); cpi_weo_realtime v1 (15 years with 2 lags left the AR with too few rows; version 2 widened
 the window).
 
 **After the multiple-testing correction.** Not every pass survives. Across all 39 tests, eight passes
@@ -1061,6 +1106,18 @@ clock, the bridge GDP nowcast, GARCH volatility, the quantile growth bands and t
 test. Currency carry (Holm p 0.771) and the ridge and lasso nowcasts do not, so their grade is
 Provisional pass, and the terminal shows the adjusted p-value beside the verdict.
 The grade shown in the terminal is computed from all tests on record at the time it is read.
+
+**Newer versions run on 29 November 2026, not yet in the published record.** The three tougher-rival
+versions (section 7.1) were run with `npm run mac:validate` on the maintainer's computer on 29
+November 2026. They are listed here as that run reported them; they enter
+[recorded-verdicts.json](./validation/recorded-verdicts.json) and the counts above only when the run
+is copied in by `npm run track-record:import`.
+
+| Test | Result |
+| --- | --- |
+| Crowded futures positioning (CFTC), v3, against weeks far from the middle but not crowded | Passed: lift 9.3 points, p 0.0005 |
+| Timing Agent, v2, against weeks that turned the same way without crowding | Passed: lift 25.5 points, p 0.0003 |
+| Cycle clock, v2, against persistence after any move | Failed: lift -0.6 points, p 0.62. The clock reads rate persistence and adds nothing to it; it no longer shows Validated where this run is on record. Version 1's pass stays on record |
 
 A failed result is a result. Most of the forecasting models fail to beat naive benchmarks, which is
 consistent with the wider literature on macroeconomic forecasting, and they are shown that way.
@@ -1375,8 +1432,9 @@ Per-model references are given in the [Methods note](./METHODS.md).
 | 1.12 | 27 November 2026 | What this means for you (5.8): your own inflation rate from your split over the official price groups (Eurostat main groups and weights in one classification, food, energy and the rest elsewhere, IMF groups after a check), the gap to headline and its part that comes from the method, loan payments with your own rate change and the central bank's last move, and entries kept only in the browser; the limits of the personal rate (14) |
 | 1.13 | 28 November 2026 | Quests (12): the switch in Settings that turns Quests and Classes on for one copy, all 118 Quests approved and translated, practice and replays scored on what was known then, the Bohn replication with data and starter scripts only, settled results for scripts, and classes (roles, the gradebook's four parts, sealed hand-in files) |
 | 1.14 | 28 November 2026 | Introduction, the short version and section 1: EconQuest described as an open-source AI platform for economic and policy research and analysis, for students, academics, professors, policymakers, economists and everyone in between. No method changed |
+| 1.15 | 29 November 2026 | Tougher rivals for passed rules (7.1) and the 29 November results for cycle_clock v2 (failed), cftc_crowding v3 and timing_agent v2 (passed), not yet imported (11); the benchmark shown when a forecast fails (7.3); the debt fan's measured coverage on the chart (11); the council's scored currency forecast (4.4) and the council call record and Polymarket calibration (10.1); the Kalshi CPI race against last month's figure (5.5); the Data files page for files the user downloads (3.1) |
 
 ---
 
-*EconQuest Terminal methodology, version 1.14 (28 November 2026). Text licensed under CC BY 4.0: you may
+*EconQuest Terminal methodology, version 1.15 (29 November 2026). Text licensed under CC BY 4.0: you may
 share and adapt it with credit to "EconQuest Terminal contributors". Research, not validated advice.*

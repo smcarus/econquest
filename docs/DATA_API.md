@@ -197,7 +197,7 @@ labels. Weather series for a country are filled the first time its History & dat
 | `cb_assets_gdp`, `cb_assets_usd` | Central bank total assets, % of GDP and US$ bn, quarterly | BIS |
 | `usd_credit`, `usd_credit_yoy` | US dollar loans and bonds owed by the country's non-banks, US$ bn and change on a year earlier | BIS global liquidity indicators |
 | `fed_swaps_total`, `fed_swaps_cb` | Federal Reserve dollar swap lines outstanding each Wednesday, all central banks and the country's own | New York Fed |
-| `fx_regime_coarse`, `fx_regime_fine` | Exchange rate regime code by month (coarse 1 to 6, fine 1 to 15) | Ilzetzki, Reinhart and Rogoff workbook you save in `data/local/irr/`; held back in Sharing mode, because the authors state no licence for passing it on |
+| `fx_regime_coarse`, `fx_regime_fine` | Exchange rate regime code by month (coarse 1 to 6, fine 1 to 15) | Ilzetzki, Reinhart and Rogoff workbook you add in Menu > Settings > Data files (saved in `data/local/irr/`); held back in Sharing mode, because the authors state no licence for passing it on |
 | `commodity_pink_sheet_rice_05`, `commodity_pink_sheet_wheat_us_hrw`, `commodity_pink_sheet_maize`, `commodity_pink_sheet_soybeans` | World prices of rice (Thai 5%), wheat (US HRW), maize and soybeans, US$ per tonne, monthly since 1960 (world series) | World Bank Pink Sheet |
 
 The insurance tools (trigger designer, fair price, return periods, basis risk, disaster loss model,

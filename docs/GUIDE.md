@@ -73,6 +73,9 @@ figures fill in and the council writes its summary.
    Offline data** with the reason).
 5. Choose an AI model if you want written summaries ([section 8](#8-choose-an-ai-model)). Everything
    else works without one.
+6. Optional: some datasets need a file you download yourself (food prices, disasters, fiscal rules,
+   past IMF forecasts and others). Add them later in **Menu > Settings > Data files**
+   ([section 9](#9-tools-data-checks-and-the-menu)).
 
 A new install shows dashes until the first data download finishes, which can take a few minutes.
 
@@ -107,6 +110,12 @@ A new install shows dashes until the first data download finishes, which can tak
 7. **Options** under the box lets you pick countries, attach a policy document for the Document agent,
    or **Run the full council**: nine agents on three desks debate one country, and the app asks for
    your approval before the final report.
+8. When an AI model writes the full council's report, the report ends with one forecast that can be
+   checked later: the chance, from 0 to 100%, that the country's currency is weaker against the US
+   dollar 91 days on. The app writes each such forecast down (one per country per day) and scores it
+   when the 91 days are up, against how often the currency weakened in the five years before. Under
+   the report, one line gives the council's record so far; **Menu > Models & validation > Track
+   record** has the full table.
 
 **Ask what a change would do.** Council chat also answers what-if questions.
 
@@ -185,7 +194,11 @@ now** pulls that country's figures again.
    Rates and prices, External and currency, Growth and forecasts, People and development, Risks and
    shocks, Look back, and Learn and convert. Press one and it opens below the chart. To switch, pick
    another from the **Tool** list, or press **All tools** to see the menu again. Figures with no
-   history yet fold into one line in the list on the right.
+   history yet fold into one line in the list on the right. Under the **Debt sustainability** fan
+   chart, one sentence says how often its 10th to 90th percentile band held the real outcome when
+   the fan was rebuilt on past IMF editions: 66% at 1 year down to 48% at 5 years in the published
+   run, against about 80% if the band were right, with most misses above the band. Read the band as
+   too narrow.
 
    ![Tools for Brazil: the History & data tools menu in eight groups, from Debt and budget to Learn and convert](images/21-history-tools.png)
 
@@ -198,15 +211,15 @@ now** pulls that country's figures again.
    the cost of sending US$200 against the UN 3% goal), **Financial inclusion** (who has an account,
    by sex and income), **Commodity prices and terms of trade** (what the latest world price moves mean
    for the country, as % of GDP), **Aid received**, **Food prices and food security** and **Natural
-   disasters**. Food price inflation and disasters read from files you save yourself in
-   `data/local/fao-cpi/` and `data/local/emdat/`; until then those parts read Missing and say where to
-   get the file ([INSTALL.md](./INSTALL.md#files-you-save-yourself)). Under Natural disasters,
+   disasters**. Food price inflation and disasters read from files you download yourself and add in
+   **Menu > Settings > Data files** (FAOSTAT consumer prices and EM-DAT); until then those parts read
+   Missing and say where to get the file ([INSTALL.md](./INSTALL.md#files-you-save-yourself)). Under Natural disasters,
    **Loss model** splits the yearly damage into how many damaging events a year and how large each
    one is, and simulates 20,000 years to give the average yearly loss and the loss passed 1 year in
    10, 50 and 100, also as % of GDP.
 6. **Figures with a history** also hold how the currency and dollar funding work in practice:
    the **exchange rate regime** (how the currency is run in fact, month by month, from the Ilzetzki,
-   Reinhart and Rogoff workbook you save in `data/local/irr/`), **central bank assets** (the central
+   Reinhart and Rogoff workbook you add in **Menu > Settings > Data files**), **central bank assets** (the central
    bank's balance sheet as % of GDP, from the BIS) and **dollar funding stress** (dollar loans and
    bonds owed by the country's non-banks, from the BIS, and the Federal Reserve's dollar swap lines,
    from the New York Fed).
@@ -245,8 +258,8 @@ now** pulls that country's figures again.
       A project paying out slowly for its age is marked as a reason to look closer.
     - **Regional figures**: output per person in each region, the gap to the national figure and
       whether regions drew closer in ten years; for EU and EFTA countries, GDP per person and
-      unemployment by region; and the Human Development Index by region if you save the Global Data
-      Lab file in `data/local/gdl/`.
+      unemployment by region; and the Human Development Index by region if you add the Global Data
+      Lab file in **Menu > Settings > Data files**.
 11. Tools for economists and traders, under **Rates and prices** and **Growth and forecasts**:
     - **Full yield curves (US, euro area)**: every maturity of the US Treasury and euro area curves
       each day, a fitted curve, the level, slope and curvature with their moves over a day and a
@@ -255,10 +268,17 @@ now** pulls that country's figures again.
       survey, the ECB's survey of forecasters, the Kalshi CPI market for the United States, or the
       app's own GDP nowcast), and the **Inflation surprise index**, which sums up recent inflation
       surprises (also a card on Today for Brazil, the euro area and the United States). A
-      description, not a signal.
+      description, not a signal. For the United States, the panel also races the Kalshi CPI market
+      against the simplest rule, last month's figure carried on: the average miss of each and how
+      often the market was closer. Under 12 scored months it says there are too few to lean on.
     - **Nowcast and forecasts** adds **Ranges from past misses**: a 70% and 90% range on each tested
       step, from how far the forecast missed for this country in its test. Fewer than 8 past cases
       reads Missing.
+    - When the app's own forecast **failed** its pre-registered test, the panel no longer leaves a
+      blank: it shows the figure of the simple rule the forecast was tested against (the last value
+      carried on, or the average of all past figures for GDP growth), worked out on the same data, as
+      a green dotted line with one sentence. A failed inflation nowcast says the last published
+      figure did at least as well. Council chat gives the same figure beside a failed forecast.
 12. The **Country risk scorecard** sets governance, armed conflict, unrest, geopolitical risk,
     capital account openness (the Chinn-Ito index, credited to Chinn and Ito 2006) and the economy
     side by side, each with its source and year. It gives no overall score. A test of whether weak
@@ -456,6 +476,13 @@ data* and *Learn*. Items worth knowing first:
   country, look back, your portfolio, write and share), and **Data connections**.
 - **Offline data**: download all country data for use without internet, and see how much space it
   takes.
+- **Settings > Data files**: twelve datasets the app may not download or ship (the IMF Fiscal
+  Rules Dataset and investor base, the exchange rate regime workbook, DPI2020, EM-DAT, FAOSTAT
+  consumer prices, past IMF WEO editions, ACLED, a newer UCDP release, AidData, the Global Data Lab
+  HDI table and the Philadelphia Fed forecasts). Each card says what the dataset feeds, where to get
+  it and its licence. Press **Add file**, pick the file you downloaded, and the card says *Read* with
+  what it found, or why it did not read. **Remove** takes a file out. No terminal or folder copying
+  is needed.
 - **Settings > Research tools**: the address and token of a research-tools server you run yourself,
   for the Quant desk in Council chat. Off until both are set; **Test connection** lists the tools the
   token can see, and every call goes in the audit log, never the token.
@@ -470,7 +497,22 @@ data* and *Learn*. Items worth knowing first:
 - **Models & validation**: the model register, test results, the **Track record** (39 tests on
   record on 23 November 2026: 11 passed, 25 failed, 3 too few cases; each with its p and whether it
   still holds once the number of tests is counted, and a month-by-month table of forecast calls
-  written down before the figure came out and scored after) and **Your tests**.
+  written down before the figure came out and scored after) and **Your tests**. Track record also
+  scores two things that are not the app's rules:
+  - **The council's own calls**: each currency forecast the full council's report states (section 3),
+    with a Brier score against the five-year base rate once its 91 days are up.
+  - **Prediction markets**: the daily download saves one price a day for each open Polymarket
+    contract on the events list (384 contracts on the first run on the maintainer's computer, 29
+    November 2026). When a contract settles, it is scored on its price from at least a week before,
+    with a Brier score against a flat 50% and a table of price bands against the share that
+    happened.
+
+  Three passed rules were tested again on 29 November 2026 against a tougher rival than "after any
+  period". The CFTC crowding rule (v3, against weeks far from the middle but not crowded) passed with
+  a lift of 9.3 points (p 0.0005), and the Timing Agent (v2, against weeks that turned the same way
+  without crowding) passed with 25.5 points (p 0.0003). The cycle clock (v2, against a forecaster who
+  expects the last rate move to repeat) failed, with a lift of -0.6 points (p 0.62), so it no longer
+  shows Validated: it reads rate persistence and adds nothing to it.
 - **Your data**: load your own series from a CSV file.
 - **Find data**: one search across the free catalogues (DBnomics, the IMF, the World Bank and
   Eurostat), each result with its provider and a link to it.

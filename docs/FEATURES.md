@@ -277,6 +277,10 @@ All of these are free. A few need a free key, which you add in Menu > Settings.
 currencies and commodities), Menu > Settings > Your subscriptions connects one of them with your own
 key. You pick the series; their figures stay on your computer and are never sent to the AI model.
 
+**Files you download yourself** (the twelve datasets marked above as a file you save, downloaded by
+hand, or with your own account) are added in **Menu > Settings > Data files**: each card says what the
+dataset feeds, where to get it and its licence, and **Add file** saves and checks the file at once.
+
 The full list, with what each source fills and how often it is fetched, is in
 [docs/DATA_SOURCES.md](./DATA_SOURCES.md). What each source's terms allow (showing figures to
 others, commercial use, credit) is in [docs/DATA_LICENCES.md](./DATA_LICENCES.md).
@@ -306,6 +310,14 @@ settings, without the keys, as one file.
   Each test was written down and hashed before it ran; so far that was the same day or the day before,
   on public data, so the hash shows the rule did not change after the run, not that it was fixed
   before anyone looked at the data. The forward record is the stronger check.
+- **Passes are tested again against tougher rivals.** On 29 November 2026 three passed rules were run
+  again against a rival that already holds the obvious part of their result. The CFTC crowding rule
+  (v3) and the Timing Agent (v2) passed again (lifts of 9.3 and 25.5 points); the cycle clock (v2)
+  failed (lift -0.6 points, p 0.62) and no longer shows Validated.
+- **The council and the markets are scored too.** Each currency forecast in a full council report is
+  written down and scored after 91 days against the five-year base rate, and Polymarket prices are
+  scored when each contract settles. Where an app forecast failed its test, the panel shows the simple
+  rule it was tested against instead of a blank.
 - **An audit log** records what was asked, which figures were used and who signed off a report.
 
 The full method is in [docs/METHODOLOGY.md](./METHODOLOGY.md); the same in plain words is
@@ -341,7 +353,7 @@ The full method is in [docs/METHODOLOGY.md](./METHODOLOGY.md); the same in plain
 
 ## Roadmap
 
-Where things stand on 28 November 2026 (details and status in [docs/ROADMAP.md](./ROADMAP.md)):
+Where things stand on 29 November 2026 (details and status in [docs/ROADMAP.md](./ROADMAP.md)):
 
 **Done**
 
@@ -471,6 +483,17 @@ Where things stand on 28 November 2026 (details and status in [docs/ROADMAP.md](
     the classroom screens at phone width; a load test for 40 students; and a teacher guide in English,
     Spanish and French ([TEACHING.md](./TEACHING.md)). Classes need sign-in; switch them on in
     Menu > Settings > Quests and classes.
+30. **Scoring against simple rules and markets** (28 and 29 November): a failed forecast shows the
+    simple rule it was tested against; the debt fan says how often its band held past outcomes (66% at
+    1 year, 48% at 5 years, against about 80% if it were right); three passed rules got tougher rivals
+    (results above, under How you can check it); the full council states one scored currency forecast
+    per report; the Kalshi CPI market is raced against last month's figure; and Polymarket prices are
+    saved daily and scored when contracts settle (384 contracts on the first run, 29 November).
+31. **Data files page** (29 November): Menu > Settings > Data files adds the twelve datasets you
+    download yourself (IMF Fiscal Rules and investor base, IRR regimes, DPI2020, EM-DAT, FAOSTAT
+    consumer prices, past WEO editions, ACLED, UCDP, AidData, Global Data Lab, Philadelphia Fed) from
+    the browser, checks each file at once and logs each change with the file's SHA-256. No terminal or
+    folder copying.
 
 **Next**
 

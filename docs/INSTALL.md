@@ -348,38 +348,54 @@ as `ECONQUEST_IMAGE=ghcr.io/e-conquest/econquest:0.1.0` to the `.env` file in yo
 ## Files you save yourself
 
 Some sources cannot be downloaded by the app, because they need your own account or because their
-terms are not confirmed or do not allow the app to pass them on. You download these yourself and put
-them in a folder under `data/local/`. Nothing else is needed: the app reads a file the next time the
-page asks for it, and **Menu > Data health** shows whether it was read. Until then the parts that need
-the file read Missing and say where to get it.
+terms are not confirmed or do not allow the app to pass them on. You download these yourself. Until
+you do, the parts that need the file read Missing and say where to get it.
+
+**Twelve of them are added from the browser**, in **Menu > Settings > Data files**. Each dataset has a
+card that says what it feeds, where to get it and its licence. Press **Add file**, pick the file you
+downloaded, and the app saves it in the right folder under `data/local/` and reads it at once with
+the same reader the panels use: the card then says *Read*, with what it found, or why the file did
+not read. **Remove** takes a file out again. This works the same with the ready-made app and from the
+code, so you never need a terminal for these files. Only this computer, or an administrator when
+sign-in is on, can add or remove files, and each change goes into the audit log with the file's
+SHA-256 fingerprint. The files stay on this computer and are left out of downloads and backups.
+
+| Dataset on the Data files page | Folder it is saved in | Where to get it | Used for |
+| --- | --- | --- | --- |
+| FAOSTAT Consumer Price Indices, bulk download "All Data" or "All Data Normalized" (.zip or .csv) | `data/local/fao-cpi/` | https://www.fao.org/faostat/en/#data/CP, Bulk downloads | Food price inflation (History & data) |
+| EM-DAT public table (.xlsx, or a .csv or .zip of it) | `data/local/emdat/` | https://public.emdat.be, with your own account (free for non-commercial use by universities, non-profit research bodies, public bodies and the media) | Natural disasters (History & data) |
+| Ilzetzki, Reinhart and Rogoff exchange rate regime classification, monthly (`ERA_Classification_Monthly_1940-2025.xlsx` or an earlier edition) | `data/local/irr/` | https://www.ilzetzki.com/irr-data | Exchange rate regime (History & data) |
+| IMF Fiscal Rules Dataset (XLSX) | `data/local/imf-fiscal-rules/` | IMF Fiscal Rules Dataset page | National fiscal rules (Fiscal rules check) |
+| Database of Political Institutions 2020 (.csv or .xlsx) | `data/local/dpi/` | Inter-American Development Bank | Checks and balances (Political feasibility in Policy review) |
+| `wp1439.zip`, the IMF Sovereign Debt Investor Base | `data/local/imf-investor-base/` | imf.org (Arslanalp and Tsuda) | Who holds government debt (History & data) |
+| Past IMF World Economic Outlook editions (one file per edition; every file is read) | `data/local/weo-vintages/` | IMF WEO database page | IMF forecasts by edition |
+| ACLED aggregated files by region (.xlsx or .csv, zipped or not; every file is read) | `data/local/acled/` | acleddata.com, with your own account | Conflict events |
+| A newer UCDP release (CSV or zip; optional, one release ships with the app) | `data/local/ucdp/` | https://ucdp.uu.se/downloads/ | Armed conflict |
+| A newer AidData Chinese development finance file (optional) | `data/local/aiddata/` | aiddata.org | China lending; a shipped summary is used otherwise |
+| Global Data Lab subnational Human Development Index, the CSV download (optional) | `data/local/gdl/` | https://globaldatalab.org, Subnational HDI (free for non-commercial use; the app never downloads or ships it) | Regional figures (History & data) |
+| `medianLevel.xlsx`, the Philadelphia Fed Survey of Professional Forecasters median levels (optional) | `data/local/philly-spf/` | philadelphiafed.org, Survey of Professional Forecasters (no terms of use found, so the app never downloads it) | Official forecasts side by side, United States (History & data > IMF forecasts by edition) |
+
+Copying a file straight into its folder still works, and **Menu > Data health** shows whether it was
+read.
+
+**A few other files are copied in by hand**, or loaded from their own panel:
 
 | Folder | What to put there | Where to get it | Used for |
 | --- | --- | --- | --- |
-| `data/local/fao-cpi/` | FAOSTAT Consumer Price Indices, bulk download "All Data" or "All Data Normalized" (.zip or .csv) | https://www.fao.org/faostat/en/#data/CP, Bulk downloads | Food price inflation (History & data) |
-| `data/local/emdat/` | EM-DAT public table (.xlsx, or a .csv or .zip of it) | https://public.emdat.be, with your own account (free for non-commercial use by universities, non-profit research bodies, public bodies and the media) | Natural disasters (History & data) |
-| `data/local/irr/` | Ilzetzki, Reinhart and Rogoff exchange rate regime classification, monthly (`ERA_Classification_Monthly_1940-2025.xlsx` or an earlier edition) | https://www.ilzetzki.com/irr-data | Exchange rate regime (History & data) |
-| `data/local/imf-fiscal-rules/` | IMF Fiscal Rules Dataset (XLSX) | IMF Fiscal Rules Dataset page | National fiscal rules (Fiscal rules check) |
-| `data/local/dpi/` | Database of Political Institutions 2020 (.csv or .xlsx) | Inter-American Development Bank | Checks and balances (Political feasibility in Policy review) |
-| `data/local/imf-investor-base/` | `wp1439.zip`, the IMF Sovereign Debt Investor Base | imf.org (Arslanalp and Tsuda) | Who holds government debt (History & data) |
 | `data/local/ons-triangles/` | `abmi.zip`, the ONS GDP revision triangle | ons.gov.uk, only if the app's own download is refused | UK GDP as first published |
-| `data/local/weo-vintages/` | Past IMF World Economic Outlook editions | IMF WEO database page | IMF forecasts by edition |
-| `data/local/acled/` | ACLED aggregated files (.xlsx or .csv, zipped or not) | acleddata.com, with your own account | Conflict events |
-| `data/local/aiddata/` | A newer AidData Chinese development finance file (optional) | aiddata.org | China lending; a shipped summary is used otherwise |
 | `data/local/ibtracs/` | An IBTrACS v04 CSV (optional: the since-1980 file or a basin file) | https://www.ncei.noaa.gov/products/international-best-track-archive | Tropical cyclones (History & data), instead of the download button in the panel |
-| `data/local/gdl/` | Global Data Lab subnational Human Development Index, the CSV download (optional) | https://globaldatalab.org, Subnational HDI (free for non-commercial use; the app never downloads or ships it) | Regional figures (History & data) |
 | `data/local/budget-execution/` | Your own approved budget and monthly spending, one row per line and month (columns line, approved, month, spent). Load it from the panel with *Download the template* and the file picker rather than copying it in | Your ministry or treasury | Budget execution (History & data). It stays on this computer; the audit log keeps only its fingerprint |
-| `data/local/philly-spf/` | `medianLevel.xlsx`, the Philadelphia Fed Survey of Professional Forecasters median levels (optional) | philadelphiafed.org, Survey of Professional Forecasters (no terms of use found, so the app never downloads it) | Official forecasts side by side, United States (History & data > IMF forecasts by edition) |
 | `data/local/cb-statements/<ISO3>/` | Central bank statements, one text, Markdown or web page file each, named from its date (for example `2026-10-29.txt`) | The central bank's own site | Central bank word count |
 
 [USER_MANUAL.md](./USER_MANUAL.md) explains each panel, and [DATA_LICENCES.md](./DATA_LICENCES.md)
 what each source's terms allow.
 
-**With the ready-made app**, `data/` lives in Docker's storage area, so copy the file in from the
-folder where you saved it, for example for EM-DAT:
+For the files in this second table, **with the ready-made app** `data/` lives in Docker's storage
+area, so copy the file in from the folder where you saved it, for example for an IBTrACS file:
 
 ```bash
-docker compose exec econquest mkdir -p /app/data/local/emdat
-docker compose cp emdat_public.xlsx econquest:/app/data/local/emdat/
+docker compose exec econquest mkdir -p /app/data/local/ibtracs
+docker compose cp ibtracs.since1980.list.v04r01.csv econquest:/app/data/local/ibtracs/
 ```
 
 **From the code**, save the file straight into the `data/local/...` folder inside your `econquest`
@@ -398,6 +414,7 @@ here so you know what the folders are. Each one can also be fetched by hand from
 | `data/local/weo-vintages/` | Past IMF World Economic Outlook editions | Once a week at most | `npm run weo:pull` |
 | `data/local/gpr/` | The Geopolitical Risk index (Caldara and Iacoviello) | Once a week at most | `npm run gpr:pull` |
 | `data/local/sanctions/`, `data/local/ucdp/` | OFAC and UN sanctions lists; newer UCDP conflict files | With each daily download | `npm run sanctions:pull`, `npm run ucdp:pull` |
+| `data/local/validation/market-odds.json` | One price a day for each open Polymarket contract on the events list, and which saved contracts have settled, for the prediction-market calibration in Track record (first checked on the maintainer's computer on 29 November 2026: 384 contracts saved). Kept on this computer only | With each daily download (step `world:market_odds`) | None; it runs with the daily download |
 | `data/local/oecd-vintages/` | The OECD's monthly Main Economic Indicators editions since 1999 (GDP volume and consumer prices, 38 members), for the real-time forecast tests | Only when you run it; later runs fetch new editions only | `npm run oecd:vintages` |
 
 A few sources are fetched for one country at a time, the first time you open its History & data
