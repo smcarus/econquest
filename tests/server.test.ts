@@ -1183,6 +1183,7 @@ test('AI lock in Settings: saved for everyone, refuses online AI at once, back t
 test('replication files: a zip for a saved review or answer, 404 for an unknown one', async () => {
   assert.equal((await fetch(`${base}/api/reviews/no-such-review/replication`)).status, 404);
   assert.equal((await fetch(`${base}/api/council/replication/no-such-snapshot`)).status, 404);
+  assert.equal((await fetch(`${base}/api/reviews/no-such-review/offline.html`)).status, 404);
 });
 
 test('correlation IDs: sent back on every reply and written into the audit entries a call makes', async () => {

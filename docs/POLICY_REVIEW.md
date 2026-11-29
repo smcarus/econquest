@@ -47,6 +47,10 @@ cases with the odds-weighted result; parts not entered or out of date are named.
 outcome checks set a currency market council's cases against what happened (PK9, below), and the
 glossary explains present value, discount rate, incidence and second-order effect.
 
+**Offline page.** *Offline page (HTML)*, beside the options brief, saves one HTML file with the
+options brief first and then every figure saved for the country, each with a full citation. It opens
+in any browser with nothing installed and no scripts, for a reader who cannot run the app.
+
 **Replication file.** *Download replication file*, beside the options brief, gives one zip an
 outsider can check: the saved steps with their hashes, every figure as stored (source, period, the
 day the app read it), the stated rules, and the AI-drafted options marked with the model name.

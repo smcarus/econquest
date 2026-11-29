@@ -516,6 +516,8 @@ export const REPORTS_FR: Messages<typeof REPORTS> = {
   pr_brief: "Note d’une page (PDF)",
   pr_briefTitle: "Un résumé d’une page pour les lecteurs qui ne sont pas économistes : la question, l’option choisie, ses chiffres avec leurs sources et ce qu’il faut surveiller, dans la langue que vous utilisez.",
   pr_optionsBrief: "Note d’options (PDF)",
+  pr_offline: "Page hors ligne (HTML)",
+  pr_offlineTitle: "La note d’options et tous les chiffres du pays avec leurs citations dans un seul fichier qui s’ouvre dans n’importe quel navigateur, sans rien installer. Envoyez-la à qui ne peut pas utiliser l’application.",
   pr_replication: "Télécharger le fichier de réplication",
   pr_replicationTitle: "Un zip avec chaque chiffre utilisé, les règles appliquées et le texte d’IA marqué avec son modèle. Vérifiez-le avec npm run replay.",
   pr_optionsBriefTitle: "Une page avec toutes les options côte à côte, les mêmes lignes pour chacune, dans l’ordre alphabétique et sans recommandation, pour les services qui doivent rester neutres. Chaque chiffre a sa source complète en bas de page.",

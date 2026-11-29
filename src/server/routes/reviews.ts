@@ -28,6 +28,9 @@ import { appendOutcomeCheck, appendExpertReview, setExpertConsent, verifyExpertR
 import { dueChecks, judgeCheck, nextCheck, tallyChecks, tallySentence, OUTCOME_CHECK_CAVEAT, VERDICT_LABEL } from '../../utils/outcomeChecks';
 import { figureRows } from '../../utils/csvExport';
 import { replicationFileName, replicationFiles, reviewReplication } from '../../utils/replicationFile';
+import { offlineReportHtml } from '../../utils/offlineReport';
+import { canMakeOptionsBrief, optionsBrief, optionsBriefLines } from '../../utils/optionsBrief';
+import { BRIEF_LANGS, briefLines, plainBrief, type BriefLang } from '../../utils/plainBrief';
 import { notebookBundleZip } from '../../utils/notebookBundle';
 import { versionWithCommit } from '../../utils/buildInfo';
 import { APP_CITATION } from '../../utils/citation';
@@ -226,6 +229,23 @@ export function registerReviewRoutes(app: express.Express, deps: ReviewDeps): vo
     res.setHeader('Content-Type', 'application/zip');
     res.setHeader('Content-Disposition', `attachment; filename="${stem}.zip"`);
     res.send(Buffer.from(notebookBundleZip(files, stem)));
+  });
+  // Offline page (policy-audience fix 9): the options brief (or the policy brief) and the country's
+  // figures with citations in one HTML file that opens in any browser, no install, no scripts.
+  app.get('/api/reviews/:id/offline.html', async (req, res) => {
+    const r = loadReviews(REVIEW_FILE).reviews.find((x) => x.id === req.params.id);
+    if (!r) return res.status(404).json({ error: 'No policy review with that id.' });
+    const frame = frameOf(r);
+    const lang = (BRIEF_LANGS as readonly string[]).includes(String(req.query.lang)) ? (String(req.query.lang) as BriefLang) : 'en';
+    const which = req.query.brief === 'policy' ? 'policy' : 'options';
+    const memo = r.steps.memo?.content as MemoStep | undefined;
+    const lines = which === 'policy' && memo?.inputs ? briefLines(plainBrief(r, memo.inputs, lang)) : canMakeOptionsBrief(r) ? optionsBriefLines(optionsBrief(r, lang)) : null;
+    if (!frame || !lines) return res.status(409).json({ error: 'Run the Options step first: the offline page starts with the options brief.' });
+    const snap = await fetchLiveOpenDataSnapshot(frame.iso3, undefined, { cacheOnly: true });
+    const html = offlineReportHtml({ iso3: frame.iso3, countryName: snap.countryName || frame.iso3, rows: figureRows(snap), pulledAt: snap.fetchedAt, madeAt: new Date().toISOString(), appUrl: 'https://github.com/e-conquest/econquest', brief: { title: r.title, lines } });
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${frame.iso3}-${which}-brief-${new Date().toISOString().slice(0, 10)}.html"`);
+    res.send(html);
   });
   const writeReview = (res: express.Response, review: Parameters<typeof putReview>[1]): boolean => {
     try {

@@ -6,6 +6,18 @@ Docker. The Mac way of starting (`start-mac.command`, or `npm run dev`) keeps wo
 Files: [`deploy/home-server/`](../deploy/home-server/) holds `compose.yml`, `compose.gpu.yml`
 and `env.example`.
 
+## For an office: one server, staff use a browser
+
+When staff cannot install Docker or anything else, the office's IT runs one copy on a server it
+controls (this page), turns on sign-in (HTTPS and sign-in, below) and gives staff the address. Staff
+need only a browser. For an office with rules on AI, set the AI lock in Settings > AI model, or fix
+it with `AI_ALLOWED` in `.env` (see PRIVACY.md, "For IT and records officers"); to hide the market
+and trading parts, set `MARKETS_ENABLED=off` and `MARKETS_LOCK=on`. Nothing is hosted by the project.
+
+To send results to someone with no access at all, use *Offline page (HTML)* in a policy review (the
+options brief and the country's figures with citations) or *Offline report* on a country's Sources
+tab: one file that opens in any browser, with no scripts and nothing to install.
+
 ## What the machine needs
 
 | Part | Enough for the 7B desks only | For the 32B referee (qwen2.5:32b) |

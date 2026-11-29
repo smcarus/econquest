@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Share without installing: *Offline page (HTML)* in a policy review puts the options brief (or,
+  with `?brief=policy`, the policy brief) and the country's figures, each with a full citation, in one
+  file that opens in any browser with no scripts. The country offline report now has the same
+  citations. docs/HOME_SERVER.md has a short section for office IT: one server, staff use a browser.
 - Fewer charts on first view for policy offices: with Markets and trading switched off, a country's
   History & data starts with four charts (growth, inflation, government debt, exchange rate), one
   click each with its source, and the full tool menu folds behind All tools.
