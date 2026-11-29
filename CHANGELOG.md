@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Local models: the stall check on a streaming Ollama answer no longer fires when this computer was
+  busy while the model kept writing (it now looks at the time since the last bytes arrived, after
+  pending reads have run), and an answer that is already a complete JSON object is kept when the
+  model goes quiet after it. Each stall writes one log line with how far the answer got.
+  `npm run council:record` keeps the private server's log in `data/local/logs/council-record-server.log`
+  when it fails and prints its last model lines.
 - How the app compares with IMF WEO forecasts: two new pre-registered tests (`gdp_weo_vs_imf`,
   `cpi_weo_vs_imf`) score the app's yearly growth and inflation AR against the IMF's own projection
   in the same WEO edition, on data as first published. A spec may now register `"benchmark": "imf"`

@@ -28,16 +28,30 @@ globalThis.fetch = async (input, init = {}) => {
     return res;
   }
   const key = callKey(body);
-  // Read a copy to the end without holding up the server, which reads the stream as it comes.
-  res
-    .clone()
-    .text()
-    .then((text) => {
-      writeFileSync(
-        path.join(dir, 'calls', `${key}.json`),
-        JSON.stringify({ key, model: body.model, request: decidingPart(body), streamed: Boolean(body.stream), contentType: res.headers.get('content-type') || '', reply: text, at: new Date().toISOString() }, null, 1)
-      );
-    })
-    .catch((error) => process.stderr.write(`[model-record] could not save a reply: ${error?.message || error}\n`));
+  // Read a copy to the end without holding up the server, which reads the stream as it comes. If the
+  // server stops the stream early (it keeps a complete answer when the model goes quiet after it), the
+  // reply is saved as far as it came, which is what the server used.
+  const save = (text, cut) =>
+    writeFileSync(
+      path.join(dir, 'calls', `${key}.json`),
+      JSON.stringify({ key, model: body.model, request: decidingPart(body), streamed: Boolean(body.stream), contentType: res.headers.get('content-type') || '', reply: text, ...(cut ? { cut: true } : {}), at: new Date().toISOString() }, null, 1)
+    );
+  (async () => {
+    const reader = res.clone().body?.getReader();
+    if (!reader) return save('', false);
+    const decoder = new TextDecoder();
+    let text = '';
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        text += decoder.decode(value, { stream: true });
+      }
+    } catch (error) {
+      if (text) return save(text, true);
+      throw error;
+    }
+    save(text, false);
+  })().catch((error) => process.stderr.write(`[model-record] could not save a reply: ${error?.message || error}\n`));
   return res;
 };
