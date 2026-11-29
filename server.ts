@@ -25,6 +25,7 @@ import { secretBoxFromEnv } from './src/utils/secretBox';
 import type { Caller } from './src/engine/routes';
 import { registerOwnSeriesRoutes } from './src/server/routes/ownSeries';
 import { registerBudgetExecutionRoutes } from './src/server/routes/budgetExecution';
+import { registerDataFileRoutes } from './src/server/routes/dataFiles';
 import { ownSeriesViewsFor, OWN_NO_COUNTRY } from './src/engine/ownSeries';
 import { registerQuestRoutes } from './src/server/routes/quests';
 import { registerClassRoutes } from './src/server/routes/classes';
@@ -4222,6 +4223,14 @@ async function startServer() {
     const said = FEATURE_IDS.filter((id) => id in (req.body || {})).map((id) => `${id === 'quests' ? 'Quests' : 'Classes'} ${req.body[id] === 'env' ? 'set to follow .env' : `turned ${req.body[id]}`}`);
     appendAudit(AUDIT_FILES, { kind: 'settings', summary: `${said.join('; ')} by ${by}.` });
     res.json(featuresReply(req, res));
+  });
+  // Data files you add yourself (Menu > Settings > Data files, src/server/routes/dataFiles.ts): same rule as API keys.
+  registerDataFileRoutes(app, {
+    canChange: (req, res) => trusted(req, res) && (!signedIn(res) || signedIn(res)!.role === 'admin'),
+    who: (res) => (signedIn(res) ? accountName(signedIn(res)) : 'this computer'),
+    onChanged: () => {
+      connectionReportCache = null;
+    },
   });
   // Every other step that calls an AI model is refused while exam mode is on.
   const EXAM_BLOCKED = /^\/api\/(council\/(phase1-and-cascade|rerun)|ai\/try-model|morning-brief\/run|reviews\/[^/]+\/(diagnose|options|memo))$/;

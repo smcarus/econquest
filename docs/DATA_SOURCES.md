@@ -381,6 +381,12 @@ Notes from the first check on Sam's Mac (2026-11-05):
 These files are fetched by the daily start-up run (see "Daily start-up run" below) where the
 publisher allows an automated download; ACLED is the one that still has to be downloaded by hand.
 
+Files you download by hand (ACLED, EM-DAT, FAOSTAT, the IMF Fiscal Rules Dataset and investor base,
+the IRR classification, DPI2020, past WEO editions, AidData, Global Data Lab, the Philadelphia Fed
+workbook, a newer UCDP release) can be added from the browser in Menu > Settings > Data files, which
+saves each one in the folder named below and says whether the app read it. Copying the file into
+that folder by hand still works.
+
 ### Geopolitical Risk index (Caldara and Iacoviello)
 
 The country risk scorecard reads the monthly Geopolitical Risk file from

@@ -3,7 +3,7 @@
  * the app can show them as links that open that page of Settings (components/SettingsText.tsx).
  * Browser-safe, no React.
  */
-export type SettingsPage = 'ai' | 'keys' | 'paid' | 'tools';
+export type SettingsPage = 'ai' | 'keys' | 'files' | 'paid' | 'tools';
 
 export type SettingsTextPart = string | { text: string; page: SettingsPage };
 
@@ -12,6 +12,7 @@ const PAGE_NAMES: Array<[RegExp, SettingsPage]> = [
   [/^(?:Seus próprios dados pagos)/, 'paid'],
   [/^(?:Chaves de API de dados|Chaves de dados gratuitos)/, 'keys'],
   [/^(?:Ferramentas)/, 'tools'],
+  [/^(?:Data files|Archivos de datos|Arquivos de dados)/, 'files'],
   [/^(?:Your own paid data|Sus datos de pago)/, 'paid'],
   [/^(?:Data API keys|API keys|Free data keys|Claves de API de datos|Claves de datos gratuitos)/, 'keys'],
   [/^(?:Tools|Herramientas)/, 'tools'],
@@ -19,7 +20,7 @@ const PAGE_NAMES: Array<[RegExp, SettingsPage]> = [
 
 // "Menu > Settings > X", "Menu > Settings", "Settings > X", "Menu > Settings > AI model ...", the Spanish "Menú > Configuración > X"
 // and the Portuguese "Menu > Configurações > X".
-const LINK = /(?:Menu\s*>\s*)?Settings(?:\s*>\s*(AI model(?: key| and data connections)?|Your own paid data|Data API keys|API keys|Free data keys|Tools))?|Menu\s*>\s*(AI model(?: and data connections)?)|Menú\s*>\s*Configuración(?:\s*>\s*(Modelo de IA|Sus datos de pago|Claves de API de datos|Claves de datos gratuitos|Herramientas))?|Menu\s*>\s*Configurações(?:\s*>\s*(Modelo de IA|Seus próprios dados pagos|Chaves de API de dados|Chaves de dados gratuitos|Ferramentas))?/g;
+const LINK = /(?:Menu\s*>\s*)?Settings(?:\s*>\s*(AI model(?: key| and data connections)?|Your own paid data|Data API keys|API keys|Free data keys|Data files|Tools))?|Menu\s*>\s*(AI model(?: and data connections)?)|Menú\s*>\s*Configuración(?:\s*>\s*(Modelo de IA|Sus datos de pago|Claves de API de datos|Claves de datos gratuitos|Archivos de datos|Herramientas))?|Menu\s*>\s*Configurações(?:\s*>\s*(Modelo de IA|Seus próprios dados pagos|Chaves de API de dados|Chaves de dados gratuitos|Arquivos de dados|Ferramentas))?/g;
 
 export function splitSettingsLinks(text: string): SettingsTextPart[] {
   const out: SettingsTextPart[] = [];
