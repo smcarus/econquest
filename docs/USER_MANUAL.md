@@ -1310,6 +1310,14 @@ hold no figures of their own; the handout reads them from the app's series when 
   working and space for your own answers: *Copy* or *Download (.md)*, then write the conclusion in
   your own words. To work an example for another country, open that country in Research first. In
   English, Spanish, French and Portuguese.
+  Below them, **Case studies from past decisions**: Indonesia's fuel subsidy reform (2014-15),
+  Kenya's Finance Bill 2024 and Ghana's debt default and IMF programme (2022-23). Each tells what
+  happened in plain words, then lists the figures of the time, each quoted word for word from an
+  IMF, World Bank or government document with its printed page and a link; nothing is worked out
+  and no figure comes from the app's feeds. The steps open the same country at today's screens
+  (*Open Ghana at this screen*), and a short list of points says what to take from the case.
+  *Download (.md)* saves the case with every quote and citation. Quotes stay in English, as
+  published; the rest is in four languages.
 - **Quests** (switched off until an administrator turns them on in *Menu > Settings > Quests and
   classes*, or with `QUESTS_ENABLED=on` in `.env`; until then
   the item is greyed and reads *Not yet available*): open economics and policy questions anyone can

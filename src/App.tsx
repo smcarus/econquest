@@ -2191,6 +2191,11 @@ export default function App() {
               setIsWorkedOpen(false);
               openTool(target);
             }}
+            onOpenCase={(iso3, countryName, target) => {
+              setIsWorkedOpen(false);
+              if (run.iso3 !== iso3) handleSelectSovereign({ iso3, countryName, focusTheme: '' } as WatchlistItem);
+              openTool(target);
+            }}
             onClose={() => setIsWorkedOpen(false)}
           />
         )}

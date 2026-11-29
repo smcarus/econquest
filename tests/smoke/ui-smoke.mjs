@@ -141,6 +141,13 @@ try {
         await page.waitForSelector('[data-worked-memo]', { timeout: 15_000 }).catch(() => failures.push(`${mode}: the debt worked example shows no memo draft`));
         if ((await page.locator('[data-worked-figure]').count()) !== 7) failures.push(`${mode}: the debt worked example does not list its seven figures`);
         await settle('Worked examples');
+        // Case studies from past decisions: three, each fact with its quote and document.
+        await page.getByRole('button', { name: /All worked examples/ }).click();
+        if ((await page.locator('[data-case-open]').count()) !== 3) failures.push(`${mode}: Worked examples does not list three case studies`);
+        await page.locator('[data-case-open="gha_default_2022"]').click();
+        await page.waitForSelector('[data-case-facts]', { timeout: 15_000 }).catch(() => failures.push(`${mode}: the Ghana case study shows no facts`));
+        if ((await page.locator('[data-case-fact] a[href^="https://"]').count()) !== (await page.locator('[data-case-fact]').count())) failures.push(`${mode}: a case study fact has no document link`);
+        await settle('Case study');
         await page.keyboard.press('Escape');
         continue;
       }

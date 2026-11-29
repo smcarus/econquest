@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Case studies from past decisions (Menu > Worked examples): Indonesia's fuel subsidy reform
+  (2014-15), Kenya's Finance Bill 2024 and Ghana's debt default and IMF programme (2022-23). Every
+  figure is quoted from an IMF, World Bank or government document with its page and a link, checked
+  against the document's own text; the steps open the same country at today's screens. A test checks
+  that every number shown appears in its quote.
 - What-if answers gain two parts: *Who gains and who loses* (read only from the inequality,
   poverty, tax mix, jobs and pay figures the agents brought) and *How it would be carried out* (tax
   collected against countries at the same income level, tax mix, budget execution, informal
