@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Who stands behind it: Menu > About now says who builds the app, who pays for it (no one yet),
+  that it is neutral and how errors are fixed, with links to three new pages: docs/NEUTRALITY.md
+  (what the project commits to), docs/CORRECTIONS.md (a public log of every confirmed error) and
+  docs/ADVISORY_BOARD.md (terms for an outside board; nobody invited yet). GOVERNANCE.md links them.
 - Options brief (Policy review, under the Options step): one page with up to four options side by
   side, the same rows for each, in alphabetical order and with no ranking or recommendation, for
   offices that must stay neutral; no AI, four languages, with the same Sources notes as the policy

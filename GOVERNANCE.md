@@ -27,6 +27,12 @@ weeks for comment.
 4. Donors and sponsors have no say over methods, verdicts, Quest outcomes, country coverage or
    wording.
 
+## Neutrality, corrections and outside review
+
+- What the project commits to on neutrality: [docs/NEUTRALITY.md](docs/NEUTRALITY.md).
+- Every confirmed error, what changed and in which release: [docs/CORRECTIONS.md](docs/CORRECTIONS.md).
+- The planned outside advisory board and what it would do: [docs/ADVISORY_BOARD.md](docs/ADVISORY_BOARD.md).
+
 ## Becoming a maintainer
 
 A contributor with a record of reviewed, merged work over at least three months can be invited by
