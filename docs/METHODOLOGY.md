@@ -953,6 +953,14 @@ the WEO projection adds over a simple model on the same actual years, read besid
 and the last value. A case the edition gives no projection for is left out. Like the other WEO
 real-time tests they run on a computer with the past editions saved (`npm run go -- --validate`).
 
+First run (30 November 2026, 14 saved editions, October 2009 to April 2020): both failed. For growth
+the AR's errors were 2.9 times the IMF's one year ahead and 1.8 times two years ahead; it beat the
+IMF in 9 of 164 countries and 33 of 160. For inflation the verdict stands but its relative RMSE (94.1
+and 0.069) is set by a few hyperinflation cases (one Venezuelan miss of about 6.8 million points);
+the AR beat the IMF in 5 of 169 and 22 of 167 countries. A labelled re-test, `cpi_weo_vs_imf` v2
+(registered 30 November 2026, before any run), leaves out a case when the last actual year at the
+origin or the outturn is above 40% a year (Bruno and Easterly 1998), for both forecasts alike.
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised

@@ -1,0 +1,42 @@
+{
+  "id": "cpi_weo_vs_imf",
+  "version": 2,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his decision after version 1, before any run of this version",
+  "hypothesis": "The same AR as cpi_weo_realtime v2 (yearly consumer price inflation, lag 0-2 by BIC, fitted at each past IMF WEO edition on the last 18 years that edition marks as actual data) has a lower RMSE than the IMF's own projection for the same country and target year in the same edition, one and two years after the last actual year, scored against the first edition that marks the target year as actual, outside high-inflation episodes: a case is left out when the last actual year at the origin or the target year's outturn is above 40% a year. Every country the saved editions cover; a case the edition gives no IMF projection for is left out.",
+  "target": "cpi_weo_realtime_a",
+  "retestOf": {
+    "version": 1,
+    "verdict": "failed; relative RMSE 94.126 one year ahead and 0.069 two years ahead, both set by a handful of hyperinflation cases (Venezuela, one miss of about 6.8 million points; also DR Congo and Angola)",
+    "change": "Design flaw stated in version 1's known limits: high-inflation episodes weigh so heavily in a pooled RMSE that the score describes a few countries, not the comparison. Version 2 leaves out a case when the last actual year at the origin or the target year's outturn is above 40% a year (the high-inflation crisis threshold of Bruno and Easterly 1998), for the AR and the IMF alike. The same cases are scored for both. Everything else is as in version 1. Version 1's verdict stands."
+  },
+  "params": {
+    "maxLag": 2,
+    "d": 0,
+    "intercept": 1,
+    "window": 18,
+    "minTrain": 18,
+    "maxAbsValue": 40
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1,
+    2
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 500,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "The comparison favours the IMF: its staff see the year in progress and country information the AR does not. A failure is the expected result; the relative RMSE says how much the WEO projection adds over a simple model on the same actual years.",
+    "Leaving out cases by the outturn selects on the outcome. It does so for both forecasts alike, so the comparison stays fair, but the result says nothing about forecasting inside a high-inflation episode.",
+    "The AR's 18-year window can still hold an old hyperinflation (for example the 1990s) that pulls its forecast up; that is part of what is tested.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/."
+  ]
+}
