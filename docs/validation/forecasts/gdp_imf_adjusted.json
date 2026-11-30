@@ -1,0 +1,35 @@
+{
+  "id": "gdp_imf_adjusted",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"start from the IMF's own projection and adjust it\"), before any run of this test",
+  "hypothesis": "Starting from the IMF's projection of yearly real GDP growth for the year in progress (the year after the last one the edition marks as actual) and adding a correction fitted on earlier years gives a lower RMSE than the same IMF projection alone, two months after each edition (at the end of that month). The correction is a_h + b_h times the share of the year's quarters published by then times the gap between the year-to-date growth of real GDP (quarterly growth chained into levels, year-to-date average level over the same quarters a year earlier) and the IMF projection; a_h and b_h are least squares of the IMF's past misses on that term, pooled over every country, fitted at each origin only on cases whose outturn had been published by then. Scored against the first edition that marks the target year as actual. Every country with quarterly GDP growth in the feed and a projection in the edition; others are left out.",
+  "target": "gdp_weo_imf_adjusted_a",
+  "params": {
+    "lagMonths": 2,
+    "releaseLagDays": 60,
+    "minFit": 40
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 300,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "The IMF projection is the one in the edition two months earlier, which is still the IMF's latest number on the origin day; the correction can gain only from figures published in those two months and the weeks before the edition that the IMF had not yet used. A user later in the year would see more.",
+    "Quarterly GDP growth is today's vintage from the OECD quarterly national accounts, not the figures as first published; quarters are counted as out 60 days after they end. This favours the correction a little.",
+    "Only countries in the OECD quarterly national accounts feed (about 45, mostly higher-income) can be corrected. A result here says nothing about lower-income countries.",
+    "One horizon only: the year in progress, where new figures exist. The year after is not judged.",
+    "The correction is fitted on all countries pooled; a country whose IMF misses differ from the rest is corrected by the pooled rule.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/ (on Sam's computer on 30 November 2026: 14 editions, October 2009 to April 2020), so the cases run from about 2010 to 2019; with few editions it reports too few cases."
+  ]
+}

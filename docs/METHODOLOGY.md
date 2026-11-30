@@ -965,6 +965,21 @@ better than the IMF in 5 of 168 and 23 of 166 countries. The IMF's RMSE was 1.4 
 AR's was 15.8 and 46.2, because its 18-year window still holds earlier high-inflation years that pull
 some forecasts far up. The AR beat the historical mean but not the last value carried on.
 
+**The IMF projection plus a correction.** After those results, two tests registered on 30 November
+2026 and not yet run (`gdp_imf_adjusted.json`, `cpi_imf_adjusted.json`, `src/utils/weoAdjusted.ts`)
+stop competing with the IMF from scratch. Two months after each saved edition, the forecast for the
+year in progress is the edition's own projection plus a correction, `a + b × w × gap`. The gap is the
+year so far, from figures published after the edition (quarterly real GDP growth chained into a
+year-to-date growth rate, or the average of the monthly year-on-year inflation rates out), minus the
+IMF projection. w is the share of the year already out (quarters out / 4, months out / 12). a and b
+are least squares of the IMF's past misses on `w × gap`, pooled over all countries and fitted at each
+origin only on outturns published by that day. The benchmark is the same IMF projection, which is
+still the IMF's latest number on the origin day. The pass mark is the usual one (relative RMSE at most
+0.95, p at most 0.1, better in at least half the countries). Inflation leaves out cases above 40% a
+year as in `cpi_weo_vs_imf` v2. Limits: only the roughly 45 countries in the OECD quarterly accounts
+and consumer price feeds, mostly higher-income; the monthly figures are today's vintage; one horizon
+(the year in progress).
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised
