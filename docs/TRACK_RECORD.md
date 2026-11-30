@@ -8,7 +8,7 @@ re-tuned after a fail; a changed test is a new version and counts as a new test.
 from the owner's real runs and never edited. Backtest and evaluation results are hypothetical: they
 show how a rule would have done on past data, not money made.
 
-**When each test was written down.** 39 of the 46 tests were written down on the day they ran or the day before (7 on the same day). The longest gap between writing a test down and running it is 11 days. For a test written down shortly before it ran,
+**When each test was written down.** 47 of the 54 tests were written down on the day they ran or the day before (15 on the same day). The longest gap between writing a test down and running it is 11 days. For a test written down shortly before it ran,
 on data already public, the hash shows the rule did not change after the run; it does not show that
 the rule was fixed before anyone looked at the data. Read those as *specified and hashed before the
 run*. Only a test written down before its data exist rules out both. The *Registered* and *Run*
@@ -23,12 +23,12 @@ column raises the bar because many rules were tried, and some would pass by luck
 data does not mean a rule will work in future, which is why passes are also tracked forward (below).
 Terms are explained in the [Glossary](./GLOSSARY.md).
 
-**46 tests on record: 13 passed, 30 failed, 3 too few cases.**
+**54 tests on record: 14 passed, 37 failed, 3 too few cases.**
 
-Because 46 tests were tried, a single p under 0.05 is not enough. The Holm correction across all 46
+Because 54 tests were tried, a single p under 0.05 is not enough. The Holm correction across all 54
 asks whether each pass still holds at its own pass mark once the number of tries is counted.
 
-- Passes that still hold after the correction: cftc_crowding v1, cftc_crowding v2, timing_agent v1, cycle_clock v1, gdp_nowcast v1, fx_vol_garch v1, gdp_forecast_quantile v1, scorecard_default v1, cftc_crowding v3, timing_agent v2.
+- Passes that still hold after the correction: cftc_crowding v1, cftc_crowding v2, timing_agent v1, cycle_clock v1, gdp_nowcast v1, fx_vol_garch v1, gdp_forecast_quantile v1, scorecard_default v1, cftc_crowding v3, timing_agent v2, cpi_imf_adjusted v1.
 - Passes that do not hold after it: fx_carry v1, gdp_nowcast_lasso v1, gdp_nowcast_ridge v1.
 - Passes whose record gives no p, so the correction cannot be read for them: none.
 
@@ -39,10 +39,10 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 
 | Test | Kind | Registered | Run | Verdict | p | Holm p | Holds at pass mark |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| cftc_crowding v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Passed | 1.3e-11 | 5.6e-10 | Yes (0.05) |
-| cftc_crowding v2 | Backtest, method 2 | 2026-11-05 | 2026-11-06 | Passed | 2.5e-4 | 0.0105 | Yes (0.05) |
-| timing_agent v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.0105 | Yes (0.05) |
-| cycle_clock v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.0105 | Yes (0.05) |
+| cftc_crowding v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Passed | 1.3e-11 | 6.5e-10 | Yes (0.05) |
+| cftc_crowding v2 | Backtest, method 2 | 2026-11-05 | 2026-11-06 | Passed | 2.5e-4 | 0.0123 | Yes (0.05) |
+| timing_agent v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.0123 | Yes (0.05) |
+| cycle_clock v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.0123 | Yes (0.05) |
 | cli_turn_policy v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Failed | 1 | 1 | No (0.05) |
 | taylor_gap v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Failed | 0.23 | 1 | No (0.05) |
 | taylor_gap v2 | Backtest, method 2 | 2026-11-05 | 2026-11-06 | Failed | 0.149 | 1 | No (0.05) |
@@ -56,7 +56,7 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 | policy_rate_forecast v1 | Forecast evaluation | 2026-11-06 | 2026-11-07 | Failed | 0.994 | 1 | No (0.1) |
 | debt_forecast v2 | Forecast evaluation | 2026-11-06 | 2026-11-07 | Failed | 0.975 | 1 | No (0.1) |
 | debt_fan_coverage v1 | Forecast evaluation | 2026-11-06 | 2026-11-07 | Too few cases | not recorded |  | p not recorded |
-| fx_carry v1 | Signal test | 2026-11-06 | 2026-11-07 | Passed | 0.0257 | 0.899 | No (0.05) |
+| fx_carry v1 | Signal test | 2026-11-06 | 2026-11-07 | Passed | 0.0257 | 1 | No (0.05) |
 | fx_momentum v1 | Signal test | 2026-11-06 | 2026-11-07 | Failed | 0.716 | 1 | No (0.05) |
 | fx_value v1 | Signal test | 2026-11-06 | 2026-11-07 | Failed | 0.941 | 1 | No (0.05) |
 | inflation_expectations_lead v1 | Backtest, method 2 | 2026-11-11 | 2026-11-17 | Failed | 0.063 | 1 | No (0.05) |
@@ -68,7 +68,7 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 | cpi_forecast_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.972 | 1 | No (0.1) |
 | cpi_weo_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Too few cases | not recorded |  | p not recorded |
 | cpi_weo_realtime v2 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.991 | 1 | No (0.1) |
-| fx_vol_garch v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.001 | 0.036 | Yes (0.1) |
+| fx_vol_garch v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.001 | 0.043 | Yes (0.1) |
 | gdp_forecast_arma v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.849 | 1 | No (0.1) |
 | gdp_forecast_quantile v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | < 0.001 | < 0.001 | Yes (0.1) |
 | gdp_forecast_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.997 | 1 | No (0.1) |
@@ -77,16 +77,24 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 | gdp_nowcast_lasso v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.09 | 1 | No (0.1) |
 | gdp_nowcast_ridge v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.044 | 1 | No (0.1) |
 | gdp_weo_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.575 | 1 | No (0.1) |
-| scorecard_default v1 | Backtest, method 2 | 2026-11-13 | 2026-11-23 | Passed | 2.5e-4 | 0.0105 | Yes (0.05) |
-| cftc_crowding v3 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 5.0e-4 | 0.0185 | Yes (0.05) |
+| scorecard_default v1 | Backtest, method 2 | 2026-11-13 | 2026-11-23 | Passed | 2.5e-4 | 0.0123 | Yes (0.05) |
+| cftc_crowding v3 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 5.0e-4 | 0.022 | Yes (0.05) |
 | cycle_clock v2 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Failed | 0.618 | 1 | No (0.05) |
-| timing_agent v2 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 2.5e-4 | 0.0105 | Yes (0.05) |
+| timing_agent v2 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 2.5e-4 | 0.0123 | Yes (0.05) |
 | cpi_gap_model v1 | Forecast evaluation | 2026-11-23 | 2026-11-29 | Failed | 0.997 | 1 | No (0.1) |
 | cpi_weo_vs_imf v1 | Forecast evaluation | 2026-11-29 | 2026-11-30 | Failed | 0.979 | 1 | No (0.1) |
 | gdp_weo_vs_imf v1 | Forecast evaluation | 2026-11-29 | 2026-11-30 | Failed | 1 | 1 | No (0.1) |
 | cpi_weo_vs_imf v2 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 1 | 1 | No (0.1) |
+| cpi_imf_adjusted v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Passed | < 0.001 | < 0.001 | Yes (0.1) |
+| cpi_imf_combined v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 0.657 | 1 | No (0.1) |
+| cpi_weo_log_vs_imf v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 1 | 1 | No (0.1) |
+| cpi_weo_pooled_vs_imf v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 1 | 1 | No (0.1) |
+| gdp_imf_adjusted v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 0.165 | 1 | No (0.1) |
+| gdp_imf_combined v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 0.99 | 1 | No (0.1) |
+| gdp_weo_pooled_vs_imf v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 1 | 1 | No (0.1) |
+| gdp_year_nowcast_vs_imf v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 0.355 | 1 | No (0.1) |
 
-Holm p is across all 46 tests above; a test whose record gives no p is counted with p = 1, which can only
+Holm p is across all 54 tests above; a test whose record gives no p is counted with p = 1, which can only
 make the other adjusted p-values larger. The app's own reading (Menu > Models & validation) uses every
 version run on that computer, so it can count more tests than this page. A computer that has not run a
 test yet shows the verdict on this page instead, marked "from the project's published track record".
@@ -139,6 +147,14 @@ test yet shows the verdict on this page instead, marked "from the project's publ
 - **cpi_weo_vs_imf v1** (failed; test file [docs/validation/forecasts/cpi_weo_vs_imf.json](./validation/forecasts/cpi_weo_vs_imf.json), SHA-256 `50dab88b76c1`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 94.126 (90% range 2.008 to 94.127, p 0.979), beat the IMF projection in 5 of 169 series; 2 ahead: relative RMSE 0.069 (90% range 0.069 to 21.828, p 0.324), beat the IMF projection in 22 of 167 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - **gdp_weo_vs_imf v1** (failed; test file [docs/validation/forecasts/gdp_weo_vs_imf.json](./validation/forecasts/gdp_weo_vs_imf.json), SHA-256 `5b028f8fbc56`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 2.902 (90% range 2.549 to 3.32, p 1), beat the IMF projection in 9 of 164 series; 2 ahead: relative RMSE 1.805 (90% range 1.498 to 2.061, p 1), beat the IMF projection in 33 of 160 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - **cpi_weo_vs_imf v2** (failed; test file [docs/validation/forecasts/cpi_weo_vs_imf.v2.json](./validation/forecasts/cpi_weo_vs_imf.v2.json), SHA-256 `11d3b4468d6b`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 11.659 (90% range 7.685 to 14.15, p 1), beat the IMF projection in 5 of 168 series; 2 ahead: relative RMSE 15.872 (90% range 4.934 to 26.776, p 1), beat the IMF projection in 23 of 166 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **cpi_imf_adjusted v1** (passed; test file [docs/validation/forecasts/cpi_imf_adjusted.json](./validation/forecasts/cpi_imf_adjusted.json), SHA-256 `4c17e69430ed`): Passed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.86 (90% range 0.819 to 0.905, p 0), beat the IMF projection in 38 of 47 series.
+- **cpi_imf_combined v1** (failed; test file [docs/validation/forecasts/cpi_imf_combined.json](./validation/forecasts/cpi_imf_combined.json), SHA-256 `56be5e28365a`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.994 (90% range 0.99 to 0.997, p 0.002), beat the IMF projection in 96 of 182 series; 2 ahead: relative RMSE 1.002 (90% range 0.997 to 1.011, p 0.657), beat the IMF projection in 68 of 178 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **cpi_weo_log_vs_imf v1** (failed; test file [docs/validation/forecasts/cpi_weo_log_vs_imf.json](./validation/forecasts/cpi_weo_log_vs_imf.json), SHA-256 `c1d6df1d5dfa`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 3.042 (90% range 2.639 to 3.607, p 1), beat the IMF projection in 5 of 168 series; 2 ahead: relative RMSE 1.769 (90% range 1.571 to 1.953, p 1), beat the IMF projection in 24 of 166 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **cpi_weo_pooled_vs_imf v1** (failed; test file [docs/validation/forecasts/cpi_weo_pooled_vs_imf.json](./validation/forecasts/cpi_weo_pooled_vs_imf.json), SHA-256 `9c187715fcc4`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 3.049 (90% range 2.376 to 3.923, p 1), beat the IMF projection in 4 of 183 series; 2 ahead: relative RMSE 1.567 (90% range 1.399 to 1.787, p 1), beat the IMF projection in 15 of 180 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **gdp_imf_adjusted v1** (failed; test file [docs/validation/forecasts/gdp_imf_adjusted.json](./validation/forecasts/gdp_imf_adjusted.json), SHA-256 `aa37fc92921a`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.85 (90% range 0.777 to 1.059, p 0.165), beat the IMF projection in 21 of 46 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **gdp_imf_combined v1** (failed; test file [docs/validation/forecasts/gdp_imf_combined.json](./validation/forecasts/gdp_imf_combined.json), SHA-256 `d03d10cfe63a`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 1.075 (90% range 1.018 to 1.144, p 0.99), beat the IMF projection in 65 of 183 series; 2 ahead: relative RMSE 1.161 (90% range 1.021 to 1.428, p 0.979), beat the IMF projection in 80 of 179 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **gdp_weo_pooled_vs_imf v1** (failed; test file [docs/validation/forecasts/gdp_weo_pooled_vs_imf.json](./validation/forecasts/gdp_weo_pooled_vs_imf.json), SHA-256 `8fdb0edf3854`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 2.739 (90% range 2.339 to 3.119, p 1), beat the IMF projection in 7 of 183 series; 2 ahead: relative RMSE 1.762 (90% range 1.485 to 1.952, p 1), beat the IMF projection in 30 of 182 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **gdp_year_nowcast_vs_imf v1** (failed; test file [docs/validation/forecasts/gdp_year_nowcast_vs_imf.json](./validation/forecasts/gdp_year_nowcast_vs_imf.json), SHA-256 `9f775636085b`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.805 (90% range 0.522 to 1.327, p 0.355), beat the IMF projection in 11 of 34 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 
 ## Forward record
 
@@ -188,3 +204,4 @@ Month by month (calls written before their figure existed, and calls scored that
 - 2026-11-29T00:45Z: Sam's Mac (Jahre), npm run mac:validate on 0e953453 (29 November): imported with npm run track-record:import from data/local/validation/; added cftc_crowding v3, cycle_clock v2, timing_agent v2, cpi_gap_model v1; forward record summarised (117 lines). Tests already on record keep their first recorded verdict.
 - 2026-11-30T00:30Z: Sam's Mac (Jahre), npm run forecast:evaluate on bc248575 (30 November): imported with npm run track-record:import from data/local/validation/; added cpi_weo_vs_imf v1, gdp_weo_vs_imf v1. Tests already on record keep their first recorded verdict.
 - 2026-11-30T01:06Z: Sam's Mac (Jahre), npm run forecast:evaluate on c3037572 (30 November): imported with npm run track-record:import from data/local/validation/; added cpi_weo_vs_imf v2. Tests already on record keep their first recorded verdict.
+- 2026-11-30T05:44Z: The owner's computer: imported with npm run track-record:import from data/local/validation/; added cpi_imf_adjusted v1, cpi_imf_combined v1, cpi_weo_log_vs_imf v1, cpi_weo_pooled_vs_imf v1, gdp_imf_adjusted v1, gdp_imf_combined v1, gdp_weo_pooled_vs_imf v1, gdp_year_nowcast_vs_imf v1. Tests already on record keep their first recorded verdict.
