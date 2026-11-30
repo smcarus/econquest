@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- The IMF projection plus a correction: two new pre-registered tests (`gdp_imf_adjusted`,
+  `cpi_imf_adjusted`, not yet run) start from the IMF's WEO projection for the year in progress and
+  add a correction learned from earlier years, from the quarterly GDP or monthly inflation published
+  in the two months after each edition. Judged against the IMF projection itself. New entry in Models
+  & validation, "Forecasts built on the IMF projection" (`src/utils/weoAdjusted.ts`).
 - IMF WEO comparison, first run imported (30 November, Jahre): `gdp_weo_vs_imf` v1 and
   `cpi_weo_vs_imf` v1 both failed (45 tests on record: 13 passed, 29 failed, 3 too few cases). New
   re-test `cpi_weo_vs_imf` v2 leaves out high-inflation cases (above 40% a year at the origin or in

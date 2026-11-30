@@ -6,7 +6,8 @@
  */
 import fs from 'fs';
 import { loadSpecs } from './backtestRun';
-import { judgeForecast, REALTIME_TARGETS, type ForecastResult, type ForecastSpec, type RealTimeTarget } from './forecastEval';
+import { IMF_BASED_TARGETS, judgeForecast, REALTIME_TARGETS, type ForecastResult, type ForecastSpec, type ImfBasedTarget, type RealTimeTarget } from './forecastEval';
+import { weoAdjustedCases } from './weoAdjusted';
 import { realTimeCases, weoRealTimeCases, type VintageSeriesInput } from './realTimeEval';
 import { judgeVol, volCases, type VolSpec } from './volEval';
 import { allQuarters, fxQuarterUrl, parseFxQuarter, FX_HISTORY_SOURCE, type FxHistoryFile } from './fxHistory';
@@ -186,6 +187,19 @@ export async function runForecastEvaluations(opts: { specDir: string; resultFile
         opts.onResult?.(result);
         continue;
       }
+      if (IMF_BASED_TARGETS.includes(s.target as ImfBasedTarget)) {
+        const got = imfBasedRun(s, opts.weoStore, data, sources);
+        if ('problem' in got) {
+          problems.push(`${s.id}: ${got.problem}; not run`);
+          continue;
+        }
+        if (!got.cases.length) problems.push(`${s.id} v${s.version}: no case could be computed from the data read (${got.data})`);
+        const result = judgeForecast(s, hash, got.cases, got.data, at);
+        file.versions[`${s.id} v${s.version}`] = result;
+        file.results[s.id] = result;
+        opts.onResult?.(result);
+        continue;
+      }
       const { cases } = casesFor(s, data);
       const result = judgeForecast(s, hash, cases, `${sources[s.target] || s.target}; countries only (ISO 3166, regional groups and the euro-area aggregate left out); today's vintage, release lags as registered`, at);
       const rowModel = rowModelFor(s, forestRowModel(s));
@@ -240,6 +254,22 @@ export interface RealTimeVintages {
 }
 
 const WEO_RT_CODE: Partial<Record<RealTimeTarget, string>> = { gdp_weo_realtime_a: 'NGDP_RPCH', cpi_weo_realtime_a: 'PCPIPCH' };
+
+/**
+ * Cases for a forecast that starts from the IMF projection (src/utils/weoAdjusted.ts): the saved WEO
+ * editions plus each country's quarterly GDP growth (GDP) or monthly inflation (CPI) from the feeds.
+ */
+export function imfBasedRun(s: ForecastSpec, weoStore: WeoVintageStore | undefined, data: CountryData[], sources: Record<string, string> = {}): { cases: import('./forecastEval').ForecastCase[]; data: string } | { problem: string } {
+  if (s.benchmark !== 'imf') return { problem: 'a forecast built on the IMF projection is judged only against that projection (benchmark imf)' };
+  if (!weoStore?.editions.length) return { problem: 'no past WEO editions saved in data/local/weo-vintages/ (npm run weo:vintages)' };
+  const gdp = s.target === 'gdp_weo_imf_adjusted_a';
+  const code = gdp ? 'NGDP_RPCH' : 'PCPIPCH';
+  const interim = data.map((c) => ({ iso3: c.iso3, points: (gdp ? c.gdpQoq : c.cpi) || [] }));
+  const cases = weoAdjustedCases(weoStore, code, gdp ? 'gdp_qoq' : 'cpi_yoy_m', interim, s, isCountryIso3);
+  const eds = weoStore.editions.map((e) => e.vintage).sort();
+  const feed = gdp ? sources.gdp_growth_q || 'OECD quarterly GDP growth' : sources.cpi_yoy_m || 'OECD consumer price inflation';
+  return { cases, data: `${WEO_VINTAGE_SOURCE}, ${code}: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), the IMF projection as the base; correction from ${feed}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the target year as actual; countries only` };
+}
 
 /** Cases for one real-time spec, or the reason it cannot run. */
 export function realTimeRun(s: ForecastSpec, weoStore: WeoVintageStore | undefined, vintages: RealTimeVintages | undefined): { cases: import('./forecastEval').ForecastCase[]; data: string; empty?: string[] } | { problem: string } {

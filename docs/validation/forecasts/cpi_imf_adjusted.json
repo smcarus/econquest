@@ -1,0 +1,37 @@
+{
+  "id": "cpi_imf_adjusted",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"start from the IMF's own projection and adjust it\"), before any run of this test",
+  "hypothesis": "Starting from the IMF's projection of yearly average consumer price inflation for the year in progress (the year after the last one the edition marks as actual) and adding a correction fitted on earlier years gives a lower RMSE than the same IMF projection alone, two months after each edition (at the end of that month). The correction is a_h + b_h times the share of the year's months published by then times the gap between the average of those months' year-on-year inflation rates and the IMF projection; a_h and b_h are least squares of the IMF's past misses on that term, pooled over every country, fitted at each origin only on cases whose outturn had been published by then. Scored against the first edition that marks the target year as actual, outside high-inflation episodes: as in cpi_weo_vs_imf v2, a case is left out for both forecasts when the last actual year at the origin or the target year's outturn is above 40% a year. Every country with monthly inflation in the feed and a projection in the edition; others are left out.",
+  "target": "cpi_weo_imf_adjusted_a",
+  "params": {
+    "lagMonths": 2,
+    "releaseLagDays": 30,
+    "minFit": 40,
+    "maxAbsValue": 40
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 300,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "The IMF projection is the one in the edition two months earlier, which is still the IMF's latest number on the origin day; the correction can gain only from figures published in those two months and the weeks before the edition that the IMF had not yet used. A user later in the year would see more.",
+    "Monthly inflation is today's vintage from the OECD consumer price series via DBnomics; months are counted as out 30 days after they end. Consumer prices are rarely revised, so this matters little.",
+    "Only countries in that feed (about 45, mostly higher-income) can be corrected. A result here says nothing about lower-income countries.",
+    "The average of the monthly year-on-year rates is close to, not the same as, the yearly average inflation the IMF reports.",
+    "One horizon only: the year in progress, where new figures exist. The year after is not judged.",
+    "Leaving out cases above 40% selects on the outcome, for both forecasts alike; the result says nothing about forecasting inside a high-inflation episode.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/ (on Sam's computer on 30 November 2026: 14 editions, October 2009 to April 2020), so the cases run from about 2010 to 2019; with few editions it reports too few cases."
+  ]
+}

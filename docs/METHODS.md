@@ -33,6 +33,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | GDP nowcast (bridge equation) | Research | Forecast evaluation passed | v1, 2026-11-07 |
 | Forecasts with fan charts (AR models) | Research | Forecast evaluation failed | debt_forecast v2, 2026-11-07 |
 | Forecast tests on data as first published | Research | Forecast evaluation failed | cpi_weo_vs_imf v2, 2026-11-30 |
+| Forecasts built on the IMF projection | Research | Not validated | None |
 | Currency volatility forecast (GARCH) | Research | Forecast evaluation passed | v1, 2026-11-23 |
 | GDP nowcast with many predictors (ridge and lasso) | Research | Forecast evaluation passed | gdp_nowcast_ridge v1, 2026-11-23 |
 | Forecasts with moving-average terms (ARMA) | Research | Forecast evaluation failed | gdp_forecast_arma v1, 2026-11-23 |
@@ -481,6 +482,18 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - gdp_weo_vs_imf, version 1, 2026-11-30T00:30Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 2.902 (90% range 2.549 to 3.32, p 1), beat the IMF projection in 9 of 164 series; 2 ahead: relative RMSE 1.805 (90% range 1.498 to 2.061, p 1), beat the IMF projection in 33 of 160 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - cpi_weo_realtime, version 2, 2026-11-23T02:23Z: **Failed** (forecast evaluation). Failed against the naive benchmark (last value carried on). 1 ahead: relative RMSE 372.804 (90% range 4.014 to 372.818, p 0.991), beat the naive benchmark in 89 of 169 series; 2 ahead: relative RMSE 0.985 (90% range 0.984 to 11.38, p 0.344), beat the naive benchmark in 107 of 167 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - cpi_weo_vs_imf, version 2, 2026-11-30T01:06Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 11.659 (90% range 7.685 to 14.15, p 1), beat the IMF projection in 5 of 168 series; 2 ahead: relative RMSE 15.872 (90% range 4.934 to 26.776, p 1), beat the IMF projection in 23 of 166 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+
+### Forecasts built on the IMF projection
+
+- **Says:** Whether starting from the IMF's own WEO projection and correcting it with figures published since gives a better GDP or inflation forecast for the year in progress than the IMF projection alone.
+- **Rule:** Two months after each WEO edition: the edition's projection plus a correction fitted on earlier years, from how far the quarterly GDP or monthly inflation published so far is from the IMF number and how much of such gaps the IMF went on to miss. Fitted only on outturns published by the origin day.
+- **Reads:** IMF WEO past editions saved in data/local/weo-vintages/; OECD quarterly national accounts; OECD consumer price inflation via DBnomics
+- **Shows in:** Menu > Models & validation (shown in the app only if it passes)
+- **Use:** Research
+- **Status:** Not validated
+- **How it is tested:** Pre-registered (docs/validation/forecasts/*_imf_adjusted.json): judged against the IMF projection itself, relative RMSE at most 0.95, p at most 0.10, better in half the countries, from 2008.
+- **Limits:** Only countries with quarterly GDP or monthly inflation in the OECD feeds (about 45); the year in progress only; monthly figures are today's vintage.
+- **Code:** `src/utils/weoAdjusted.ts`
 
 ### Currency volatility forecast (GARCH)
 
