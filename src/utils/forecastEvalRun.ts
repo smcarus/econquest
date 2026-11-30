@@ -9,6 +9,7 @@ import { loadSpecs } from './backtestRun';
 import { IMF_BASED_TARGETS, judgeForecast, REALTIME_TARGETS, type ForecastResult, type ForecastSpec, type ImfBasedTarget, type RealTimeTarget } from './forecastEval';
 import { weoAdjustedCases } from './weoAdjusted';
 import { weoCombinedCases } from './weoCombined';
+import { weoNowcastCases } from './weoNowcast';
 import { realTimeCases, weoRealTimeCases, type VintageSeriesInput } from './realTimeEval';
 import { judgeVol, volCases, type VolSpec } from './volEval';
 import { allQuarters, fxQuarterUrl, parseFxQuarter, FX_HISTORY_SOURCE, type FxHistoryFile } from './fxHistory';
@@ -263,6 +264,11 @@ const WEO_RT_CODE: Partial<Record<RealTimeTarget, string>> = { gdp_weo_realtime_
 export function imfBasedRun(s: ForecastSpec, weoStore: WeoVintageStore | undefined, data: CountryData[], sources: Record<string, string> = {}): { cases: import('./forecastEval').ForecastCase[]; data: string } | { problem: string } {
   if (s.benchmark !== 'imf') return { problem: 'a forecast built on the IMF projection is judged only against that projection (benchmark imf)' };
   if (!weoStore?.editions.length) return { problem: 'no past WEO editions saved in data/local/weo-vintages/ (npm run weo:vintages)' };
+  if (s.target === 'gdp_weo_nowcast_a') {
+    const cases = weoNowcastCases(weoStore, data, s, isCountryIso3);
+    const eds = weoStore.editions.map((e) => e.vintage).sort();
+    return { cases, data: `${WEO_VINTAGE_SOURCE}, NGDP_RPCH: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), the IMF projection for the year in progress as the benchmark; nowcast with the dynamic factor model from ${sources.gdp_dfm_nowcast_q || 'quarterly GDP and the monthly indicators'}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the year as actual; countries only` };
+  }
   const gdp = s.target.startsWith('gdp_');
   const combined = s.target.endsWith('_combined_a');
   const code = gdp ? 'NGDP_RPCH' : 'PCPIPCH';
