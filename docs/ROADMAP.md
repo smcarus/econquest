@@ -332,7 +332,7 @@ validated, with the reason.
 | Can it be carried out (state capacity) | `npm run check:data` (rows ilostat_informal, wb_income_group) on the Mac; revenue by level of government waits on row imf_gov_levels, and the IMF ISORA tax administration survey on its terms of use |
 | What-if sections on who gains and how it would be carried out | A first what-if answer from the real referee model on the Mac; the recorded council replay still passes because its ten cases ask no what-if question, so the new sections are checked by unit tests only so far |
 | How the app compares with the IMF WEO (#771) | `npm run go -- --validate` on a computer with the past WEO editions saved, for the two registered tests gdp_weo_vs_imf and cpi_weo_vs_imf |
-| IMF projection plus a correction, and the combination (gdp/cpi_imf_adjusted, gdp/cpi_imf_combined), year nowcast (gdp_year_nowcast_vs_imf), log inflation (cpi_weo_log_vs_imf) | `npm run go -- --validate` on the Mac with the past WEO editions saved; more saved editions (after April 2020) give more cases |
+| IMF projection plus a correction, and the combination (gdp/cpi_imf_adjusted, gdp/cpi_imf_combined), year nowcast (gdp_year_nowcast_vs_imf), log inflation (cpi_weo_log_vs_imf), pooling (gdp/cpi_weo_pooled_vs_imf) | `npm run go -- --validate` on the Mac with the past WEO editions saved; more saved editions (after April 2020) give more cases |
 | Quests live check | `npm run quests:live-check` on the Mac with Quests on: the live figures and practice for each Quest, the Bohn download, and running the R, Python and Stata starter scripts |
 
 ## Noted, not yet scheduled

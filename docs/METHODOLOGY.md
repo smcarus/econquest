@@ -1006,6 +1006,17 @@ rate. Scored against the IMF on the same cases as v2, with the plain AR's relati
 beside the verdict so the effect of the cap and the logs can be read on its own. WEO real-time specs
 may set `params.trainCap` and `params.logTransform`.
 
+**Pooling across neighbouring countries.** `gdp_weo_pooled_vs_imf.json` and
+`cpi_weo_pooled_vs_imf.json` (registered 30 November 2026, not yet run; `src/utils/weoPooled.ts`)
+let a country with a short or noisy record borrow strength from its UN M49 sub-region (or its region
+when the sub-region has fewer than 8 countries in an edition; `src/data/unRegions.ts`). The model is
+an AR(1) around a mean whose mean and persistence are the country's own estimates shrunk towards the
+group's, with weight n / (n + 10) on the country's own n years (partial pooling; Efron and Morris
+1975). Every country with at least 5 actual years takes part. Inflation uses the cap and the logs of
+`cpi_weo_log_vs_imf`. Geography is used instead of income groups because income groups change over
+time and today's list would leak hindsight. Judged against the IMF, the country's own plain AR
+reported beside.
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised
