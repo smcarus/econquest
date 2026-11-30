@@ -32,7 +32,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Council summary (AI synthesis) | Decision input | Model-assisted, not validated | None |
 | GDP nowcast (bridge equation) | Research | Forecast evaluation passed | v1, 2026-11-07 |
 | Forecasts with fan charts (AR models) | Research | Forecast evaluation failed | debt_forecast v2, 2026-11-07 |
-| Forecast tests on data as first published | Research | Forecast evaluation failed | cpi_weo_realtime v2, 2026-11-23 |
+| Forecast tests on data as first published | Research | Forecast evaluation failed | cpi_weo_vs_imf v2, 2026-11-30 |
 | Currency volatility forecast (GARCH) | Research | Forecast evaluation passed | v1, 2026-11-23 |
 | GDP nowcast with many predictors (ridge and lasso) | Research | Forecast evaluation passed | gdp_nowcast_ridge v1, 2026-11-23 |
 | Forecasts with moving-average terms (ARMA) | Research | Forecast evaluation failed | gdp_forecast_arma v1, 2026-11-23 |
@@ -466,7 +466,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** ALFRED (your FRED key), ECB Euro Area Real-Time Database, OECD editions saved in data/local/oecd-vintages/ (npm run oecd:vintages), IMF WEO past editions saved in data/local/weo-vintages/
 - **Shows in:** Menu > Models & validation
 - **Use:** Research
-- **Status:** Forecast evaluation failed (cpi_weo_realtime version 2, recorded 2026-11-23)
+- **Status:** Forecast evaluation failed (cpi_weo_vs_imf version 2, recorded 2026-11-30)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/*_realtime*.json): rolling origin on vintages, relative RMSE against the historical mean (GDP) or no change (inflation), year-block bootstrap, from 2008.
 - **Limits:** US and euro area, and separately the OECD members (editions dated to the first of their month); the yearly tests read only the WEO editions you have saved. A test of the method, not a new forecast shown in the app.
 - **Code:** `src/utils/realTimeEval.ts`
@@ -480,6 +480,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - cpi_weo_vs_imf, version 1, 2026-11-30T00:30Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 94.126 (90% range 2.008 to 94.127, p 0.979), beat the IMF projection in 5 of 169 series; 2 ahead: relative RMSE 0.069 (90% range 0.069 to 21.828, p 0.324), beat the IMF projection in 22 of 167 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - gdp_weo_vs_imf, version 1, 2026-11-30T00:30Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 2.902 (90% range 2.549 to 3.32, p 1), beat the IMF projection in 9 of 164 series; 2 ahead: relative RMSE 1.805 (90% range 1.498 to 2.061, p 1), beat the IMF projection in 33 of 160 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - cpi_weo_realtime, version 2, 2026-11-23T02:23Z: **Failed** (forecast evaluation). Failed against the naive benchmark (last value carried on). 1 ahead: relative RMSE 372.804 (90% range 4.014 to 372.818, p 0.991), beat the naive benchmark in 89 of 169 series; 2 ahead: relative RMSE 0.985 (90% range 0.984 to 11.38, p 0.344), beat the naive benchmark in 107 of 167 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- cpi_weo_vs_imf, version 2, 2026-11-30T01:06Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 11.659 (90% range 7.685 to 14.15, p 1), beat the IMF projection in 5 of 168 series; 2 ahead: relative RMSE 15.872 (90% range 4.934 to 26.776, p 1), beat the IMF projection in 23 of 166 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 
 ### Currency volatility forecast (GARCH)
 
