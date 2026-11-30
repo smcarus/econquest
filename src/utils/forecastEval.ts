@@ -40,14 +40,14 @@ export const REALTIME_TARGETS: RealTimeTarget[] = ['gdp_realtime_q', 'cpi_realti
  */
 export type BenchmarkKind = 'naive' | 'mean' | 'drift' | 'seasonal_naive';
 export const BENCHMARK_KINDS: BenchmarkKind[] = ['naive', 'mean', 'drift', 'seasonal_naive'];
-/** What a case can be compared with beside the verdict: the benchmarks, the IMF projection of the same date, and (combination tests) the equal-weight average. */
-export type OtherForecast = BenchmarkKind | 'imf' | 'equal';
+/** What a case can be compared with beside the verdict: the benchmarks, the IMF projection of the same date, (combination tests) the equal-weight average, and (high-inflation and pooled AR tests) the plain own-country AR. */
+export type OtherForecast = BenchmarkKind | 'imf' | 'equal' | 'ar';
 /**
  * What a spec may register as its benchmark: a fitted benchmark, or (WEO real-time targets only) the
  * IMF's own projection for the target year in the origin edition, to compare the app with the WEO.
  */
 export type ForecastBenchmark = BenchmarkKind | 'imf';
-const OTHER_FORECASTS: OtherForecast[] = [...BENCHMARK_KINDS, 'imf', 'equal'];
+const OTHER_FORECASTS: OtherForecast[] = [...BENCHMARK_KINDS, 'imf', 'equal', 'ar'];
 export const BENCHMARK_LABEL: Record<ForecastBenchmark, string> = {
   imf: "the IMF projection (the same WEO edition's forecast for the target year)",
   naive: 'the naive benchmark (last value carried on)',
