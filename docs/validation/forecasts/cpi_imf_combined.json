@@ -1,0 +1,42 @@
+{
+  "id": "cpi_imf_combined",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"combine forecasts\"), before any run of this test",
+  "hypothesis": "A weighted average of four yearly consumer price inflation forecasts has a lower RMSE than the IMF's projection alone, two months after each WEO edition (at the end of that month), one and two years after the last year the edition marks as actual: the IMF projection in that edition; the same projection corrected as in cpi_imf_adjusted v1 (where the country has monthly inflation in the feed); the AR of cpi_weo_realtime v2 (lag 0-2 by BIC on the last 18 years the edition marks as actual); and the random walk with drift on the actual years. Each part's weight is 1 / its mean squared error on earlier cases of the same horizon, pooled over every country and counting only outturns published by the origin day (Bates and Granger 1969); a part with fewer than 40 such cases gets no weight yet, and no average is made until the IMF projection has its weight. Scored against the first edition that marks the target year as actual, outside high-inflation episodes: as in cpi_weo_vs_imf v2, a case is left out when the last actual year at the origin or the outturn is above 40% a year. Every country with a projection in the edition.",
+  "target": "cpi_weo_combined_a",
+  "params": {
+    "lagMonths": 2,
+    "releaseLagDays": 30,
+    "minFit": 40,
+    "maxAbsValue": 40,
+    "arMaxLag": 2,
+    "arWindow": 18,
+    "arMinTrain": 18,
+    "minWeightCases": 40
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1,
+    2
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 500,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "The IMF projection is the one in the edition two months earlier, still the IMF's latest number on the origin day.",
+    "Prediction markets (Polymarket, Kalshi) have no past prices for yearly country inflation, so they are not part of this backtest. Where the app holds a live market price it can join the live average only after its own forward record.",
+    "The weights are fitted on all countries pooled, one set per horizon; a country where one part does unusually well or badly gets the pooled weights.",
+    "The corrected IMF projection exists only for the countries in the OECD feeds (about 45); elsewhere the average is of the IMF projection, the AR and the random walk with drift.",
+    "The equal-weight average of the same parts is reported beside the verdict, not used for it.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/ (on Sam's computer on 30 November 2026: 14 editions, October 2009 to April 2020).",
+    "Leaving out cases above 40% selects on the outcome, for every forecast alike; the result says nothing about forecasting inside a high-inflation episode."
+  ]
+}

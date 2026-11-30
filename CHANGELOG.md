@@ -10,6 +10,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   add a correction learned from earlier years, from the quarterly GDP or monthly inflation published
   in the two months after each edition. Judged against the IMF projection itself. New entry in Models
   & validation, "Forecasts built on the IMF projection" (`src/utils/weoAdjusted.ts`).
+- A combination built on the IMF projection: `gdp_imf_combined` and `cpi_imf_combined` (not yet
+  run) average the IMF projection, the corrected projection, the yearly AR and the random walk with
+  drift, each weighted by its past accuracy (`src/utils/weoCombined.ts`); the equal-weight average is
+  reported beside the verdict.
 - IMF WEO comparison, first run imported (30 November, Jahre): `gdp_weo_vs_imf` v1 and
   `cpi_weo_vs_imf` v1 both failed (45 tests on record: 13 passed, 29 failed, 3 too few cases). New
   re-test `cpi_weo_vs_imf` v2 leaves out high-inflation cases (above 40% a year at the origin or in
