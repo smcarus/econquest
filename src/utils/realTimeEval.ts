@@ -187,6 +187,10 @@ export function realTimeCases(inputs: VintageSeriesInput[], spec: Pick<ForecastS
  * unless the spec registers benchmark 'imf': then that projection is the benchmark, and a case the
  * edition gives no projection for is left out.
  */
+/** Inflation in logs: 100 ln(1 + x/100), and back. */
+export const toLog = (x: number) => 100 * Math.log(1 + x / 100);
+export const fromLog = (z: number) => 100 * (Math.exp(z / 100) - 1);
+
 export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pick<ForecastSpec, 'params' | 'benchmark' | 'horizons' | 'sample'>, keep: (iso3: string) => boolean = () => true): ForecastCase[] {
   const maxLag = spec.params.maxLag ?? 2;
   const intercept = (spec.params.intercept ?? 1) !== 0;
@@ -196,6 +200,8 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
   // params.maxAbsValue: a case is left out when the last actual year at the origin or the target
   // year's outturn is above it in absolute value (high-inflation episodes), for model and IMF alike.
   const maxAbs = spec.params.maxAbsValue;
+  const trainCap = spec.params.trainCap;
+  const logT = spec.params.logTransform === 1;
   const editions = store.editions.slice().sort((a, b) => (a.vintage < b.vintage ? -1 : 1));
   // First edition that marks each country-year as actual data.
   const firstActual = new Map<string, number>();
@@ -228,7 +234,19 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
       const train = window > 0 ? values.slice(-window) : values;
       const fit = fitAr(train, { maxLag, d: 0, intercept });
       if ('error' in fit) continue;
-      const f = forecastAr(fit, train, maxH);
+      const plain = forecastAr(fit, train, maxH);
+      // params.trainCap / params.logTransform (high-inflation handling): the AR is fitted on the
+      // training years capped at trainCap and in logs, 100 ln(1 + x/100); the forecast is turned back.
+      // The plain AR's forecast is then kept as others.ar.
+      let f = plain;
+      if (trainCap !== undefined || logT) {
+        const capped = train.map((v) => (trainCap !== undefined ? Math.min(v, trainCap) : v));
+        const z = logT ? capped.map(toLog) : capped;
+        if (!z.every(Number.isFinite)) continue;
+        const fz = fitAr(z, { maxLag, d: 0, intercept });
+        if ('error' in fz) continue;
+        f = forecastAr(fz, z, maxH).map((p) => (logT ? { mean: fromLog(p.mean), ...(p.sd !== undefined ? { sd: p.sd * (1 + fromLog(p.mean) / 100) } : {}) } : p));
+      }
       for (const h of spec.horizons) {
         const target = String(lastYear + h);
         const actual = firstActual.get(`${iso}|${target}`);
@@ -245,7 +263,7 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
           actual,
           model: f[h - 1],
           bench: againstImf ? { mean: imf } : benchmark(spec.benchmark, train, h, 1),
-          others: { ...allBenchmarks(train, h, 1), ...(Number.isFinite(imf) ? { imf } : {}) },
+          others: { ...allBenchmarks(train, h, 1), ...(Number.isFinite(imf) ? { imf } : {}), ...(f !== plain ? { ar: plain[h - 1].mean } : {}) },
         });
       }
     }

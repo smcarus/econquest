@@ -1,0 +1,40 @@
+{
+  "id": "cpi_weo_log_vs_imf",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"handle high-inflation history\"), before any run of this test",
+  "hypothesis": "The yearly inflation AR of cpi_weo_vs_imf v2 (lag 0-2 by BIC, fitted at each past IMF WEO edition on the last 18 years that edition marks as actual), changed in two ways, has a lower RMSE than the IMF's own projection for the same country and target year in the same edition, one and two years after the last actual year: each training year is first capped at 40% a year, and the AR is fitted on inflation in logs, 100 ln(1 + inflation/100), with the forecast turned back into a rate. Scored against the first edition that marks the target year as actual, on the same cases as cpi_weo_vs_imf v2: a case is left out for both forecasts when the last actual year at the origin or the outturn is above 40% a year.",
+  "target": "cpi_weo_realtime_a",
+  "params": {
+    "maxLag": 2,
+    "d": 0,
+    "intercept": 1,
+    "window": 18,
+    "minTrain": 18,
+    "maxAbsValue": 40,
+    "trainCap": 40,
+    "logTransform": 1
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1,
+    2
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 500,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "A new model, not a re-test: cpi_weo_vs_imf v2 failed on 30 November 2026 (relative RMSE 11.7 and 15.9), mostly because its 18-year window still held earlier high-inflation years. Its verdict stands.",
+    "The comparison favours the IMF: its staff see the year in progress and country information the AR does not. The plain AR's relative RMSE on the same cases is reported beside the verdict, so the effect of the cap and the logs can be read on its own.",
+    "Capping training years at 40% changes the history the AR learns from; a country that really is heading back into high inflation will be forecast too low.",
+    "Leaving out cases above 40% selects on the outcome, for both forecasts alike; the result says nothing about forecasting inside a high-inflation episode.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/ (on Sam's computer on 30 November 2026: 14 editions, October 2009 to April 2020)."
+  ]
+}

@@ -17,6 +17,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Nowcasting the year in progress: `gdp_year_nowcast_vs_imf` (not yet run) builds the year's GDP
   growth from published quarters and dynamic-factor nowcasts of the rest, against the IMF projection
   for the same year (`src/utils/weoNowcast.ts`).
+- High-inflation history: `cpi_weo_log_vs_imf` (not yet run) fits the yearly inflation AR on training
+  years capped at 40% and in logs, against the IMF; the plain AR is reported beside. WEO real-time
+  specs may set `params.trainCap` and `params.logTransform`.
 - IMF WEO comparison, first run imported (30 November, Jahre): `gdp_weo_vs_imf` v1 and
   `cpi_weo_vs_imf` v1 both failed (45 tests on record: 13 passed, 29 failed, 3 too few cases). New
   re-test `cpi_weo_vs_imf` v2 leaves out high-inflation cases (above 40% a year at the origin or in

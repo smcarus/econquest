@@ -999,6 +999,13 @@ edition's projection for that year. Only the roughly 40 countries with quarterly
 activity index or OECD leading indicator in the feeds; the single-quarter factor nowcast failed its
 own test against the historical mean (23 November 2026).
 
+**High-inflation history.** `cpi_weo_log_vs_imf.json` (registered 30 November 2026, not yet run) is
+a new model, not a re-test: the inflation AR of `cpi_weo_vs_imf` v2 with each training year capped at
+40% a year and fitted on inflation in logs, 100 ln(1 + inflation/100), the forecast turned back into a
+rate. Scored against the IMF on the same cases as v2, with the plain AR's relative RMSE reported
+beside the verdict so the effect of the cap and the logs can be read on its own. WEO real-time specs
+may set `params.trainCap` and `params.logTransform`.
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised

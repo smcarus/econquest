@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seededRandom } from '../src/utils/backtest';
 import type { AlfredDef, AlfredRow } from '../src/utils/alfredVintages';
-import { figureAsOf, firstRelease, indexVintages, periodKeyOf, realTimeCases, seriesAsOf, weoRealTimeCases } from '../src/utils/realTimeEval';
+import { figureAsOf, firstRelease, fromLog, indexVintages, periodKeyOf, realTimeCases, seriesAsOf, toLog, weoRealTimeCases } from '../src/utils/realTimeEval';
 import { realTimeRun } from '../src/utils/forecastEvalRun';
 import { benchmark, judgeForecast, type ForecastSpec } from '../src/utils/forecastEval';
 import type { WeoVintageStore } from '../src/utils/weoVintages';
@@ -187,4 +187,35 @@ test('cpi_weo_vs_imf v2: high-inflation cases (above maxAbsValue at the origin o
   const v1 = { ...v2, params: { ...v2.params, maxAbsValue: undefined as unknown as number } };
   delete (v1.params as Record<string, number | undefined>).maxAbsValue;
   assert.ok(weoRealTimeCases(store, 'PCPIPCH', v1).length > cases.length);
+});
+
+test('cpi_weo_log_vs_imf: training years capped at 40 and fitted in logs, plain AR kept beside, same cases as v2', async () => {
+  const fs = await import('node:fs');
+  const read = (f: string) => JSON.parse(fs.readFileSync(new URL(`../docs/validation/forecasts/${f}`, import.meta.url), 'utf8')) as ForecastSpec;
+  const s = read('cpi_weo_log_vs_imf.json');
+  const v2 = read('cpi_weo_vs_imf.v2.json');
+  assert.ok((read('manifest.json') as unknown as { files: Record<string, string> }).files['cpi_weo_log_vs_imf.json']);
+  assert.equal(s.params.trainCap, 40);
+  assert.equal(s.params.logTransform, 1);
+  for (const k of ['maxLag', 'd', 'intercept', 'window', 'minTrain', 'maxAbsValue']) assert.equal(s.params[k], v2.params[k], k);
+  assert.equal(toLog(fromLog(12.3)).toFixed(9), '12.300000000');
+  // A calm country whose history holds one old hyperinflation year: the cap keeps it from pulling the forecast up.
+  const editions = [] as WeoVintageStore['editions'];
+  for (let y = 2010; y <= 2018; y++) {
+    const years: Record<string, number> = {};
+    for (let t = 1980; t <= y + 1; t++) years[String(t)] = t === 2000 ? 3000 : 5 + (t % 3);
+    editions.push({ vintage: `${y}-10`, publishedBy: `${y}-10-31`, file: `WEOOct${y}all.xls`, rows: { AAA: { PCPIPCH: { estimatesAfter: y - 1, years } } } });
+  }
+  const store = { editions, skipped: [] };
+  const logged = weoRealTimeCases(store, 'PCPIPCH', s);
+  const plain = weoRealTimeCases(store, 'PCPIPCH', v2);
+  assert.equal(logged.length, plain.length);
+  for (const c of logged) {
+    assert.ok(Number.isFinite(c.others!.ar));
+    assert.ok(c.model.mean < 20, `${c.origin} ${c.model.mean}`);
+  }
+  const p = plain.find((c) => c.origin === '2012-10' && c.h === 1)!;
+  const l = logged.find((c) => c.origin === '2012-10' && c.h === 1)!;
+  assert.equal(l.others!.ar, p.model.mean);
+  assert.ok(Math.abs(l.model.mean - 6) < Math.abs(p.model.mean - 6));
 });
