@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- IMF WEO comparison, first run imported (30 November, Jahre): `gdp_weo_vs_imf` v1 and
+  `cpi_weo_vs_imf` v1 both failed (45 tests on record: 13 passed, 29 failed, 3 too few cases). New
+  re-test `cpi_weo_vs_imf` v2 leaves out high-inflation cases (above 40% a year at the origin or in
+  the outturn), because version 1's score was set by a few hyperinflations; WEO real-time specs may
+  set `params.maxAbsValue`. Not yet run.
 - Local models: the stall check on a streaming Ollama answer no longer fires when this computer was
   busy while the model kept writing (it now looks at the time since the last bytes arrived, after
   pending reads have run), and an answer that is already a complete JSON object is kept when the

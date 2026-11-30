@@ -193,6 +193,9 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
   const window = spec.params.window ?? 0;
   const minTrain = spec.params.minTrain ?? 15;
   const maxH = Math.max(...spec.horizons);
+  // params.maxAbsValue: a case is left out when the last actual year at the origin or the target
+  // year's outturn is above it in absolute value (high-inflation episodes), for model and IMF alike.
+  const maxAbs = spec.params.maxAbsValue;
   const editions = store.editions.slice().sort((a, b) => (a.vintage < b.vintage ? -1 : 1));
   // First edition that marks each country-year as actual data.
   const firstActual = new Map<string, number>();
@@ -230,6 +233,7 @@ export function weoRealTimeCases(store: WeoVintageStore, code: string, spec: Pic
         const target = String(lastYear + h);
         const actual = firstActual.get(`${iso}|${target}`);
         if (actual === undefined) continue;
+        if (maxAbs !== undefined && (Math.abs(actual) > maxAbs || Math.abs(values[values.length - 1]) > maxAbs)) continue;
         const imf = row.years[target];
         const againstImf = spec.benchmark === 'imf';
         if (againstImf && !Number.isFinite(imf)) continue;

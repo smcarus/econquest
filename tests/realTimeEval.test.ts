@@ -162,3 +162,29 @@ test('how the app compares with the IMF: benchmark imf scores the AR against the
     assert.ok(a.knownLimits.some((k: string) => /year in progress/.test(k)), f);
   }
 });
+
+test('cpi_weo_vs_imf v2: high-inflation cases (above maxAbsValue at the origin or in the outturn) are left out for both forecasts', async () => {
+  const fs = await import('node:fs');
+  const v2 = JSON.parse(fs.readFileSync(new URL('../docs/validation/forecasts/cpi_weo_vs_imf.v2.json', import.meta.url), 'utf8')) as ForecastSpec;
+  assert.equal(v2.params.maxAbsValue, 40);
+  assert.equal(v2.benchmark, 'imf');
+  const editions = [] as WeoVintageStore['editions'];
+  for (let y = 2010; y <= 2018; y++) {
+    const calm: Record<string, number> = {};
+    const hot: Record<string, number> = {};
+    for (let t = 1980; t <= y + 1; t++) {
+      calm[String(t)] = 4 + (t % 3);
+      hot[String(t)] = t >= 2014 ? 900 : 5 + (t % 4);
+    }
+    editions.push({ vintage: `${y}-10`, publishedBy: `${y}-10-31`, file: `WEOOct${y}all.xls`, rows: { AAA: { PCPIPCH: { estimatesAfter: y - 1, years: calm } }, BBB: { PCPIPCH: { estimatesAfter: y - 1, years: hot } } } });
+  }
+  const store = { editions, skipped: [] };
+  const cases = weoRealTimeCases(store, 'PCPIPCH', v2);
+  assert.ok(cases.some((c) => c.where === 'AAA'));
+  assert.ok(cases.every((c) => Math.abs(c.actual) <= 40), 'no outturn above 40');
+  // BBB keeps only cases whose origin and outturn are both before its high-inflation years.
+  assert.ok(cases.filter((c) => c.where === 'BBB').every((c) => Number(c.target) < 2014));
+  const v1 = { ...v2, params: { ...v2.params, maxAbsValue: undefined as unknown as number } };
+  delete (v1.params as Record<string, number | undefined>).maxAbsValue;
+  assert.ok(weoRealTimeCases(store, 'PCPIPCH', v1).length > cases.length);
+});
