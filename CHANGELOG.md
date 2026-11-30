@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Forecast evaluations no longer stop when the OECD feed (DBnomics) is down: each run keeps the OECD
+  series it read in `data/local/validation/eval-feeds.json`, and a run whose feed does not answer
+  uses that copy (or the app's saved model history for the monthly series) if it is at most 30 days
+  old. The problems list names the day the copy was read.
 - Three more tests built on the IMF projection, registered after the 30 November run (not yet run):
   `gdp_imf_adjusted_combined` and `cpi_imf_adjusted_combined` average only the IMF projection and
   the corrected IMF projection, weighted by past accuracy (the AR and the drift, which pulled the
