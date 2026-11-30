@@ -25,7 +25,7 @@ import { forwardStep, type ForwardBody, type ForwardCallLine } from './forwardRe
 import { appendForward, loadForward } from './forwardRecordStore';
 import { parseQna, qnaUrl, QNA_LABEL } from './oecdQna';
 import { BCB_IBCBR_SA, EUROSTAT_IP_GEO, bcbSgsSinceUrl, eurostatIpUrl, parseEurostatIp, parseIbcBr, IBCBR_LONG, EUROSTAT_IP_LONG } from './monthlyActivity';
-import { pullModelHistory, type TextFetcher } from './modelHistory';
+import { pullModelHistory, type ModelHistory, type TextFetcher } from './modelHistory';
 import { CBPOL_AREA } from './bisPolicyRates';
 import { areaSeries } from './oecdSdmx';
 import { parseImfYears } from './officialHistory';
@@ -52,11 +52,75 @@ export function loadForecastValidation(file: string): ForecastValidationFile {
 const IMF_DEBT = 'GGXWDG_NGDP';
 
 /** Every country's data the evaluations read, from the free feeds. */
-export async function pullEvaluationData(fetcher: TextFetcher, problems: string[], now = new Date()): Promise<{ data: CountryData[]; sources: Record<string, string> }> {
+/**
+ * The last OECD series a run read in full (quarterly GDP, leading indicator, consumer prices, BIS
+ * policy rates), kept beside the verdicts so an outage of the feed (DBnomics) does not leave every test
+ * that needs them with no case. A saved copy is used only when the feed does not answer and only while
+ * it is at most EVAL_FEED_MAX_DAYS old; the problems line names the day it was read.
+ */
+export interface EvalFeedCopy {
+  savedAt: string;
+  qna: ReturnType<typeof parseQna> | null;
+  qnaAt?: string;
+  hist: { policyMonthly: ModelHistory['policyMonthly']; cli: ModelHistory['cli']; cpi: ModelHistory['cpi']; at: Partial<Record<'policyMonthly' | 'cli' | 'cpi', string>> } | null;
+}
+export const EVAL_FEED_MAX_DAYS = 30;
+
+export function loadEvalFeedCopy(file: string | undefined): EvalFeedCopy | null {
+  if (!file) return null;
+  try {
+    const v = JSON.parse(fs.readFileSync(file, 'utf8')) as EvalFeedCopy;
+    return v?.savedAt ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function pullEvaluationData(fetcher: TextFetcher, problems: string[], now = new Date(), copyFile?: string, appHistory?: ModelHistory | null): Promise<{ data: CountryData[]; sources: Record<string, string> }> {
   const thisYear = now.getUTCFullYear();
-  const hist = await pullModelHistory(fetcher);
-  problems.push(...hist.problems);
-  const qna = await fetcher(qnaUrl()).then(parseQna).catch((e) => (problems.push(`OECD quarterly GDP did not answer (${e.message})`), null));
+  const copy = loadEvalFeedCopy(copyFile);
+  const fresh = (at: string | undefined) => Boolean(at) && now.getTime() - Date.parse(at!) <= EVAL_FEED_MAX_DAYS * 86_400_000;
+  const LABEL = { policyMonthly: 'BIS policy rates', cli: 'OECD leading indicator', cpi: 'OECD consumer prices' } as const;
+  const got = await pullModelHistory(fetcher);
+  problems.push(...got.problems);
+  const at: Partial<Record<'policyMonthly' | 'cli' | 'cpi', string>> = {};
+  const hist = { ...got };
+  for (const k of ['policyMonthly', 'cli', 'cpi'] as const) {
+    if (got[k]) at[k] = now.toISOString();
+    else if (copy?.hist?.[k] && fresh(copy.hist.at[k])) {
+      (hist as Record<string, unknown>)[k] = copy.hist[k];
+      at[k] = copy.hist.at[k];
+      problems.push(`${LABEL[k]}: used the saved copy read on ${copy.hist.at[k]!.slice(0, 10)}, since the feed did not answer`);
+    }
+    else if (appHistory?.[k] && fresh(appHistory.pulledAt)) {
+      // The app's own saved copy (data/live/model-history.json), from its last full read.
+      (hist as Record<string, unknown>)[k] = appHistory[k];
+      at[k] = appHistory.pulledAt;
+      problems.push(`${LABEL[k]}: used the app's saved copy read on ${appHistory.pulledAt.slice(0, 10)}, since the feed did not answer`);
+    }
+  }
+  let qnaAt: string | undefined = now.toISOString();
+  let qna = await fetcher(qnaUrl()).then(parseQna).catch((e) => (problems.push(`OECD quarterly GDP did not answer (${e.message})`), null));
+  if (!qna && copy?.qna && fresh(copy.qnaAt)) {
+    qna = copy.qna;
+    qnaAt = copy.qnaAt;
+    problems.push(`OECD quarterly GDP: used the saved copy read on ${copy.qnaAt!.slice(0, 10)}, since the feed did not answer`);
+  } else if (!qna) qnaAt = undefined;
+  if (copyFile) {
+    // Keep each series from the newest run that read it.
+    const next: EvalFeedCopy = {
+      savedAt: now.toISOString(),
+      qna: qna ?? copy?.qna ?? null,
+      ...(qnaAt ? { qnaAt } : copy?.qnaAt ? { qnaAt: copy.qnaAt } : {}),
+      hist: { policyMonthly: hist.policyMonthly ?? copy?.hist?.policyMonthly ?? null, cli: hist.cli ?? copy?.hist?.cli ?? null, cpi: hist.cpi ?? copy?.hist?.cpi ?? null, at: { ...(copy?.hist?.at || {}), ...at } },
+    };
+    try {
+      fs.mkdirSync(path.dirname(copyFile), { recursive: true });
+      writeFileAtomic(copyFile, JSON.stringify(next), 0o600);
+    } catch (e: any) {
+      problems.push(`The saved copy of the OECD series could not be written (${e?.code || e?.message || e})`);
+    }
+  }
   const ibc = await fetcher(bcbSgsSinceUrl(BCB_IBCBR_SA)).then((t) => parseIbcBr(JSON.parse(t))).catch((e) => (problems.push(`BCB IBC-Br did not answer (${e.message})`), null));
   const euIso = Object.keys(EUROSTAT_IP_GEO);
   const eu = await fetcher(eurostatIpUrl(euIso.map((i) => EUROSTAT_IP_GEO[i]))).then((t) => parseEurostatIp(JSON.parse(t), euIso)).catch((e) => (problems.push(`Eurostat industrial production did not answer (${e.message})`), {} as ReturnType<typeof parseEurostatIp>));
@@ -105,7 +169,7 @@ export async function pullEvaluationData(fetcher: TextFetcher, problems: string[
   };
 }
 
-export async function runForecastEvaluations(opts: { specDir: string; resultFile: string; fetcher: TextFetcher; now?: Date; onResult?: (r: ForecastResult) => void; /** Past WEO editions, for the debt fan coverage test and the WEO real-time tests. */ weoStore?: WeoVintageStore; forwardFile?: string; /** Vintages for the real-time tests: US (ALFRED) and euro area (ECB RTD) GDP and inflation. */ vintages?: RealTimeVintages; /** Saved daily FX history (data/live/fx-history.json), for the volatility test. */ savedFx?: FxHistoryFile | null }): Promise<ForecastValidationFile & { problems: string[] }> {
+export async function runForecastEvaluations(opts: { specDir: string; resultFile: string; fetcher: TextFetcher; now?: Date; onResult?: (r: ForecastResult) => void; /** Past WEO editions, for the debt fan coverage test and the WEO real-time tests. */ weoStore?: WeoVintageStore; forwardFile?: string; /** Vintages for the real-time tests: US (ALFRED) and euro area (ECB RTD) GDP and inflation. */ vintages?: RealTimeVintages; /** Saved daily FX history (data/live/fx-history.json), for the volatility test. */ savedFx?: FxHistoryFile | null; /** Saved copy of the OECD series (default eval-feeds.json beside resultFile). */ feedCopyFile?: string; /** The app's saved model history (data/live/model-history.json), a second fallback for the monthly series. */ appHistory?: ModelHistory | null }): Promise<ForecastValidationFile & { problems: string[] }> {
   const problems: string[] = [];
   const specs = loadSpecs(opts.specDir);
   for (const s of specs) if (s.problem) problems.push(`${s.file}: ${s.problem}; not run`);
@@ -174,7 +238,7 @@ export async function runForecastEvaluations(opts: { specDir: string; resultFile
   }
   const rest = runnable.filter((x) => !isFan(x) && !isRt(x) && !isVol(x));
   if (rest.length) {
-    const { data, sources } = await pullEvaluationData(opts.fetcher, problems, opts.now);
+    const { data, sources } = await pullEvaluationData(opts.fetcher, problems, opts.now, opts.feedCopyFile ?? path.join(path.dirname(opts.resultFile), 'eval-feeds.json'), opts.appHistory);
     const forwardFile = opts.forwardFile ?? path.join(path.dirname(opts.resultFile), 'forward.jsonl');
     const forward: ForwardBody[] = loadForward(forwardFile).lines;
     const forwardNew: ForwardBody[] = [];

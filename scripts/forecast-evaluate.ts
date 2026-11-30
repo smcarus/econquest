@@ -4,6 +4,7 @@
  * data/local/validation/forecasts.json. Needs a connection to DBnomics, the BIS, the BCB, Eurostat
  * and the IMF. See src/utils/forecastEval.ts.
  */
+import { loadModelHistory } from '../src/utils/modelHistory';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -58,6 +59,7 @@ const out = await runForecastEvaluations({
   weoStore: loadWeoVintages(dataDir, { fresh: true }),
   vintages,
   savedFx,
+  appHistory: loadModelHistory(dataDir),
   onResult: (r) =>
     appendAudit(auditFiles(dataDir), {
       kind: 'validation',
