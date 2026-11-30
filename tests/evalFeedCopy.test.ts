@@ -50,3 +50,10 @@ test('no saved copy yet: the app\'s own saved model history fills the monthly se
   assert.ok(problems.some((p) => p === "OECD consumer prices: used the app's saved copy read on 2026-11-28, since the feed did not answer"));
   assert.ok(!problems.some((p) => /OECD leading indicator: used/.test(p)), 'a series the app never saved is not filled');
 });
+
+test("no saved copy yet: the app's saved quarterly GDP fills in", async () => {
+  const problems: string[] = [];
+  const { data } = await pullEvaluationData(offline, problems, new Date('2026-11-30T15:00:00Z'), undefined, null, { pulledAt: '2026-11-29T05:30:00.000Z', series: { DEU: { qoq: [{ period: '2026-Q2', value: -0.1 }] } } as never });
+  assert.deepEqual(data.find((c) => c.iso3 === 'DEU')?.gdpQoq, [{ date: '2026-Q2', value: -0.1 }]);
+  assert.ok(problems.includes("OECD quarterly GDP: used the app's saved copy read on 2026-11-29, since the feed did not answer"));
+});

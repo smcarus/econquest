@@ -5,6 +5,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Forecast evaluations also read the app's own saved OECD quarterly GDP (`data/live/oecd-qna.json`)
+  when the feed does not answer and no evaluation copy exists yet, so the first run after an outage
+  still has the series. Same 30-day limit; the problems list names the day it was read.
 - Forecast evaluations no longer stop when the OECD feed (DBnomics) is down: each run keeps the OECD
   series it read in `data/local/validation/eval-feeds.json`, and a run whose feed does not answer
   uses that copy (or the app's saved model history for the monthly series) if it is at most 30 days

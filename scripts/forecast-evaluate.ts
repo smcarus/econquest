@@ -60,6 +60,14 @@ const out = await runForecastEvaluations({
   vintages,
   savedFx,
   appHistory: loadModelHistory(dataDir),
+  appQna: (() => {
+    try {
+      const q = JSON.parse(fs.readFileSync(path.join(dataDir, 'live', 'oecd-qna.json'), 'utf8'));
+      return q?.pulledAt && q.series ? q : null;
+    } catch {
+      return null;
+    }
+  })(),
   onResult: (r) =>
     appendAudit(auditFiles(dataDir), {
       kind: 'validation',

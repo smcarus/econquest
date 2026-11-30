@@ -76,7 +76,7 @@ export function loadEvalFeedCopy(file: string | undefined): EvalFeedCopy | null 
   }
 }
 
-export async function pullEvaluationData(fetcher: TextFetcher, problems: string[], now = new Date(), copyFile?: string, appHistory?: ModelHistory | null): Promise<{ data: CountryData[]; sources: Record<string, string> }> {
+export async function pullEvaluationData(fetcher: TextFetcher, problems: string[], now = new Date(), copyFile?: string, appHistory?: ModelHistory | null, appQna?: { pulledAt: string; series: ReturnType<typeof parseQna> } | null): Promise<{ data: CountryData[]; sources: Record<string, string> }> {
   const thisYear = now.getUTCFullYear();
   const copy = loadEvalFeedCopy(copyFile);
   const fresh = (at: string | undefined) => Boolean(at) && now.getTime() - Date.parse(at!) <= EVAL_FEED_MAX_DAYS * 86_400_000;
@@ -105,6 +105,11 @@ export async function pullEvaluationData(fetcher: TextFetcher, problems: string[
     qna = copy.qna;
     qnaAt = copy.qnaAt;
     problems.push(`OECD quarterly GDP: used the saved copy read on ${copy.qnaAt!.slice(0, 10)}, since the feed did not answer`);
+  } else if (!qna && appQna?.series && fresh(appQna.pulledAt)) {
+    // The app's own saved copy (data/live/oecd-qna.json), from its last full read.
+    qna = appQna.series;
+    qnaAt = appQna.pulledAt;
+    problems.push(`OECD quarterly GDP: used the app's saved copy read on ${appQna.pulledAt.slice(0, 10)}, since the feed did not answer`);
   } else if (!qna) qnaAt = undefined;
   if (copyFile) {
     // Keep each series from the newest run that read it.
@@ -169,7 +174,7 @@ export async function pullEvaluationData(fetcher: TextFetcher, problems: string[
   };
 }
 
-export async function runForecastEvaluations(opts: { specDir: string; resultFile: string; fetcher: TextFetcher; now?: Date; onResult?: (r: ForecastResult) => void; /** Past WEO editions, for the debt fan coverage test and the WEO real-time tests. */ weoStore?: WeoVintageStore; forwardFile?: string; /** Vintages for the real-time tests: US (ALFRED) and euro area (ECB RTD) GDP and inflation. */ vintages?: RealTimeVintages; /** Saved daily FX history (data/live/fx-history.json), for the volatility test. */ savedFx?: FxHistoryFile | null; /** Saved copy of the OECD series (default eval-feeds.json beside resultFile). */ feedCopyFile?: string; /** The app's saved model history (data/live/model-history.json), a second fallback for the monthly series. */ appHistory?: ModelHistory | null }): Promise<ForecastValidationFile & { problems: string[] }> {
+export async function runForecastEvaluations(opts: { specDir: string; resultFile: string; fetcher: TextFetcher; now?: Date; onResult?: (r: ForecastResult) => void; /** Past WEO editions, for the debt fan coverage test and the WEO real-time tests. */ weoStore?: WeoVintageStore; forwardFile?: string; /** Vintages for the real-time tests: US (ALFRED) and euro area (ECB RTD) GDP and inflation. */ vintages?: RealTimeVintages; /** Saved daily FX history (data/live/fx-history.json), for the volatility test. */ savedFx?: FxHistoryFile | null; /** Saved copy of the OECD series (default eval-feeds.json beside resultFile). */ feedCopyFile?: string; /** The app's saved model history (data/live/model-history.json), a second fallback for the monthly series. */ appHistory?: ModelHistory | null; /** The app's saved OECD quarterly GDP (data/live/oecd-qna.json), a second fallback. */ appQna?: { pulledAt: string; series: ReturnType<typeof parseQna> } | null }): Promise<ForecastValidationFile & { problems: string[] }> {
   const problems: string[] = [];
   const specs = loadSpecs(opts.specDir);
   for (const s of specs) if (s.problem) problems.push(`${s.file}: ${s.problem}; not run`);
@@ -238,7 +243,7 @@ export async function runForecastEvaluations(opts: { specDir: string; resultFile
   }
   const rest = runnable.filter((x) => !isFan(x) && !isRt(x) && !isVol(x));
   if (rest.length) {
-    const { data, sources } = await pullEvaluationData(opts.fetcher, problems, opts.now, opts.feedCopyFile ?? path.join(path.dirname(opts.resultFile), 'eval-feeds.json'), opts.appHistory);
+    const { data, sources } = await pullEvaluationData(opts.fetcher, problems, opts.now, opts.feedCopyFile ?? path.join(path.dirname(opts.resultFile), 'eval-feeds.json'), opts.appHistory, opts.appQna);
     const forwardFile = opts.forwardFile ?? path.join(path.dirname(opts.resultFile), 'forward.jsonl');
     const forward: ForwardBody[] = loadForward(forwardFile).lines;
     const forwardNew: ForwardBody[] = [];
