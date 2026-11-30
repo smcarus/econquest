@@ -20,6 +20,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - High-inflation history: `cpi_weo_log_vs_imf` (not yet run) fits the yearly inflation AR on training
   years capped at 40% and in logs, against the IMF; the plain AR is reported beside. WEO real-time
   specs may set `params.trainCap` and `params.logTransform`.
+- Pooling across neighbouring countries: `gdp_weo_pooled_vs_imf` and `cpi_weo_pooled_vs_imf` (not yet
+  run) shrink each country's yearly AR(1) towards its UN M49 sub-region, so short records borrow
+  strength from neighbours (`src/utils/weoPooled.ts`, groups in `src/data/unRegions.ts` from the UN
+  Statistics Division's M49 standard).
 - IMF WEO comparison, first run imported (30 November, Jahre): `gdp_weo_vs_imf` v1 and
   `cpi_weo_vs_imf` v1 both failed (45 tests on record: 13 passed, 29 failed, 3 too few cases). New
   re-test `cpi_weo_vs_imf` v2 leaves out high-inflation cases (above 40% a year at the origin or in

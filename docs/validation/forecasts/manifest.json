@@ -35,7 +35,9 @@
     "gdp_imf_combined.json": "d03d10cfe63aa0fd5c9cccc788e9959906c7eb7b77b5c7e684f8e666c02e7ed9",
     "cpi_imf_combined.json": "56be5e28365a5cd3852874106e04c147c75c33da473544a35ccd1112010a076d",
     "gdp_year_nowcast_vs_imf.json": "9f775636085ba8ce5318059772f269a7f0a53a41ea9471123d7bcd5ca53c646c",
-    "cpi_weo_log_vs_imf.json": "c1d6df1d5dfa099d8d8660e8eda9cfcaf2141059739658f7dbece297af557610"
+    "cpi_weo_log_vs_imf.json": "c1d6df1d5dfa099d8d8660e8eda9cfcaf2141059739658f7dbece297af557610",
+    "gdp_weo_pooled_vs_imf.json": "8fdb0edf385416e66d0718bac6f71b408109d0d382c89bdcf562c395e2a9b9e0",
+    "cpi_weo_pooled_vs_imf.json": "9c187715fcc4d2e9fc44b874a1df921654356686e2a6740e2ceeb565d621ebac"
   },
   "amended": {
     "cpi_forecast.json": {

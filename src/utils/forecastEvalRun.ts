@@ -10,6 +10,7 @@ import { IMF_BASED_TARGETS, judgeForecast, REALTIME_TARGETS, type ForecastResult
 import { weoAdjustedCases } from './weoAdjusted';
 import { weoCombinedCases } from './weoCombined';
 import { weoNowcastCases } from './weoNowcast';
+import { weoPooledCases } from './weoPooled';
 import { realTimeCases, weoRealTimeCases, type VintageSeriesInput } from './realTimeEval';
 import { judgeVol, volCases, type VolSpec } from './volEval';
 import { allQuarters, fxQuarterUrl, parseFxQuarter, FX_HISTORY_SOURCE, type FxHistoryFile } from './fxHistory';
@@ -289,7 +290,8 @@ export function realTimeRun(s: ForecastSpec, weoStore: WeoVintageStore | undefin
   if (s.benchmark === 'imf' && !code) return { problem: 'the IMF projection can be the benchmark only in the WEO real-time tests (gdp_weo_realtime_a, cpi_weo_realtime_a)' };
   if (code) {
     if (!weoStore?.editions.length) return { problem: 'no past WEO editions saved in data/local/weo-vintages/ (npm run weo:vintages)' };
-    const cases = weoRealTimeCases(weoStore, code, s, isCountryIso3);
+    // params.pool = 1: pooled across UN regions (src/utils/weoPooled.ts) instead of each country's own AR.
+    const cases = s.params.pool === 1 ? weoPooledCases(weoStore, code, s, isCountryIso3) : weoRealTimeCases(weoStore, code, s, isCountryIso3);
     const eds = weoStore.editions.map((e) => e.vintage).sort();
     return { cases, data: `${WEO_VINTAGE_SOURCE}, ${code}: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}); each forecast made from the years an edition marks as actual, scored against the first edition that marks the target year as actual; countries only` };
   }

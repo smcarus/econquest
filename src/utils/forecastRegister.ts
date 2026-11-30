@@ -15,7 +15,7 @@ export const REGISTER_FORECAST_IDS: Record<string, string[]> = {
   forest_nowcast: ['gdp_nowcast_forest'],
   gap_model_estimated: ['cpi_gap_model'],
   quantile_bands: ['gdp_forecast_quantile'],
-  realtime_forecasts: ['gdp_forecast_realtime', 'cpi_forecast_realtime', 'gdp_weo_realtime', 'cpi_weo_realtime', 'gdp_weo_vs_imf', 'cpi_weo_vs_imf', 'cpi_weo_log_vs_imf', 'gdp_forecast_realtime_oecd', 'cpi_forecast_realtime_oecd'],
+  realtime_forecasts: ['gdp_forecast_realtime', 'cpi_forecast_realtime', 'gdp_weo_realtime', 'cpi_weo_realtime', 'gdp_weo_vs_imf', 'cpi_weo_vs_imf', 'cpi_weo_log_vs_imf', 'gdp_weo_pooled_vs_imf', 'cpi_weo_pooled_vs_imf', 'gdp_forecast_realtime_oecd', 'cpi_forecast_realtime_oecd'],
   imf_based_forecasts: ['gdp_imf_adjusted', 'cpi_imf_adjusted', 'gdp_imf_combined', 'cpi_imf_combined', 'gdp_year_nowcast_vs_imf'],
   // Currency factor tests (docs/validation/signals/, npm run signals:evaluate) use the same verdict shape.
   fx_carry: ['fx_carry'],
