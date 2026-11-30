@@ -214,18 +214,36 @@ export async function callOllamaOrOpenAICompatible(
   }
 }
 
-/** Reads an Ollama /api/chat stream; times out on no first word, on a stall, or on total length. */
+/**
+ * Reads an Ollama /api/chat stream; times out on no first word, on a stall, or on total length.
+ * A stall is judged on the time since the last bytes arrived, checked only after pending network
+ * reads have run (setImmediate), so a busy moment in this process is not taken for a silent model.
+ * When the model stalls after it has already written a complete JSON object (it can pad JSON-mode
+ * answers with blank space that Ollama does not pass on), that object is the answer.
+ */
 async function streamOllamaChat(endpoint: string, body: Record<string, unknown>, wait: StreamWait, statsOut?: { value?: ModelStats }): Promise<string> {
   const controller = new AbortController();
   let gotFirst = false;
   let why: ModelWaitError | null = null;
+  let completeOnStall = false;
   let idleTimer: NodeJS.Timeout | undefined;
-  const arm = () => {
+  const startedAt = Date.now();
+  let lastDataAt = startedAt;
+  let bytes = 0;
+  let text = '';
+  const arm = (ms = gotFirst ? wait.idleMs : wait.firstTokenMs) => {
     clearTimeout(idleTimer);
-    const ms = gotFirst ? wait.idleMs : wait.firstTokenMs;
     idleTimer = setTimeout(() => {
-      why = new ModelWaitError(gotFirst ? 'idle' : 'first', ms);
-      controller.abort();
+      setImmediate(() => {
+        if (controller.signal.aborted) return;
+        const limit = gotFirst ? wait.idleMs : wait.firstTokenMs;
+        const quiet = Date.now() - lastDataAt;
+        if (quiet < limit) return arm(limit - quiet);
+        if (gotFirst && sanitizeAndParseJson<Record<string, unknown>>(text, {}).schemaVerified) completeOnStall = true;
+        else why = new ModelWaitError(gotFirst ? 'idle' : 'first', limit);
+        console.warn(`[AI] Ollama stream at ${endpoint}: nothing for ${Math.round(quiet / 1000)} s after ${Math.round((lastDataAt - startedAt) / 1000)} s and ${bytes} bytes (${text.length} characters of answer${completeOnStall ? ', a complete JSON object: kept' : ''}).`);
+        controller.abort();
+      });
     }, ms);
   };
   const totalTimer = setTimeout(() => {
@@ -233,7 +251,6 @@ async function streamOllamaChat(endpoint: string, body: Record<string, unknown>,
     controller.abort();
   }, wait.totalMs);
   arm();
-  let text = '';
   try {
     const postRes = await fetch(endpoint, {
       method: 'POST',
@@ -246,6 +263,8 @@ async function streamOllamaChat(endpoint: string, body: Record<string, unknown>,
     const decoder = new TextDecoder();
     let buf = '';
     for await (const chunk of postRes.body as unknown as AsyncIterable<Uint8Array>) {
+      lastDataAt = Date.now();
+      bytes += chunk.byteLength;
       buf += decoder.decode(chunk, { stream: true });
       let nl: number;
       while ((nl = buf.indexOf('\n')) >= 0) {
@@ -268,6 +287,7 @@ async function streamOllamaChat(endpoint: string, body: Record<string, unknown>,
     }
     return text || '{}';
   } catch (error) {
+    if (completeOnStall && !why) return text;
     throw why ?? error;
   } finally {
     clearTimeout(idleTimer);

@@ -184,7 +184,19 @@ try {
 } catch (error: any) {
   const cause = error?.cause?.code || error?.cause?.message;
   console.error(`${error?.message || error}${cause ? ` (${cause})` : ''}`);
-  if (log && /fetch failed|ECONNRESET|socket hang up/i.test(String(error?.message))) console.error(`Last server lines:\n${log.slice(-1500)}`);
+  if (log) {
+    // The private server's own log says what each model call did (lines starting [AI]); keep all of it.
+    const logFile = path.join(root, 'data', 'local', 'logs', 'council-record-server.log');
+    try {
+      mkdirSync(path.dirname(logFile), { recursive: true });
+      writeFileSync(logFile, log);
+      console.error(`The private server's full log is in ${path.relative(root, logFile)}.`);
+    } catch {
+      // the lines below still show the end of it
+    }
+    const ai = log.split('\n').filter((l) => l.includes('[AI]')).slice(-12);
+    console.error(`Last server lines:\n${(ai.length ? ai.join('\n') : log.slice(-1500)).slice(-3000)}`);
+  }
   exitCode = 1;
 } finally {
   server.kill();

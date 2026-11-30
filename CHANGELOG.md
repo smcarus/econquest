@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Local models: the stall check on a streaming Ollama answer no longer fires when this computer was
+  busy while the model kept writing (it now looks at the time since the last bytes arrived, after
+  pending reads have run), and an answer that is already a complete JSON object is kept when the
+  model goes quiet after it. Each stall writes one log line with how far the answer got.
+  `npm run council:record` keeps the private server's log in `data/local/logs/council-record-server.log`
+  when it fails and prints its last model lines.
 - Documentation brought up to date with #766 to #771: README, GUIDE and FEATURES in English, Spanish,
   French and Portuguese (policy office features, the replication file, the options brief and offline
   page, the AI lock, Can it be carried out, case studies, ten-part what-if answers, the Settings tab
