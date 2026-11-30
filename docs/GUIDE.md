@@ -109,13 +109,19 @@ A new install shows dashes until the first data download finishes, which can tak
    name no country, the question covers your whole watchlist.
 7. **Options** under the box lets you pick countries, attach a policy document for the Document agent,
    or **Run the full council**: nine agents on three desks debate one country, and the app asks for
-   your approval before the final report.
+   your approval before the final report. The full council is hidden when Markets and trading is
+   switched off (section 9).
 8. When an AI model writes the full council's report, the report ends with one forecast that can be
    checked later: the chance, from 0 to 100%, that the country's currency is weaker against the US
    dollar 91 days on. The app writes each such forecast down (one per country per day) and scores it
    when the 91 days are up, against how often the currency weakened in the five years before. Under
    the report, one line gives the council's record so far; **Menu > Models & validation > Track
    record** has the full table.
+9. To let someone else check an answer, open the **Snapshot** line under it and press **Download
+   replication file**. The zip holds every figure the answer used as stored (source, period, the day
+   it was read), the rules applied and the AI text marked with its model. Anyone with a copy of the
+   app can run `npm run replay -- file.zip`: it recomputes every number worked out without AI and
+   says *Same* or *Different*. AI text is not recomputed; **Re-run on this snapshot** does that.
 
 **Ask what a change would do.** Council chat also answers what-if questions.
 
@@ -133,8 +139,9 @@ A new install shows dashes until the first data download finishes, which can tak
    Parts with no figures read Missing with the reason. For Bolivia, Croatia, Iraq, Nepal, Pakistan or
    Turkiye, an oil, food or policy rate change also gets **World Bank model** figures, when the World
    Bank country models are turned on (see section 5).
-4. With an AI model set up, the answer comes in eight parts, from *Where things stand now* to *What
-   would change the answer*, each marked with the kind of evidence it rests on: *Data*, *App
+4. With an AI model set up, the answer comes in ten parts, from *Where things stand now* to *What
+   would change the answer* (with *Who gains and who loses* and *How it would be carried out* among
+   them), each marked with the kind of evidence it rests on: *Data*, *App
    calculation*, *Past*, *Published study* or *Interpretation*.
 5. Press **Change the sizes**, change a size or take a change out, and press **Ask again with these
    changes**. The new answer comes as a follow-up, so you can compare the two. A debt path has **Keep
@@ -190,7 +197,10 @@ now** pulls that country's figures again.
 3. Under the chart: **Download this series** (CSV or Excel), **Download every series for the
    country**, **Cite** (plain text, BibTeX or RIS), **Flag** (report a problem) and **Publish chart**
    (PNG or SVG).
-4. Below the chart, **Tools for <country>** lists every analysis tool in eight groups: Debt and budget,
+4. With Markets and trading switched off (section 9), a **Start here** row comes first: four buttons,
+   **Growth**, **Inflation**, **Government debt** and **Exchange rate**, each opening that chart with
+   its source, and the tool menu below is folded under **All tools**.
+   Below the chart, **Tools for <country>** lists every analysis tool in eight groups: Debt and budget,
    Rates and prices, External and currency, Growth and forecasts, People and development, Risks and
    shocks, Look back, and Learn and convert. Press one and it opens below the chart. To switch, pick
    another from the **Tool** list, or press **All tools** to see the menu again. Figures with no
@@ -206,6 +216,14 @@ now** pulls that country's figures again.
    sustainability, gross financing need, reserve adequacy, external sustainability, crisis
    early-warning, the yield curve, inflation drivers, growth accounting, policy rules, fiscal
    what-ifs and a small gap model you fill in yourself.
+
+   **Can it be carried out** (under Debt and budget) is for anyone weighing a tax or spending
+   measure. It shows how much tax the central government collects in % of GDP beside the figure the
+   World Bank publishes for countries at the same income level, what the tax falls on (income and
+   profits, goods and services, trade), whether the government spends the budget it approves (PEFA)
+   and how much of the workforce is informal (ILOSTAT), and so hard to tax or to reach through
+   payrolls. Each row has its source and year, or Missing with the reason. It describes the country;
+   it does not estimate how much more tax could be collected.
 5. Tools for lower-income countries, under People and development and Risks and shocks:
    **Remittances** (beside exports, investment and aid, and
    the cost of sending US$200 against the UN 3% goal), **Financial inclusion** (who has an account,
@@ -293,7 +311,7 @@ now** pulls that country's figures again.
     (World Bank reports and BIS central bankers' speeches for the country, each linked to the
     publisher's page), and the **Macro lab** for teaching (aggregate demand and supply, and a debt
     path, with sliders that start at zero). **Download offline report** saves a one-page HTML file
-    of the country's figures that opens without the app.
+    of the country's figures, each with its full citation, that opens without the app.
 
 ![Output gap chart for Brazil: the middle of three estimates with a band showing their spread, dashed for IMF projection years](images/07-output-gap.png)
 
@@ -432,6 +450,23 @@ To review a policy:
     position saw next. It is written from fixed sentences filled with the figures, not by AI, and is
     added to the one-page brief.
 
+11. Once the Options step has run, three buttons appear under it:
+    - **Options brief (PDF)**: one page with up to four options side by side, the same rows for each,
+      in alphabetical order and with no ranking or recommendation, for offices that must stay
+      neutral. No AI writes it. It is in English, Spanish, French and Portuguese.
+    - **Offline page (HTML)**: the options brief and all the country's figures in one file that opens
+      in any browser, with no scripts and nothing to install. Send it to someone who cannot run the
+      app.
+    - **Download replication file**: every figure, step and rule of the review in one zip, checked
+      with `npm run replay -- file.zip` (see section 3, step 9). With the app running, it also reads
+      the figures again and says *Same*, *Revised* or *No longer answers*.
+
+    The one-page brief and the options brief end with a **Sources** list: each figure's publisher,
+    period, series code where the app reads one exact code, a link to the publisher's page, the day
+    the app read it and its licence. Each brief also says whether AI drafted the options, and
+    whether that AI ran on this computer or online. The memo's references give the same citation
+    after "Cite as:".
+
 To write a working paper you can check later:
 
 1. In Council chat, ask for a chart ("chart Brazil's policy rate since 2015"). Under the Chart Agent's
@@ -461,6 +496,13 @@ To write a working paper you can check later:
 5. Leave **Allow a 14B referee** off unless your computer cannot run the 32B model. With it on, every
    answer a 14B referee judges says "Small referee". An 8B or smaller model is never a good referee.
 6. Press **Test the model**. It sends one short question the way Council chat does.
+7. **AI lock for this copy of the app**, for offices with rules on AI tools. Choose *Any AI provider
+   chosen below*, *Only AI on this computer or the office's own network* (Google Gemini and the
+   council's web search are refused) or *No AI* (every answer comes from the app's stated rules).
+   It applies to everyone using this copy, and every brief says whether AI was used. Only the
+   computer running the app, or an administrator when sign-in is on, can change it, and each change
+   is written to the audit log. If `AI_ALLOWED` is set in the `.env` file, it decides, and this
+   setting shows it but cannot change it.
 
 Which model fits which computer, and the settings the app uses, are in Features and details:
 [AI models](./FEATURES.md#ai-models-which-to-use-sizes-and-settings).
@@ -483,6 +525,12 @@ data* and *Learn*. Items worth knowing first:
   it and its licence. Press **Add file**, pick the file you downloaded, and the card says *Read* with
   what it found, or why it did not read. **Remove** takes a file out. No terminal or folder copying
   is needed.
+- **Settings > On and off switches**: Quests, Classes and **Markets and trading**, each *On*, *Off* or
+  *Follow .env*, for everyone using this copy, with no restart. Turn Markets and trading off for policy
+  work, so trade ideas do not sit beside policy analysis: it hides the full council run and its trade
+  verdict (Council chat keeps working), Markets & signals, My holdings, the investor and client memo
+  templates, Data surprises and the trader tools. Nothing is deleted, and the track records stay.
+  `MARKETS_LOCK=on` in `.env` keeps it at the `.env` value so nobody can change it in the app.
 - **Settings > Research tools**: the address and token of a research-tools server you run yourself,
   for the Quant desk in Council chat. Off until both are set; **Test connection** lists the tools the
   token can see, and every call goes in the audit log, never the token.
@@ -524,12 +572,21 @@ data* and *Learn*. Items worth knowing first:
   your own Interactive Brokers account, through the IBKR Client Portal Gateway you run and sign in to
   on your computer. Off by default; shown on screen only and never saved.
 - **Exam mode**: turns every AI step off for a class test.
-- **Worked examples**: five case studies from a question to a memo.
+- **Worked examples**: five examples from a question to a memo, and below them **Case studies from
+  past decisions**: Indonesia's fuel subsidy reform (2014-15), Kenya's Finance Bill 2024 and Ghana's
+  debt default and IMF programme (2022-23). Each tells what happened, then lists the figures of the
+  time, each quoted word for word from an IMF, World Bank or government document with its page and a
+  link. **Open Ghana at this screen** (and the same for the other two) opens today's figures for the
+  same country. **Download (.md)** saves the case with every quote. Quotes stay in English, as
+  published.
 - **What this means for you**: your own inflation rate from how you split your spending over the
   official price groups, against the headline rate, and what a rate change does to your loan payment.
   What you enter stays in your browser only.
-- **About & data licences**: the version, a short note on privacy ([PRIVACY.md](PRIVACY.md)), and
-  whether a newer version is out, with the steps to update. When one is, the Menu shows **New
+- **About & data licences**: the version, a short note on privacy ([PRIVACY.md](PRIVACY.md)),
+  whether a newer version is out, with the steps to update, and **Who stands behind it**: who builds
+  the app, who pays for it (no one yet), that it is neutral, and how errors are reported and fixed,
+  with links to [NEUTRALITY.md](NEUTRALITY.md), [CORRECTIONS.md](CORRECTIONS.md) (the public log of
+  every confirmed error), [GOVERNANCE.md](../GOVERNANCE.md) and [ADVISORY_BOARD.md](ADVISORY_BOARD.md). When one is, the Menu shows **New
   version** beside About.
 - **Report a problem**: opens a new GitHub issue with the app version filled in. You read it and
   send it yourself. If a screen fails to draw, its note has **Copy details** and **Report this
@@ -538,8 +595,8 @@ data* and *Learn*. Items worth knowing first:
 - **Keyboard shortcuts**: press **?** for the list. **/** jumps to the council question box,
   **Cmd+K** (Ctrl+K on Windows) searches the tools, **Cmd+,** opens Settings and **Esc** closes a
   window. / and ? do nothing while you type in a box.
-- **Quests**: greyed out, "Not yet available", until you switch them on in **Settings > Quests and
-  classes** ([section 12](#12-try-quests)).
+- **Quests**: greyed out, "Not yet available", until you switch them on in **Settings > On and off
+  switches** ([section 12](#12-try-quests)).
 - **Account**: make the first administrator account here when you share the app or run a class;
   from then on everyone signs in.
 

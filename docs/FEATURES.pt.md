@@ -27,17 +27,19 @@ desenvolvedores existem só em inglês.
 | Tarefa | Onde | O que você recebe |
 | --- | --- | --- |
 | Fazer uma pergunta com palavras simples | **Área de trabalho** (Chat do conselho) | Agentes especializados respondem com os números do app, cada um com sua fonte; sem modelo de IA, primeiro vem uma resposta curta pelas regras declaradas do aplicativo; com um modelo de IA, um agente de síntese escreve um breve resumo que só pode citar esses números, e uma checagem aponta qualquer número que não consiga rastrear |
-| Perguntar o que uma mudança faria | **Área de trabalho** (Chat do conselho) | Pergunte "o que aconteceria com a Turquia se o Fed subisse os juros em 1 ponto?". O app mostra a mudança que entendeu (você pode editar os tamanhos e perguntar de novo), o Scenario Agent coloca os números de hoje ao lado dos números depois da mudança, lista o que aconteceu em episódios passados do mesmo tipo e o que estudos publicados encontraram, e a resposta vem em oito partes, cada uma marcada com o tipo de evidência em que se apoia |
+| Perguntar o que uma mudança faria | **Área de trabalho** (Chat do conselho) | Pergunte "o que aconteceria com a Turquia se o Fed subisse os juros em 1 ponto?". O app mostra a mudança que entendeu (você pode editar os tamanhos e perguntar de novo), o Scenario Agent coloca os números de hoje ao lado dos números depois da mudança, lista o que aconteceu em episódios passados do mesmo tipo e o que estudos publicados encontraram, e a resposta vem em dez partes (entre elas quem ganha e quem perde, e como seria executado), cada uma marcada com o tipo de evidência em que se apoia |
 | Usar o modelo de país do próprio Banco Mundial | **Histórico e dados > Previsões do FMI por edição**, e as perguntas "e se...?" do Chat do conselho | Para Bolívia, Croácia, Iraque, Nepal, Paquistão e Turquia, com o serviço opcional de modelos ligado ([guia de instalação](./INSTALL.md#add-the-world-bank-country-models-optional), em inglês): a trajetória base guardada no modelo público MFMod do Banco Mundial e *Teste um choque no modelo* (preços mundiais do petróleo ou dos alimentos, compras do governo, ou a taxa básica de juros onde o modelo a tem), mostrado como a diferença em relação à trajetória do próprio modelo, porque as cópias públicas têm dados antigos. O Scenario Agent acrescenta a resposta do modelo às perguntas sobre petróleo, alimentos e taxa básica de juros. Uma verificação escrita antes da execução real testa se o app reproduz os resultados do próprio Banco Mundial |
-| Estudar um país | **Pesquisa > Um país** | Resumo, Mercados e sinais, Histórico e dados, e Fontes. Histórico e dados mostra o gráfico do histórico e depois um menu de ferramentas em oito grupos que abrem uma de cada vez: gráficos de muitos anos, estimativas do presente e previsões com faixas, hiato do produto, sustentabilidade da dívida, adequação das reservas, regras de política monetária, alerta antecipado de crise, curva de juros, fatores da inflação, contabilidade do crescimento, previsões do FMI por edição e visões "em um dia passado". Para países de renda mais baixa: remessas, ajuda recebida, inclusão financeira, preços de commodities e termos de troca, preços dos alimentos e segurança alimentar, e desastres naturais. Clima na capital desde 1981 e no país inteiro desde 1901, preços de arroz, trigo, milho e soja desde 1960, um desenhador de seguro paramétrico (custo de sinistralidade, preço justo, períodos de retorno, risco de base), um modelo de perdas por desastres e trajetórias de ciclones tropicais. Como a moeda é administrada de fato, ativos do banco central e pressão no financiamento em dólares. Para a administração pública e para políticos: credibilidade do orçamento (quanto do orçamento aprovado foi gasto, com as faixas de nota do PEFA), um acompanhamento da execução do orçamento com seu próprio arquivo, os projetos do Banco Mundial e o ritmo dos desembolsos, e números regionais. Para economistas e operadores de mercado: faixas a partir de erros passados das previsões, curvas de juros completas dos EUA e da zona do euro, e surpresas nos dados com um índice de surpresas de inflação |
+| Estudar um país | **Pesquisa > Um país** | Resumo, Mercados e sinais, Histórico e dados, e Fontes. Histórico e dados mostra o gráfico do histórico e depois um menu de ferramentas em oito grupos que abrem uma de cada vez: gráficos de muitos anos, estimativas do presente e previsões com faixas, hiato do produto, sustentabilidade da dívida, adequação das reservas, regras de política monetária, alerta antecipado de crise, curva de juros, fatores da inflação, contabilidade do crescimento, previsões do FMI por edição e visões "em um dia passado". Para países de renda mais baixa: remessas, ajuda recebida, inclusão financeira, preços de commodities e termos de troca, preços dos alimentos e segurança alimentar, e desastres naturais. Clima na capital desde 1981 e no país inteiro desde 1901, preços de arroz, trigo, milho e soja desde 1960, um desenhador de seguro paramétrico (custo de sinistralidade, preço justo, períodos de retorno, risco de base), um modelo de perdas por desastres e trajetórias de ciclones tropicais. Como a moeda é administrada de fato, ativos do banco central e pressão no financiamento em dólares. Para a administração pública e para políticos: credibilidade do orçamento (quanto do orçamento aprovado foi gasto, com as faixas de nota do PEFA), um acompanhamento da execução do orçamento com seu próprio arquivo, os projetos do Banco Mundial e o ritmo dos desembolsos, números regionais e *Dá para executar?* (a arrecadação diante dos países do mesmo nível de renda, a composição dos impostos, a execução do orçamento e o emprego informal, antes de uma medida de impostos ou de gastos). Para economistas e operadores de mercado: faixas a partir de erros passados das previsões, curvas de juros completas dos EUA e da zona do euro, e surpresas nos dados com um índice de surpresas de inflação |
 | Comparar países | **Pesquisa > Comparar países** | Sua lista de acompanhamento lado a lado (os 19 países membros do G20 no início, ou os 15 maiores países de baixa renda por região), pautas e onde os preços de mercado e os dados discordam |
 | Acompanhar suas posições | **Pesquisa > Minhas posições** | Uma lista de títulos ou posições que você carrega, diante dos riscos e sinais |
-| Avaliar uma escolha de política | **Revisão de políticas** (página própria no cabeçalho) | Um dossiê passo a passo: definir o problema, diagnosticar, ordenar opções, checar evidências e precedentes (incluindo **O que aconteceu depois**: o país contra um gêmeo de países que não fizeram a mesma mudança), escrever um memorando de recomendação e um resumo de uma página para quem não é economista, e depois acompanhar o que aconteceu. Compare o diagnóstico com até seis países pares, receba um aviso na página inicial quando um número acompanhado cruzar seu gatilho, e veja o que mudou ao revisar de novo a mesma política. O conselho de políticas pesa uma medida (custos e benefícios a taxas de desconto oficiais, quem ganha e quem perde, o que vem depois, cenários) ou o que um evento significa para um mercado. **Para as pessoas** transforma uma revisão num resumo simples para a população: o que muda, o custo por pessoa, quem ganha e quem paga, e as regiões mais atrasadas |
+| Avaliar uma escolha de política | **Revisão de políticas** (página própria no cabeçalho) | Um dossiê passo a passo: definir o problema, diagnosticar, ordenar opções, checar evidências e precedentes (incluindo **O que aconteceu depois**: o país contra um gêmeo de países que não fizeram a mesma mudança), escrever um memorando de recomendação e um resumo de uma página para quem não é economista, e depois acompanhar o que aconteceu. Compare o diagnóstico com até seis países pares, receba um aviso na página inicial quando um número acompanhado cruzar seu gatilho, e veja o que mudou ao revisar de novo a mesma política. O conselho de políticas pesa uma medida (custos e benefícios a taxas de desconto oficiais, quem ganha e quem perde, o que vem depois, cenários) ou o que um evento significa para um mercado. **Para as pessoas** transforma uma revisão num resumo simples para a população: o que muda, o custo por pessoa, quem ganha e quem paga, e as regiões mais atrasadas. Abaixo do passo Opções: uma **nota de opções** (as opções lado a lado, sem classificação nem recomendação, para escritórios que precisam manter a neutralidade), uma **página offline** que abre em qualquer navegador e um **arquivo de replicação**. Cada nota termina com citações completas (editor, período, código da série, link, dia da leitura, licença) e diz se uma IA redigiu as opções |
+| Preparar o app para um escritório de políticas | **Menu > Configurações > Ligar e desligar**, **Menu > Configurações > Modelo de IA**, **Menu > Sobre o projeto** | Desligue as telas de mercados e trading para que ideias de operações não fiquem ao lado do trabalho de políticas; limite a IA a este computador ou à rede própria do escritório, ou desligue-a; e leia quem faz e quem paga o app, a declaração de neutralidade e o registro público de correções. As duas chaves podem ser fixadas no `.env` (`MARKETS_ENABLED`, `MARKETS_LOCK`, `AI_ALLOWED`) para que ninguém as mude no app |
+| Deixar outros conferirem uma resposta | **Baixar arquivo de replicação** abaixo de cada resposta do conselho ou de "e se" e em cada revisão de políticas | Um zip com cada número usado como foi salvo, as regras e o texto de IA marcado com seu modelo; `npm run replay -- arquivo.zip` recalcula cada número obtido sem IA e diz Same (igual) ou Different (diferente) |
 | Testar um "e se" fiscal | **Histórico e dados**, ou a partir do Chat do conselho | Mude os gastos do governo ou os impostos e veja o efeito provável no crescimento e na dívida, com multiplicadores e elasticidades publicados e uma faixa |
 | Escrever um relatório | **Relatórios** (abas: Escrever uma nota, Documentos do conselho, Cadernos, Ensino) | Notas de país e de emissor, avaliações de sustentabilidade, revisões de carteira e resumos do conselho, em Markdown ou PDF com fontes e datas |
 | Escrever um texto para discussão | Gráficos do **Chat do conselho**, **Relatórios > Cadernos** | Fixe um gráfico num caderno de pesquisa com a data até onde vão os números e uma impressão digital dos números; baixe o caderno como um único zip (rascunho, dados, scripts de Python, R e Stata, arquivo de citação); depois, *Verificar se ainda vale* diz se cada número continua igual, foi revisado ou sumiu |
-| Aprender pelo caminho | Botões do cabeçalho, **Menu > Manual do usuário**, **Menu > Exemplos resolvidos** | Quatro níveis de ajuda (Ajuda desativada, Ajuda essencial, Ajuda completa, Especialista), um glossário em linguagem simples, cinco casos resolvidos, episódios didáticos e modo prova |
-| Praticar previsões, conduzir uma turma | **Menu > Quests**, **Menu > Configurações > Quests e turmas** | Perguntas abertas resolvidas com números reais e pontuadas contra o palpite mais simples, um Pacote inicial de 25 problemas, replays de perguntas passadas, um estudo publicado para reproduzir, e turmas com horário de entrega, comentários e boletim de notas ([como experimentar](./GUIDE.pt.md#12-experimentar-as-quests), [guia do professor](./TEACHING.md)). Desligadas até você ligar |
+| Aprender pelo caminho | Botões do cabeçalho, **Menu > Manual do usuário**, **Menu > Exemplos resolvidos** | Quatro níveis de ajuda (Ajuda desativada, Ajuda essencial, Ajuda completa, Especialista), um glossário em linguagem simples, cinco casos resolvidos, três estudos de caso de decisões passadas (os subsídios aos combustíveis da Indonésia, a Lei de Finanças 2024 do Quênia, o calote e o programa com o FMI de Gana) com cada número citado do documento e da página, episódios didáticos e modo prova |
+| Praticar previsões, conduzir uma turma | **Menu > Quests**, **Menu > Configurações > Ligar e desligar** | Perguntas abertas resolvidas com números reais e pontuadas contra o palpite mais simples, um Pacote inicial de 25 problemas, replays de perguntas passadas, um estudo publicado para reproduzir, e turmas com horário de entrega, comentários e boletim de notas ([como experimentar](./GUIDE.pt.md#12-experimentar-as-quests), [guia do professor](./TEACHING.md)). Desligadas até você ligar |
 | Ver o que isso significa para você | **Menu > O que isso significa para você** | Sua própria taxa de inflação a partir de como seus gastos se dividem entre os grupos oficiais de preços (começando pelos pesos oficiais da cesta quando a fonte os publica), contra a taxa geral, e o que uma mudança de juros faz com a parcela do seu empréstimo, incluindo a última mudança do banco central para um empréstimo com taxa variável. O que você digita fica apenas no seu navegador |
 | Usar seus próprios dados e testes | **Menu > Seus dados**, **Menu > Modelos e validação** | Carregue suas próprias séries em CSV; registre seu próprio teste de sinal ou modelo com as mesmas regras rígidas dos testes do app |
 | Usar os números em R, Python ou Stata | [docs/DATA_API.md](./DATA_API.md) (em inglês) | As mesmas séries, painéis e tabelas das telas, com fonte e data em cada valor |
@@ -159,7 +161,8 @@ Configuração avançada de IA.
 | Formato | JSON conferido por um esquema; nível de raciocínio do Gemini baixo | O app lê cada campo e confere cada número com sua fonte |
 
 No `.env`: `DEFAULT_AI_PROVIDER` (`ollama` ou `gemini`), `OLLAMA_BASE_URL`, `OLLAMA_QUICK_MODEL`,
-`OLLAMA_DEEP_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `LIGHT_MODE`.
+`OLLAMA_DEEP_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `LIGHT_MODE` e `AI_ALLOWED` (`any`, `local` ou
+`none`: a trava de IA, que de outro modo se escolhe em Menu > Configurações > Modelo de IA).
 
 ---
 
@@ -195,7 +198,7 @@ pode participar, para que muita gente trabalhe nos problemas de um país, teste 
 outros contra os dados e construa um histórico de quem prevê bem. **As Quests estão construídas, mas
 desligadas.** Menu > Quests aparece em cinza ("Ainda não disponível") até que cada item da lista em
 [docs/QUESTS.md](./QUESTS.md) seja marcado e o projeto se torne público. Para experimentar no seu
-computador, ative-as em Menu > Configurações > Quests e turmas, ou adicione `QUESTS_ENABLED=on` ao
+computador, ative-as em Menu > Configurações > Ligar e desligar, ou adicione `QUESTS_ENABLED=on` ao
 `.env` e reinicie.
 
 ![Menu > Quests ligadas: o Pacote inicial, com o tipo, o nível e a data do resultado de cada Quest (captura em inglês)](./images/18-quests.png)
@@ -244,7 +247,7 @@ resolvida a partir das próprias fontes do app. Há quatro tipos:
   sobre aquele país, e os resultados registrados ficam ao lado do histórico de resultados em Menu >
   Modelos e validação. Pesquisadores podem ler as previsões resolvidas e suas pontuações em R, Python
   ou Stata ([DATA_API.md](./DATA_API.md)).
-- **Na sala de aula.** Com as turmas ligadas (Menu > Configurações > Quests e turmas) e o login
+- **Na sala de aula.** Com as turmas ligadas (Menu > Configurações > Ligar e desligar) e o login
   configurado, o professor cria uma turma com um código de entrada, passa Quests com horário de
   entrega no fuso da turma e uma regra sobre ferramentas de IA, escreve comentários, organiza revisão
   anônima entre colegas nos debates e baixa um boletim de notas com pesos. Quem trabalha na sua
@@ -312,6 +315,12 @@ A lista completa está em [docs/DATA_SOURCES.md](./DATA_SOURCES.md) e o que cada
   anteriores, e os preços da Polymarket são avaliados quando cada contrato é resolvido. Quando uma
   previsão do app foi reprovada no teste, o painel mostra a regra simples com que ela foi comparada em
   vez de ficar em branco.
+- **Qualquer resposta pode ser conferida de novo.** Um arquivo de replicação abaixo de cada resposta
+  do conselho, cada resposta de "e se" e cada revisão de políticas guarda cada número usado, as
+  regras e o texto de IA marcado com seu modelo; `npm run replay` recalcula cada número obtido sem IA.
+- **Os erros ficam registrados em público.** Cada erro confirmado, o que mudou e em qual versão, vai
+  para [CORRECTIONS.md](./CORRECTIONS.md); [NEUTRALITY.md](./NEUTRALITY.md) diz com o que o projeto se
+  compromete (os dois em inglês).
 - **Um log de auditoria** guarda o que foi perguntado, quais números foram usados e quem aprovou um
   relatório.
 - **Ferramentas de pesquisa externas** (opcional, desligado por padrão): se você tem seu próprio servidor
@@ -466,7 +475,7 @@ Situação em 29 de novembro de 2026 (detalhes em [docs/ROADMAP.md](./ROADMAP.md
     histórico de resultados; links nas páginas de país e no chat do Conselho; uma aba de Manutenção; e
     as 118 Quests do arquivo aprovadas, incluindo um período de janeiro a maio de 2027. Continuam
     desligadas para todos até o lançamento público; ligue-as na sua própria cópia em Menu >
-    Configurações > Quests e turmas.
+    Configurações > Ligar e desligar.
 29. **Quests na sala de aula** (28 de novembro): turmas com código de entrada e funções de professor,
     corretor e aluno; configuração com um só comando (`npm run class:setup`); Quests passadas com
     horário de entrega, uma regra sobre ferramentas de IA e prorrogações; Quests da turma escritas pelo
@@ -475,7 +484,7 @@ Situação em 29 de novembro de 2026 (detalhes em [docs/ROADMAP.md](./ROADMAP.md
     um boletim de notas com pesos; arquivos de entrega selados; uma revisão de acessibilidade das telas
     de sala de aula na largura de um celular; um teste de carga para 40 alunos; e um guia do professor
     em inglês, espanhol e francês ([TEACHING.md](./TEACHING.md)). As turmas precisam de login; ligue-as
-    em Menu > Configurações > Quests e turmas.
+    em Menu > Configurações > Ligar e desligar.
 30. **Avaliar diante de regras simples e mercados** (28 e 29 de novembro): uma previsão reprovada
     mostra a regra simples com que foi comparada; o leque da dívida diz com que frequência a faixa
     conteve os resultados passados (66% em 1 ano, 48% em 5 anos, contra cerca de 80% se estivesse
@@ -488,6 +497,16 @@ Situação em 29 de novembro de 2026 (detalhes em [docs/ROADMAP.md](./ROADMAP.md
     investidores do FMI, regimes IRR, DPI2020, EM-DAT, preços ao consumidor da FAOSTAT, edições
     passadas do WEO, ACLED, UCDP, AidData, Global Data Lab, Fed da Filadélfia), confere cada arquivo na
     hora e registra cada mudança com o SHA-256 do arquivo. Sem terminal nem copiar pastas.
+32. **Pronto para escritórios de políticas** (29 de novembro, #766 a #770): uma chave de Mercados e
+    trading em Configurações > Ligar e desligar; citações completas no resumo de política e no
+    memorando; uma nota de opções sem classificação; uma declaração de neutralidade, um registro
+    público de correções, os termos de um conselho consultivo e *Quem está por trás* em Sobre o
+    projeto; uma trava de IA (qualquer, só local ou nenhuma) em Configurações > Modelo de IA ou
+    `AI_ALLOWED` no `.env`; *Dá para executar?* (arrecadação diante do grupo de renda, composição dos
+    impostos, execução do orçamento, emprego informal); respostas de "e se" em dez partes com *Quem
+    ganha e quem perde* e *Como seria executado*; arquivos de replicação com `npm run replay`; uma
+    página offline de uma revisão de políticas; quatro gráficos para começar quando os mercados estão
+    desligados; e três estudos de caso de decisões passadas.
 
 **Próximo**
 

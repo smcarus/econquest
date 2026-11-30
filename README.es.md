@@ -77,7 +77,7 @@ cualquiera pueda comprobarlo.
   recorren casos reales, y los Retos le permiten hacer una previsión y ver su puntuación cuando llegan
   los datos.
 - **Profesores y docentes**: dan una clase con datos en vivo: clases, tareas, comentarios, revisión entre
-  pares y libro de calificaciones (se activan en Menú > Configuración > Retos y clases), con una guía
+  pares y libro de calificaciones (se activan en Menú > Configuración > Activar y desactivar), con una guía
   para docentes en inglés, español y francés ([docs/TEACHING.es.md](docs/TEACHING.es.md)).
 - **Académicos e investigadores**: obtienen series con fuente y fecha que pueden citar («Citar» en cada
   gráfico, tabla y respuesta), cuadernos de investigación que se descargan con sus datos y con scripts
@@ -86,7 +86,10 @@ cualquiera pueda comprobarlo.
 - **Responsables de políticas públicas** en ministerios de finanzas, bancos centrales y otros organismos
   públicos: llevan una cuestión de política desde el problema hasta varias opciones con sus costos y
   compensaciones, ven cómo les fue a otros países que hicieron un cambio parecido y terminan con un
-  memorando y un resumen de una página para quien no es economista.
+  memorando y un resumen de una página para quien no es economista. Una oficina que debe mantenerse
+  neutral puede desactivar las pantallas de mercados y trading, limitar la IA a su propio equipo o
+  desactivarla, y entregar una nota de opciones sin recomendación, con citas completas y un archivo de
+  replicación que cualquiera puede comprobar.
 - **Economistas y analistas** de bancos centrales, ministerios, instituciones internacionales y
   mercados: herramientas de sostenibilidad de la deuda, inflación, tipo de cambio, financiación y
   mercados, previsiones con rangos y un consejo de agentes que razona a partir de las cifras y nombra sus
@@ -112,6 +115,10 @@ de pago suelen ser aquellos donde las decisiones de política más importan.
   previsión no supera su prueba la aplicación muestra la regla simple que lo hizo al menos igual de bien.
 - **La IA explica, nunca aporta cifras.** Las respuestas se comprueban con los números de la propia
   aplicación y llevan su etiqueta. Todas las cifras, gráficos y pruebas funcionan sin ninguna IA.
+- **Lista para oficinas de políticas.** Un interruptor oculta las pantallas de trading, un bloqueo de
+  IA mantiene las preguntas en el equipo de la oficina o desactiva la IA, y cada nota cita cada cifra
+  por completo. Menú > Sobre el proyecto dice quién hace y quién paga la aplicación, con una
+  declaración de neutralidad y un registro público de correcciones.
 - **Pensado también para los países de menores ingresos.** Remesas, ayuda, precios de los alimentos,
   desastres y los 59 países de la lista de bajos ingresos del FMI y el Banco Mundial, junto al G20.
 - **De la pregunta a la nota de política.** Una revisión de políticas va del problema a las opciones,
@@ -163,22 +170,29 @@ su ordenador.
 
 - **Hacer una pregunta con palabras sencillas** en el Espacio de trabajo, en el Chat del consejo.
   Agentes especializados responden con las cifras de la aplicación, cada uno con su fuente, y las
-  preguntas de «qué pasaría si» reciben una respuesta en ocho partes.
+  preguntas de «qué pasaría si» reciben una respuesta en diez partes, entre ellas quién gana y quién pierde y cómo se llevaría a cabo.
 - **Estudiar un país** en Investigación > Un país: un resumen claro, mercados y señales, gráficos de
   muchos años, previsiones con márgenes y herramientas de deuda, inflación, moneda, clima y desastres.
 - **Comparar países** uno al lado del otro, empezando por el G20 o por los 15 mayores países de
   ingresos bajos.
 - **Poner a prueba una decisión de política** en Revisión de políticas, desde el problema hasta un
   memorando y una nota de una página para quien no es economista, y vea cómo les fue a los países
-  después de hacer el mismo tipo de cambio.
+  después de hacer el mismo tipo de cambio. Una nota de opciones pone las opciones lado a lado, sin
+  ordenarlas, y *¿Se puede llevar a cabo?* muestra cuánto recauda el gobierno, si gasta el presupuesto
+  tal como se aprobó y qué parte del empleo es informal.
+- **Comprobar cualquier respuesta**: un archivo de replicación bajo cada respuesta y cada revisión de
+  políticas guarda todas las cifras usadas, y `npm run replay` vuelve a calcular cada número obtenido
+  sin IA. Para compartir con quien no puede instalar nada, guarde una revisión de políticas como una
+  sola página sin conexión.
 - **Escribir un informe** en Markdown o PDF, con cada fuente y fecha.
 - **Ver qué significa para usted**: su propia tasa de inflación según lo que gasta, y lo que un cambio
   de tipos hace a la cuota de su préstamo, guardado solo en su navegador.
-- **Aprender sobre la marcha** con cuatro niveles de ayuda, un glosario en lenguaje claro y cinco
-  ejemplos guiados.
+- **Aprender sobre la marcha** con cuatro niveles de ayuda, un glosario en lenguaje claro, cinco
+  ejemplos guiados y tres casos de decisiones pasadas (Indonesia, Kenia y Ghana), con cada cifra
+  citada de su fuente.
 - **Practicar pronósticos con los Retos**: preguntas abiertas que se resuelven con cifras reales, un
-  paquete de inicio de 25 problemas y clases para docentes (se activan en Menú > Configuración > Retos
-  y clases).
+  paquete de inicio de 25 problemas y clases para docentes (se activan en Menú > Configuración > Activar
+  y desactivar).
 - **Añadir conjuntos de datos que usted descarga** (reglas fiscales, desastres, precios de los
   alimentos, previsiones pasadas del FMI y otros) en Menú > Configuración > Archivos de datos, sin
   terminal; la aplicación comprueba cada archivo al momento.
@@ -203,7 +217,7 @@ y los niveles de ayuda, las herramientas de clima y seguros, el uso en el teléf
 | ![Comparar países: pistas para la lista del G20](docs/images/10-compare.png) **Compare países.** Pistas y discrepancias entre mercados y datos. | ![Página Revisión de políticas con el formulario de nueva revisión](docs/images/12-policy-review.png) **Revise una política.** Del problema al memorando. |
 | ![Configuración > Modelo de IA con Ollama](docs/images/13-settings-ai.png) **Elija un modelo de IA.** Modelo rápido para las mesas, modelo grande para el árbitro. | ![Página de Investigación en español](docs/images/17-research-es.png) **Cambie de idioma.** Botón EN / ES / FR / PT en la cabecera. |
 
-Las capturas se tomaron el 24 de noviembre de 2026 (el menú, Retos y Configuración > Retos y clases
+Las capturas se tomaron el 24 de noviembre de 2026 (el menú, Retos y Configuración > Activar y desactivar
 el 28 de noviembre; Pares el 13 de noviembre) de una compilación local de la rama principal, que
 reproducía respuestas de las fuentes grabadas el 5 de noviembre de 2026, solo de las fuentes cuyos
 términos permiten transmitir los datos. Por eso muchas cifras aparecen como «Falta»; en un ordenador que
@@ -300,7 +314,7 @@ registro de auditoría).
   [DATA_LICENCES.md](./docs/DATA_LICENCES.md), [DATA_API.md](./docs/DATA_API.md), [DEPLOYMENT.md](./docs/DEPLOYMENT.md),
   [POLICY_REVIEW.md](./docs/POLICY_REVIEW.md), [QUESTS.md](./docs/QUESTS.md),
   [ROADMAP.md](./docs/ROADMAP.md), [HOME_SERVER.md](./docs/HOME_SERVER.md),
-  [PRIVACY.md](./docs/PRIVACY.md), [TESTING.md](./docs/TESTING.md), [ACCESSIBILITY.md](./docs/ACCESSIBILITY.md), [SECURITY.md](./docs/SECURITY.md), [ARCHITECTURE.md](./docs/ARCHITECTURE.md), [CONTRIBUTING.md](./CONTRIBUTING.md)
+  [PRIVACY.md](./docs/PRIVACY.md), [NEUTRALITY.md](./docs/NEUTRALITY.md), [CORRECTIONS.md](./docs/CORRECTIONS.md), [TESTING.md](./docs/TESTING.md), [ACCESSIBILITY.md](./docs/ACCESSIBILITY.md), [SECURITY.md](./docs/SECURITY.md), [ARCHITECTURE.md](./docs/ARCHITECTURE.md), [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Desarrolladores: [For developers, en Funciones y detalles en inglés](./docs/FEATURES.md#for-developers)
 
 ---
