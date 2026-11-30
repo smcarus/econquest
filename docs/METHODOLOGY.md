@@ -1017,6 +1017,25 @@ group's, with weight n / (n + 10) on the country's own n years (partial pooling;
 time and today's list would leak hindsight. Judged against the IMF, the country's own plain AR
 reported beside.
 
+**After the first run (30 November 2026).** Only `cpi_imf_adjusted` passed (relative RMSE 0.86,
+better than the IMF in 38 of 47 countries, holds after Holm). The lesson of the run: only the models
+that read figures of the year in progress came close to the IMF; the models using only past yearly
+figures (logs, pooling) were 1.6 to 3 times worse. Three new tests were registered the same day, with
+those results in view, so the editions added after April 2020 are their cleaner evidence:
+`gdp_imf_adjusted_combined` and `cpi_imf_adjusted_combined` average only the IMF projection and the
+corrected projection (inverse-MSE weights, countries with the correction only; `params.imfAdjustedOnly`
+in `src/utils/weoCombined.ts`); `gdp_imf_nowcast_adjusted` is the IMF projection plus `a + b ×
+(nowcast − IMF)`, a and b least squares of the IMF's past misses on past gaps, fitted at each origin
+only on published outturns (`weoNowcastAdjustedCases` in `src/utils/weoNowcast.ts`). The failed tests
+stay on record unchanged.
+
+**The corrected projection in the app.** When a corrected-IMF test passes, the run stores its rule
+(a and b fitted on every past case) and each country's year so far on the run day
+(`weoCorrectionRule`, `src/utils/weoAdjusted.ts`). Country Research > Official forecasts then shows,
+under the table, the IMF's latest projection for this year corrected by that rule, for the countries
+the test covered, with the test's name and run date. It is not an official forecast and is never part
+of the spread; it disappears when a later run fails or the year changes.
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised

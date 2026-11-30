@@ -91,3 +91,34 @@ test('the registered year nowcast repeats the dynamic factor nowcast\'s settings
   assert.equal(s.benchmark, 'imf');
   for (const k of ['gdpLagDays', 'activityLagDays', 'cliLagDays', 'cpiLagDays', 'policyLagDays', 'minQuarters', 'minBalancedMonths']) assert.equal(s.params[k], dfm.params[k], k);
 });
+
+test('IMF corrected towards the nowcast: fitted only on earlier published outturns, plain nowcast beside', async () => {
+  const { weoNowcastAdjustedCases } = await import('../src/utils/weoNowcast');
+  const { store, data } = world();
+  const s = { ...(read('gdp_imf_nowcast_adjusted.json') as ForecastSpec), passMark: spec().passMark, params: { ...read('gdp_imf_nowcast_adjusted.json').params, minFit: 20 } };
+  const plain = weoNowcastCases(store, data, s);
+  const cases = weoNowcastAdjustedCases(store, data, s);
+  assert.ok(cases.length > 0 && cases.length < plain.length, `${cases.length} of ${plain.length}`);
+  for (const c of cases) {
+    const p = plain.find((q) => q.where === c.where && q.origin === c.origin)!;
+    assert.equal(c.others!.nowcast, p.model.mean);
+    assert.equal(c.bench.mean, p.bench.mean);
+  }
+  // The IMF here only repeats last year, so the fitted rule leans on the nowcast and beats the IMF.
+  const rmse = (f: (c: (typeof cases)[number]) => number) => Math.sqrt(cases.reduce((a, c) => a + (c.actual - f(c)) ** 2, 0) / cases.length);
+  assert.ok(rmse((c) => c.model.mean) < 0.8 * rmse((c) => c.bench.mean));
+  const got = imfBasedRun(s, store, data);
+  assert.ok('cases' in got && got.cases.length === cases.length && /corrected towards the nowcast/.test(got.data));
+});
+
+test('the registered nowcast-corrected test: in the manifest, the nowcast settings of the year nowcast', () => {
+  const s = read('gdp_imf_nowcast_adjusted.json');
+  const nc = read('gdp_year_nowcast_vs_imf.json');
+  assert.ok(read('manifest.json').files['gdp_imf_nowcast_adjusted.json']);
+  assert.equal(s.target, 'gdp_weo_nowcast_adjusted_a');
+  assert.equal(s.benchmark, 'imf');
+  assert.deepEqual(s.horizons, [1]);
+  assert.equal(s.params.minFit, 40);
+  for (const k of Object.keys(nc.params)) assert.equal(s.params[k], nc.params[k], k);
+  assert.deepEqual(s.passMark, nc.passMark);
+});

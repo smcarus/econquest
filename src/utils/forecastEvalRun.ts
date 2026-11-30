@@ -7,9 +7,9 @@
 import fs from 'fs';
 import { loadSpecs } from './backtestRun';
 import { IMF_BASED_TARGETS, judgeForecast, REALTIME_TARGETS, type ForecastResult, type ForecastSpec, type ImfBasedTarget, type RealTimeTarget } from './forecastEval';
-import { weoAdjustedCases } from './weoAdjusted';
+import { weoAdjustedCases, weoCorrectionRule } from './weoAdjusted';
 import { weoCombinedCases } from './weoCombined';
-import { weoNowcastCases } from './weoNowcast';
+import { weoNowcastAdjustedCases, weoNowcastCases } from './weoNowcast';
 import { weoPooledCases } from './weoPooled';
 import { realTimeCases, weoRealTimeCases, type VintageSeriesInput } from './realTimeEval';
 import { judgeVol, volCases, type VolSpec } from './volEval';
@@ -198,6 +198,12 @@ export async function runForecastEvaluations(opts: { specDir: string; resultFile
         }
         if (!got.cases.length) problems.push(`${s.id} v${s.version}: no case could be computed from the data read (${got.data})`);
         const result = judgeForecast(s, hash, got.cases, got.data, at);
+        if (result.status === 'passed' && s.target.endsWith('_weo_imf_adjusted_a')) {
+          // A passing correction: its rule and each country's year so far, shown beside the IMF's latest projection.
+          const gdp = s.target.startsWith('gdp_');
+          const rule = weoCorrectionRule(opts.weoStore!, gdp ? 'NGDP_RPCH' : 'PCPIPCH', gdp ? 'gdp_qoq' : 'cpi_yoy_m', data.map((c) => ({ iso3: c.iso3, points: (gdp ? c.gdpQoq : c.cpi) || [] })), s, at.slice(0, 10), isCountryIso3);
+          if (rule) result.imfCorrection = rule;
+        }
         file.versions[`${s.id} v${s.version}`] = result;
         file.results[s.id] = result;
         opts.onResult?.(result);
@@ -265,10 +271,11 @@ const WEO_RT_CODE: Partial<Record<RealTimeTarget, string>> = { gdp_weo_realtime_
 export function imfBasedRun(s: ForecastSpec, weoStore: WeoVintageStore | undefined, data: CountryData[], sources: Record<string, string> = {}): { cases: import('./forecastEval').ForecastCase[]; data: string } | { problem: string } {
   if (s.benchmark !== 'imf') return { problem: 'a forecast built on the IMF projection is judged only against that projection (benchmark imf)' };
   if (!weoStore?.editions.length) return { problem: 'no past WEO editions saved in data/local/weo-vintages/ (npm run weo:vintages)' };
-  if (s.target === 'gdp_weo_nowcast_a') {
-    const cases = weoNowcastCases(weoStore, data, s, isCountryIso3);
+  if (s.target === 'gdp_weo_nowcast_a' || s.target === 'gdp_weo_nowcast_adjusted_a') {
+    const adj = s.target === 'gdp_weo_nowcast_adjusted_a';
+    const cases = adj ? weoNowcastAdjustedCases(weoStore, data, s, isCountryIso3) : weoNowcastCases(weoStore, data, s, isCountryIso3);
     const eds = weoStore.editions.map((e) => e.vintage).sort();
-    return { cases, data: `${WEO_VINTAGE_SOURCE}, NGDP_RPCH: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), the IMF projection for the year in progress as the benchmark; nowcast with the dynamic factor model from ${sources.gdp_dfm_nowcast_q || 'quarterly GDP and the monthly indicators'}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the year as actual; countries only` };
+    return { cases, data: `${WEO_VINTAGE_SOURCE}, NGDP_RPCH: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), the IMF projection for the year in progress as the benchmark${adj ? ', corrected towards the nowcast by a rule fitted on earlier years' : ''}; nowcast with the dynamic factor model from ${sources.gdp_dfm_nowcast_q || 'quarterly GDP and the monthly indicators'}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the year as actual; countries only` };
   }
   const gdp = s.target.startsWith('gdp_');
   const combined = s.target.endsWith('_combined_a');
@@ -279,7 +286,9 @@ export function imfBasedRun(s: ForecastSpec, weoStore: WeoVintageStore | undefin
   const eds = weoStore.editions.map((e) => e.vintage).sort();
   const feed = gdp ? sources.gdp_growth_q || 'OECD quarterly GDP growth' : sources.cpi_yoy_m || 'OECD consumer price inflation';
   const what = combined
-    ? `${s.params.equalWeights === 1 ? 'equal-weight' : 'past-accuracy-weighted'} average of the IMF projection, the corrected IMF projection (where ${feed} exists), the yearly AR and the random walk with drift`
+    ? s.params.imfAdjustedOnly === 1
+      ? `${s.params.equalWeights === 1 ? 'equal-weight' : 'past-accuracy-weighted'} average of the IMF projection and the corrected IMF projection (countries with ${feed} only)`
+      : `${s.params.equalWeights === 1 ? 'equal-weight' : 'past-accuracy-weighted'} average of the IMF projection, the corrected IMF projection (where ${feed} exists), the yearly AR and the random walk with drift`
     : `the IMF projection as the base; correction from ${feed}`;
   return { cases, data: `${WEO_VINTAGE_SOURCE}, ${code}: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), ${what}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the target year as actual; countries only` };
 }

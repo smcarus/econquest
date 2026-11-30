@@ -74,7 +74,9 @@ export function combine(parts: Partial<Record<CombinationPart, number>>, weights
  * Cases for the combination. Spec params: lagMonths, releaseLagDays, minFit and maxAbsValue as in
  * weoAdjustedCases; arMaxLag, arWindow, arMinTrain for the AR (as the WEO real-time tests);
  * minWeightCases (past cases a part needs before it gets a weight); equalWeights = 1 to average the
- * parts equally instead.
+ * parts equally instead; imfAdjustedOnly = 1 to average only the IMF projection and the corrected IMF
+ * projection, leaving out every case without the correction (the AR and the drift, each about three
+ * times worse than the IMF in the 30 November 2026 run, are dropped).
  */
 export function weoCombinedCases(store: WeoVintageStore, code: string, kind: InterimKind, interim: InterimSeries[], spec: Pick<ForecastSpec, 'params' | 'horizons' | 'sample'>, keep: (iso3: string) => boolean = () => true): ForecastCase[] {
   const p = spec.params;
@@ -85,6 +87,7 @@ export function weoCombinedCases(store: WeoVintageStore, code: string, kind: Int
   const arMinTrain = p.arMinTrain ?? 15;
   const minWeight = p.minWeightCases ?? 40;
   const equal = p.equalWeights === 1;
+  const twoParts = p.imfAdjustedOnly === 1;
   const maxH = Math.max(...spec.horizons);
   // The corrected IMF projection for every case it can make, by country, edition and horizon.
   const adjusted = new Map(weoAdjustedCases(store, code, kind, interim, spec, keep).map((c) => [`${c.where}|${c.origin}|${c.h}`, c.model.mean]));
@@ -122,10 +125,11 @@ export function weoCombinedCases(store: WeoVintageStore, code: string, kind: Int
         const outturn = firstActual.get(`${iso}|${target}`);
         if (!Number.isFinite(imf) || !outturn) continue;
         if (maxAbs !== undefined && (Math.abs(outturn.value) > maxAbs || Math.abs(values[values.length - 1]) > maxAbs)) continue;
-        const parts: Partial<Record<CombinationPart, number>> = { imf, drift: benchmark('drift', values, h, 1).mean };
         const adj = adjusted.get(`${iso}|${e.vintage}|${h}`);
+        if (twoParts && adj === undefined) continue;
+        const parts: Partial<Record<CombinationPart, number>> = twoParts ? { imf } : { imf, drift: benchmark('drift', values, h, 1).mean };
         if (adj !== undefined) parts.adjusted = adj;
-        if (ar && Number.isFinite(ar[h - 1].mean)) parts.ar = ar[h - 1].mean;
+        if (!twoParts && ar && Number.isFinite(ar[h - 1].mean)) parts.ar = ar[h - 1].mean;
         const eq = Object.values(parts) as number[];
         cands.push({ where: iso, vintage: e.vintage, day, target, h, actual: outturn.value, knownBy: outturn.knownBy, parts, others: { ...allBenchmarks(values, h, 1), imf, equal: eq.reduce((a, b) => a + b, 0) / eq.length } });
       }

@@ -5,6 +5,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Three more tests built on the IMF projection, registered after the 30 November run (not yet run):
+  `gdp_imf_adjusted_combined` and `cpi_imf_adjusted_combined` average only the IMF projection and
+  the corrected IMF projection, weighted by past accuracy (the AR and the drift, which pulled the
+  four-part averages down, are left out); `gdp_imf_nowcast_adjusted` moves the IMF projection towards
+  the year nowcast by a rule fitted on earlier years, instead of replacing it.
+- The corrected IMF projection in the app: while `cpi_imf_adjusted` (or `gdp_imf_adjusted`) passes,
+  Country Research > Official forecasts shows the IMF's projection for this year corrected with the
+  monthly inflation (or quarterly GDP) published since, with the test it rests on. Not an official
+  forecast, never part of the spread. It appears after the next `npm run go -- --validate`.
 - The IMF projection plus a correction: two new pre-registered tests (`gdp_imf_adjusted`,
   `cpi_imf_adjusted`, not yet run) start from the IMF's WEO projection for the year in progress and
   add a correction learned from earlier years, from the quarterly GDP or monthly inflation published

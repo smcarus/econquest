@@ -1,0 +1,39 @@
+{
+  "id": "cpi_imf_adjusted_combined",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"register the new tests\"), before any run of this test",
+  "hypothesis": "A weighted average of two forecasts of yearly consumer price inflation for the year in progress (the year after the last one the edition marks as actual) has a lower RMSE than the IMF's projection alone, two months after each WEO edition (at the end of that month): the IMF projection in that edition, and the same projection corrected as in cpi_imf_adjusted v1. Each part's weight is 1 / its mean squared error on earlier cases, pooled over every country and counting only outturns published by the origin day (Bates and Granger 1969); no average is made until both parts have 40 such cases. Scored against the first edition that marks the year as actual. Only countries with monthly inflation in the feed (where the correction exists) and a projection in the edition.",
+  "target": "cpi_weo_combined_a",
+  "params": {
+    "lagMonths": 2,
+    "releaseLagDays": 30,
+    "minFit": 40,
+    "maxAbsValue": 40,
+    "minWeightCases": 40,
+    "imfAdjustedOnly": 1
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 300,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "cpi_imf_combined v1 (four parts, with the yearly AR and the random walk with drift) failed on 30 November 2026; the AR and the drift were each about three times worse than the IMF. This test keeps only the two parts that came close to or beat the IMF.",
+    "The IMF projection is the one in the edition two months earlier, still the IMF's latest number on the origin day.",
+    "Monthly inflation is today's vintage, not the figures as first published; release lags as registered.",
+    "Only countries in the OECD feeds (about 45, mostly higher-income). A result here says nothing about lower-income countries.",
+    "The equal-weight average of the two parts is reported beside the verdict, not used for it.",
+    "Registered on 30 November 2026 after the first run of the IMF-based tests on the editions October 2009 to April 2020, so the design was chosen with those results in view. The cases from editions after April 2020, added after this registration, are the cleaner evidence; the verdict covers all editions saved.",
+    "Years with very large shocks (2020 and 2021) weigh heavily in an RMSE; the verdict includes them as they came."
+  ]
+}
