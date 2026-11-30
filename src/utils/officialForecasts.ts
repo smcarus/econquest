@@ -234,8 +234,46 @@ export interface SpreadCell {
 export interface OfficialForecastsReply {
   iso3: string;
   years: string[];
-  measures: Array<{ measure: ForecastMeasure; rows: ForecastRow[]; missing: ForecastMissing[]; spread: SpreadCell[] }>;
+  measures: Array<{ measure: ForecastMeasure; rows: ForecastRow[]; missing: ForecastMissing[]; spread: SpreadCell[]; corrected?: CorrectedImf }>;
   pulledAt: string | null;
+}
+
+/**
+ * The IMF's projection for this year corrected with the figures published since, by the rule of a
+ * pre-registered test that passed (gdp_imf_adjusted, cpi_imf_adjusted; src/utils/weoAdjusted.ts).
+ * Shown only while that test passes; not an official forecast, so never part of the spread.
+ */
+export interface CorrectedImf {
+  test: string;
+  ranAt: string;
+  year: string;
+  imf: number;
+  value: number;
+  /** The year so far and the share of it out, on the day the test ran. */
+  sofar: { value: number; share: number };
+  asOf: string;
+  /** Typical size of the corrected forecast's past misses (standard deviation, points). */
+  sd: number;
+}
+
+export interface PassingCorrection {
+  test: string;
+  ranAt: string;
+  rule: import('./weoAdjusted').ImfCorrection;
+}
+
+/** The corrected IMF projection for this year, or undefined without a passing rule, an IMF figure or the year so far's year. */
+export function correctedImf(imfRow: ForecastRow | undefined, year: string, iso3: string, pass: PassingCorrection | undefined): CorrectedImf | undefined {
+  const imf = imfRow?.values[year];
+  if (!pass || typeof imf !== 'number') return undefined;
+  // The year so far was read on the day the test ran; a run from an earlier year cannot correct this one.
+  if (pass.rule.asOf.slice(0, 4) !== year) return undefined;
+  // Only countries the test covered (those with the monthly or quarterly figures) are corrected.
+  const sofar = pass.rule.sofar[iso3];
+  if (!sofar) return undefined;
+  // The rule of src/utils/weoAdjusted.ts (applyImfCorrection), written out here to keep this file light.
+  const value = imf + pass.rule.a + pass.rule.b * sofar.share * (sofar.value - imf);
+  return { test: pass.test, ranAt: pass.ranAt, year, imf, value: round1(value), sofar: { value: round1(sofar.value), share: sofar.share }, asOf: pass.rule.asOf, sd: round1(pass.rule.sd) };
 }
 
 /** Puts one country's rows together for this year and the next two, with the spread per year. */
@@ -243,7 +281,7 @@ export function officialForecastsFor(
   iso3: string,
   file: OfficialForecastsFile | null,
   philly: { survey: string; gdp: Record<string, number>; cpi: Record<string, number> } | null,
-  opts: { now?: Date; phillyFile?: boolean } = {}
+  opts: { now?: Date; phillyFile?: boolean; corrections?: Partial<Record<ForecastMeasure, PassingCorrection>> } = {}
 ): OfficialForecastsReply {
   const now = opts.now ?? new Date();
   const y0 = now.getUTCFullYear();
@@ -290,7 +328,8 @@ export function officialForecastsFor(
       const vals = rows.filter((r) => r.basis === 'annual_average' && typeof r.values[year] === 'number').map((r) => r.values[year]);
       return { year, sources: vals.length, spread: vals.length >= 2 ? round1(Math.max(...vals) - Math.min(...vals)) : null };
     });
-    return { measure, rows, missing, spread };
+    const corrected = correctedImf(rows.find((r) => r.source === 'imf_weo'), years[0], iso, opts.corrections?.[measure]);
+    return { measure, rows, missing, spread, ...(corrected ? { corrected } : {}) };
   });
 
   return { iso3: iso, years, measures, pulledAt: file?.pulledAt ?? null };

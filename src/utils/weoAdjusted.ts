@@ -120,10 +120,9 @@ function actualRun(e: WeoEdition, row: WeoEdition['rows'][string][string]): { la
  * maxAbsValue (optional: a case is left out, for both forecasts, when the last actual year or the
  * outturn is above it in absolute value).
  */
-export function weoAdjustedCases(store: WeoVintageStore, code: string, kind: InterimKind, interim: InterimSeries[], spec: Pick<ForecastSpec, 'params' | 'horizons' | 'sample'>, keep: (iso3: string) => boolean = () => true): ForecastCase[] {
+function adjustedCandidates(store: WeoVintageStore, code: string, kind: InterimKind, interim: InterimSeries[], spec: Pick<ForecastSpec, 'params' | 'horizons' | 'sample'>, keep: (iso3: string) => boolean): Candidate[] {
   const lagMonths = spec.params.lagMonths ?? 2;
   const releaseLag = spec.params.releaseLagDays ?? (kind === 'gdp_qoq' ? 60 : 30);
-  const minFit = spec.params.minFit ?? 40;
   const maxAbs = spec.params.maxAbsValue;
   const byIso = new Map(interim.filter((s) => s.points.length).map((s) => [s.iso3, s.points]));
   const editions = store.editions.slice().sort((a, b) => (a.vintage < b.vintage ? -1 : 1));
@@ -164,6 +163,12 @@ export function weoAdjustedCases(store: WeoVintageStore, code: string, kind: Int
       }
     }
   }
+  return cands;
+}
+
+export function weoAdjustedCases(store: WeoVintageStore, code: string, kind: InterimKind, interim: InterimSeries[], spec: Pick<ForecastSpec, 'params' | 'horizons' | 'sample'>, keep: (iso3: string) => boolean = () => true): ForecastCase[] {
+  const minFit = spec.params.minFit ?? 40;
+  const cands = adjustedCandidates(store, code, kind, interim, spec, keep);
   const out: ForecastCase[] = [];
   for (const h of spec.horizons) {
     const hc = cands.filter((c) => c.h === h).sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.where < b.where ? -1 : 1));
@@ -179,4 +184,49 @@ export function weoAdjustedCases(store: WeoVintageStore, code: string, kind: Int
     }
   }
   return out;
+}
+
+/** The correction rule as the app applies it today, and each country's year so far. */
+export interface ImfCorrection {
+  kind: InterimKind;
+  /** a and b of the rule, fitted on every past case of the year in progress. */
+  a: number;
+  b: number;
+  /** Standard deviation of the fitted misses, and the cases it was fitted on. */
+  sd: number;
+  n: number;
+  /** The newest edition in the fit. */
+  through: string;
+  /** The day the year so far was read (figures out by then under the registered release lag). */
+  asOf: string;
+  sofar: Record<string, { year: number; value: number; share: number }>;
+}
+
+/**
+ * The rule of a passing corrected-IMF test, fitted on all its past cases of the year in progress,
+ * with each country's year so far on `asOf` (the calendar year of that day). Null when it cannot be
+ * fitted. The app adds it to the IMF's latest projection (src/utils/officialForecasts.ts).
+ */
+export function weoCorrectionRule(store: WeoVintageStore, code: string, kind: InterimKind, interim: InterimSeries[], spec: Pick<ForecastSpec, 'params' | 'horizons' | 'sample'>, asOf: string, keep: (iso3: string) => boolean = () => true): ImfCorrection | null {
+  const minFit = spec.params.minFit ?? 40;
+  const releaseLag = spec.params.releaseLagDays ?? (kind === 'gdp_qoq' ? 60 : 30);
+  const cands = adjustedCandidates(store, code, kind, interim, { ...spec, horizons: [1] }, keep);
+  if (cands.length < minFit) return null;
+  const fit = ols(cands.map((c) => c.actual - c.imf), cands.map((c) => [c.feature]), minFit);
+  if ('error' in fit) return null;
+  const year = Number(asOf.slice(0, 4));
+  const sofar: ImfCorrection['sofar'] = {};
+  for (const s of interim) {
+    if (!keep(s.iso3) || !s.points.length) continue;
+    const got = yearSoFar(kind, s.points, year, asOf, releaseLag);
+    if (got) sofar[s.iso3] = { year, value: Math.round(got.value * 1000) / 1000, share: got.share };
+  }
+  const through = cands.map((c) => c.vintage).sort().pop()!;
+  return { kind, a: fit.coef[0], b: fit.coef[1], sd: Math.sqrt(fit.rss / Math.max(1, fit.n - fit.k)), n: fit.n, through, asOf, sofar };
+}
+
+/** The IMF projection corrected by the rule: imf + a + b * share * (year so far - imf). */
+export function applyImfCorrection(rule: Pick<ImfCorrection, 'a' | 'b'>, imf: number, sofar: { value: number; share: number } | undefined): number {
+  const feature = sofar ? sofar.share * (sofar.value - imf) : 0;
+  return imf + rule.a + rule.b * feature;
 }

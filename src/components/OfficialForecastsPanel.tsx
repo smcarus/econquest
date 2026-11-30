@@ -8,7 +8,8 @@ import type { ForecastMissingWhy, ForecastSourceId, OfficialForecastsReply } fro
  * Country Research > History & data > IMF forecasts by edition > Official forecasts side by side
  * (CG2, src/utils/officialForecasts.ts): this year's and the next two years' growth and inflation
  * forecasts from the IMF, the World Bank, the OECD and (United States, your file) the Philadelphia
- * Fed, with the spread between them. Read from the daily download's saved copy.
+ * Fed, with the spread between them. Read from the daily download's saved copy. Below the table, the
+ * IMF projection corrected with the figures out since, only while its pre-registered test passes.
  */
 
 const SRC: Record<ForecastSourceId, 'of_src_imf_weo' | 'of_src_wb_gep' | 'of_src_oecd_eo' | 'of_src_philly_spf'> = {
@@ -106,6 +107,24 @@ export const OfficialForecastsPanel: React.FC<{ iso3: string; countryName: strin
                     </tr>
                   </tbody>
                 </table>
+              )}
+              {m.corrected && (
+                <div className="mt-2 border-l-2 border-blue-500 pl-3 text-sm" data-official-forecasts-corrected={m.measure}>
+                  <p className="font-medium text-slate-900 dark:text-white">{t('of_corrTitle')}</p>
+                  <p className="text-slate-800 dark:text-slate-200">
+                    {t('of_corrSentence', {
+                      year: m.corrected.year,
+                      imf: m.corrected.imf,
+                      value: m.corrected.value,
+                      sofarWhat: t(m.measure === 'gdp' ? 'of_corrSofarGdp' : 'of_corrSofarCpi'),
+                      asOf: m.corrected.asOf,
+                      sofar: m.corrected.sofar.value,
+                      pct: Math.round(m.corrected.sofar.share * 100),
+                      sd: m.corrected.sd,
+                    })}
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('of_corrWhy', { test: m.corrected.test, ranAt: m.corrected.ranAt.slice(0, 10) })}</p>
+                </div>
               )}
               {m.missing.length > 0 && (
                 <ul className="mt-1 text-xs text-amber-700 dark:text-amber-400 space-y-0.5" data-missing="true">

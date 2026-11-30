@@ -27,8 +27,8 @@ import { missQuantiles } from './missBands';
 
 export type ForecastTarget = 'gdp_growth_q' | 'cpi_yoy_m' | 'policy_rate_m' | 'debt_gdp_a' | 'gdp_nowcast_q' | 'cpi_nowcast_m' | 'gdp_penalized_nowcast_q' | 'gdp_dfm_nowcast_q' | 'gdp_forest_nowcast_q' | 'gdp_quantile_q' | 'cpi_gap_model_q' | RealTimeTarget | ImfBasedTarget;
 /** Forecasts that start from the IMF's WEO projection (src/utils/weoAdjusted.ts); always judged against that projection. */
-export type ImfBasedTarget = 'gdp_weo_imf_adjusted_a' | 'cpi_weo_imf_adjusted_a' | 'gdp_weo_combined_a' | 'cpi_weo_combined_a' | 'gdp_weo_nowcast_a';
-export const IMF_BASED_TARGETS: ImfBasedTarget[] = ['gdp_weo_imf_adjusted_a', 'cpi_weo_imf_adjusted_a', 'gdp_weo_combined_a', 'cpi_weo_combined_a', 'gdp_weo_nowcast_a'];
+export type ImfBasedTarget = 'gdp_weo_imf_adjusted_a' | 'cpi_weo_imf_adjusted_a' | 'gdp_weo_combined_a' | 'cpi_weo_combined_a' | 'gdp_weo_nowcast_a' | 'gdp_weo_nowcast_adjusted_a';
+export const IMF_BASED_TARGETS: ImfBasedTarget[] = ['gdp_weo_imf_adjusted_a', 'cpi_weo_imf_adjusted_a', 'gdp_weo_combined_a', 'cpi_weo_combined_a', 'gdp_weo_nowcast_a', 'gdp_weo_nowcast_adjusted_a'];
 /** Evaluations on data as first published (src/utils/realTimeEval.ts). */
 export type RealTimeTarget = 'gdp_realtime_q' | 'cpi_realtime_m' | 'gdp_weo_realtime_a' | 'cpi_weo_realtime_a';
 export const REALTIME_TARGETS: RealTimeTarget[] = ['gdp_realtime_q', 'cpi_realtime_m', 'gdp_weo_realtime_a', 'cpi_weo_realtime_a'];
@@ -41,13 +41,13 @@ export const REALTIME_TARGETS: RealTimeTarget[] = ['gdp_realtime_q', 'cpi_realti
 export type BenchmarkKind = 'naive' | 'mean' | 'drift' | 'seasonal_naive';
 export const BENCHMARK_KINDS: BenchmarkKind[] = ['naive', 'mean', 'drift', 'seasonal_naive'];
 /** What a case can be compared with beside the verdict: the benchmarks, the IMF projection of the same date, (combination tests) the equal-weight average, and (high-inflation and pooled AR tests) the plain own-country AR. */
-export type OtherForecast = BenchmarkKind | 'imf' | 'equal' | 'ar';
+export type OtherForecast = BenchmarkKind | 'imf' | 'equal' | 'ar' | 'nowcast';
 /**
  * What a spec may register as its benchmark: a fitted benchmark, or (WEO real-time targets only) the
  * IMF's own projection for the target year in the origin edition, to compare the app with the WEO.
  */
 export type ForecastBenchmark = BenchmarkKind | 'imf';
-const OTHER_FORECASTS: OtherForecast[] = [...BENCHMARK_KINDS, 'imf', 'equal', 'ar'];
+const OTHER_FORECASTS: OtherForecast[] = [...BENCHMARK_KINDS, 'imf', 'equal', 'ar', 'nowcast'];
 export const BENCHMARK_LABEL: Record<ForecastBenchmark, string> = {
   imf: "the IMF projection (the same WEO edition's forecast for the target year)",
   naive: 'the naive benchmark (last value carried on)',
@@ -56,7 +56,7 @@ export const BENCHMARK_LABEL: Record<ForecastBenchmark, string> = {
   seasonal_naive: 'the seasonal naive benchmark (same period a year earlier)',
 };
 /** Periods per year for each target, for the seasonal naive benchmark. */
-export const TARGET_SEASON: Record<ForecastTarget, number> = { gdp_growth_q: 4, cpi_yoy_m: 12, policy_rate_m: 12, debt_gdp_a: 1, gdp_nowcast_q: 4, cpi_nowcast_m: 12, gdp_penalized_nowcast_q: 4, gdp_dfm_nowcast_q: 4, gdp_forest_nowcast_q: 4, gdp_quantile_q: 4, cpi_gap_model_q: 4, gdp_realtime_q: 4, cpi_realtime_m: 12, gdp_weo_realtime_a: 1, cpi_weo_realtime_a: 1, gdp_weo_imf_adjusted_a: 1, cpi_weo_imf_adjusted_a: 1, gdp_weo_combined_a: 1, cpi_weo_combined_a: 1, gdp_weo_nowcast_a: 1 };
+export const TARGET_SEASON: Record<ForecastTarget, number> = { gdp_growth_q: 4, cpi_yoy_m: 12, policy_rate_m: 12, debt_gdp_a: 1, gdp_nowcast_q: 4, cpi_nowcast_m: 12, gdp_penalized_nowcast_q: 4, gdp_dfm_nowcast_q: 4, gdp_forest_nowcast_q: 4, gdp_quantile_q: 4, cpi_gap_model_q: 4, gdp_realtime_q: 4, cpi_realtime_m: 12, gdp_weo_realtime_a: 1, cpi_weo_realtime_a: 1, gdp_weo_imf_adjusted_a: 1, cpi_weo_imf_adjusted_a: 1, gdp_weo_combined_a: 1, cpi_weo_combined_a: 1, gdp_weo_nowcast_a: 1, gdp_weo_nowcast_adjusted_a: 1 };
 
 export interface ForecastSpec {
   id: string;
@@ -143,6 +143,8 @@ export interface ForecastResult {
   data: string;
   /** cpi_gap_model_q only, and only while the test passes: each country's estimate and projection (src/utils/gapModelEstimate.ts). */
   gapEstimates?: Record<string, import('./gapModelEstimate').GapEstimate>;
+  /** A passing corrected-IMF test: the rule and each country's year so far, added to the IMF's latest projection in the app. */
+  imfCorrection?: import('./weoAdjusted').ImfCorrection;
   /** A few cases, newest first, so a reader can check them. */
   sample: ForecastCase[];
   /** The test's own p where it is not a horizon's relative-RMSE p (the fan coverage test). */

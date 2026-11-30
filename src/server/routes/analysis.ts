@@ -103,7 +103,7 @@ import { grVar, grVarSentence, GRVAR_METHOD, type GrVarOutcome } from '../../uti
 import { gprData } from '../../utils/gprStore';
 import { storyLeads, STORY_LEADS_METHOD, type LeadSeries } from '../../utils/storyLeads';
 import { buildExercises, checkAnswer, EXERCISES_METHOD, type ExerciseArgs } from '../../utils/exercises';
-import { officialForecastsFor } from '../../utils/officialForecasts';
+import { officialForecastsFor, type PassingCorrection } from '../../utils/officialForecasts';
 import { loadOfficialForecasts, loadPhillySpf } from '../feeds/officialForecasts';
 
 
@@ -603,7 +603,14 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
   app.get('/api/official-forecasts/:iso3', async (req, res) => {
     const iso3 = String(req.params.iso3 || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     const p = iso3 === 'USA' ? await loadPhillySpf() : { file: null, value: null };
-    res.json(officialForecastsFor(iso3, loadOfficialForecasts(), p.value, { phillyFile: !!p.file }));
+    // A passing corrected-IMF test adds its rule (src/utils/weoAdjusted.ts); a failed or unrun test adds nothing.
+    const v = loadForecastValidation(path.join(DATA_DIR, 'local', 'validation', 'forecasts.json'));
+    const corrections: Partial<Record<'gdp' | 'cpi', PassingCorrection>> = {};
+    for (const [measure, id] of [['gdp', 'gdp_imf_adjusted'], ['cpi', 'cpi_imf_adjusted']] as const) {
+      const r = v.results[id];
+      if (r?.status === 'passed' && r.imfCorrection) corrections[measure] = { test: `${r.id} v${r.specVersion}`, ranAt: r.ranAt, rule: r.imfCorrection };
+    }
+    res.json(officialForecastsFor(iso3, loadOfficialForecasts(), p.value, { phillyFile: !!p.file, corrections }));
   });
   // Food prices and food security (PA2, src/utils/foodPrices.ts): saved World Bank history, the Pink Sheet moves, and the FAOSTAT file in data/local/fao-cpi/.
   app.get('/api/food-prices/:iso3', async (req, res) => {

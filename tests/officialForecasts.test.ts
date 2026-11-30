@@ -101,3 +101,18 @@ test('Philadelphia Fed: growth from annual-average levels, inflation fourth quar
   assert.equal(officialForecastsFor('USA', file, null, { now: NOW, phillyFile: true }).measures[0].missing.find((m) => m.source === 'philly_spf')?.why, 'philly_bad_file');
   assert.ok(!officialForecastsFor('BRA', file, null, { now: NOW }).measures[0].missing.some((m) => m.source === 'philly_spf'), 'United States only');
 });
+
+test('corrected IMF projection: only with a passing rule, this year, and a country the test covered', async () => {
+  const { correctedImf } = await import('../src/utils/officialForecasts');
+  const row = { source: 'imf_weo' as const, measure: 'cpi' as const, values: { '2026': 3, '2027': 2.5 }, basis: 'annual_average' as const };
+  const rule = { kind: 'cpi_yoy_m' as const, a: 0.2, b: 0.8, sd: 0.94, n: 400, through: '2020-04', asOf: '2026-11-30', sofar: { FRA: { year: 2026, value: 4, share: 10 / 12 } } };
+  const pass = { test: 'cpi_imf_adjusted v1', ranAt: '2026-11-30T05:44:00Z', rule };
+  const got = correctedImf(row, '2026', 'FRA', pass)!;
+  assert.equal(got.value, Math.round((3 + 0.2 + 0.8 * (10 / 12) * 1) * 10) / 10);
+  assert.equal(got.imf, 3);
+  assert.equal(got.sd, 0.9);
+  assert.equal(correctedImf(row, '2026', 'DEU', pass), undefined, 'a country without monthly figures is not corrected');
+  assert.equal(correctedImf(row, '2026', 'FRA', undefined), undefined, 'no passing test, nothing shown');
+  assert.equal(correctedImf(row, '2027', 'FRA', pass), undefined, 'a rule read in another year corrects nothing');
+  assert.equal(correctedImf(undefined, '2026', 'FRA', pass), undefined);
+});

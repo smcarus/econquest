@@ -179,3 +179,51 @@ test('the registered combination tests: in the manifest, judged against the IMF,
     for (const k of ['lagMonths', 'releaseLagDays', 'minFit', 'maxAbsValue']) assert.equal(s.params[k], adj.params[k], `${f} ${k}`);
   }
 });
+
+test('two-part combination: only the IMF and the corrected projection, only where the correction exists', () => {
+  const { store, monthly } = world();
+  const s = spec({ target: 'cpi_weo_combined_a', params: { lagMonths: 2, releaseLagDays: 30, minFit: 40, minWeightCases: 40, imfAdjustedOnly: 1 } });
+  const adj = weoAdjustedCases(store, 'PCPIPCH', 'cpi_yoy_m', monthly.slice(0, 20), s);
+  const cases = weoCombinedCases(store, 'PCPIPCH', 'cpi_yoy_m', monthly.slice(0, 20), s);
+  assert.ok(cases.length > 100);
+  const byKey = new Map(adj.map((c) => [`${c.where}|${c.origin}`, c.model.mean]));
+  for (const c of cases) {
+    const a = byKey.get(`${c.where}|${c.origin}`);
+    assert.ok(a !== undefined, 'a case without the correction is left out');
+    assert.ok(Math.abs(c.others!.equal! - (a + c.bench.mean) / 2) < 1e-9);
+    // The weighted average lies between its two parts.
+    assert.ok(c.model.mean >= Math.min(a, c.bench.mean) - 1e-9 && c.model.mean <= Math.max(a, c.bench.mean) + 1e-9);
+  }
+  const got = imfBasedRun(s, store, monthly.map((m) => ({ iso3: m.iso3, cpi: m.points })));
+  assert.ok('cases' in got && /average of the IMF projection and the corrected IMF projection/.test(got.data));
+});
+
+test('the registered two-part combinations: in the manifest, the corrected-IMF settings, the year in progress only', () => {
+  const manifest = read('manifest.json').files;
+  for (const g of ['gdp', 'cpi']) {
+    const s = read(`${g}_imf_adjusted_combined.json`) as ForecastSpec;
+    const adj = read(`${g}_imf_adjusted.json`) as ForecastSpec;
+    assert.ok(manifest[`${g}_imf_adjusted_combined.json`]);
+    assert.equal(s.target, `${g}_weo_combined_a`);
+    assert.equal(s.benchmark, 'imf');
+    assert.equal(s.params.imfAdjustedOnly, 1);
+    assert.equal(s.params.equalWeights, undefined);
+    assert.deepEqual(s.horizons, [1]);
+    for (const k of Object.keys(adj.params)) assert.equal(s.params[k], adj.params[k], `${g} ${k}`);
+    assert.deepEqual(s.passMark, adj.passMark);
+  }
+});
+
+test('the rule for the app: fitted on every past case, with each country\'s year so far on the day', async () => {
+  const { weoCorrectionRule, applyImfCorrection } = await import('../src/utils/weoAdjusted');
+  const { store, monthly } = world();
+  const rule = weoCorrectionRule(store, 'PCPIPCH', 'cpi_yoy_m', monthly, spec(), '2022-05-31')!;
+  assert.ok(rule && rule.n > 300);
+  assert.equal(rule.through, '2021-10');
+  // Jan-Apr 2022 out by 31 May under the 30-day lag.
+  const s0 = rule.sofar[monthly[0].iso3];
+  assert.equal(s0.year, 2022);
+  assert.equal(s0.share, 4 / 12);
+  assert.equal(applyImfCorrection({ a: 0.5, b: 0.6 }, 3, { value: 5, share: 0.5 }), 3 + 0.5 + 0.6 * 0.5 * 2);
+  assert.equal(applyImfCorrection({ a: 0.5, b: 0.6 }, 3, undefined), 3.5);
+});

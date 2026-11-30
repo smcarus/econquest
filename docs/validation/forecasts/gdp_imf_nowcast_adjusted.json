@@ -1,0 +1,41 @@
+{
+  "id": "gdp_imf_nowcast_adjusted",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"register the new tests\"), before any run of this test",
+  "hypothesis": "Starting from the IMF's projection of yearly real GDP growth for the year in progress (the year after the last one the edition marks as actual) and moving it towards the nowcast of gdp_year_nowcast_vs_imf v1 by a rule fitted on earlier years gives a lower RMSE than the IMF projection alone, two months after each WEO edition (at the end of that month). The forecast is the IMF projection plus a plus b times (nowcast minus IMF projection); a and b are least squares of the IMF's past misses on the past gaps, pooled over every country, fitted at each origin only on cases whose outturn had been published by then; no forecast is made before 40 such cases exist. Scored against the first edition that marks the year as actual. Every country with quarterly GDP growth and a monthly activity index or leading indicator in the feeds, and a projection in the edition.",
+  "target": "gdp_weo_nowcast_adjusted_a",
+  "params": {
+    "lagMonths": 2,
+    "gdpLagDays": 60,
+    "activityLagDays": 45,
+    "cliLagDays": 45,
+    "cpiLagDays": 30,
+    "policyLagDays": 1,
+    "minQuarters": 24,
+    "minBalancedMonths": 36,
+    "minFit": 40
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 300,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "gdp_year_nowcast_vs_imf v1 had a lower RMSE than the IMF (0.805) but failed on 30 November 2026 because the edge was not steady (p 0.355, 11 of 34 countries). This test shrinks the nowcast towards the IMF by a fitted amount instead of replacing the IMF.",
+    "The plain nowcast is reported beside the verdict, not used for it.",
+    "Quarterly GDP and the monthly indicators are today's vintage, not the figures as first published; release lags as registered. This favours the nowcast a little.",
+    "Only countries in the OECD quarterly accounts with a monthly activity index or the OECD leading indicator (about 40, mostly higher-income).",
+    "Registered on 30 November 2026 after the first run of the IMF-based tests on the editions October 2009 to April 2020, so the design was chosen with those results in view. The cases from editions after April 2020, added after this registration, are the cleaner evidence; the verdict covers all editions saved.",
+    "Years with very large shocks (2020 and 2021) weigh heavily in an RMSE; the verdict includes them as they came."
+  ]
+}

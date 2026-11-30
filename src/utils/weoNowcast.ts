@@ -126,3 +126,49 @@ export function weoNowcastCases(store: WeoVintageStore, data: CountryData[], spe
   }
   return out;
 }
+
+/**
+ * The IMF projection corrected with the nowcast (Sam, 2026-11-30, after the 30 November run): the
+ * nowcast above came out with a lower RMSE than the IMF (0.805) but its edge was not steady across
+ * years and countries. This rule keeps the IMF's number as the base and moves it towards the nowcast
+ * only as far as earlier years say it should:
+ *
+ *   forecast = IMF projection + a + b * (nowcast - IMF projection)
+ *
+ * a and b are least squares of the IMF's past misses (outturn minus projection) on the past gaps
+ * (nowcast minus projection), pooled over every country, fitted at each origin only on cases whose
+ * outturn had been published by then (the first edition that marks the year as actual). Cases before
+ * minFit such past cases exist are left out. The plain nowcast is reported beside the verdict
+ * (others.nowcast). Spec params: those of weoNowcastCases, plus minFit.
+ */
+export function weoNowcastAdjustedCases(store: WeoVintageStore, data: CountryData[], spec: Pick<ForecastSpec, 'params' | 'sample'>, keep: (iso3: string) => boolean = () => true): ForecastCase[] {
+  const lagMonths = spec.params.lagMonths ?? 2;
+  const minFit = spec.params.minFit ?? 40;
+  const code = 'NGDP_RPCH';
+  const knownBy = new Map<string, string>();
+  for (const e of store.editions.slice().sort((a, b) => (a.vintage < b.vintage ? -1 : 1))) {
+    for (const [iso, codes] of Object.entries(e.rows)) {
+      const row = codes[code];
+      if (!row) continue;
+      for (const [y, v] of Object.entries(row.years)) {
+        const k = `${iso}|${y}`;
+        if (!knownBy.has(k) && Number.isFinite(v) && weoValueKind(e, row, y) === 'actual') knownBy.set(k, e.publishedBy);
+      }
+    }
+  }
+  const cands = weoNowcastCases(store, data, spec, keep)
+    .map((c) => ({ c, day: originDay(c.origin, lagMonths), known: knownBy.get(`${c.where}|${c.target}`)! }))
+    .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.c.where < b.c.where ? -1 : 1));
+  const out: ForecastCase[] = [];
+  for (const { c, day } of cands) {
+    const past = cands.filter((p) => p.day < day && p.known <= day);
+    if (past.length < minFit) continue;
+    const fit = ols(past.map((p) => p.c.actual - p.c.bench.mean), past.map((p) => [p.c.model.mean - p.c.bench.mean]), minFit);
+    if ('error' in fit) continue;
+    const [a, b] = fit.coef;
+    const sd = Math.sqrt(fit.rss / Math.max(1, fit.n - fit.k));
+    const imf = c.bench.mean;
+    out.push({ ...c, model: { mean: imf + a + b * (c.model.mean - imf), sd }, others: { ...c.others, nowcast: c.model.mean } });
+  }
+  return out;
+}
