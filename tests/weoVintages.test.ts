@@ -115,3 +115,22 @@ test('panel reply: every edition for one year, with a sentence', async () => {
   assert.equal(none.year, null);
   assert.equal(none.releases.length, 0);
 });
+
+test('IMF data portal CSV (from 2025): read as the same rows, edition from the publication date inside', async () => {
+  const { buildWeoStore, isWeoPortalCsv, weoValueKind } = await import('../src/utils/weoVintages');
+  const head = '﻿"DATASET","SERIES_CODE","OBS_MEASURE","COUNTRY","INDICATOR","FREQUENCY","SCALE","UNIT","PUBLICATION_DATE","LATEST_ACTUAL_ANNUAL_DATA","2024","2025","2026","2027"';
+  const row = (code: string, vals: string[], last = '2025') => `"IMF.RES:WEO(9.0.0)","${code}","OBS_VALUE","X","an indicator, with a comma","Annual","Units","Percent","2026-10-13T02:00:00Z","${last}",${vals.map((v) => `"${v}"`).join(',')}`;
+  const text = [head, row('USA.NGDP_RPCH.A', ['2.952', '2.344', '2.328', '2.293']), row('USA.PCPIPCH.A', ['2.952', '2.730', '3.648', '2.835']), row('USA.PPPPC.A', ['1', '2', '3', '4']), row('G001.NGDP_RPCH.A', ['1', '2', '3', '4']), row('FRA.NGDP_RPCH.A', ['1.1', '', '0.9', '1.2'])].join('\r\n');
+  assert.ok(isWeoPortalCsv(text));
+  const store = buildWeoStore([{ name: 'dataset_2026-11-30T15_00_30.891241447Z_DEFAULT_INTEGRATION_IMF.RES_WEO_9.0.0.csv', bytes: new TextEncoder().encode(text) }]);
+  assert.deepEqual(store.skipped, []);
+  const e = store.editions[0];
+  assert.equal(e.vintage, '2026-10');
+  assert.equal(e.publishedBy, '2026-10-31');
+  assert.deepEqual(Object.keys(e.rows).sort(), ['FRA', 'USA'], 'groups (G001) and other indicators left out');
+  assert.equal(e.rows.USA.NGDP_RPCH.years['2026'], 2.328);
+  assert.equal(e.rows.USA.NGDP_RPCH.estimatesAfter, 2025);
+  assert.equal(weoValueKind(e, e.rows.USA.NGDP_RPCH, '2025'), 'actual');
+  assert.equal(weoValueKind(e, e.rows.USA.NGDP_RPCH, '2026'), 'projection');
+  assert.equal(e.rows.FRA.NGDP_RPCH.years['2025'], undefined, 'a blank cell stays missing');
+});
