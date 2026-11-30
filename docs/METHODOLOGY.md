@@ -959,7 +959,11 @@ IMF in 9 of 164 countries and 33 of 160. For inflation the verdict stands but it
 and 0.069) is set by a few hyperinflation cases (one Venezuelan miss of about 6.8 million points);
 the AR beat the IMF in 5 of 169 and 22 of 167 countries. A labelled re-test, `cpi_weo_vs_imf` v2
 (registered 30 November 2026, before any run), leaves out a case when the last actual year at the
-origin or the outturn is above 40% a year (Bruno and Easterly 1998), for both forecasts alike.
+origin or the outturn is above 40% a year (Bruno and Easterly 1998), for both forecasts alike. It
+also failed (30 November 2026): relative RMSE 11.7 one year ahead and 15.9 two years ahead, the AR
+better than the IMF in 5 of 168 and 23 of 166 countries. The IMF's RMSE was 1.4 and 2.9 points; the
+AR's was 15.8 and 46.2, because its 18-year window still holds earlier high-inflation years that pull
+some forecasts far up. The AR beat the historical mean but not the last value carried on.
 
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
