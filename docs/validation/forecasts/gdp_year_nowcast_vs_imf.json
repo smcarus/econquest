@@ -1,0 +1,39 @@
+{
+  "id": "gdp_year_nowcast_vs_imf",
+  "version": 1,
+  "registeredOn": "2026-11-30",
+  "registeredBy": "Sam (owner); registered on his instruction (\"nowcast the current year\"), before any run of this test",
+  "hypothesis": "A nowcast of yearly real GDP growth for the year in progress (the year after the last one the edition marks as actual), made two months after each WEO edition (at the end of that month), has a lower RMSE than the IMF's projection for the same country and year in that edition. The nowcast uses the dynamic factor model of gdp_nowcast_dfm v1 (one common factor of the monthly indicators published by then, Kalman filter and smoother; GDP growth bridged on the quarter's average factor and last quarter's growth, least squares on published quarters), nowcasts each quarter of the year not yet published in turn (a later quarter uses the nowcast of the one before as its lag), and chains the published and nowcast quarters into the year's growth (average level of the year over the average level of the year before). Scored against the first edition that marks the year as actual. Every country with quarterly GDP growth and a monthly activity index or leading indicator in the feeds, and a projection in the edition.",
+  "target": "gdp_weo_nowcast_a",
+  "params": {
+    "lagMonths": 2,
+    "gdpLagDays": 60,
+    "activityLagDays": 45,
+    "cliLagDays": 45,
+    "cpiLagDays": 30,
+    "policyLagDays": 1,
+    "minQuarters": 24,
+    "minBalancedMonths": 36
+  },
+  "benchmark": "imf",
+  "horizons": [
+    1
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 300,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "The dynamic factor nowcast of a single quarter failed its own test against the historical mean (gdp_nowcast_dfm v1, 23 November 2026). This test asks a different question (the whole year, against the IMF), but a failure would not be surprising.",
+    "The IMF projection is the one in the edition two months earlier, still the IMF's latest number on the origin day; the nowcast gains only from figures published since and from what the IMF had not used.",
+    "Quarterly GDP and the monthly indicators are today's vintage, not the figures as first published; release lags as registered. This favours the nowcast a little.",
+    "Only countries in the OECD quarterly accounts with a monthly activity index (EU members, Brazil) or the OECD leading indicator (about 40 countries, mostly higher-income). A result here says nothing about lower-income countries.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/ (on Sam's computer on 30 November 2026: 14 editions, October 2009 to April 2020)."
+  ]
+}

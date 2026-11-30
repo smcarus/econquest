@@ -268,7 +268,7 @@ export const MODEL_REGISTER: RegisterEntry[] = [
     where: 'Menu > Models & validation (shown in the app only if it passes)',
     use: 'Research',
     status: 'not_validated',
-    testPlan: 'Pre-registered (docs/validation/forecasts/*_imf_adjusted.json, *_imf_combined.json: the IMF projection, the corrected one, the AR and drift averaged with weights from past accuracy): judged against the IMF projection itself, relative RMSE at most 0.95, p at most 0.10, better in half the countries, from 2008.',
+    testPlan: 'Pre-registered (docs/validation/forecasts/*_imf_adjusted.json, *_imf_combined.json: the IMF projection, the corrected one, the AR and drift averaged with weights from past accuracy; gdp_year_nowcast_vs_imf.json: the year\'s growth from published quarters and dynamic-factor nowcasts of the rest): judged against the IMF projection itself, relative RMSE at most 0.95, p at most 0.10, better in half the countries, from 2008.',
     limits: 'Only countries with quarterly GDP or monthly inflation in the OECD feeds (about 45); the year in progress only; monthly figures are today\'s vintage.',
     code: 'src/utils/weoAdjusted.ts',
     panels: [],

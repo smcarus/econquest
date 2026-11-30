@@ -990,6 +990,15 @@ pooled over all countries and counting only outturns published by the origin day
 The equal-weight average is reported beside the verdict. Polymarket and Kalshi have no past prices for
 yearly country GDP or inflation, so they cannot be part of the backtest.
 
+**Nowcasting the year in progress.** `gdp_year_nowcast_vs_imf.json` (registered 30 November 2026,
+not yet run; `src/utils/weoNowcast.ts`) gives the app the IMF's edge of seeing part of the year. Two
+months after each edition, the dynamic factor model of `gdp_nowcast_dfm` is read from the monthly
+indicators published by then, each quarter of the year not yet published is nowcast in turn, and the
+published and nowcast quarters are chained into the year's growth. It is judged against the same
+edition's projection for that year. Only the roughly 40 countries with quarterly GDP and a monthly
+activity index or OECD leading indicator in the feeds; the single-quarter factor nowcast failed its
+own test against the historical mean (23 November 2026).
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised
