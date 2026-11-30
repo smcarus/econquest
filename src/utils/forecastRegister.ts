@@ -16,7 +16,7 @@ export const REGISTER_FORECAST_IDS: Record<string, string[]> = {
   gap_model_estimated: ['cpi_gap_model'],
   quantile_bands: ['gdp_forecast_quantile'],
   realtime_forecasts: ['gdp_forecast_realtime', 'cpi_forecast_realtime', 'gdp_weo_realtime', 'cpi_weo_realtime', 'gdp_weo_vs_imf', 'cpi_weo_vs_imf', 'gdp_forecast_realtime_oecd', 'cpi_forecast_realtime_oecd'],
-  imf_based_forecasts: ['gdp_imf_adjusted', 'cpi_imf_adjusted'],
+  imf_based_forecasts: ['gdp_imf_adjusted', 'cpi_imf_adjusted', 'gdp_imf_combined', 'cpi_imf_combined'],
   // Currency factor tests (docs/validation/signals/, npm run signals:evaluate) use the same verdict shape.
   fx_carry: ['fx_carry'],
   fx_value: ['fx_value'],
@@ -36,7 +36,7 @@ export interface ForecastVerdict {
   horizons?: Array<{ h: number; alsoAgainst?: Array<{ benchmark: string; relRmse: number; cases?: number }>; distribution?: { crps: number; crpsRatio: number; intervalScore90: number; pinball: number } | null }>;
 }
 
-const OTHER_BENCH: Record<string, string> = { naive: 'last value', mean: 'historical mean', drift: 'random walk with drift', seasonal_naive: 'seasonal naive', imf: "the IMF's projection in the same edition" };
+const OTHER_BENCH: Record<string, string> = { naive: 'last value', mean: 'historical mean', drift: 'random walk with drift', seasonal_naive: 'seasonal naive', imf: "the IMF's projection in the same edition", equal: 'the equal-weight average of the same parts' };
 
 /**
  * One plain line of what the evaluation also reports beside its verdict (never part of it): the

@@ -980,6 +980,16 @@ year as in `cpi_weo_vs_imf` v2. Limits: only the roughly 45 countries in the OEC
 and consumer price feeds, mostly higher-income; the monthly figures are today's vintage; one horizon
 (the year in progress).
 
+**A combination built on the IMF projection.** Two more tests registered on 30 November 2026 and not
+yet run (`gdp_imf_combined.json`, `cpi_imf_combined.json`, `src/utils/weoCombined.ts`) average four
+forecasts at the same origins, one and two years ahead: the IMF projection, the corrected IMF
+projection above (where the country is in the OECD feeds), the yearly AR, and the random walk with
+drift. Each part is weighted by 1 / its mean squared error on earlier cases of the same horizon,
+pooled over all countries and counting only outturns published by the origin day (Bates and Granger
+1969; Sam's choice over equal weights, because the AR's errors were about three times the IMF's).
+The equal-weight average is reported beside the verdict. Polymarket and Kalshi have no past prices for
+yearly country GDP or inflation, so they cannot be part of the backtest.
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised

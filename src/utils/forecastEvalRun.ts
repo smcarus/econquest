@@ -8,6 +8,7 @@ import fs from 'fs';
 import { loadSpecs } from './backtestRun';
 import { IMF_BASED_TARGETS, judgeForecast, REALTIME_TARGETS, type ForecastResult, type ForecastSpec, type ImfBasedTarget, type RealTimeTarget } from './forecastEval';
 import { weoAdjustedCases } from './weoAdjusted';
+import { weoCombinedCases } from './weoCombined';
 import { realTimeCases, weoRealTimeCases, type VintageSeriesInput } from './realTimeEval';
 import { judgeVol, volCases, type VolSpec } from './volEval';
 import { allQuarters, fxQuarterUrl, parseFxQuarter, FX_HISTORY_SOURCE, type FxHistoryFile } from './fxHistory';
@@ -262,13 +263,18 @@ const WEO_RT_CODE: Partial<Record<RealTimeTarget, string>> = { gdp_weo_realtime_
 export function imfBasedRun(s: ForecastSpec, weoStore: WeoVintageStore | undefined, data: CountryData[], sources: Record<string, string> = {}): { cases: import('./forecastEval').ForecastCase[]; data: string } | { problem: string } {
   if (s.benchmark !== 'imf') return { problem: 'a forecast built on the IMF projection is judged only against that projection (benchmark imf)' };
   if (!weoStore?.editions.length) return { problem: 'no past WEO editions saved in data/local/weo-vintages/ (npm run weo:vintages)' };
-  const gdp = s.target === 'gdp_weo_imf_adjusted_a';
+  const gdp = s.target.startsWith('gdp_');
+  const combined = s.target.endsWith('_combined_a');
   const code = gdp ? 'NGDP_RPCH' : 'PCPIPCH';
   const interim = data.map((c) => ({ iso3: c.iso3, points: (gdp ? c.gdpQoq : c.cpi) || [] }));
-  const cases = weoAdjustedCases(weoStore, code, gdp ? 'gdp_qoq' : 'cpi_yoy_m', interim, s, isCountryIso3);
+  const kind = gdp ? 'gdp_qoq' : 'cpi_yoy_m';
+  const cases = combined ? weoCombinedCases(weoStore, code, kind, interim, s, isCountryIso3) : weoAdjustedCases(weoStore, code, kind, interim, s, isCountryIso3);
   const eds = weoStore.editions.map((e) => e.vintage).sort();
   const feed = gdp ? sources.gdp_growth_q || 'OECD quarterly GDP growth' : sources.cpi_yoy_m || 'OECD consumer price inflation';
-  return { cases, data: `${WEO_VINTAGE_SOURCE}, ${code}: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), the IMF projection as the base; correction from ${feed}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the target year as actual; countries only` };
+  const what = combined
+    ? `${s.params.equalWeights === 1 ? 'equal-weight' : 'past-accuracy-weighted'} average of the IMF projection, the corrected IMF projection (where ${feed} exists), the yearly AR and the random walk with drift`
+    : `the IMF projection as the base; correction from ${feed}`;
+  return { cases, data: `${WEO_VINTAGE_SOURCE}, ${code}: ${eds.length} editions (${eds[0]} to ${eds[eds.length - 1]}), ${what}, figures out ${s.params.lagMonths ?? 2} months after each edition (today's vintage, release lags as registered); scored against the first edition that marks the target year as actual; countries only` };
 }
 
 /** Cases for one real-time spec, or the reason it cannot run. */

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { originDay, weoAdjustedCases, yearSoFar } from '../src/utils/weoAdjusted';
 import { judgeForecast, type ForecastSpec } from '../src/utils/forecastEval';
 import { imfBasedRun } from '../src/utils/forecastEvalRun';
+import { combine, inverseMseWeights, weoCombinedCases } from '../src/utils/weoCombined';
 import { seededRandom } from '../src/utils/backtest';
 import type { WeoVintageStore } from '../src/utils/weoVintages';
 
@@ -124,4 +125,57 @@ test('the registered corrected-IMF tests: in the manifest, judged against the IM
     assert.equal(s.passMark.maxRelRmse, 0.95);
   }
   assert.equal(read('cpi_imf_adjusted.json').params.maxAbsValue, 40);
+});
+
+/* ------------------------------------------------------------------ combination (weoCombined.ts) */
+
+test('combination weights: 1 / past mean squared error, only for parts with enough past cases', () => {
+  const past = [
+    { actual: 2, parts: { imf: 1, ar: 4 } },
+    { actual: 2, parts: { imf: 3, ar: 0 } },
+    { actual: 2, parts: { imf: 2, drift: 2.5 } },
+  ];
+  const w = inverseMseWeights(past, 2);
+  assert.ok(Math.abs(w.imf! - 3 / 2) < 1e-12);
+  assert.ok(Math.abs(w.ar! - 2 / 8) < 1e-12);
+  assert.equal(w.drift, undefined);
+  // A part the case lacks is left out and the rest reweighted.
+  assert.ok(Math.abs(combine({ imf: 2, ar: 4 }, w)! - (1.5 * 2 + 0.25 * 4) / 1.75) < 1e-12);
+  assert.equal(combine({ drift: 1 }, w), undefined);
+});
+
+test('combination: weighted towards the parts that did well, beats the IMF alone, equal average reported beside', () => {
+  const { store, monthly } = world();
+  const s = spec({ target: 'cpi_weo_combined_a', horizons: [1, 2], params: { lagMonths: 2, releaseLagDays: 30, minFit: 40, arMaxLag: 2, arWindow: 18, arMinTrain: 10, minWeightCases: 40 } });
+  const cases = weoCombinedCases(store, 'PCPIPCH', 'cpi_yoy_m', monthly, s);
+  assert.ok(cases.length > 300);
+  assert.ok(cases.every((c) => c.bench.mean === c.others!.imf && Number.isFinite(c.others!.equal)));
+  const v = judgeForecast(s, 'h', cases.filter((c) => c.h === 1), 'd');
+  assert.equal(v.horizons[0].cases > 0, true);
+  assert.ok(v.horizons[0].relRmse < 1, v.verdict);
+  assert.ok(v.horizons[0].alsoAgainst!.some((a) => a.benchmark === 'equal'));
+  const eq = weoCombinedCases(store, 'PCPIPCH', 'cpi_yoy_m', monthly, { ...s, params: { ...s.params, equalWeights: 1 } });
+  const one = eq.find((c) => c.h === 1)!;
+  assert.ok(Math.abs(one.model.mean - one.others!.equal!) < 1e-9);
+  const got = imfBasedRun(s, store, monthly.map((m) => ({ iso3: m.iso3, cpi: m.points })));
+  assert.ok('cases' in got && /past-accuracy-weighted average/.test(got.data));
+});
+
+test('the registered combination tests: in the manifest, judged against the IMF, weights from past accuracy', () => {
+  const manifest = read('manifest.json').files;
+  for (const [f, target, src] of [['gdp_imf_combined.json', 'gdp_weo_combined_a', 'gdp_weo_realtime.json'], ['cpi_imf_combined.json', 'cpi_weo_combined_a', 'cpi_weo_realtime.v2.json']]) {
+    const s = read(f) as ForecastSpec;
+    const ar = read(src) as ForecastSpec;
+    assert.ok(manifest[f], f);
+    assert.equal(s.target, target);
+    assert.equal(s.benchmark, 'imf');
+    assert.equal(s.params.equalWeights, undefined);
+    // The AR part is the registered yearly AR.
+    assert.equal(s.params.arMaxLag, ar.params.maxLag);
+    assert.equal(s.params.arWindow, ar.params.window);
+    assert.equal(s.params.arMinTrain, ar.params.minTrain);
+    // The correction part repeats the corrected-IMF test's settings.
+    const adj = read(f.replace('combined', 'adjusted')) as ForecastSpec;
+    for (const k of ['lagMonths', 'releaseLagDays', 'minFit', 'maxAbsValue']) assert.equal(s.params[k], adj.params[k], `${f} ${k}`);
+  }
 });
