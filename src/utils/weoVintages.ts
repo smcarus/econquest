@@ -12,7 +12,9 @@
  * year (1980 ...) and "Estimates Start After"; one row per country and indicator. Missing cells
  * ("n/a", "--", blank) stay missing. Older editions are Windows-1252 text, newer ones UTF-16 with a
  * byte-order mark; both are decoded. The edition comes from the file name (WEOOct2019all.xls,
- * WEOApr2024all.xls ...).
+ * WEOApr2024all.xls ...). From 2025 the IMF also serves the WEO from its data portal (data.imf.org) as
+ * a comma-separated file with one row per series; that layout is read too (parseWeoPortalCsv), its
+ * edition taken from the publication date inside the file.
  *
  * Publication date: an edition counts as published on the last day of its month. The IMF releases
  * it earlier in the month, so this never lets a backtest see an edition before it was out; it can
@@ -129,19 +131,113 @@ export function parseWeoTable(text: string, codes: readonly string[] = WEO_VINTA
   return kept ? { rows } : { reason: `No rows for ${codes.join(', ')}` };
 }
 
+/** Splits one CSV line (comma-separated, double quotes, "" for a quote inside). */
+function csvCells(line: string): string[] {
+  const out: string[] = [];
+  let cur = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') quoted = false;
+      else cur += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') {
+      out.push(cur);
+      cur = '';
+    } else cur += ch;
+  }
+  out.push(cur);
+  return out;
+}
+
+/** True when the text is the IMF data portal's CSV layout (data.imf.org, dataset IMF.RES:WEO, from 2025). */
+export function isWeoPortalCsv(text: string): boolean {
+  const first = String(text || '').slice(0, 400);
+  return /"?DATASET"?,"?SERIES_CODE"?/.test(first);
+}
+
+/**
+ * The IMF data portal's WEO CSV (data.imf.org, "IMF.RES:WEO(9.0.0)"): one row per series, SERIES_CODE
+ * "USA.NGDP_RPCH.A" (country, indicator, frequency), one column per year, LATEST_ACTUAL_ANNUAL_DATA as
+ * the last actual year and PUBLICATION_DATE as the edition's release. Read as the same rows as the
+ * older tab-delimited files. The edition is the month of PUBLICATION_DATE.
+ */
+export function parseWeoPortalCsv(text: string, codes: readonly string[] = WEO_VINTAGE_CODES): { rows: WeoEdition['rows']; vintage: string | null } | { reason: string } {
+  const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+  const header = csvCells(lines[0] || '').map((h) => h.trim());
+  const col = (name: string) => header.indexOf(name);
+  const iSeries = col('SERIES_CODE');
+  const iFreq = col('FREQUENCY');
+  const iScale = col('SCALE');
+  const iUnit = col('UNIT');
+  const iLast = col('LATEST_ACTUAL_ANNUAL_DATA');
+  const iPub = col('PUBLICATION_DATE');
+  const yearCols = header.map((h, i) => (/^(19|20)\d{2}$/.test(h) ? i : -1)).filter((i) => i >= 0);
+  if (iSeries < 0 || !yearCols.length) return { reason: 'The data portal header lacks SERIES_CODE or year columns' };
+  const keep = new Set(codes);
+  const rows: WeoEdition['rows'] = {};
+  const pubs = new Map<string, number>();
+  let kept = 0;
+  for (const line of lines.slice(1)) {
+    if (!line.trim()) continue;
+    const c = csvCells(line);
+    const [iso, code, freq] = (c[iSeries] || '').trim().split('.');
+    if (!keep.has(code) || !/^[A-Z]{3}$/.test(iso || '') || (freq && freq !== 'A') || (iFreq >= 0 && c[iFreq] && !/annual/i.test(c[iFreq]))) continue;
+    const years: Record<string, number> = {};
+    for (const i of yearCols) {
+      const v = num(c[i]);
+      if (v !== undefined) years[header[i]] = v;
+    }
+    if (!Object.keys(years).length) continue;
+    const est = iLast >= 0 ? num(c[iLast]) : undefined;
+    (rows[iso] ??= {})[code] = {
+      ...(iUnit >= 0 && c[iUnit]?.trim() ? { units: c[iUnit].trim() } : {}),
+      ...(iScale >= 0 && c[iScale]?.trim() ? { scale: c[iScale].trim() } : {}),
+      ...(est !== undefined && Number.isInteger(est) ? { estimatesAfter: est } : {}),
+      years,
+    };
+    kept++;
+    const pub = iPub >= 0 ? /^(\d{4})-(\d{2})/.exec(c[iPub] || '') : null;
+    if (pub) pubs.set(`${pub[1]}-${pub[2]}`, (pubs.get(`${pub[1]}-${pub[2]}`) || 0) + 1);
+  }
+  if (!kept) return { reason: `No rows for ${codes.join(', ')}` };
+  // The edition: the publication month most rows carry.
+  const vintage = [...pubs.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  return { rows, vintage };
+}
+
 /** Reads every file into a store, newest edition last. Files without an edition in the name are skipped. */
 export function buildWeoStore(files: Array<{ name: string; bytes: Uint8Array }>, codes: readonly string[] = WEO_VINTAGE_CODES): WeoVintageStore {
   const editions: WeoEdition[] = [];
   const skipped: WeoVintageStore['skipped'] = [];
   for (const f of files) {
-    const vintage = vintageFromFileName(f.name);
-    if (!vintage) {
-      skipped.push({ file: f.name, reason: 'No edition (month and year, e.g. Oct2019) in the file name' });
-      continue;
+    const text = decodeWeoBytes(f.bytes);
+    let vintage: string | null;
+    let parsed: { rows: WeoEdition['rows'] } | { reason: string };
+    if (isWeoPortalCsv(text)) {
+      // Data portal files: the edition is the publication month inside the file (the download's
+      // name carries the download day, not the edition); a WEOOct2026all.csv style name is the fallback.
+      const got = parseWeoPortalCsv(text, codes);
+      parsed = got;
+      vintage = 'reason' in got ? null : got.vintage ?? vintageFromFileName(f.name);
+      if (!('reason' in got) && !vintage) {
+        skipped.push({ file: f.name, reason: 'No PUBLICATION_DATE in the file and no edition (e.g. Oct2026) in its name' });
+        continue;
+      }
+    } else {
+      vintage = vintageFromFileName(f.name);
+      if (!vintage) {
+        skipped.push({ file: f.name, reason: 'No edition (month and year, e.g. Oct2019) in the file name' });
+        continue;
+      }
+      parsed = parseWeoTable(text, codes);
     }
-    const parsed = parseWeoTable(decodeWeoBytes(f.bytes), codes);
-    if ('reason' in parsed) {
-      skipped.push({ file: f.name, reason: parsed.reason });
+    if ('reason' in parsed || !vintage) {
+      skipped.push({ file: f.name, reason: 'reason' in parsed ? parsed.reason : 'No edition' });
       continue;
     }
     const dup = editions.findIndex((e) => e.vintage === vintage);
