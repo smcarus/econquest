@@ -76,6 +76,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Quant desk (outside research tools, Council chat only) | Research | Description, not a tested signal | None |
 | Remittances | Research | Description, not a tested signal | None |
 | Financial inclusion | Research | Description, not a tested signal | None |
+| Population outlook | Research | Description, not a tested signal | None |
 | Commodity prices and terms of trade | Research | Description, not a tested signal | None |
 | Aid received | Research | Description, not a tested signal | None |
 | Food prices and food security | Research | Description, not a tested signal | None |
@@ -1098,6 +1099,18 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **How it is tested:** Description, not a tested signal: published survey and access figures, not a forecast.
 - **Limits:** Findex is a survey about every three years; an account is not proof it is used; credit counts domestic lenders only.
 - **Code:** `src/utils/financialInclusion.ts, src/components/FinancialInclusionPanel.tsx`
+
+### Population outlook
+
+- **Says:** How many people the country has, how its age mix is changing, and where the UN projects it in 2030 and 2050: working-age peak, ageing, fertility, towns and cities, net migration.
+- **Rule:** Latest year before this one; 2030 and 2050 from the UN medium variant; working-age peak = highest 15-64 share 1960-2050; "aged" = 14% or more aged 65 and over; replacement fertility 2.1.
+- **Reads:** World Bank Population estimates and projections (database 40): SP.POP.TOTL, SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS, SP.DYN.TFRT.IN, SP.URB.TOTL.IN.ZS, SM.POP.NETM
+- **Shows in:** Country Research > History & data (Population outlook)
+- **Use:** Research
+- **Status:** Description, not a tested signal
+- **How it is tested:** Description, not a tested signal: published UN estimates and projections, not a forecast by the app.
+- **Limits:** Projections assume past trends in births, deaths and migration continue and are revised every two years; urban uses each country's own definition; migration estimates are rough for many lower-income countries.
+- **Code:** `src/utils/populationOutlook.ts, src/components/PopulationOutlookPanel.tsx`
 
 ### Commodity prices and terms of trade
 

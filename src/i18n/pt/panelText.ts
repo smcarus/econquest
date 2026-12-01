@@ -902,4 +902,7 @@ export const PANEL_TEXT_PT: Record<string, string> = {
   "No storm tracks yet: download them from NOAA below, or save an IBTrACS CSV in data/local/ibtracs/": "Ainda não há trajetórias de tempestades: baixe-as da NOAA abaixo, ou salve um CSV do IBTrACS em data/local/ibtracs/",
   "The app has no outline for this country, so distances cannot be measured": "O aplicativo não tem o contorno deste país, então as distâncias não podem ser medidas",
   "IBTrACS v04r01, NOAA National Centers for Environmental Information (doi:10.25921/82ty-9e16); country outlines Natural Earth 1:50m via world-atlas": "IBTrACS v04r01, Centros Nacionais de Informação Ambiental da NOAA (doi:10.25921/82ty-9e16); contornos dos países Natural Earth 1:50m via world-atlas",
+  // PP1 population outlook
+  "The World Bank population projections do not cover this country": "As projeções de população do Banco Mundial não cobrem este país",
+  "World Bank Population estimates and projections (UN World Population Prospects, medium variant), CC BY 4.0": "Banco Mundial, estimativas e projeções de população (Perspectivas da População Mundial da ONU, variante média), CC BY 4.0",
 };

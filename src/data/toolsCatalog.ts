@@ -337,6 +337,14 @@ export const READY_TOOLS: ReadyTool[] = [
     target: { area: 'country', tab: 'history', anchor: 'tool-financial-inclusion' },
   },
   {
+    id: 'population_outlook',
+    category: 'history',
+    title: "Population outlook",
+    what: "Population now, in 2030 and in 2050 (UN projections), the shares of children, working-age people and people aged 65 and over, when the working-age share peaks, fertility against the 2.1 replacement rate, the urban share and net migration.",
+    sources: "World Bank Population estimates and projections (UN World Population Prospects)",
+    target: { area: 'country', tab: 'history', anchor: 'tool-population-outlook' },
+  },
+  {
     id: 'commodity_terms',
     category: 'markets',
     title: "Commodity prices and terms of trade",

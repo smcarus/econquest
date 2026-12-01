@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Population outlook (PP1, people and living-standards data, Sam's pick of 1 December 2026):
+  Research > History & data > People and development shows population now, in 2030 and in 2050, the shares of
+  children, working-age people and people aged 65 and over, the year the working-age share peaks,
+  when 65 and over reaches 14% (an "aged" population), fertility against 2.1 births per woman, the
+  urban share and net migration. From the World Bank Population estimates and projections (UN World
+  Population Prospects, medium variant, CC BY 4.0), saved with each country's history. Years from
+  this one on are marked "UN projection". Official history figures can now name a World Bank
+  database other than WDI and a last year to ask for.
 - Two more pre-registered tests to make the forecasts more accurate and their ranges more honest, registered
   1 December 2026 after the 30 November run (not yet run):
   - `debt_fan_imf_errors`: a debt range sized from the IMF's own past misses. At each October WEO

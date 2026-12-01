@@ -53,6 +53,7 @@ const PolicyIncidencePanel = lazyNamed(() => import('./PolicyIncidencePanel'), '
 const FiscalRulesPanel = lazyNamed(() => import('./FiscalRulesPanel'), 'FiscalRulesPanel');
 const RemittancesPanel = lazyNamed(() => import('./RemittancesPanel'), 'RemittancesPanel');
 const FinancialInclusionPanel = lazyNamed(() => import('./FinancialInclusionPanel'), 'FinancialInclusionPanel');
+const PopulationOutlookPanel = lazyNamed(() => import('./PopulationOutlookPanel'), 'PopulationOutlookPanel');
 const CommodityTermsPanel = lazyNamed(() => import('./CommodityTermsPanel'), 'CommodityTermsPanel');
 const AidPanel = lazyNamed(() => import('./AidPanel'), 'AidPanel');
 const WbProjectsPanel = lazyNamed(() => import('./WbProjectsPanel'), 'WbProjectsPanel');
@@ -642,6 +643,13 @@ export const CountryPage: React.FC<{
             <PanelBoundary name="Financial inclusion">
               <React.Suspense fallback={<DeskLoading />}>
                 <FinancialInclusionPanel key={`fi-${run.iso3}`} iso3={run.iso3} countryName={run.countryName} />
+              </React.Suspense>
+            </PanelBoundary>
+          </ToolSlot>
+          <ToolSlot id="tool-population-outlook" pick={toolPick}>
+            <PanelBoundary name="Population outlook">
+              <React.Suspense fallback={<DeskLoading />}>
+                <PopulationOutlookPanel key={`po-${run.iso3}`} iso3={run.iso3} countryName={run.countryName} />
               </React.Suspense>
             </PanelBoundary>
           </ToolSlot>
