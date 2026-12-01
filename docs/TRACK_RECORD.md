@@ -8,7 +8,7 @@ re-tuned after a fail; a changed test is a new version and counts as a new test.
 from the owner's real runs and never edited. Backtest and evaluation results are hypothetical: they
 show how a rule would have done on past data, not money made.
 
-**When each test was written down.** 50 of the 57 tests were written down on the day they ran or the day before (18 on the same day). The longest gap between writing a test down and running it is 11 days. For a test written down shortly before it ran,
+**When each test was written down.** 52 of the 59 tests were written down on the day they ran or the day before (20 on the same day). The longest gap between writing a test down and running it is 11 days. For a test written down shortly before it ran,
 on data already public, the hash shows the rule did not change after the run; it does not show that
 the rule was fixed before anyone looked at the data. Read those as *specified and hashed before the
 run*. Only a test written down before its data exist rules out both. The *Registered* and *Run*
@@ -23,12 +23,12 @@ column raises the bar because many rules were tried, and some would pass by luck
 data does not mean a rule will work in future, which is why passes are also tracked forward (below).
 Terms are explained in the [Glossary](./GLOSSARY.md).
 
-**57 tests on record: 16 passed, 38 failed, 3 too few cases.**
+**59 tests on record: 17 passed, 39 failed, 3 too few cases.**
 
-Because 57 tests were tried, a single p under 0.05 is not enough. The Holm correction across all 57
+Because 59 tests were tried, a single p under 0.05 is not enough. The Holm correction across all 59
 asks whether each pass still holds at its own pass mark once the number of tries is counted.
 
-- Passes that still hold after the correction: cftc_crowding v1, cftc_crowding v2, timing_agent v1, cycle_clock v1, gdp_nowcast v1, fx_vol_garch v1, gdp_forecast_quantile v1, scorecard_default v1, cftc_crowding v3, timing_agent v2, cpi_imf_adjusted v1, gdp_imf_adjusted_combined v1, gdp_imf_nowcast_adjusted v1.
+- Passes that still hold after the correction: cftc_crowding v1, cftc_crowding v2, timing_agent v1, cycle_clock v1, gdp_nowcast v1, fx_vol_garch v1, gdp_forecast_quantile v1, scorecard_default v1, cftc_crowding v3, timing_agent v2, cpi_imf_adjusted v1, gdp_imf_adjusted_combined v1, gdp_imf_nowcast_adjusted v1, debt_fan_imf_errors v1.
 - Passes that do not hold after it: fx_carry v1, gdp_nowcast_lasso v1, gdp_nowcast_ridge v1.
 - Passes whose record gives no p, so the correction cannot be read for them: none.
 
@@ -39,10 +39,10 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 
 | Test | Kind | Registered | Run | Verdict | p | Holm p | Holds at pass mark |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| cftc_crowding v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Passed | 1.3e-11 | 6.6e-10 | Yes (0.05) |
-| cftc_crowding v2 | Backtest, method 2 | 2026-11-05 | 2026-11-06 | Passed | 2.5e-4 | 0.0125 | Yes (0.05) |
-| timing_agent v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.0125 | Yes (0.05) |
-| cycle_clock v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.0125 | Yes (0.05) |
+| cftc_crowding v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Passed | 1.3e-11 | 6.9e-10 | Yes (0.05) |
+| cftc_crowding v2 | Backtest, method 2 | 2026-11-05 | 2026-11-06 | Passed | 2.5e-4 | 0.013 | Yes (0.05) |
+| timing_agent v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.013 | Yes (0.05) |
+| cycle_clock v1 | Backtest, method 2 | 2026-11-06 | 2026-11-06 | Passed | 2.5e-4 | 0.013 | Yes (0.05) |
 | cli_turn_policy v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Failed | 1 | 1 | No (0.05) |
 | taylor_gap v1 | Backtest, method 1 | 2026-11-05 | 2026-11-05 | Failed | 0.23 | 1 | No (0.05) |
 | taylor_gap v2 | Backtest, method 2 | 2026-11-05 | 2026-11-06 | Failed | 0.149 | 1 | No (0.05) |
@@ -68,7 +68,7 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 | cpi_forecast_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.972 | 1 | No (0.1) |
 | cpi_weo_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Too few cases | not recorded |  | p not recorded |
 | cpi_weo_realtime v2 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.991 | 1 | No (0.1) |
-| fx_vol_garch v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.001 | 0.044 | Yes (0.1) |
+| fx_vol_garch v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.001 | 0.046 | Yes (0.1) |
 | gdp_forecast_arma v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.849 | 1 | No (0.1) |
 | gdp_forecast_quantile v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | < 0.001 | < 0.001 | Yes (0.1) |
 | gdp_forecast_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.997 | 1 | No (0.1) |
@@ -77,10 +77,10 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 | gdp_nowcast_lasso v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.09 | 1 | No (0.1) |
 | gdp_nowcast_ridge v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Passed | 0.044 | 1 | No (0.1) |
 | gdp_weo_realtime v1 | Forecast evaluation | 2026-11-22 | 2026-11-23 | Failed | 0.575 | 1 | No (0.1) |
-| scorecard_default v1 | Backtest, method 2 | 2026-11-13 | 2026-11-23 | Passed | 2.5e-4 | 0.0125 | Yes (0.05) |
-| cftc_crowding v3 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 5.0e-4 | 0.0225 | Yes (0.05) |
+| scorecard_default v1 | Backtest, method 2 | 2026-11-13 | 2026-11-23 | Passed | 2.5e-4 | 0.013 | Yes (0.05) |
+| cftc_crowding v3 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 5.0e-4 | 0.0235 | Yes (0.05) |
 | cycle_clock v2 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Failed | 0.618 | 1 | No (0.05) |
-| timing_agent v2 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 2.5e-4 | 0.0125 | Yes (0.05) |
+| timing_agent v2 | Backtest, method 2 | 2026-11-28 | 2026-11-29 | Passed | 2.5e-4 | 0.013 | Yes (0.05) |
 | cpi_gap_model v1 | Forecast evaluation | 2026-11-23 | 2026-11-29 | Failed | 0.997 | 1 | No (0.1) |
 | cpi_weo_vs_imf v1 | Forecast evaluation | 2026-11-29 | 2026-11-30 | Failed | 0.979 | 1 | No (0.1) |
 | gdp_weo_vs_imf v1 | Forecast evaluation | 2026-11-29 | 2026-11-30 | Failed | 1 | 1 | No (0.1) |
@@ -96,8 +96,10 @@ forward record (below) confirms it or the test is run again with a new pre-regis
 | cpi_imf_adjusted_combined v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Failed | 0.126 | 1 | No (0.1) |
 | gdp_imf_adjusted_combined v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Passed | < 0.001 | < 0.001 | Yes (0.1) |
 | gdp_imf_nowcast_adjusted v1 | Forecast evaluation | 2026-11-30 | 2026-11-30 | Passed | < 0.001 | < 0.001 | Yes (0.1) |
+| cpi_weo_realtime v3 | Forecast evaluation | 2026-12-01 | 2026-12-01 | Failed | 0.63 | 1 | No (0.1) |
+| debt_fan_imf_errors v1 | Forecast evaluation | 2026-12-01 | 2026-12-01 | Passed | 0.00125 | 0.0563 | Yes (0.1) |
 
-Holm p is across all 57 tests above; a test whose record gives no p is counted with p = 1, which can only
+Holm p is across all 59 tests above; a test whose record gives no p is counted with p = 1, which can only
 make the other adjusted p-values larger. The app's own reading (Menu > Models & validation) uses every
 version run on that computer, so it can count more tests than this page. A computer that has not run a
 test yet shows the verdict on this page instead, marked "from the project's published track record".
@@ -161,6 +163,8 @@ test yet shows the verdict on this page instead, marked "from the project's publ
 - **cpi_imf_adjusted_combined v1** (failed; test file [docs/validation/forecasts/cpi_imf_adjusted_combined.json](./validation/forecasts/cpi_imf_adjusted_combined.json), SHA-256 `476ffe07a858`): Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.944 (90% range 0.902 to 1.042, p 0.126), beat the IMF projection in 36 of 47 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - **gdp_imf_adjusted_combined v1** (passed; test file [docs/validation/forecasts/gdp_imf_adjusted_combined.json](./validation/forecasts/gdp_imf_adjusted_combined.json), SHA-256 `94b79ed5b12c`): Passed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.935 (90% range 0.92 to 0.962, p 0), beat the IMF projection in 36 of 46 series.
 - **gdp_imf_nowcast_adjusted v1** (passed; test file [docs/validation/forecasts/gdp_imf_nowcast_adjusted.json](./validation/forecasts/gdp_imf_nowcast_adjusted.json), SHA-256 `09b158695f7b`): Passed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 0.871 (90% range 0.851 to 0.907, p 0), beat the IMF projection in 28 of 38 series.
+- **cpi_weo_realtime v3** (failed; test file [docs/validation/forecasts/cpi_weo_realtime.v3.json](./validation/forecasts/cpi_weo_realtime.v3.json), SHA-256 `868b5979a8c6`): Failed against the naive benchmark (last value carried on). 1 ahead: relative RMSE 1.008 (90% range 0.969 to 1.059, p 0.63), beat the naive benchmark in 98 of 187 series; 2 ahead: relative RMSE 0.971 (90% range 0.879 to 1.078, p 0.292), beat the naive benchmark in 141 of 185 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- **debt_fan_imf_errors v1** (passed; test file [docs/validation/forecasts/debt_fan_imf_errors.json](./validation/forecasts/debt_fan_imf_errors.json), SHA-256 `e776ec1893b2`): Passed: every horizon inside the range. Share of outturns inside the 10-90 band (80% if calibrated): 1y 79% (2190 cases, 13% below, 9% above); 2y 80% (2165 cases, 10% below, 10% above); 3y 81% (1845 cases, 9% below, 9% above); 4y 84% (1483 cases, 10% below, 7% above); 5y 84% (1304 cases, 10% below, 6% above); p 0.00125.
 
 ## Forward record
 
@@ -212,3 +216,4 @@ Month by month (calls written before their figure existed, and calls scored that
 - 2026-11-30T01:06Z: Sam's Mac (Jahre), npm run forecast:evaluate on c3037572 (30 November): imported with npm run track-record:import from data/local/validation/; added cpi_weo_vs_imf v2. Tests already on record keep their first recorded verdict.
 - 2026-11-30T05:44Z: The owner's computer: imported with npm run track-record:import from data/local/validation/; added cpi_imf_adjusted v1, cpi_imf_combined v1, cpi_weo_log_vs_imf v1, cpi_weo_pooled_vs_imf v1, gdp_imf_adjusted v1, gdp_imf_combined v1, gdp_weo_pooled_vs_imf v1, gdp_year_nowcast_vs_imf v1. Tests already on record keep their first recorded verdict.
 - 2026-11-30T23:03Z: The owner's computer: imported with npm run track-record:import from data/local/validation/; added cpi_imf_adjusted_combined v1, gdp_imf_adjusted_combined v1, gdp_imf_nowcast_adjusted v1. Tests already on record keep their first recorded verdict.
+- 2026-12-01T13:44Z: The owner's computer: imported with npm run track-record:import from data/local/validation/; added cpi_weo_realtime v3, debt_fan_imf_errors v1. Tests already on record keep their first recorded verdict.
