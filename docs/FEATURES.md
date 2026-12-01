@@ -586,7 +586,7 @@ with `tests/helpers/offline-fetch.mjs` in place of the network.
 
 **Size limits.** Every screen added since the start loads only when it is opened, and each language
 downloads only when picked. The start-up download must stay under 520 KB compressed and the whole app
-under 9 MB; `npm run size:check` enforces both.
+under 19 MB; `npm run size:check` enforces both.
 
 **Tests on real replies.** `npm run record:feeds`, run on a computer that reaches the feeds, saves
 what every free feed really sends (gzipped, keys taken out of every URL, own paid data and AI switched

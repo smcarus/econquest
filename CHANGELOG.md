@@ -5,6 +5,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Whole-app size limit raised by 10 MB, from 9 MB to 19 MB (Sam, 1 December 2026); the start-up limit stays 520 KB compressed.
 - Displacement (PP4): Research > History & data > People and development shows refugees and
   asylum seekers the country hosts (and per 1,000 residents), people displaced inside the country
   and the country's refugees and asylum seekers abroad, each against about five years earlier,

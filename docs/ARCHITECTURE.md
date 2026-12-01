@@ -197,7 +197,7 @@ No step ever takes a figure from a model. A model writes words around figures th
   in `COUNTRY_TOOL_GROUPS` (`src/utils/countryTools.ts`), eight groups, one tool open at a time.
 - **Every new screen loads only when opened:** wrap it with `lazyNamed` from
   `src/components/LazyDesk.tsx`. `npm run size:check` fails if the start-up download grows past
-  520 KB compressed or the whole app past 9 MB.
+  520 KB compressed or the whole app past 19 MB.
 - **Every panel sits inside `PanelBoundary`** (`src/components/PanelBoundary.tsx`), so a panel that
   crashes shows a message and a *Copy details* button instead of blanking the app.
 - Look and spacing follow [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) (shared classes such as
