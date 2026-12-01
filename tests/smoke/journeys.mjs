@@ -499,6 +499,9 @@ try {
     await noCrash(qp);
     await qp.close();
   });
+  // Stop the Quests copy before the classes copy starts: on a two-core CI runner three servers
+  // running their start-up downloads at once slowed the classes screens past their time limits.
+  questsServer?.proc.kill();
 
   // Classes on, Quests off, with sign-in: Menu > Quests opens on the Classes tab alone.
   await step('classes: with Quests off, a teacher makes a class, student accounts, a class Quest, a sensitive assignment, a hand-in sheet, the class table and the gradebook', async () => {

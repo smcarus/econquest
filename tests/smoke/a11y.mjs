@@ -295,7 +295,10 @@ try {
   await pop.goto(`${base}/?view=watchlist`, { waitUntil: 'networkidle', timeout: 60_000 });
   await scan(pop, 'Pop-out watchlist');
 
-  // The classroom screens (Q10), phone width first.
+  // The classroom screens (Q10), phone width first. The main copy is done by now: stop it first,
+  // since on a two-core CI runner two servers starting up at once kept the second from answering
+  // within its minute.
+  main.proc.kill();
   classSrv = startServer({ QUESTS_ENABLED: 'on', CLASSES_ENABLED: 'on' });
   await waitUp(classSrv);
   await classroomCheck(browser, classSrv.base);
