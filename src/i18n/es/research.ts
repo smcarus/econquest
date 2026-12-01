@@ -139,6 +139,7 @@ export const RESEARCH_ES: Messages<typeof RESEARCH> = {
   tl_population_outlook: "Perspectivas de población",
   tl_poverty_detail: "Detalle de la pobreza",
   tl_health_education: "Salud, educación y servicios básicos",
+  tl_displacement: "Desplazamiento",
   tl_food_prices: "Precios de los alimentos y seguridad alimentaria",
   tl_risk_scorecard: "Ficha de riesgo país",
   tl_crisis_warning: "Alerta temprana de crisis",

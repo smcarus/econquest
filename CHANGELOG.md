@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Whole-app size limit raised by 10 MB, from 9 MB to 19 MB (Sam, 1 December 2026); the start-up limit stays 520 KB compressed.
+- Displacement (PP4): Research > History & data > People and development shows refugees and
+  asylum seekers the country hosts (and per 1,000 residents), people displaced inside the country
+  and the country's refugees and asylum seekers abroad, each against about five years earlier,
+  with refugees who returned and stateless people. From the UNHCR Refugee Population Statistics
+  Database (CC BY 4.0), downloaded per country when the panel opens and saved in
+  `data/live/unhcr.json`; the UNHCR terms page is linked under the panel. Data health has three
+  new rows: `wb_population`, `wb_health_education` and `unhcr`.
 - Health, education and basic services (PP3): Research > History & data > People and development
   shows life expectancy, child and maternal deaths, stunting, measles vaccination, the essential
   health services index, health spending and the share households pay out of pocket; primary and

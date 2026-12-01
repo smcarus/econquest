@@ -11,6 +11,7 @@
  * Used by GET /api/data/connections (the Tools page) and by `npm run check:data` in a terminal.
  * Keys and passwords are never put in a row: only whether they are set.
  */
+import { parseUnhcr, unhcrUrl } from './displacement';
 import { CATALOGUE_URLS, parseDbnomicsSearch } from './catalogueSearch';
 import { oecdRtUrl, parseOecdRevisionsCsv } from './oecdRealTime';
 import { pullImfMonthly } from './imfMonthly';
@@ -361,6 +362,9 @@ export const SOURCE_IDS = [
   'worldbank_debt',
   'worldbank_dist',
   'worldbank_people',
+  'wb_population',
+  'wb_health_education',
+  'unhcr',
   'wb_budget_credibility',
   'wb_projects',
   'wb_ida_credits',
@@ -913,6 +917,52 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
         const row = Array.isArray(rows) ? (rows as Array<{ value?: unknown; date?: string }>).find((x) => typeof x?.value === 'number') : undefined;
         if (row) return `${SAMPLE_NAME} remittances received ${fmt(Number(row.value))}% of GDP (${row.date})`;
         return Array.isArray(rows) ? `Answered (no recent remittances figure for ${SAMPLE_NAME})` : null;
+      }
+    )
+  );
+
+  add('wb_population', () =>
+    httpCheck(
+      { id: 'wb_population', name: 'World Bank population estimates and projections', group: 'free', feeds: 'Population outlook: age mix, fertility, urban share, net migration and UN projections to 2050 (database 40)' },
+      fetchFn,
+      `https://api.worldbank.org/v2/country/${SAMPLE_ISO3}/indicator/SP.POP.1564.TO.ZS?source=40&format=json&per_page=200&date=2040:2050`,
+      T,
+      (r) => {
+        const rows = (parseJson(r.text) as unknown[])?.[1];
+        const row = Array.isArray(rows) ? (rows as Array<{ value?: unknown; date?: string }>).find((x) => typeof x?.value === 'number' && x.date === '2050') : undefined;
+        if (row) return `${SAMPLE_NAME} working-age share ${fmt(Number(row.value))}% in 2050 (UN projection)`;
+        return Array.isArray(rows) ? `Answered (no 2050 projection for ${SAMPLE_NAME})` : null;
+      }
+    )
+  );
+
+  add('wb_health_education', () =>
+    httpCheck(
+      { id: 'wb_health_education', name: 'World Bank poverty detail, health and education', group: 'free', feeds: 'Poverty detail (Poverty and Inequality Platform), health, education and basic services (WHO, UNICEF, UNESCO figures through WDI)' },
+      fetchFn,
+      `https://api.worldbank.org/v2/country/${SAMPLE_ISO3}/indicator/SH.DYN.MORT?format=json&per_page=8`,
+      T,
+      (r) => {
+        const rows = (parseJson(r.text) as unknown[])?.[1];
+        const row = Array.isArray(rows) ? (rows as Array<{ value?: unknown; date?: string }>).find((x) => typeof x?.value === 'number') : undefined;
+        if (row) return `${SAMPLE_NAME} child deaths before age 5: ${fmt(Number(row.value))} per 1,000 births (${row.date})`;
+        return Array.isArray(rows) ? `Answered (no recent child mortality figure for ${SAMPLE_NAME})` : null;
+      }
+    )
+  );
+
+  add('unhcr', () =>
+    httpCheck(
+      { id: 'unhcr', name: 'UNHCR refugee population statistics', group: 'free', feeds: 'Displacement: refugees and asylum seekers hosted, internally displaced people, refugees abroad' },
+      fetchFn,
+      unhcrUrl(SAMPLE_ISO3, 'asylum', new Date().getUTCFullYear()),
+      T,
+      (r) => {
+        const rows = parseUnhcr(parseJson(r.text));
+        if (!rows) return null;
+        const last = [...rows].reverse().find((x) => x.refugees !== undefined);
+        if (last) return `${SAMPLE_NAME} hosted ${last.refugees!.toLocaleString('en-US')} refugees at the end of ${last.year}`;
+        return `Answered (no refugee figure for ${SAMPLE_NAME})`;
       }
     )
   );

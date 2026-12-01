@@ -37,7 +37,8 @@ export const TARGETS: Target[] = [
   // Raised 17 Nov 2026 (Sam) after the Quant desk took the build to 460/465 KB compressed at start and
   // 7.49/7.5 MB in all: start 1 700 KB (520 KB compressed), total 9 MB, which still holds Arabic and
   // Swahili (about 0.9 MB) if they are started.
-  { name: 'web', dir: 'dist', limits: { startKB: 1700, startGzipKB: 520, largestJsKB: 1280, totalMB: 9 } },
+  // Total raised by 10 MB to 19 MB on 1 Dec 2026 (Sam), with the people and living-standards panels (PP1-PP4) at 8.9/9 MB.
+  { name: 'web', dir: 'dist', limits: { startKB: 1700, startGzipKB: 520, largestJsKB: 1280, totalMB: 19 } },
   { name: 'phone', dir: 'mobile/dist', limits: { startKB: 1000, startGzipKB: 300, largestJsKB: 400, totalMB: 20 } },
 ];
 
