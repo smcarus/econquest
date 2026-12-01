@@ -81,6 +81,7 @@ export const COUNTRY_TOOL_GROUPS: CountryToolGroup[] = [
     id: 'people',
     label: 'tg_people',
     tools: [
+      { id: 'tool-population-outlook', label: 'tl_population_outlook' },
       { id: 'tool-remittances', label: 'tl_remittances' },
       { id: 'tool-aid', label: 'tl_aid' },
       { id: 'tool-wb-projects', label: 'tl_wb_projects' },

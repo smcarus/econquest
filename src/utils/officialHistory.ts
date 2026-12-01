@@ -27,6 +27,15 @@ export interface OfficialFigure {
   about?: string;
   /** Overrides the source name (e.g. IMF Fiscal Monitor series served through the same DataMapper). */
   sourceName?: string;
+  /**
+   * World Bank database other than World Development Indicators, e.g. 40 = Population estimates and
+   * projections (UN World Population Prospects, to 2050). Asked with `source=` and years to `toYear`.
+   */
+  wbSource?: number;
+  /** Last year asked for (projections); default next year. */
+  toYear?: number;
+  /** Note put on every point from the current year on, e.g. "UN projection" (years ahead are projections). */
+  projectionNote?: string;
 }
 
 /**
@@ -109,6 +118,15 @@ export const OFFICIAL_FIGURES: OfficialFigure[] = [
   { id: 'labour_participation', source: 'wb', code: 'SL.TLF.CACT.ZS', label: 'Labour force participation', unit: '% of people aged 15 and over', sourceName: 'World Bank WDI (ILO)', about: 'International Labour Organization modelled estimate: people aged 15 and over who work or are looking for work, as % of everyone aged 15 and over. Years and countries without a labour survey are filled by the ILO model.' },
   { id: 'youth_unemployment', source: 'wb', code: 'SL.UEM.1524.ZS', label: 'Youth unemployment', unit: '% of workers aged 15-24', sourceName: 'World Bank WDI (ILO)', about: 'International Labour Organization modelled estimate: unemployed people aged 15-24 as % of the labour force of that age. Years and countries without a labour survey are filled by the ILO model.' },
   { id: 'age_dependency', source: 'wb', code: 'SP.POP.DPND', label: 'Age dependency ratio', unit: 'per 100 people aged 15-64', sourceName: 'World Bank WDI', about: 'World Bank (UN population estimates): people younger than 15 or older than 64 for every 100 people aged 15-64. Higher means fewer people of working age for each child or older person.' },
+  // PP1 (src/utils/populationOutlook.ts): World Bank Population estimates and projections (database 40,
+  // UN World Population Prospects, medium variant) to 2050. Years from the current one on are projections.
+  { id: 'pop_un', source: 'wb', code: 'SP.POP.TOTL', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'Population, estimates and projections', unit: 'million people', transform: (v) => Number((v / 1e6).toFixed(3)), sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (from the UN World Population Prospects): total population, mid-year, to 2050. Years from this one on are UN projections (medium variant), not counts.' },
+  { id: 'pop_young_share', source: 'wb', code: 'SP.POP.0014.TO.ZS', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'Children under 15', unit: '% of people', sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (UN WPP): people aged 0-14 as % of the population, to 2050.' },
+  { id: 'pop_working_share', source: 'wb', code: 'SP.POP.1564.TO.ZS', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'People of working age (15-64)', unit: '% of people', sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (UN WPP): people aged 15-64 as % of the population, to 2050. While this share rises, there are more people of working age for each child and older person.' },
+  { id: 'pop_old_share', source: 'wb', code: 'SP.POP.65UP.TO.ZS', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'People aged 65 and over', unit: '% of people', sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (UN WPP): people aged 65 and over as % of the population, to 2050. Drives pension and health spending.' },
+  { id: 'fertility', source: 'wb', code: 'SP.DYN.TFRT.IN', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'Fertility rate', unit: 'births per woman', sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (UN WPP): births a woman would have over her life at the birth rates of that year, to 2050. About 2.1 keeps a population the same size over time, before migration.' },
+  { id: 'urban_share', source: 'wb', code: 'SP.URB.TOTL.IN.ZS', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'People living in towns and cities', unit: '% of people', sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (UN World Urbanization Prospects): people living in urban areas as % of the population. Each country uses its own definition of urban.' },
+  { id: 'net_migration', source: 'wb', code: 'SM.POP.NETM', wbSource: 40, toYear: 2050, projectionNote: 'UN projection', label: 'Net migration', unit: 'thousand people a year', transform: (v) => Number((v / 1e3).toFixed(3)), sourceName: 'World Bank Population estimates and projections (UN WPP)', about: 'World Bank Population estimates and projections (UN WPP): people moving into the country less people leaving, in the year. Negative means more people leave than arrive. Refugee flows are included.' },
   // PA1 (src/utils/remittances.ts): remittances in US dollars beside the other money coming in, and the cost of sending.
   { id: 'remittances_usd', source: 'wb', code: 'BX.TRF.PWKR.CD.DT', label: 'Remittances received, US dollars', unit: 'USD bn', transform: usdBn, sourceName: 'World Bank WDI', about: 'World Bank (IMF balance of payments): personal remittances received, money sent home by people working abroad, in current US dollars. Money sent outside banks is often not counted.' },
   { id: 'remittances_paid_usd', source: 'wb', code: 'BM.TRF.PWKR.CD.DT', label: 'Remittances paid, US dollars', unit: 'USD bn', transform: usdBn, sourceName: 'World Bank WDI', about: 'World Bank (IMF balance of payments): personal remittances sent abroad from the country by people working there, in current US dollars.' },
@@ -232,7 +250,7 @@ export function historyRevisions(prev: OfficialHistoryFile | null | undefined, n
     const now = new Map(after.map((p) => [p.date, p.value]));
     const list: HistoryRevision[] = [];
     for (const p of before) {
-      const projection = fig.source === 'imf' && Number(p.date) >= thisYear ? { projection: true } : {};
+      const projection = (fig.source === 'imf' || fig.projectionNote) && Number(p.date) >= thisYear ? { projection: true } : {};
       const v = now.get(p.date);
       if (v === undefined) list.push({ date: p.date, from: p.value, seenAt: next.pulledAt, prevPulledAt: prev.pulledAt, ...projection });
       else if (Math.abs(v - p.value) > REVISION_TOL * Math.max(1, Math.abs(p.value)) && !wasRounded(fig, p.value, v)) list.push({ date: p.date, from: p.value, to: v, seenAt: next.pulledAt, prevPulledAt: prev.pulledAt, ...projection });
@@ -297,9 +315,15 @@ export function officialPoints(fig: OfficialFigure, years: Array<{ year: string;
  * The IMF projects ahead: years from the current one on are projections in the WEO. Each such point
  * carries the note "IMF projection" so a chart or download never passes it off as an outturn.
  */
-export function markImfProjections(points: SeriesPoint[], now = new Date()): SeriesPoint[] {
+export function markImfProjections(points: SeriesPoint[], now = new Date(), note = 'IMF projection'): SeriesPoint[] {
   const thisYear = now.getUTCFullYear();
-  return points.map((p) => (Number(p.date) >= thisYear ? { ...p, note: 'IMF projection' } : p));
+  return points.map((p) => (Number(p.date) >= thisYear ? { ...p, note } : p));
+}
+
+/** The World Bank address for one figure's full run: WDI by default, another database with `wbSource`. */
+export function worldBankHistoryQuery(fig: OfficialFigure, now = new Date()): string {
+  const last = fig.toYear ?? now.getUTCFullYear() + 1;
+  return `format=json&per_page=200&date=1960:${last}${fig.wbSource ? `&source=${fig.wbSource}` : ''}`;
 }
 
 const SOURCE_NAME: Record<OfficialSource, string> = { wb: 'World Bank Open Data', imf: 'IMF World Economic Outlook' };
@@ -313,9 +337,10 @@ export function officialSeries(file: OfficialHistoryFile | null | undefined, fig
     return { id: fig.id, label: fig.label, reason: why || `${fig.sourceName || SOURCE_NAME[fig.source]} publishes no figures for this country` };
   }
   const notes = revisionNotes(file.revisions?.[fig.id]);
-  const marked = fig.source === 'imf' ? markImfProjections(run.points, now) : run.points;
+  const marked = fig.source === 'imf' ? markImfProjections(run.points, now) : fig.projectionNote ? markImfProjections(run.points, now, fig.projectionNote) : run.points;
   const points = notes.size ? marked.map((p) => (notes.has(p.date) ? { ...p, revised: notes.get(p.date) } : p)) : marked;
   const projected = points.some((p) => p.note === 'IMF projection');
+  const projectedOther = !!fig.projectionNote && points.some((p) => p.note === fig.projectionNote);
   return {
     id: fig.id,
     label: fig.label,
@@ -324,7 +349,7 @@ export function officialSeries(file: OfficialHistoryFile | null | undefined, fig
     source: `${fig.sourceName || SOURCE_NAME[fig.source]} (${fig.code})`,
     pulledAt: file.pulledAt,
     points,
-    about: [fig.about, projected ? 'Years from this one on are IMF projections, marked as such.' : '', notes.size ? `${notes.size} year${notes.size === 1 ? '' : 's'} revised by the source since the app first downloaded ${notes.size === 1 ? 'it' : 'them'}.` : ''].filter(Boolean).join(' ') || undefined,
+    about: [fig.about, projected ? 'Years from this one on are IMF projections, marked as such.' : '', projectedOther ? `Years from this one on are marked "${fig.projectionNote}".` : '', notes.size ? `${notes.size} year${notes.size === 1 ? '' : 's'} revised by the source since the app first downloaded ${notes.size === 1 ? 'it' : 'them'}.` : ''].filter(Boolean).join(' ') || undefined,
   };
 }
 

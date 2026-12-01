@@ -42,7 +42,7 @@ import { questsEnabled } from './src/utils/quests';
 import { classesEnabled } from './src/utils/classes';
 import { EXAM_CHOICE_REASON, EXAM_DEBATE_REASON, EXAM_REASON, examOpenedSummary, parseExamMode, type ExamModeState } from './src/utils/examMode';
 import { EMPTY_PRELOAD_STATE, NO_TIME_LIMIT_STEPS, estimateRemainingBytes, formatBytes, planPreload, progressLine, stepsToRun, summarisePreload, type PreloadState, type PreloadStep, type PreloadStepResult } from './src/utils/preload';
-import { OFFICIAL_FIGURES, officialPoints, mergeRevisions, historyRevisions, officialSeries, parseImfYears, parseWorldBankYears, type OfficialHistoryFile } from './src/utils/officialHistory';
+import { OFFICIAL_FIGURES, worldBankHistoryQuery, officialPoints, mergeRevisions, historyRevisions, officialSeries, parseImfYears, parseWorldBankYears, type OfficialHistoryFile } from './src/utils/officialHistory';
 import { outputGapFromGrowth, type OutputGapResult } from './src/utils/outputGap';
 import { debtSustainability, dsaRows, dsaSummary, type DsaOutcome } from './src/utils/debtSustainability';
 import { loadWorkspace, seedWorkspace, setWorkspaceValue, userWorkspacePath, workspaceProblem, WORKSPACE_KEYS } from './src/utils/workspaceStore';
@@ -461,12 +461,11 @@ async function downloadOfficialHistory(iso3: string): Promise<OfficialHistoryFil
   const prev = loadOfficialHistory(iso3);
   const series: OfficialHistoryFile['series'] = {};
   const failed: Record<string, string> = {};
-  const lastYear = new Date().getUTCFullYear() + 1;
   let answered = 0;
   // A few requests at a time (about 100 figures per country; one after another took more than the
   // 3-minute preload limit on a slow line), each worker keeping a polite gap between its requests.
   const one = async (fig: (typeof OFFICIAL_FIGURES)[number]) => {
-    const wbQuery = `format=json&per_page=200&date=1960:${lastYear}`;
+    const wbQuery = worldBankHistoryQuery(fig);
     // WGI estimates moved to GOV_WGI_<code> (src/utils/wgiCodes.ts): try each address form in turn.
     const urls =
       fig.source === 'wb'
