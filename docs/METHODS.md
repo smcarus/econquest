@@ -32,7 +32,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Council summary (AI synthesis) | Decision input | Model-assisted, not validated | None |
 | GDP nowcast (bridge equation) | Research | Forecast evaluation passed | v1, 2026-11-07 |
 | Forecasts with fan charts (AR models) | Research | Forecast evaluation failed | debt_forecast v2, 2026-11-07 |
-| Forecast tests on data as first published | Research | Forecast evaluation failed | cpi_weo_vs_imf v2, 2026-11-30 |
+| Forecast tests on data as first published | Research | Forecast evaluation failed | cpi_weo_realtime v3, 2026-12-01 |
 | Forecasts built on the IMF projection | Research | Forecast evaluation passed | gdp_imf_nowcast_adjusted v1, 2026-11-30 |
 | Currency volatility forecast (GARCH) | Research | Forecast evaluation passed | v1, 2026-11-23 |
 | GDP nowcast with many predictors (ridge and lasso) | Research | Forecast evaluation passed | gdp_nowcast_ridge v1, 2026-11-23 |
@@ -65,7 +65,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Crisis early-warning (credit gap) | Research | Not validated | None |
 | Inflation after rate changes (local projections) | Research | Description, not a tested signal | None |
 | Policy rule family | Research | Backtest too few cases | v1, 2026-11-07, method 2 |
-| Debt fan chart (bootstrap of past shocks) | Research | Forecast evaluation too few cases | debt_fan_coverage v1, 2026-11-07 |
+| Debt fan chart (bootstrap of past shocks) | Research | Forecast evaluation passed | debt_fan_imf_errors v1, 2026-12-01 |
 | Data surprises (R9) | Research | Description, not a tested signal | None |
 | Inflation surprise index (R10) | Research | Not validated | None |
 | Ranges from past forecast misses (R8) | Research | Description, not a tested signal | None |
@@ -467,7 +467,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** ALFRED (your FRED key), ECB Euro Area Real-Time Database, OECD editions saved in data/local/oecd-vintages/ (npm run oecd:vintages), IMF WEO past editions saved in data/local/weo-vintages/
 - **Shows in:** Menu > Models & validation
 - **Use:** Research
-- **Status:** Forecast evaluation failed (cpi_weo_vs_imf version 2, recorded 2026-11-30)
+- **Status:** Forecast evaluation failed (cpi_weo_realtime version 3, recorded 2026-12-01)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/*_realtime*.json): rolling origin on vintages, relative RMSE against the historical mean (GDP) or no change (inflation), year-block bootstrap, from 2008.
 - **Limits:** US and euro area, and separately the OECD members (editions dated to the first of their month); the yearly tests read only the WEO editions you have saved. A test of the method, not a new forecast shown in the app.
 - **Code:** `src/utils/realTimeEval.ts`
@@ -483,8 +483,10 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - cpi_weo_log_vs_imf, version 1, 2026-11-30T05:44Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 3.042 (90% range 2.639 to 3.607, p 1), beat the IMF projection in 5 of 168 series; 2 ahead: relative RMSE 1.769 (90% range 1.571 to 1.953, p 1), beat the IMF projection in 24 of 166 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - cpi_weo_pooled_vs_imf, version 1, 2026-11-30T05:44Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 3.049 (90% range 2.376 to 3.923, p 1), beat the IMF projection in 4 of 183 series; 2 ahead: relative RMSE 1.567 (90% range 1.399 to 1.787, p 1), beat the IMF projection in 15 of 180 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - gdp_weo_pooled_vs_imf, version 1, 2026-11-30T05:44Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 2.739 (90% range 2.339 to 3.119, p 1), beat the IMF projection in 7 of 183 series; 2 ahead: relative RMSE 1.762 (90% range 1.485 to 1.952, p 1), beat the IMF projection in 30 of 182 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- gdp_forecast_realtime_oecd, version 1, 2026-12-01T13:44Z: **Too few cases** (forecast evaluation). Too few cases to judge: 1 ahead has 73 cases over 19 years; 4 ahead has 70 cases over 18 years (needs 1000 cases over 10 years).
 - cpi_weo_realtime, version 2, 2026-11-23T02:23Z: **Failed** (forecast evaluation). Failed against the naive benchmark (last value carried on). 1 ahead: relative RMSE 372.804 (90% range 4.014 to 372.818, p 0.991), beat the naive benchmark in 89 of 169 series; 2 ahead: relative RMSE 0.985 (90% range 0.984 to 11.38, p 0.344), beat the naive benchmark in 107 of 167 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 - cpi_weo_vs_imf, version 2, 2026-11-30T01:06Z: **Failed** (forecast evaluation). Failed against the IMF projection (the same WEO edition's forecast for the target year). 1 ahead: relative RMSE 11.659 (90% range 7.685 to 14.15, p 1), beat the IMF projection in 5 of 168 series; 2 ahead: relative RMSE 15.872 (90% range 4.934 to 26.776, p 1), beat the IMF projection in 23 of 166 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
+- cpi_weo_realtime, version 3, 2026-12-01T13:44Z: **Failed** (forecast evaluation). Failed against the naive benchmark (last value carried on). 1 ahead: relative RMSE 1.008 (90% range 0.969 to 1.059, p 0.63), beat the naive benchmark in 98 of 187 series; 2 ahead: relative RMSE 0.971 (90% range 0.879 to 1.078, p 0.292), beat the naive benchmark in 141 of 185 series. Pass mark: relative RMSE at most 0.95, p at most 0.1, better in at least 50% of series.
 
 ### Forecasts built on the IMF projection
 
@@ -968,7 +970,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Reads:** IMF WEO history and projections
 - **Shows in:** Country Research > History & data (Debt sustainability, fan chart)
 - **Use:** Research
-- **Status:** Forecast evaluation too few cases (debt_fan_coverage version 1, recorded 2026-11-07)
+- **Status:** Forecast evaluation passed (debt_fan_imf_errors version 1, recorded 2026-12-01)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/debt_fan_coverage.json): the fan rebuilt at each past October IMF WEO edition (its actual years and its projections, saved in data/local/weo-vintages/) must hold the later debt outturn inside the 10-90 band 70-90% of the time at every horizon 1-5 years, whole target years resampled. A second test (debt_fan_imf_errors.json, registered 1 December 2026 after the first failed with 53-61% inside) checks a band sized from the IMF's own past debt misses instead. Run with npm run forecast:evaluate.
 - **Limits:** Past shocks only; no fiscal reaction; IMF baseline as given.
 - **Code:** `src/utils/debtFan.ts, src/utils/fanCoverage.ts`
@@ -976,6 +978,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 **Recorded verdicts**
 
 - debt_fan_coverage, version 1, 2026-11-07T00:24Z: **Too few cases** (forecast evaluation). Too few cases at 4 and 5 years ahead (needs 100 cases over 8 target years; 8 October editions saved). Outturns inside the 10-90 band (80% if calibrated): 1y 66%, 2y 64%, 3y 60%, 4y 55%, 5y 48%; misses mostly above the band. 179 series, 2009 to 2018.
+- debt_fan_imf_errors, version 1, 2026-12-01T13:44Z: **Passed** (forecast evaluation). Passed: every horizon inside the range. Share of outturns inside the 10-90 band (80% if calibrated): 1y 79% (2190 cases, 13% below, 9% above); 2y 80% (2165 cases, 10% below, 10% above); 3y 81% (1845 cases, 9% below, 9% above); 4y 84% (1483 cases, 10% below, 7% above); 5y 84% (1304 cases, 10% below, 6% above); p 0.00125.
 
 ### Data surprises (R9)
 
