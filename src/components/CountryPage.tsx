@@ -55,6 +55,7 @@ const RemittancesPanel = lazyNamed(() => import('./RemittancesPanel'), 'Remittan
 const FinancialInclusionPanel = lazyNamed(() => import('./FinancialInclusionPanel'), 'FinancialInclusionPanel');
 const PopulationOutlookPanel = lazyNamed(() => import('./PopulationOutlookPanel'), 'PopulationOutlookPanel');
 const PovertyDetailPanel = lazyNamed(() => import('./PovertyDetailPanel'), 'PovertyDetailPanel');
+const HealthEducationPanel = lazyNamed(() => import('./HealthEducationPanel'), 'HealthEducationPanel');
 const CommodityTermsPanel = lazyNamed(() => import('./CommodityTermsPanel'), 'CommodityTermsPanel');
 const AidPanel = lazyNamed(() => import('./AidPanel'), 'AidPanel');
 const WbProjectsPanel = lazyNamed(() => import('./WbProjectsPanel'), 'WbProjectsPanel');
@@ -658,6 +659,13 @@ export const CountryPage: React.FC<{
             <PanelBoundary name="Poverty detail">
               <React.Suspense fallback={<DeskLoading />}>
                 <PovertyDetailPanel key={`pd-${run.iso3}`} iso3={run.iso3} countryName={run.countryName} />
+              </React.Suspense>
+            </PanelBoundary>
+          </ToolSlot>
+          <ToolSlot id="tool-health-education" pick={toolPick}>
+            <PanelBoundary name="Health, education and basic services">
+              <React.Suspense fallback={<DeskLoading />}>
+                <HealthEducationPanel key={`he-${run.iso3}`} iso3={run.iso3} countryName={run.countryName} />
               </React.Suspense>
             </PanelBoundary>
           </ToolSlot>

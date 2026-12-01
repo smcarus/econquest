@@ -353,6 +353,14 @@ export const READY_TOOLS: ReadyTool[] = [
     target: { area: 'country', tab: 'history', anchor: 'tool-poverty-detail' },
   },
   {
+    id: 'health_education',
+    category: 'history',
+    title: "Health, education and basic services",
+    what: "Life expectancy, child and maternal deaths, stunting, measles vaccination, essential health service coverage, health spending and what households pay out of pocket; school completion, children out of school, children who cannot read by age 10, adult literacy and education spending; electricity, drinking water and toilets. Latest year against about ten years earlier.",
+    sources: "World Bank WDI (WHO, UNICEF, UN IGME, UNESCO UIS, WHO/UNICEF JMP, SDG 7 tracking)",
+    target: { area: 'country', tab: 'history', anchor: 'tool-health-education' },
+  },
+  {
     id: 'commodity_terms',
     category: 'markets',
     title: "Commodity prices and terms of trade",

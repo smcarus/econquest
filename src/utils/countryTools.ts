@@ -83,6 +83,7 @@ export const COUNTRY_TOOL_GROUPS: CountryToolGroup[] = [
     tools: [
       { id: 'tool-population-outlook', label: 'tl_population_outlook' },
       { id: 'tool-poverty-detail', label: 'tl_poverty_detail' },
+      { id: 'tool-health-education', label: 'tl_health_education' },
       { id: 'tool-remittances', label: 'tl_remittances' },
       { id: 'tool-aid', label: 'tl_aid' },
       { id: 'tool-wb-projects', label: 'tl_wb_projects' },

@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Health, education and basic services (PP3): Research > History & data > People and development
+  shows life expectancy, child and maternal deaths, stunting, measles vaccination, the essential
+  health services index, health spending and the share households pay out of pocket; primary and
+  lower secondary completion, children out of school, children who cannot read by age 10, adult
+  literacy and education spending; electricity, basic drinking water and basic toilets. Each is
+  the latest year against about ten years earlier, marked better or worse for people (spending is
+  shown, not judged). All from the World Bank's CC BY 4.0 copies of WHO, UNICEF, UN and UNESCO
+  figures, saved with each country's history.
 - Poverty detail (PP2): Research > History & data > People and development shows poverty at the
   country's own national line, how far below the international lines the average poor person
   lives (poverty gap divided by the poverty rate of the same survey), people on less than half
