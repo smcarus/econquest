@@ -188,7 +188,8 @@ export function weoAdjustedCases(store: WeoVintageStore, code: string, kind: Int
 
 /** The correction rule as the app applies it today, and each country's year so far. */
 export interface ImfCorrection {
-  kind: InterimKind;
+  /** gdp_nowcast: the rule of gdp_imf_nowcast_adjusted (src/utils/weoNowcast.ts); sofar then holds the year's nowcast with share 1. */
+  kind: InterimKind | 'gdp_nowcast';
   /** a and b of the rule, fitted on every past case of the year in progress. */
   a: number;
   b: number;

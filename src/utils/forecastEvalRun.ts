@@ -9,7 +9,7 @@ import { loadSpecs } from './backtestRun';
 import { IMF_BASED_TARGETS, judgeForecast, REALTIME_TARGETS, type ForecastResult, type ForecastSpec, type ImfBasedTarget, type RealTimeTarget } from './forecastEval';
 import { weoAdjustedCases, weoCorrectionRule } from './weoAdjusted';
 import { weoCombinedCases } from './weoCombined';
-import { weoNowcastAdjustedCases, weoNowcastCases } from './weoNowcast';
+import { weoNowcastAdjustedCases, weoNowcastCases, weoNowcastRule } from './weoNowcast';
 import { weoPooledCases } from './weoPooled';
 import { realTimeCases, weoRealTimeCases, type VintageSeriesInput } from './realTimeEval';
 import { judgeVol, volCases, type VolSpec } from './volEval';
@@ -271,6 +271,11 @@ export async function runForecastEvaluations(opts: { specDir: string; resultFile
           // A passing correction: its rule and each country's year so far, shown beside the IMF's latest projection.
           const gdp = s.target.startsWith('gdp_');
           const rule = weoCorrectionRule(opts.weoStore!, gdp ? 'NGDP_RPCH' : 'PCPIPCH', gdp ? 'gdp_qoq' : 'cpi_yoy_m', data.map((c) => ({ iso3: c.iso3, points: (gdp ? c.gdpQoq : c.cpi) || [] })), s, at.slice(0, 10), isCountryIso3);
+          if (rule) result.imfCorrection = rule;
+        }
+        if (result.status === 'passed' && s.target === 'gdp_weo_nowcast_adjusted_a') {
+          // The nowcast-adjusted IMF projection: its rule and each country's nowcast of this year.
+          const rule = weoNowcastRule(opts.weoStore!, data, s, at.slice(0, 10), isCountryIso3);
           if (rule) result.imfCorrection = rule;
         }
         file.versions[`${s.id} v${s.version}`] = result;

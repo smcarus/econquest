@@ -1036,6 +1036,19 @@ under the table, the IMF's latest projection for this year corrected by that rul
 the test covered, with the test's name and run date. It is not an official forecast and is never part
 of the spread; it disappears when a later run fails or the year changes.
 
+**After the run with 29 editions (30 November 2026).** With the OECD series read from the app's saved
+copies, `gdp_imf_nowcast_adjusted` (relative RMSE 0.871), `gdp_imf_adjusted` (0.911) and
+`gdp_imf_adjusted_combined` (0.935) passed; `cpi_imf_adjusted` slipped to 0.949 (p 0.32) once the
+2021-23 inflation surge was in the sample, so its first verdict stays on record but the app no longer
+shows the inflation correction. For GDP, the app shows the nowcast-adjusted projection while its test
+passes (`weoNowcastRule`, `src/utils/weoNowcast.ts`: a and b fitted on every outturn out by the run
+day, and each country's nowcast of the year from the figures out that day), in place of the corrected
+one. Two tests were registered on 1 December 2026 with these results in view: `debt_fan_imf_errors`
+(a debt band from the edition's projection widened by the 10th-90th percentile of the IMF's earlier
+misses at the same horizon, measured as ln(outturn / projection) with the origin edition's own figures;
+`imfErrorBandCases` in `src/utils/fanCoverage.ts`) and `cpi_weo_realtime` v3 (training years capped at
+40%, cases above 40% left out).
+
 **Currency volatility (GARCH).** `docs/validation/forecasts/fx_vol_garch.json` tests a GARCH(1,1)
 (Bollerslev 1986, `src/utils/garch.ts`), fitted by Gaussian maximum likelihood on the last 1,000 daily
 returns of each currency against the US dollar at each month-end, against the three-month realised

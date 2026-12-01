@@ -32,7 +32,7 @@ export interface FanCoverageSpec {
   id: string;
   version: number;
   target: 'debt_fan_coverage';
-  params: { originMonth: number; fallbackMonth?: number; horizons: number; resamples: number; seed: number };
+  params: { originMonth: number; fallbackMonth?: number; horizons: number; resamples: number; seed: number; /** 'imf_errors': band = the edition's own debt projection widened by the IMF's earlier misses (imfErrorBandCases). */ band?: 'imf_errors'; /** imf_errors: past misses needed at a horizon before a band is built. */ minPastErrors?: number; /** imf_errors: lower and upper quantile of the past misses (default 0.1, 0.9). */ lowerQ?: number; upperQ?: number };
   sample: { from: string; to?: string };
   passMark: { minCoverage: number; maxCoverage: number; maxPValue: number; minCasesPerHorizon: number; minYears: number };
 }
@@ -119,6 +119,7 @@ export function latestOutturns(store: WeoVintageStore, iso3: string): Map<string
 }
 
 export function fanCoverageCases(store: WeoVintageStore, spec: FanCoverageSpec): { cases: FanCase[]; origins: string[] } {
+  if (spec.params.band === 'imf_errors') return imfErrorBandCases(store, spec);
   const origins = originEditions(store, spec);
   const cases: FanCase[] = [];
   const outturns = new Map<string, Map<string, number>>();
@@ -135,6 +136,92 @@ export function fanCoverageCases(store: WeoVintageStore, spec: FanCoverageSpec):
         const actual = real.get(y.year);
         if (actual === undefined) continue;
         cases.push({ where: iso3, origin: e.vintage, h, year: y.year, actual, p10: y.p10, p90: y.p90, inside: actual >= y.p10 && actual <= y.p90 });
+      }
+    }
+  }
+  return { cases, origins: origins.map((e) => e.vintage) };
+}
+
+/** Last year an edition marks as actual for a row, or undefined. */
+function lastActualYear(e: WeoEdition, iso3: string, code: string): number | undefined {
+  const row = e.rows[iso3]?.[code];
+  if (!row) return undefined;
+  let last: number | undefined;
+  for (const [y, v] of Object.entries(row.years)) if (Number.isFinite(v) && weoValueKind(e, row, y) === 'actual' && (last === undefined || Number(y) > last)) last = Number(y);
+  return last;
+}
+
+/** Empirical quantile (type 7, linear between order statistics) of sorted values. */
+function quantileSorted(s: number[], p: number): number {
+  if (!s.length) return NaN;
+  const i = (s.length - 1) * p;
+  const lo = Math.floor(i);
+  const hi = Math.ceil(i);
+  return s[lo] + (s[hi] - s[lo]) * (i - lo);
+}
+
+/**
+ * The band sized from the IMF's own past misses (debt_fan_imf_errors). At each origin edition e,
+ * for each horizon h, the miss of every earlier origin edition o is ln(outturn / projection), where
+ * the projection is o's debt projection for (o's last actual year + h) and the outturn is that
+ * year's value as e itself marks it actual, so nothing published after e is used. Misses are pooled
+ * across countries. The band for country c is e's own projection for (c's last actual year + h)
+ * times exp(q_lower) and exp(q_upper) of those misses. A band is built only when at least
+ * minPastErrors misses are available at that horizon. The outcome is scored as in the fan test:
+ * debt for the target year as an actual in the latest edition saved.
+ */
+export function imfErrorBandCases(store: WeoVintageStore, spec: FanCoverageSpec): { cases: FanCase[]; origins: string[] } {
+  const all = originEditions(store, { ...spec, sample: { from: '0000' } });
+  const origins = originEditions(store, spec);
+  const minPast = spec.params.minPastErrors ?? 100;
+  const qLo = spec.params.lowerQ ?? 0.1;
+  const qHi = spec.params.upperQ ?? 0.9;
+  const code = CODES.debt;
+  const outturns = new Map<string, Map<string, number>>();
+  const cases: FanCase[] = [];
+  for (const e of origins) {
+    // Misses of every earlier origin, judged with e's own actual values.
+    const misses = new Map<number, number[]>();
+    for (const o of all) {
+      if (o.vintage >= e.vintage) break;
+      for (const iso3 of Object.keys(o.rows)) {
+        const last = lastActualYear(o, iso3, code);
+        const eRow = e.rows[iso3]?.[code];
+        const oRow = o.rows[iso3]?.[code];
+        if (last === undefined || !eRow || !oRow) continue;
+        for (let h = 1; h <= spec.params.horizons; h++) {
+          const y = String(last + h);
+          const proj = oRow.years[y];
+          const out = eRow.years[y];
+          if (!Number.isFinite(proj) || !Number.isFinite(out) || proj <= 0 || out <= 0) continue;
+          if (weoValueKind(e, eRow, y) !== 'actual') continue;
+          if (!misses.has(h)) misses.set(h, []);
+          misses.get(h)!.push(Math.log(out / proj));
+        }
+      }
+    }
+    const bands = new Map<number, [number, number]>();
+    for (const [h, m] of misses) {
+      if (m.length < minPast) continue;
+      const s = m.slice().sort((a, b) => a - b);
+      bands.set(h, [quantileSorted(s, qLo), quantileSorted(s, qHi)]);
+    }
+    if (!bands.size) continue;
+    for (const iso3 of Object.keys(e.rows).sort()) {
+      const row = e.rows[iso3]?.[code];
+      const last = lastActualYear(e, iso3, code);
+      if (!row || last === undefined) continue;
+      if (!outturns.has(iso3)) outturns.set(iso3, latestOutturns(store, iso3));
+      const real = outturns.get(iso3)!;
+      for (let h = 1; h <= spec.params.horizons; h++) {
+        const band = bands.get(h);
+        const year = String(last + h);
+        const proj = row.years[year];
+        const actual = real.get(year);
+        if (!band || !Number.isFinite(proj) || proj <= 0 || actual === undefined) continue;
+        const p10 = proj * Math.exp(band[0]);
+        const p90 = proj * Math.exp(band[1]);
+        cases.push({ where: iso3, origin: e.vintage, h, year, actual, p10: r3(p10), p90: r3(p90), inside: actual >= p10 && actual <= p90 });
       }
     }
   }

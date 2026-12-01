@@ -122,3 +122,28 @@ test('the registered nowcast-corrected test: in the manifest, the nowcast settin
   for (const k of Object.keys(nc.params)) assert.equal(s.params[k], nc.params[k], k);
   assert.deepEqual(s.passMark, nc.passMark);
 });
+
+test('the nowcast-adjusted rule for the app: fitted on outturns out by the run day, this year\'s nowcast per country', async () => {
+  const { weoNowcastRule, weoNowcastAdjustedCases, nowcastYear } = await import('../src/utils/weoNowcast');
+  const { correctedImf } = await import('../src/utils/officialForecasts');
+  const { store, data } = world();
+  const s = { ...(read('gdp_imf_nowcast_adjusted.json') as ForecastSpec), passMark: spec().passMark, params: { ...read('gdp_imf_nowcast_adjusted.json').params, minFit: 20 } };
+  const rule = weoNowcastRule(store, data, s, '2019-11-30')!;
+  assert.equal(rule.kind, 'gdp_nowcast');
+  // Only years whose outturn an edition had marked actual by 30 November 2019 (2018 and before) are fitted.
+  assert.ok(rule.n > 0 && rule.n < weoNowcastCases(store, data, s).length);
+  assert.ok(rule.through <= '2019-10');
+  for (const iso of ['FRA', 'DEU', 'ITA']) {
+    const got = rule.sofar[iso];
+    assert.equal(got.year, 2019);
+    assert.equal(got.share, 1);
+    const c = data.find((d) => d.iso3 === iso)!;
+    assert.ok(Math.abs(got.value - nowcastYear(c, 2019, '2019-11-30', s.params)!) < 0.001);
+  }
+  // Shown in Official forecasts as imf + a + b * (nowcast - imf).
+  const row = { source: 'imf_weo' as const, measure: 'gdp' as const, values: { '2019': 1.5 }, basis: 'annual_average' as const };
+  const shown = correctedImf(row, '2019', 'FRA', { test: 'gdp_imf_nowcast_adjusted v1', ranAt: '2019-11-30T23:00:00Z', rule })!;
+  assert.equal(shown.kind, 'gdp_nowcast');
+  assert.equal(shown.value, Math.round((1.5 + rule.a + rule.b * (rule.sofar.FRA.value - 1.5)) * 10) / 10);
+  assert.ok(weoNowcastAdjustedCases(store, data, s).length > 0);
+});

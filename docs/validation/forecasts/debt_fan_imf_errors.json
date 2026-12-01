@@ -1,0 +1,35 @@
+{
+  "id": "debt_fan_imf_errors",
+  "version": 1,
+  "registeredOn": "2026-12-01",
+  "registeredBy": "Sam (owner) asked for it on 2026-12-01 after debt_fan_coverage failed (53-61% inside, against 80%); registered before any run of this test",
+  "hypothesis": "A debt band sized from the IMF's own past misses holds the later government debt outturn inside it between 70% and 90% of the time at every horizon from 1 to 5 years. At each past October WEO edition, the band for each country is that edition's debt projection times exp of the 10th and 90th percentiles of the IMF's earlier misses at the same horizon, where a miss is ln(outturn / projection) from every earlier October edition, pooled across countries, with outturns as the origin edition itself marks them actual (nothing published later is used).",
+  "target": "debt_fan_coverage",
+  "params": {
+    "band": "imf_errors",
+    "originMonth": 10,
+    "fallbackMonth": 9,
+    "horizons": 5,
+    "minPastErrors": 100,
+    "lowerQ": 0.1,
+    "upperQ": 0.9,
+    "resamples": 4000,
+    "seed": 20261201
+  },
+  "sample": { "from": "2005" },
+  "passMark": {
+    "minCoverage": 0.7,
+    "maxCoverage": 0.9,
+    "maxPValue": 0.1,
+    "minCasesPerHorizon": 100,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "Needs the past WEO editions saved in data/local/weo-vintages/. Origins whose earlier editions give fewer than 100 misses at a horizon are left out at that horizon, so the longer horizons start later.",
+    "Misses are pooled across all countries and measured as a ratio, so a country whose debt moves more than most gets the same relative width as the rest; coverage is judged pooled, as in debt_fan_coverage.",
+    "Outturns are those of the latest edition saved, so later revisions to debt count as part of the outcome (as in debt_fan_coverage); the misses that size the band use the origin edition's own figures.",
+    "Cases sharing a target year are not independent; whole target years are resampled together.",
+    "A coverage test has no do-nothing benchmark or trading cost: the claim is calibration, judged against the 80% the band states. The p entered in the Holm correction is the share of resamples in which some horizon falls outside 70-90%.",
+    "This is a different band from the live debt fan chart; the app would show it only after this test passes."
+  ]
+}

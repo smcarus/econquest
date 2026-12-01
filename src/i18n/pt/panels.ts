@@ -1001,6 +1001,8 @@ export const PANELS_PT: Messages<typeof PANELS> = {
   of_corrSofarGdp: "os números trimestrais de crescimento do PIB",
   of_corrSofarCpi: "os números mensais de inflação",
   of_corrWhy: "Mostrada porque o teste pré-registrado {test} foi aprovado em {ranAt}: nas edições passadas do WEO, essa correção teve um erro menor que a projeção do FMI sozinha. Não é uma previsão oficial e não entra na dispersão. Desaparece se uma execução posterior for reprovada.",
+  of_corrNowcastTitle: "Projeção do FMI aproximada da estimativa em tempo real do aplicativo",
+  of_corrNowcastSentence: "Para {year}, o FMI projeta {imf}%. A estimativa em tempo real do ano feita pelo aplicativo, com o PIB trimestral e os números mensais publicados até {asOf}, é de {sofar}%. Aproximando o número do FMI dessa estimativa na medida que funcionou em edições passadas, você obtém {value}%. Os erros passados desse número foram, em geral, de cerca de {sd} pontos.",
   weo_missTitle: "Faixa a partir de erros passados do FMI",
   weo_missIntro: "Quanto as edições {season} passadas erraram o resultado de {country} no mesmo horizonte, somado à projeção da última edição ({edition}). A faixa de 70% vai do percentil 15 ao 85 dos erros passados, a de 90% do percentil 5 ao 95. Os números reais são os que a edição salva mais recente dá como dados.",
   weo_missApril: "do tipo abril (janeiro a junho)",

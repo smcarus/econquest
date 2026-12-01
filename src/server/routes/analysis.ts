@@ -606,7 +606,8 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
     // A passing corrected-IMF test adds its rule (src/utils/weoAdjusted.ts); a failed or unrun test adds nothing.
     const v = loadForecastValidation(path.join(DATA_DIR, 'local', 'validation', 'forecasts.json'));
     const corrections: Partial<Record<'gdp' | 'cpi', PassingCorrection>> = {};
-    for (const [measure, id] of [['gdp', 'gdp_imf_adjusted'], ['cpi', 'cpi_imf_adjusted']] as const) {
+    // GDP: the nowcast-adjusted projection (the stronger test on 30 November 2026) when it passes, else the corrected one.
+    for (const [measure, id] of [['gdp', 'gdp_imf_adjusted'], ['gdp', 'gdp_imf_nowcast_adjusted'], ['cpi', 'cpi_imf_adjusted']] as const) {
       const r = v.results[id];
       if (r?.status === 'passed' && r.imfCorrection) corrections[measure] = { test: `${r.id} v${r.specVersion}`, ranAt: r.ranAt, rule: r.imfCorrection };
     }
