@@ -345,6 +345,14 @@ export const READY_TOOLS: ReadyTool[] = [
     target: { area: 'country', tab: 'history', anchor: 'tool-population-outlook' },
   },
   {
+    id: 'poverty_detail',
+    category: 'history',
+    title: "Poverty detail",
+    what: "Poverty at the country's own national line, how far below the international lines the average poor person lives, people on less than half the median income, average daily income of everyone and of the poorest 40%, whether the poorest 40% are catching up, and the income shares of the richest and poorest tenth.",
+    sources: "World Bank Poverty and Inequality Platform (WDI)",
+    target: { area: 'country', tab: 'history', anchor: 'tool-poverty-detail' },
+  },
+  {
     id: 'commodity_terms',
     category: 'markets',
     title: "Commodity prices and terms of trade",

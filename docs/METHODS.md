@@ -77,6 +77,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Remittances | Research | Description, not a tested signal | None |
 | Financial inclusion | Research | Description, not a tested signal | None |
 | Population outlook | Research | Description, not a tested signal | None |
+| Poverty detail | Research | Description, not a tested signal | None |
 | Commodity prices and terms of trade | Research | Description, not a tested signal | None |
 | Aid received | Research | Description, not a tested signal | None |
 | Food prices and food security | Research | Description, not a tested signal | None |
@@ -1111,6 +1112,18 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **How it is tested:** Description, not a tested signal: published UN estimates and projections, not a forecast by the app.
 - **Limits:** Projections assume past trends in births, deaths and migration continue and are revised every two years; urban uses each country's own definition; migration estimates are rough for many lower-income countries.
 - **Code:** `src/utils/populationOutlook.ts, src/components/PopulationOutlookPanel.tsx`
+
+### Poverty detail
+
+- **Says:** Poverty at the national line, how far below the international lines poor people live, relative poverty, average daily income of everyone and the poorest 40%, whether the poorest 40% are catching up, and the richest and poorest tenth.
+- **Rule:** Latest household survey before this year, up to 15 years back; how far below the line = poverty gap / poverty rate of the same survey; shared prosperity = growth of the poorest 40% minus growth for all over about five years; tenth ratio = richest share / poorest share.
+- **Reads:** World Bank (Poverty and Inequality Platform): SI.POV.NAHC, SI.POV.DDAY, SI.POV.LMIC, SI.POV.GAPS, SI.POV.LMIC.GP, SI.DST.50MD, SI.SPR.PCAP, SI.SPR.PC40, SI.SPR.PCAP.ZG, SI.SPR.PC40.ZG, SI.DST.FRST.10, SI.DST.10TH.10
+- **Shows in:** Country Research > History & data (Poverty detail)
+- **Use:** Research
+- **Status:** Description, not a tested signal
+- **How it is tested:** Description, not a tested signal: published household survey figures, not a forecast.
+- **Limits:** Surveys every three to five years in most lower-income countries; national lines differ between countries; surveys miss most top incomes; income and consumption surveys are not comparable.
+- **Code:** `src/utils/povertyDetail.ts, src/components/PovertyDetailPanel.tsx`
 
 ### Commodity prices and terms of trade
 

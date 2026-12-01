@@ -905,4 +905,8 @@ export const PANEL_TEXT_PT: Record<string, string> = {
   // PP1 population outlook
   "The World Bank population projections do not cover this country": "As projeções de população do Banco Mundial não cobrem este país",
   "World Bank Population estimates and projections (UN World Population Prospects, medium variant), CC BY 4.0": "Banco Mundial, estimativas e projeções de população (Perspectivas da População Mundial da ONU, variante média), CC BY 4.0",
+  // PP2 poverty detail
+  "The World Bank publishes no poverty rate at the national line for this country in the last 15 years": "O Banco Mundial não publica taxa de pobreza pela linha nacional para este país nos últimos 15 anos",
+  "No household survey for this country in the last 15 years in the World Bank Poverty and Inequality Platform": "Não há pesquisa domiciliar para este país nos últimos 15 anos na Plataforma de Pobreza e Desigualdade do Banco Mundial",
+  "World Bank Poverty and Inequality Platform, through World Development Indicators (household surveys), CC BY 4.0": "Plataforma de Pobreza e Desigualdade do Banco Mundial, por meio dos Indicadores de Desenvolvimento Mundial (pesquisas domiciliares), CC BY 4.0",
 };

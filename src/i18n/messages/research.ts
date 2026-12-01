@@ -150,6 +150,7 @@ export const RESEARCH = defineMessages('research', {
   tl_regional: "Regional figures",
   tl_financial_inclusion: "Financial inclusion",
   tl_population_outlook: "Population outlook",
+  tl_poverty_detail: "Poverty detail",
   tl_food_prices: "Food prices and food security",
   tl_risk_scorecard: "Country risk scorecard",
   tl_crisis_warning: "Crisis early-warning",

@@ -44,6 +44,7 @@ import { OFFICIAL_FIGURES, officialSeries, type OfficialHistoryFile } from '../.
 import { remittanceProfile, remitSentence, REMIT_IDS } from '../../utils/remittances';
 import { financialInclusion, fiSentence, FI_IDS } from '../../utils/financialInclusion';
 import { populationOutlook, popSentence, POP_IDS } from '../../utils/populationOutlook';
+import { povertyDetail, pdSentence, PD_IDS } from '../../utils/povertyDetail';
 import { commodityTerms, ctSentence, CT_IDS } from '../../utils/commodityTerms';
 import { aidProfile, aidSentence, AID_IDS } from '../../utils/aidReceived';
 import { budgetCredibility, bcSentence, BC_IDS } from '../../utils/budgetCredibility';
@@ -555,6 +556,20 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
     const f = populationOutlook(Object.fromEntries(POP_IDS.map((id) => [id, pick(id)])), new Date().getUTCFullYear(), Boolean(file));
     const name = catalogEntry(iso3)?.countryName || iso3;
     res.json({ iso3, ...f, sentence: popSentence(f, name) });
+  });
+  // Poverty detail (PP2, src/utils/povertyDetail.ts): saved World Bank Poverty and Inequality Platform series only.
+  app.get('/api/poverty-detail/:iso3', async (req, res) => {
+    const iso3 = String(req.params.iso3 || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const file = await quick(fetchOfficialHistory(iso3)).then((h) => h ?? loadOfficialHistory(iso3));
+    const pick = (id: string): YearValue[] | undefined => {
+      if (!file) return undefined;
+      const fig = OFFICIAL_FIGURES.find((f) => f.id === id);
+      const s = fig ? officialSeries(file, fig) : null;
+      return s && 'points' in s ? s.points.map((p) => ({ year: Number(String(p.date).slice(0, 4)), value: p.value })).filter((p) => Number.isFinite(p.year) && Number.isFinite(p.value)) : undefined;
+    };
+    const f = povertyDetail(Object.fromEntries(PD_IDS.map((id) => [id, pick(id)])), new Date().getUTCFullYear(), Boolean(file));
+    const name = catalogEntry(iso3)?.countryName || iso3;
+    res.json({ iso3, ...f, sentence: pdSentence(f, name) });
   });
   // Commodity prices and terms of trade (PA3, src/utils/commodityTerms.ts): saved World Bank history and the Pink Sheet moves.
   app.get('/api/commodity-terms/:iso3', async (req, res) => {
