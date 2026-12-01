@@ -137,6 +137,7 @@ export const RESEARCH_FR: Messages<typeof RESEARCH> = {
   tl_regional: "Chiffres régionaux",
   tl_financial_inclusion: "Inclusion financière",
   tl_population_outlook: "Perspectives démographiques",
+  tl_poverty_detail: "Détail de la pauvreté",
   tl_food_prices: "Prix alimentaires et sécurité alimentaire",
   tl_risk_scorecard: "Grille de risque pays",
   tl_crisis_warning: "Alerte précoce de crise",

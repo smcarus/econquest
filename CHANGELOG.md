@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Poverty detail (PP2): Research > History & data > People and development shows poverty at the
+  country's own national line, how far below the international lines the average poor person
+  lives (poverty gap divided by the poverty rate of the same survey), people on less than half
+  the median income, average daily income or consumption of everyone and of the poorest 40%,
+  whether the poorest 40% are catching up (shared prosperity), and the income shares of the
+  richest and poorest tenth. World Bank Poverty and Inequality Platform figures through WDI
+  (CC BY 4.0), saved with each country's history; each line names its survey year, and a survey
+  more than five years old says so.
 - Population outlook (PP1, people and living-standards data, Sam's pick of 1 December 2026):
   Research > History & data > People and development shows population now, in 2030 and in 2050, the shares of
   children, working-age people and people aged 65 and over, the year the working-age share peaks,
