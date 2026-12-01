@@ -79,6 +79,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Population outlook | Research | Description, not a tested signal | None |
 | Poverty detail | Research | Description, not a tested signal | None |
 | Health, education and basic services | Research | Description, not a tested signal | None |
+| Displacement | Research | Description, not a tested signal | None |
 | Commodity prices and terms of trade | Research | Description, not a tested signal | None |
 | Aid received | Research | Description, not a tested signal | None |
 | Food prices and food security | Research | Description, not a tested signal | None |
@@ -1135,6 +1136,18 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **How it is tested:** Description, not a tested signal: published figures from UN agencies through the World Bank, not a forecast.
 - **Limits:** Many are modelled estimates (child and maternal deaths) or come from surveys every few years (stunting, literacy, learning); completion rates can pass 100%; national definitions differ.
 - **Code:** `src/utils/healthEducation.ts, src/components/HealthEducationPanel.tsx`
+
+### Displacement
+
+- **Says:** Refugees and asylum seekers the country hosts, people displaced inside it and its people abroad, each against about five years earlier, with refugees hosted per 1,000 residents.
+- **Rule:** Latest end-of-year UNHCR count; earlier = the year closest to five years before (4 to 6); per 1,000 residents with the World Bank population of the same year; "-" from UNHCR is not reported, never zero.
+- **Reads:** UNHCR Refugee Population Statistics Database (api.unhcr.org population, by country of asylum and of origin); World Bank SP.POP.TOTL
+- **Shows in:** Country Research > History & data (Displacement)
+- **Use:** Research
+- **Status:** Description, not a tested signal
+- **How it is tested:** Description, not a tested signal: published UNHCR counts, not a forecast.
+- **Limits:** Counts depend on registration and government reporting; internally displaced people are those UNHCR protects or assists, so people displaced by disasters are often missing; yearly, so a crisis this year is not in it yet.
+- **Code:** `src/utils/displacement.ts, src/server/feeds/unhcr.ts, src/components/DisplacementPanel.tsx`
 
 ### Commodity prices and terms of trade
 

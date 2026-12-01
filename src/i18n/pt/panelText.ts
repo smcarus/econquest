@@ -912,4 +912,8 @@ export const PANEL_TEXT_PT: Record<string, string> = {
   // PP3 health, education and basic services
   "The World Bank publishes none of these figures for this country": "O Banco Mundial não publica nenhum desses números para este país",
   "World Bank World Development Indicators (WHO, UNICEF, UN IGME, UN MMEIG, UNESCO Institute for Statistics, WHO/UNICEF JMP, IEA/IRENA/UN SDG 7 tracking), CC BY 4.0": "Indicadores de Desenvolvimento Mundial do Banco Mundial (OMS, UNICEF, IGME da ONU, MMEIG da ONU, Instituto de Estatística da UNESCO, JMP OMS/UNICEF, acompanhamento do ODS 7 da AIE/IRENA/ONU), CC BY 4.0",
+  // PP4 displacement
+  "UNHCR figures not downloaded yet (they download when this panel opens while online)": "Os números do ACNUR ainda não foram baixados (são baixados quando este painel é aberto com conexão)",
+  "UNHCR reports no refugees, asylum seekers or displaced people for this country in the last 15 years": "O ACNUR não informa refugiados, solicitantes de asilo nem deslocados para este país nos últimos 15 anos",
+  "UNHCR Refugee Population Statistics Database (www.unhcr.org/refugee-statistics), CC BY 4.0; terms: https://www.unhcr.org/terms-use-datasets": "Base de dados de estatísticas de população refugiada do ACNUR (www.unhcr.org/refugee-statistics), CC BY 4.0; termos: https://www.unhcr.org/terms-use-datasets",
 };

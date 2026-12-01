@@ -361,6 +361,14 @@ export const READY_TOOLS: ReadyTool[] = [
     target: { area: 'country', tab: 'history', anchor: 'tool-health-education' },
   },
   {
+    id: 'displacement',
+    category: 'history',
+    title: "Displacement",
+    what: "Refugees and asylum seekers the country hosts (and per 1,000 residents), people displaced inside the country, and the country's refugees and asylum seekers abroad, each against about five years earlier; refugees who returned and stateless people.",
+    sources: "UNHCR Refugee Population Statistics Database",
+    target: { area: 'country', tab: 'history', anchor: 'tool-displacement' },
+  },
+  {
     id: 'commodity_terms',
     category: 'markets',
     title: "Commodity prices and terms of trade",

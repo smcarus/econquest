@@ -82,6 +82,7 @@ documents, policy memos, reports, notebooks, chart CSVs, Excel downloads, backup
 | Survey of Professional Forecasters, median forecasts (Federal Reserve Bank of Philadelphia) | Terms not confirmed | Sharing unclear | No terms of use were found on the Bank's site (checked 23 November 2026), so the app does not download the workbook and does not ship it. | Not confirmed. | Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters, median forecasts (medianLevel.xlsx), survey of <quarter>. |
 | DOSE, global dataset of reported subnational economic output (Wenz, Carr, Kögel, Kotz and Kalkuhl, Zenodo) | Open with attribution | Free sharing allowed | Allowed: the dataset is published under CC BY 4.0. | Allowed (CC BY 4.0 sets no commercial limit). | Wenz, L., Carr, R. D., Kögel, N., Kotz, M. and Kalkuhl, M. (2023). DOSE – Global data set of reported sub-national economic output. Scientific Data 10, 425; data on Zenodo, doi:10.5281/zenodo.20035157. |
 | Global Data Lab subnational Human Development Index (Radboud University) | Allowed with conditions | Do not pass on | Allowed for non-commercial purposes with the Global Data Lab named and a link to its website, with the data version. | Only with written permission of the Global Data Lab. | Global Data Lab (globaldatalab.org), Subnational Human Development Index, with the version of your download. |
+| UNHCR Refugee Population Statistics Database | Open with attribution | Free sharing allowed | Allowed under CC BY 4.0, with UNHCR and the data providers named and a link to the UNHCR terms of use for datasets. | Allowed under CC BY 4.0; datasets from third parties inside the database need the provider's consent to pass on, as their metadata says. | UNHCR Refugee Population Statistics Database, www.unhcr.org/refugee-statistics, accessed [date]; terms: https://www.unhcr.org/terms-use-datasets |
 | Database of Political Institutions 2020 (Inter-American Development Bank) | Terms not confirmed | Sharing unclear | Not stated on the publication page. | Not stated. | Database of Political Institutions 2020 (DPI2020), Inter-American Development Bank (Cruz, Keefer and Scartascini); take the full citation from the download page. |
 | EM-DAT, the international disaster database (CRED, UCLouvain) | Terms not confirmed | Do not pass on | Figures and charts built from the data may be shown with the citation; the data itself may not be passed on. | Free accounts are for non-commercial use by universities, non-profit research bodies, public bodies and the media; other users need a paid licence from CRED. | EM-DAT, CRED / UCLouvain, Brussels, Belgium, www.emdat.be (year of access). |
 | FAOSTAT Consumer Price Indices (FAO) | Terms not confirmed | Sharing unclear | FAO statistical databases are CC BY 4.0 by default; whether that covers this table is not confirmed. | Not confirmed for this table. | FAO. FAOSTAT: Consumer Price Indices. Rome (year of access). |
@@ -959,6 +960,21 @@ From the terms:
 > can be freely downloaded and used for noncommercial purposes by any interested person or party, provided that the Global Data Lab is mentioned as the source of the indicators
 >
 > Commercial use is only possible after written permission of the Global Data Lab.
+
+### UNHCR Refugee Population Statistics Database
+
+- **Used for:** Refugees and asylum seekers hosted, internally displaced people, refugees who returned, stateless people, and the country's refugees and asylum seekers abroad, for Displacement in History & data (PP4, api.unhcr.org population API, by country of asylum and of origin)
+- **Status:** Open with attribution
+- **Free non-commercial sharing:** Free sharing allowed. CC BY 4.0 with the UNHCR terms page linked.
+- **Terms read:** [UNHCR terms of use for datasets](https://www.unhcr.org/terms-use-datasets) (checked 2026-12-01)
+- **Show to others:** Allowed under CC BY 4.0, with UNHCR and the data providers named and a link to the UNHCR terms of use for datasets.
+- **Commercial use:** Allowed under CC BY 4.0; datasets from third parties inside the database need the provider's consent to pass on, as their metadata says.
+- **Credit:** UNHCR Refugee Population Statistics Database, www.unhcr.org/refugee-statistics, accessed [date]; terms: https://www.unhcr.org/terms-use-datasets
+- **Open question:** The app links the UNHCR terms page under the Displacement panel, as the terms ask when the data is shared. Figures are downloaded per country when the panel opens and saved in data/live/unhcr.json; nothing is shipped.
+
+From the terms:
+
+> are licensed under a Creative Commons Attribution International License 4.0 (the 'CC BY License')
 
 ### Database of Political Institutions 2020 (Inter-American Development Bank)
 
