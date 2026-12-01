@@ -7,7 +7,7 @@ import type { ValidationStatus } from '../data/modelRegister';
 export const REGISTER_FORECAST_IDS: Record<string, string[]> = {
   gdp_nowcast: ['gdp_nowcast'],
   app_forecasts: ['cpi_nowcast', 'gdp_forecast', 'cpi_forecast', 'policy_rate_forecast', 'debt_forecast'],
-  debt_fan: ['debt_fan_coverage'],
+  debt_fan: ['debt_fan_coverage', 'debt_fan_imf_errors'],
   fx_vol_garch: ['fx_vol_garch'],
   penalized_nowcast: ['gdp_nowcast_ridge', 'gdp_nowcast_lasso'],
   arma_forecasts: ['gdp_forecast_arma', 'cpi_forecast_arma'],

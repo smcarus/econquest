@@ -1118,6 +1118,8 @@ export const PANELS = defineMessages('panels', {
   of_corrSofarGdp: "quarterly GDP growth",
   of_corrSofarCpi: "monthly inflation figures",
   of_corrWhy: "Shown because the pre-registered test {test} passed on {ranAt}: on past WEO editions this correction had a lower error than the IMF projection alone. It is not an official forecast and is not part of the spread. It disappears if a later run fails.",
+  of_corrNowcastTitle: "IMF projection moved toward the app's nowcast",
+  of_corrNowcastSentence: "For {year}, the IMF projects {imf}%. The app's nowcast of the year, from the quarterly GDP and monthly figures out by {asOf}, is {sofar}%. Moving the IMF figure toward the nowcast by the amount that worked on past editions gives {value}%. Past misses of this figure were typically about {sd} points.",
   weo_missTitle: "Range from past IMF misses",
   weo_missIntro: "How far past {season} editions missed {country}'s outturn at the same horizon, added to the latest edition's projection ({edition}). The 70% range runs from the 15th to the 85th percentile of past misses, the 90% range from the 5th to the 95th. Actual figures are those the newest saved edition gives as data.",
   weo_missApril: "April-type (January to June)",

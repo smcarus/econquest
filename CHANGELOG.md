@@ -5,6 +5,18 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Two more pre-registered tests to make the forecasts more accurate and their ranges more honest, registered
+  1 December 2026 after the 30 November run (not yet run):
+  - `debt_fan_imf_errors`: a debt range sized from the IMF's own past misses. At each October WEO
+    edition the band is that edition's debt projection widened by the 10th-90th percentile of the
+    IMF's earlier misses at the same horizon, using only figures out at the time. It must hold
+    70-90% of outturns, as the fan chart's test did (the fan held only 53-61%).
+  - `cpi_weo_realtime` v3: the real-time inflation AR with training years capped at 40% and
+    high-inflation cases left out, since v2 blew up on hyperinflation countries. The v2 verdict
+    stays on record.
+- Official forecasts shows the IMF projection moved toward the app's nowcast of the year while
+  `gdp_imf_nowcast_adjusted` passes (it beat the IMF by 13% on 30 November). It replaces the
+  corrected GDP line when both pass; not an official forecast, never part of the spread.
 - Forecast evaluations also read the app's own saved OECD quarterly GDP (`data/live/oecd-qna.json`)
   when the feed does not answer and no evaluation copy exists yet, so the first run after an outage
   still has the series. Same 30-day limit; the problems list names the day it was read.

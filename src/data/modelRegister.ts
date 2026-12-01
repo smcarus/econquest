@@ -716,7 +716,7 @@ export const MODEL_REGISTER: RegisterEntry[] = [
     where: 'Country Research > History & data (Debt sustainability, fan chart)',
     use: 'Research',
     status: 'not_validated',
-    testPlan: 'Pre-registered (docs/validation/forecasts/debt_fan_coverage.json): the fan rebuilt at each past October IMF WEO edition (its actual years and its projections, saved in data/local/weo-vintages/) must hold the later debt outturn inside the 10-90 band 70-90% of the time at every horizon 1-5 years, whole target years resampled. Run with npm run forecast:evaluate.',
+    testPlan: 'Pre-registered (docs/validation/forecasts/debt_fan_coverage.json): the fan rebuilt at each past October IMF WEO edition (its actual years and its projections, saved in data/local/weo-vintages/) must hold the later debt outturn inside the 10-90 band 70-90% of the time at every horizon 1-5 years, whole target years resampled. A second test (debt_fan_imf_errors.json, registered 1 December 2026 after the first failed with 53-61% inside) checks a band sized from the IMF\'s own past debt misses instead. Run with npm run forecast:evaluate.',
     limits: 'Past shocks only; no fiscal reaction; IMF baseline as given.',
     code: 'src/utils/debtFan.ts, src/utils/fanCoverage.ts',
     panels: [],

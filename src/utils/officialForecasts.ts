@@ -240,7 +240,8 @@ export interface OfficialForecastsReply {
 
 /**
  * The IMF's projection for this year corrected with the figures published since, by the rule of a
- * pre-registered test that passed (gdp_imf_adjusted, cpi_imf_adjusted; src/utils/weoAdjusted.ts).
+ * pre-registered test that passed (gdp_imf_nowcast_adjusted, else gdp_imf_adjusted; cpi_imf_adjusted;
+ * src/utils/weoAdjusted.ts, src/utils/weoNowcast.ts).
  * Shown only while that test passes; not an official forecast, so never part of the spread.
  */
 export interface CorrectedImf {
@@ -254,6 +255,8 @@ export interface CorrectedImf {
   asOf: string;
   /** Typical size of the corrected forecast's past misses (standard deviation, points). */
   sd: number;
+  /** gdp_nowcast: moved toward the app's nowcast of the year (sofar.value), not corrected with the year so far. */
+  kind?: 'gdp_nowcast';
 }
 
 export interface PassingCorrection {
@@ -273,7 +276,7 @@ export function correctedImf(imfRow: ForecastRow | undefined, year: string, iso3
   if (!sofar) return undefined;
   // The rule of src/utils/weoAdjusted.ts (applyImfCorrection), written out here to keep this file light.
   const value = imf + pass.rule.a + pass.rule.b * sofar.share * (sofar.value - imf);
-  return { test: pass.test, ranAt: pass.ranAt, year, imf, value: round1(value), sofar: { value: round1(sofar.value), share: sofar.share }, asOf: pass.rule.asOf, sd: round1(pass.rule.sd) };
+  return { test: pass.test, ranAt: pass.ranAt, year, imf, value: round1(value), sofar: { value: round1(sofar.value), share: sofar.share }, asOf: pass.rule.asOf, sd: round1(pass.rule.sd), ...(pass.rule.kind === 'gdp_nowcast' ? { kind: 'gdp_nowcast' as const } : {}) };
 }
 
 /** Puts one country's rows together for this year and the next two, with the spread per year. */

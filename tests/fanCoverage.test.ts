@@ -87,3 +87,45 @@ test('WEO edition file names read back as their edition, and every layout is tri
   assert.ok(urls.some((u) => u.endsWith('/weo/2019/02/weodata/WEOOct2019all.xls')));
   assert.ok(urls.some((u) => u.includes('/2019/October/WEOOct2019all.ashx')));
 });
+
+// IMF-miss band (debt_fan_imf_errors): 19 countries whose debt projections are off by a fixed
+// -4.5% to +4.5% (C00 is right), plus two far outliers, 20% too high (HIGH) and 20% too low (LOW).
+const BIASES: Record<string, number> = { HIGH: 1.2, LOW: 0.8 };
+for (let k = -9; k <= 9; k++) BIASES[`C${k < 0 ? 'm' : ''}${String(Math.abs(k)).padStart(2, '0')}`] = 1 + k * 0.005;
+function missEdition(vintage: string): WeoEdition {
+  const vy = Number(vintage.slice(0, 4));
+  const est = vy - 2;
+  const truth = (y: number) => 50 + (y - 1980) * 0.3 + wobble(y);
+  const row = (bias: number) => ({
+    estimatesAfter: est,
+    years: Object.fromEntries(Array.from({ length: vy + 6 - 1980 }, (_, k) => 1980 + k).map((y) => [String(y), Number((truth(y) * (y > est ? bias : 1)).toFixed(4))])),
+  });
+  return { vintage, publishedBy: `${vintage}-28`, file: `WEO${vintage}.xls`, rows: Object.fromEntries(Object.entries(BIASES).map(([iso, b]) => [iso, { GGXWDG_NGDP: row(b) }])) };
+}
+const missSpec = (minPastErrors: number): FanCoverageSpec => ({
+  ...spec(),
+  id: 'debt_fan_imf_errors',
+  params: { originMonth: 10, fallbackMonth: 9, horizons: 3, resamples: 200, seed: 7, band: 'imf_errors', minPastErrors, lowerQ: 0.1, upperQ: 0.9 },
+});
+
+test('IMF-miss band: sized only from earlier editions\' misses, judged with the origin edition\'s figures', () => {
+  const store: WeoVintageStore = { editions: Array.from({ length: 12 }, (_, k) => missEdition(`${2005 + k}-10`)), skipped: [] };
+  const { cases, origins } = fanCoverageCases(store, missSpec(20));
+  assert.equal(origins.length, 12);
+  assert.ok(cases.length > 0);
+  // 2005 has no earlier edition, so no band can be built there.
+  assert.ok(!cases.some((c) => c.origin === '2005-10'));
+  for (const c of cases) {
+    assert.ok(c.p10 < c.p90);
+    if (c.where === 'C00') assert.ok(c.inside, `C00 ${c.origin} h${c.h}`);
+    if (c.where === 'HIGH') assert.ok(c.actual < c.p10, `HIGH ${c.origin} h${c.h} below the band`);
+    if (c.where === 'LOW') assert.ok(c.actual > c.p90, `LOW ${c.origin} h${c.h} above the band`);
+  }
+  const j = judgeFanCoverage(missSpec(20), cases, origins);
+  assert.ok(j.coverage.every((h) => h.coverage > 0.7 && h.coverage < 1));
+});
+
+test('IMF-miss band: no band until enough past misses', () => {
+  const store: WeoVintageStore = { editions: Array.from({ length: 6 }, (_, k) => missEdition(`${2005 + k}-10`)), skipped: [] };
+  assert.equal(fanCoverageCases(store, missSpec(10_000)).cases.length, 0);
+});

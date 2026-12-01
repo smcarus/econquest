@@ -1,0 +1,43 @@
+{
+  "id": "cpi_weo_realtime",
+  "version": 3,
+  "registeredOn": "2026-12-01",
+  "registeredBy": "Sam (owner) asked for it on 2026-12-01; registered before any run of this version",
+  "hypothesis": "An AR on yearly consumer price inflation (lag 0-2 by BIC), fitted at each past IMF WEO edition on the last 18 years that edition marks as actual data with each training year capped at 40%, has a lower RMSE than carrying the last actual year on, one and two years ahead, scored against the first edition that marks the target year as actual. Cases where the last actual year or the outturn is above 40% in absolute value are left out for both forecasts. Every country the saved editions cover.",
+  "target": "cpi_weo_realtime_a",
+  "retestOf": {
+    "version": 2,
+    "verdict": "failed: relRMSE 340 one year ahead and 30,422 two years ahead (30 November 2026, 29 editions)",
+    "change": "Version 2 fitted the AR on raw inflation, so countries with hyperinflation in the window (Venezuela among them) gave explosive forecasts that swamped every other country. Version 3 caps each training year at 40% (params.trainCap) and leaves out cases where the last actual year or the outturn is above 40% (params.maxAbsValue), the same limit the IMF-based inflation tests use. Everything else is as in version 2. The version 2 verdict stays on record."
+  },
+  "params": {
+    "maxLag": 2,
+    "d": 0,
+    "intercept": 1,
+    "window": 18,
+    "minTrain": 18,
+    "trainCap": 40,
+    "maxAbsValue": 40
+  },
+  "benchmark": "naive",
+  "horizons": [
+    1,
+    2
+  ],
+  "sample": {
+    "from": "2008-01"
+  },
+  "passMark": {
+    "maxRelRmse": 0.95,
+    "maxPValue": 0.1,
+    "minSeriesShare": 0.5,
+    "minCasesPerHorizon": 500,
+    "minYears": 8
+  },
+  "knownLimits": [
+    "Leaving out high-inflation cases means the verdict says nothing about countries in or near hyperinflation; the app's forecast for those countries is not covered by this test.",
+    "The plain AR on uncapped years is reported beside the verdict as others.ar.",
+    "Reads only the WEO editions saved in data/local/weo-vintages/.",
+    "The IMF's own projection in the origin edition is reported beside the verdict, not used for it."
+  ]
+}

@@ -110,9 +110,9 @@ export const OfficialForecastsPanel: React.FC<{ iso3: string; countryName: strin
               )}
               {m.corrected && (
                 <div className="mt-2 border-l-2 border-blue-500 pl-3 text-sm" data-official-forecasts-corrected={m.measure}>
-                  <p className="font-medium text-slate-900 dark:text-white">{t('of_corrTitle')}</p>
+                  <p className="font-medium text-slate-900 dark:text-white">{t(m.corrected.kind === 'gdp_nowcast' ? 'of_corrNowcastTitle' : 'of_corrTitle')}</p>
                   <p className="text-slate-800 dark:text-slate-200">
-                    {t('of_corrSentence', {
+                    {t(m.corrected.kind === 'gdp_nowcast' ? 'of_corrNowcastSentence' : 'of_corrSentence', {
                       year: m.corrected.year,
                       imf: m.corrected.imf,
                       value: m.corrected.value,
