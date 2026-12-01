@@ -78,6 +78,7 @@ half the series with five or more cases. A p-value of 0.00025 is the smallest 4,
 | Financial inclusion | Research | Description, not a tested signal | None |
 | Population outlook | Research | Description, not a tested signal | None |
 | Poverty detail | Research | Description, not a tested signal | None |
+| Health, education and basic services | Research | Description, not a tested signal | None |
 | Commodity prices and terms of trade | Research | Description, not a tested signal | None |
 | Aid received | Research | Description, not a tested signal | None |
 | Food prices and food security | Research | Description, not a tested signal | None |
@@ -1124,6 +1125,18 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **How it is tested:** Description, not a tested signal: published household survey figures, not a forecast.
 - **Limits:** Surveys every three to five years in most lower-income countries; national lines differ between countries; surveys miss most top incomes; income and consumption surveys are not comparable.
 - **Code:** `src/utils/povertyDetail.ts, src/components/PovertyDetailPanel.tsx`
+
+### Health, education and basic services
+
+- **Says:** How long people live, child and maternal deaths, stunting, vaccination, health service coverage and out-of-pocket costs; school completion, children out of school, learning poverty, literacy; electricity, water and toilets, each against about ten years earlier.
+- **Rule:** Latest year before this one, up to 15 years back; earlier = the year closest to ten years before (8 to 12); better or worse in the direction good for people; spending shown, not judged.
+- **Reads:** World Bank WDI: SP.DYN.LE00.IN, SH.DYN.MORT, SH.STA.MMRT, SH.STA.STNT.ZS, SH.IMM.MEAS, SH.UHC.SRVS.CV.XD, SH.XPD.CHEX.GD.ZS, SH.XPD.OOPC.CH.ZS, SE.PRM.CMPT.ZS, SE.SEC.CMPT.LO.ZS, SE.PRM.UNER.ZS, SE.LPV.PRIM, SE.ADT.LITR.ZS, SE.XPD.TOTL.GD.ZS, EG.ELC.ACCS.ZS, SH.H2O.BASW.ZS, SH.STA.BASS.ZS
+- **Shows in:** Country Research > History & data (Health, education and basic services)
+- **Use:** Research
+- **Status:** Description, not a tested signal
+- **How it is tested:** Description, not a tested signal: published figures from UN agencies through the World Bank, not a forecast.
+- **Limits:** Many are modelled estimates (child and maternal deaths) or come from surveys every few years (stunting, literacy, learning); completion rates can pass 100%; national definitions differ.
+- **Code:** `src/utils/healthEducation.ts, src/components/HealthEducationPanel.tsx`
 
 ### Commodity prices and terms of trade
 

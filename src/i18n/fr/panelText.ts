@@ -916,4 +916,7 @@ export const PANEL_TEXT_FR: Record<string, string> = {
   "The World Bank publishes no poverty rate at the national line for this country in the last 15 years": "La Banque mondiale ne publie aucun taux de pauvreté au seuil national pour ce pays depuis 15 ans",
   "No household survey for this country in the last 15 years in the World Bank Poverty and Inequality Platform": "Aucune enquête auprès des ménages pour ce pays depuis 15 ans dans la Plateforme sur la pauvreté et les inégalités de la Banque mondiale",
   "World Bank Poverty and Inequality Platform, through World Development Indicators (household surveys), CC BY 4.0": "Plateforme sur la pauvreté et les inégalités de la Banque mondiale, via les Indicateurs du développement dans le monde (enquêtes auprès des ménages), CC BY 4.0",
+  // PP3 health, education and basic services
+  "The World Bank publishes none of these figures for this country": "La Banque mondiale ne publie aucun de ces chiffres pour ce pays",
+  "World Bank World Development Indicators (WHO, UNICEF, UN IGME, UN MMEIG, UNESCO Institute for Statistics, WHO/UNICEF JMP, IEA/IRENA/UN SDG 7 tracking), CC BY 4.0": "Indicateurs du développement dans le monde de la Banque mondiale (OMS, UNICEF, IGME de l’ONU, MMEIG de l’ONU, Institut de statistique de l’UNESCO, JMP OMS/UNICEF, suivi de l’ODD 7 AIE/IRENA/ONU), CC BY 4.0",
 };
