@@ -5,6 +5,7 @@ import { ValidationBadge } from './ValidationBadge';
 import { Landmark } from 'lucide-react';
 import { Area, CartesianGrid, ComposedChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { DsaOutcome, ScenarioId } from '../utils/debtSustainability';
+import { dsaGapNote } from '../utils/debtSustainability';
 import type { DebtFanOutcome } from '../utils/debtFan';
 import type { FanCoverageNote } from '../utils/fanCoverageNote';
 import type { CostedOptionsOutcome } from '../utils/costedOptions';
@@ -116,6 +117,14 @@ export const DebtSustainabilityPanel: React.FC<{ iso3: string; countryName: stri
             <p className="text-sm text-slate-900 dark:text-white" data-dsa-sentence="true">
               {tx(reply.sentence || '')}
             </p>
+            {(() => {
+              const gap = dsaGapNote(reply);
+              return gap ? (
+                <p className="text-sm text-slate-700 dark:text-slate-200" data-dsa-gap="true">
+                  {tx(gap.fact)} {tx(gap.why)}
+                </p>
+              ) : null;
+            })()}
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm tabular-nums">
               <div>
                 <dt className="ui-label">{t('dsa_debtYear', { year: reply.lastOutturnYear })}</dt>
