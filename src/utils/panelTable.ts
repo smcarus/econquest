@@ -19,16 +19,50 @@ export interface PanelFigure {
   from: 'snapshot' | 'series';
   /** Snapshot field, for snapshot figures. */
   field?: string;
+  /** Picker heading. Market rows are hidden when the markets switch is off. */
+  group: PanelGroup;
 }
 
-export const PANEL_FIGURES: PanelFigure[] = [
-  { id: 'policy_rate', label: 'Policy rate', unit: '%', from: 'series' },
-  { id: 'cpi_monthly', label: 'Inflation, monthly', unit: '% year on year', from: 'series' },
-  ...ARCHIVE_FIGURES.map((f) => ({ id: f.id, label: f.label, unit: f.unit, from: 'snapshot' as const, field: f.field })),
-  { id: 'cli', label: 'OECD leading indicator', unit: 'index, 100 = trend', from: 'series' },
-  { id: 'cftc_lev_net', label: 'Futures positioning (leveraged funds)', unit: '% of open interest, net long', from: 'series' },
-  { id: 'tic_holdings', label: 'US Treasuries held', unit: 'USD bn', from: 'series' },
+export type PanelGroup = 'economy' | 'fiscal' | 'people' | 'markets';
+export const PANEL_GROUPS: PanelGroup[] = ['economy', 'fiscal', 'people', 'markets'];
+
+/**
+ * Yearly IMF and World Bank series the country page already shows, added for public finance and
+ * development work. Labels and units are copied from OFFICIAL_FIGURES (src/utils/officialHistory.ts;
+ * a test keeps them equal) so the start-up bundle does not carry that whole list.
+ */
+const OFFICIAL_PANEL: PanelFigure[] = [
+  { id: 'revenue', label: 'Government revenue', unit: '% of GDP', from: 'series', group: 'fiscal' },
+  { id: 'tax_revenue', label: 'Tax revenue, central government', unit: '% of GDP', from: 'series', group: 'fiscal' },
+  { id: 'expenditure', label: 'Government expenditure', unit: '% of GDP', from: 'series', group: 'fiscal' },
+  { id: 'overall_balance', label: 'Overall fiscal balance', unit: '% of GDP', from: 'series', group: 'fiscal' },
+  { id: 'interest_revenue', label: 'Interest payments, central government', unit: '% of revenue', from: 'series', group: 'fiscal' },
+  { id: 'unemployment', label: 'Unemployment rate', unit: '%', from: 'series', group: 'people' },
+  { id: 'youth_unemployment', label: 'Youth unemployment', unit: '% of workers aged 15-24', from: 'series', group: 'people' },
+  { id: 'gini', label: 'Inequality (Gini index)', unit: 'index (0 = equal, 100 = one person has all)', from: 'series', group: 'people' },
+  { id: 'poverty_lowest', label: 'Poverty rate, lowest international line', unit: '% of people', from: 'series', group: 'people' },
+  { id: 'life_expectancy', label: 'Life expectancy at birth', unit: 'years', from: 'series', group: 'people' },
+  { id: 'remittances', label: 'Remittances received', unit: '% of GDP', from: 'series', group: 'people' },
+  { id: 'aid_gni', label: 'Net development aid received, % of GNI', unit: '% of gross national income', from: 'series', group: 'people' },
+  { id: 'account_all', label: 'Account ownership, adults', unit: '% of people aged 15 and over', from: 'series', group: 'people' },
 ];
+
+const ARCHIVE_GROUP: Record<string, PanelGroup> = { debt_gdp: 'fiscal', primary_balance: 'fiscal', external_debt: 'fiscal', yield_10y: 'fiscal', cds_5y: 'fiscal' };
+
+export const PANEL_FIGURES: PanelFigure[] = [
+  { id: 'policy_rate', label: 'Policy rate', unit: '%', from: 'series', group: 'economy' },
+  { id: 'cpi_monthly', label: 'Inflation, monthly', unit: '% year on year', from: 'series', group: 'economy' },
+  ...ARCHIVE_FIGURES.map((f) => ({ id: f.id, label: f.label, unit: f.unit, from: 'snapshot' as const, field: f.field, group: ARCHIVE_GROUP[f.id] ?? ('economy' as const) })),
+  { id: 'cli', label: 'OECD leading indicator', unit: 'index, 100 = trend', from: 'series', group: 'economy' },
+  ...OFFICIAL_PANEL,
+  { id: 'cftc_lev_net', label: 'Futures positioning (leveraged funds)', unit: '% of open interest, net long', from: 'series', group: 'markets' },
+  { id: 'tic_holdings', label: 'US Treasuries held', unit: 'USD bn', from: 'series', group: 'markets' },
+];
+
+/** The figures the picker offers: market rows only while the markets switch is on. */
+export function panelFiguresShown(marketsOn: boolean): PanelFigure[] {
+  return marketsOn ? PANEL_FIGURES : PANEL_FIGURES.filter((f) => f.group !== 'markets');
+}
 
 export const DEFAULT_PANEL_FIGURES = ['policy_rate', 'cpi_monthly', 'gdp_growth', 'debt_gdp', 'primary_balance', 'reserves_months', 'current_account', 'yield_10y'];
 

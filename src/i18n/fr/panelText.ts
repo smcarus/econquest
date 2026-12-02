@@ -926,4 +926,8 @@ export const PANEL_TEXT_FR: Record<string, string> = {
   "UNHCR figures not downloaded yet (they download when this panel opens while online)": "Les chiffres du HCR ne sont pas encore téléchargés (ils se téléchargent à l’ouverture de ce panneau en ligne)",
   "UNHCR reports no refugees, asylum seekers or displaced people for this country in the last 15 years": "Le HCR ne signale aucun réfugié, demandeur d’asile ou déplacé pour ce pays depuis 15 ans",
   "UNHCR Refugee Population Statistics Database (www.unhcr.org/refugee-statistics), CC BY 4.0; terms: https://www.unhcr.org/terms-use-datasets": "Base de données statistiques sur les populations réfugiées du HCR (www.unhcr.org/refugee-statistics), CC BY 4.0 ; conditions : https://www.unhcr.org/terms-use-datasets",
+  "Life expectancy at birth": "Espérance de vie à la naissance",
+  "Net development aid received, % of GNI": "Aide publique au développement nette reçue, % du RNB",
+  "% of gross national income": "% du revenu national brut",
+  "Account ownership, adults": "Détention d’un compte, adultes",
 };

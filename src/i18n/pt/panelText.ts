@@ -919,4 +919,8 @@ export const PANEL_TEXT_PT: Record<string, string> = {
   "UNHCR figures not downloaded yet (they download when this panel opens while online)": "Os números do ACNUR ainda não foram baixados (são baixados quando este painel é aberto com conexão)",
   "UNHCR reports no refugees, asylum seekers or displaced people for this country in the last 15 years": "O ACNUR não informa refugiados, solicitantes de asilo nem deslocados para este país nos últimos 15 anos",
   "UNHCR Refugee Population Statistics Database (www.unhcr.org/refugee-statistics), CC BY 4.0; terms: https://www.unhcr.org/terms-use-datasets": "Base de dados de estatísticas de população refugiada do ACNUR (www.unhcr.org/refugee-statistics), CC BY 4.0; termos: https://www.unhcr.org/terms-use-datasets",
+  "Life expectancy at birth": "Expectativa de vida ao nascer",
+  "Net development aid received, % of GNI": "Ajuda oficial ao desenvolvimento líquida recebida, % da RNB",
+  "% of gross national income": "% da renda nacional bruta",
+  "Account ownership, adults": "Titularidade de contas, adultos",
 };
