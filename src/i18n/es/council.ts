@@ -21,6 +21,7 @@ export const COUNCIL_ES: Messages<typeof COUNCIL> = {
   chartsHelp:
     'Pida un gráfico con palabras, en inglés, por ejemplo “chart Brazil’s policy rate against inflation and test which moves first” (trace la tasa de política de Brasil frente a la inflación y pruebe cuál se mueve primero). El agente de gráficos dibuja las series que tiene la aplicación y puede hacer pruebas de correlación, regresión, adelanto y retardo, Granger, estacionariedad (ADF) y tendencia (filtro HP). Para comparar países, pide un diagrama de dispersión, por ejemplo “scatter government debt against bond yields across countries”. O empieza con uno de estos:',
   addedSession: 'Añadidos para las preguntas de esta sesión, no están en su lista de seguimiento: {list}.',
+  openDebtChart: 'Abrir el gráfico de deuda de {country}: trayectorias a cinco años, escenarios de estrés y el saldo que estabiliza la deuda',
   choosing: 'Preguntando al modelo de IA qué agentes deben responder…',
   runFullMessage: 'Ejecutar el consejo completo sobre {country}',
   fullCouncil: 'Consejo completo',

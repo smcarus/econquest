@@ -154,6 +154,9 @@ export const BRIEF_TEXT_ES: Record<string, string> = {
   '{source} published target, not re-checked': 'meta publicada por {source}, sin volver a comprobar',
 
   // Why a figure is missing ("Why missing?").
+  "Needs the saved IMF history": "Necesita el historial guardado del FMI",
+  "Worked out from the saved IMF history of debt, growth, inflation and interest. It fills in once that history is saved: open Research > History & data for this country once.": "Se calcula con el historial guardado del FMI de deuda, crecimiento, inflación e intereses. Aparece cuando ese historial está guardado: abra una vez Investigación > Historia y datos para este país.",
+  "model: debt x (interest - nominal growth) / (1 + nominal growth) on the IMF projection averages, as in the Debt sustainability tool": "modelo: deuda x (interés - crecimiento nominal) / (1 + crecimiento nominal) con los promedios de la proyección del FMI, como en la herramienta de sostenibilidad de la deuda",
   'Needs the average interest rate on government debt, which no connected source provides yet.':
     'Necesita el tipo de interés medio de la deuda del gobierno, que todavía no da ninguna fuente conectada.',
   'Needs official 2-year and 10-year yields, which are not connected yet.': 'Necesita los rendimientos oficiales a 2 y 10 años, que todavía no están conectados.',

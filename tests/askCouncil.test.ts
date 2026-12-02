@@ -308,3 +308,19 @@ test('whole-list note counts benchmark markets apart from the watchlist', async 
   assert.equal(wholeListNote([{}, {}, {}, {}, {}, { isBenchmark: true }]), 'the whole watchlist (5 countries) and 1 benchmark market');
   assert.equal(wholeListNote([{}, {}]), 'the whole watchlist (2 countries)');
 });
+
+test('after a debt question the follow-ups stay on public finance, and market ones go when markets are off', async () => {
+  const { suggestFollowUps, FISCAL_FOLLOW_UP, POLITICS_FOLLOW_UP_NO_MARKETS } = await import('../src/utils/askCouncil.ts');
+  const plan = planCouncil("Is Brazil's government debt on a rising path?", ALL);
+  assert.ok(plan.agents.some((a) => a.id === 'fiscal'));
+  const s = suggestFollowUps(plan, runCouncil("Is Brazil's government debt on a rising path?", plan, ALL));
+  assert.equal(s[0], FISCAL_FOLLOW_UP);
+  assert.ok(!s.some((q) => /prediction markets|cheap or rich|herding/.test(q)), s.join(' | '));
+  // The debt-stable follow-up is itself answered by the Fiscal & Debt agent.
+  assert.ok(planCouncil(`${FISCAL_FOLLOW_UP} Brazil`, ALL).agents.some((a) => a.id === 'fiscal'));
+  // Markets off: no bond or herding follow-ups, and the news one leaves out prediction markets.
+  const cb = planCouncil('Is Turkey behind the curve?', ALL);
+  const off = suggestFollowUps(cb, runCouncil('Is Turkey behind the curve?', cb, ALL), { marketsOn: false });
+  assert.ok(!off.some((q) => /prediction markets|cheap or rich|herding/.test(q)), off.join(' | '));
+  assert.ok(off.includes(POLITICS_FOLLOW_UP_NO_MARKETS) || !off.some((q) => /news tone/.test(q)));
+});

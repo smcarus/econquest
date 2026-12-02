@@ -1,5 +1,8 @@
 /** Council chat and the Agents panel, drawn from the conversation in CouncilChatState.tsx. Loaded on first show. */
 import { useMarketsOn } from './MarketsContext';
+
+/** Research > History & data > Debt sustainability (src/utils/countryTools.ts). */
+const DEBT_CHART_ANCHOR = 'tool-debt-sustainability';
 import { SettingsText } from './SettingsText';
 import { CiteButton } from './CiteButton';
 import { FlagButton, RateAnswer } from './FeedbackControls';
@@ -44,7 +47,8 @@ const QuantDeskCard = lazyNamed(() => import('./QuantDeskCard'), 'QuantDeskCard'
 const QuestLinks = lazyNamed(() => import('./QuestLinks'), 'QuestLinks');
 
 export const AskCouncilPanel: React.FC<{
-  onOpenCountry: (item: LiveWatchlistItem) => void;
+  /** Opens the country; with `anchor`, one of its Research tools (src/utils/countryTools.ts ids). */
+  onOpenCountry: (item: LiveWatchlistItem, anchor?: string) => void;
   onSendToReports: () => void;
   fullCouncil?: FullCouncilStep;
   /** "Uses:" line linking back to Workspace > Your inputs. */
@@ -675,9 +679,17 @@ export const AskCouncilPanel: React.FC<{
             )}
             {councilReply(current, true)}
             {/* Follow-up questions sit under the answer, not above the question box, so on a phone the answer keeps the screen. */}
+            {/* A debt answer about one country links to the debt chart that works it out in full. */}
+            {!busy && asked.plan.agents.some((a) => a.id === 'fiscal') && asked.plan.countries.length === 1 && (
+              <p className="pl-3 text-sm" data-council-debt-chart="true">
+                <button type="button" className="text-sky-700 dark:text-sky-300 hover:underline" onClick={() => onOpenCountry(asked.plan.countries[0], DEBT_CHART_ANCHOR)}>
+                  {tr('openDebtChart', { country: asked.plan.countries[0].countryName })}
+                </button>
+              </p>
+            )}
             {!busy && (
               <div className="flex flex-wrap gap-1.5 pl-3" data-council-followup="true">
-                {suggestFollowUps(asked.plan, asked.answers).map((sug) => (
+                {suggestFollowUps(asked.plan, asked.answers, { marketsOn }).map((sug) => (
                   <button key={sug} type="button" className="ui-pill" onClick={() => void ask(sug, 'followup')}>
                     {sug}
                   </button>

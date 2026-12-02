@@ -21,6 +21,7 @@ export const COUNCIL_PT: Messages<typeof COUNCIL> = {
   chartsMenu: "Gráficos e testes estatísticos",
   chartsHelp: "Peça um gráfico em palavras, como “chart Brazil’s policy rate against inflation and test which moves first”. O Agente de Gráficos desenha as séries que o app tem e pode fazer testes de correlação, regressão, antecedência/defasagem, Granger, estacionariedade (ADF) e tendência (filtro HP). Para comparar países, peça um gráfico de dispersão, como “scatter government debt against bond yields across countries”. Ou comece por um destes:",
   addedSession: "Adicionados para as perguntas desta sessão, não à sua lista: {list}.",
+  openDebtChart: 'Abrir o gráfico da dívida de {country}: trajetórias em cinco anos, cenários de estresse e o saldo que estabiliza a dívida',
   choosing: "Perguntando ao modelo de IA quais agentes devem responder…",
   runFullMessage: "Executar o conselho completo sobre {country}",
   fullCouncil: "Conselho completo",
