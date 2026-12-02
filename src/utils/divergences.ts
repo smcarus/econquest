@@ -13,6 +13,7 @@
  * show, but below a smaller one built on live data, and every line says which it is.
  */
 import { formatMonth } from './oecdSdmx';
+import { verdictAge } from './verdictAge';
 import type { LiveWatchlistItem } from '../types/council';
 import { POLITICAL_FISCAL_CATEGORIES, upcomingOfficialEvents } from '../data/officialCalendar';
 import { INFLATION_TARGETS } from './marketsMacro';
@@ -90,8 +91,10 @@ export const cdsTag = (it: LiveWatchlistItem): { q: Quality; src: string } =>
       : { q: 'sample', src: 'sample' };
 
 /** Real policy rate against inflation and target. */
-export function policySignal(it: LiveWatchlistItem): Divergence | null {
+export function policySignal(it: LiveWatchlistItem, now: Date = new Date()): Divergence | null {
   if (it.cpiInflationPct === undefined || it.policyRatePct === undefined) return null;
+  // No verdict on a monthly inflation figure two years old or more (src/utils/verdictAge.ts).
+  if (it.cpiSource === 'oecd' && verdictAge(it.cpiMonth, now)?.tooOld) return null;
   const real = it.policyRatePct - it.cpiInflationPct;
   const target = INFLATION_TARGETS[it.iso3];
   const gap = target ? it.cpiInflationPct - target.pct : undefined;

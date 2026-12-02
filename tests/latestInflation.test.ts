@@ -10,8 +10,8 @@ const monthly = { month: '2026-09', yoyPct: 4.58, basis: 'national' as const, lo
 
 test('the monthly reading wins over the IMF yearly average, and each reading names itself', () => {
   const open = { imfIndicators: { years: { 'imf.cpiInflationPct': '2025' } } } as never;
-  assert.deepEqual(latestInflation(open, 5.0, { oecdCpi: monthly as never }), { pct: 4.58, source: 'Banco Central do Brasil, IPCA 12-month inflation, Sep 2026', monthly: true });
-  assert.deepEqual(latestInflation(open, 5.0, {}), { pct: 5.0, source: 'IMF WEO, 2025 average', monthly: false });
+  assert.deepEqual(latestInflation(open, 5.0, { oecdCpi: monthly as never }), { pct: 4.58, source: 'Banco Central do Brasil, IPCA 12-month inflation, Sep 2026', monthly: true, period: '2026-09' });
+  assert.deepEqual(latestInflation(open, 5.0, {}), { pct: 5.0, source: 'IMF WEO, 2025 average', monthly: false, period: '2025' });
   assert.equal(latestInflation(open, undefined, {}), undefined);
 });
 
