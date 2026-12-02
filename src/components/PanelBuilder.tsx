@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Table2 } from 'lucide-react';
 import { useT, useTx } from '../i18n/useLang';
 import { TOOLS } from '../i18n/messages/tools';
-import { DEFAULT_PANEL_FIGURES, PANEL_FIGURES, type PanelCell } from '../utils/panelTable';
+import { DEFAULT_PANEL_FIGURES, PANEL_GROUPS, panelFiguresShown, type PanelCell } from '../utils/panelTable';
+import { useMarketsOn } from './MarketsContext';
 
 /**
  * Workspace > Compare countries: pick countries and figures, see one table, download it.
@@ -28,6 +29,10 @@ export const PanelBuilder: React.FC<{ countries: Country[] }> = ({ countries }) 
   const [loading, setLoading] = useState(false);
   const t = useT(TOOLS);
   const tx = useTx();
+  const marketsOn = useMarketsOn();
+  const offered = useMemo(() => panelFiguresShown(marketsOn), [marketsOn]);
+  // A market figure picked before the switch went off is dropped from the request too.
+  const asked = useMemo(() => figures.filter((id) => offered.some((f) => f.id === id)), [figures, offered]);
 
   // Keep the picks in step when the watchlist changes.
   useEffect(() => {
@@ -39,12 +44,12 @@ export const PanelBuilder: React.FC<{ countries: Country[] }> = ({ countries }) 
   }, [countries.map((c) => c.iso3).join(',')]);
 
   const query = useMemo(
-    () => `countries=${encodeURIComponent(picked.join(','))}&figures=${encodeURIComponent(figures.join(','))}&mode=${mode}`,
-    [picked, figures, mode]
+    () => `countries=${encodeURIComponent(picked.join(','))}&figures=${encodeURIComponent(asked.join(','))}&mode=${mode}`,
+    [picked, asked, mode]
   );
 
   const build = () => {
-    if (!picked.length || !figures.length) return;
+    if (!picked.length || !asked.length) return;
     setLoading(true);
     setError(null);
     fetch(`/api/panel?${query}`)
@@ -57,7 +62,7 @@ export const PanelBuilder: React.FC<{ countries: Country[] }> = ({ countries }) 
       .finally(() => setLoading(false));
   };
 
-  const shownFigures = PANEL_FIGURES.filter((f) => figures.includes(f.id));
+  const shownFigures = offered.filter((f) => asked.includes(f.id));
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const cell = (iso3: string, id: string) => cells?.find((c) => c.iso3 === iso3 && c.figureId === id);
 
@@ -88,13 +93,24 @@ export const PanelBuilder: React.FC<{ countries: Country[] }> = ({ countries }) 
         </fieldset>
         <fieldset>
           <legend className="ui-label mb-1">{t('pb_figures')}</legend>
-          <div className="flex flex-wrap gap-1.5">
-            {PANEL_FIGURES.map((f) => (
-              <label key={f.id} className="ui-pill inline-flex items-center gap-1 cursor-pointer" title={tx(f.unit)}>
-                <input type="checkbox" checked={figures.includes(f.id)} onChange={() => setFigures((p) => toggle(p, f.id))} />
-                {tx(f.label)}
-              </label>
-            ))}
+          <div className="space-y-1.5">
+            {PANEL_GROUPS.map((g) => {
+              const inGroup = offered.filter((f) => f.group === g);
+              if (!inGroup.length) return null;
+              return (
+                <div key={g} data-panel-group={g}>
+                  <p className="ui-label mb-0.5">{t(`pb_group_${g}`)}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {inGroup.map((f) => (
+                      <label key={f.id} className="ui-pill inline-flex items-center gap-1 cursor-pointer" title={tx(f.unit)}>
+                        <input type="checkbox" checked={figures.includes(f.id)} onChange={() => setFigures((p) => toggle(p, f.id))} />
+                        {tx(f.label)}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </fieldset>
         <div className="flex flex-wrap items-center gap-2">
@@ -105,13 +121,13 @@ export const PanelBuilder: React.FC<{ countries: Country[] }> = ({ countries }) 
               </button>
             ))}
           </div>
-          <button type="button" className="ui-btn ui-btn-primary" onClick={build} disabled={loading || !picked.length || !figures.length}>
+          <button type="button" className="ui-btn ui-btn-primary" onClick={build} disabled={loading || !picked.length || !asked.length}>
             {loading ? t('pb_building') : t('pb_build')}
           </button>
-          <a className={`ui-btn inline-flex ${!picked.length || !figures.length ? 'pointer-events-none opacity-50' : ''}`} href={`/api/export/panel.csv?${query}`} download>
+          <a className={`ui-btn inline-flex ${!picked.length || !asked.length ? 'pointer-events-none opacity-50' : ''}`} href={`/api/export/panel.csv?${query}`} download>
             {t('pb_csv')}
           </a>
-          <a className={`ui-btn inline-flex ${!picked.length || !figures.length ? 'pointer-events-none opacity-50' : ''}`} href={`/api/export/panel.xlsx?${query}`} download>
+          <a className={`ui-btn inline-flex ${!picked.length || !asked.length ? 'pointer-events-none opacity-50' : ''}`} href={`/api/export/panel.xlsx?${query}`} download>
             {t('pb_excel')}
           </a>
         </div>

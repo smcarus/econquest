@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_PANEL_FIGURES, MAX_PANEL_COUNTRIES, panelHistoryRows, panelLatest, panelLatestRows, PANEL_LATEST_HEADER, parseCountries, parseFigureIds } from '../src/utils/panelTable.ts';
+import { DEFAULT_PANEL_FIGURES, MAX_PANEL_COUNTRIES, panelHistoryRows, panelLatest, panelLatestRows, PANEL_LATEST_HEADER, parseCountries, parseFigureIds, PANEL_FIGURES, panelFiguresShown } from '../src/utils/panelTable.ts';
+import { OFFICIAL_FIGURES } from '../src/utils/officialHistory.ts';
 import { countrySeries } from '../src/utils/seriesHistory.ts';
 import { buildBaselineOpenData } from '../src/data/presetsAndBaselines.ts';
 
@@ -46,4 +47,28 @@ test('parsing: known figures in panel order, defaults when none; countries clean
   assert.deepEqual(parseFigureIds(''), DEFAULT_PANEL_FIGURES);
   assert.deepEqual(parseCountries('bra, MEX,bra,../x'), ['BRA', 'MEX', 'X']);
   assert.equal(parseCountries(Array.from({ length: 100 }, (_, i) => `C${i}`).join(',')).length, MAX_PANEL_COUNTRIES);
+});
+
+test('Compare countries offers public finance and people figures, and hides market rows when markets are off', () => {
+  const ids = PANEL_FIGURES.map((f) => f.id);
+  for (const id of ['tax_revenue', 'interest_revenue', 'revenue', 'expenditure', 'gini', 'poverty_lowest', 'remittances', 'aid_gni', 'account_all', 'unemployment']) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.equal(new Set(ids).size, ids.length, 'no figure listed twice');
+  const off = panelFiguresShown(false).map((f) => f.id);
+  assert.ok(!off.includes('cftc_lev_net') && !off.includes('tic_holdings'));
+  assert.ok(off.includes('yield_10y') && off.includes('tax_revenue'));
+  assert.equal(panelFiguresShown(true).length, PANEL_FIGURES.length);
+  // Every default figure stays on offer with markets off.
+  for (const id of DEFAULT_PANEL_FIGURES) assert.ok(off.includes(id), id);
+});
+
+test('the added yearly figures carry the same label and unit as the series they read', () => {
+  for (const f of PANEL_FIGURES.filter((x) => x.group === 'fiscal' || x.group === 'people')) {
+    const o = OFFICIAL_FIGURES.find((x) => x.id === f.id);
+    if (!o) continue;
+    if (f.from !== 'series') continue;
+    assert.equal(f.label, o.label, f.id);
+    assert.equal(f.unit, o.unit, f.id);
+  }
 });
