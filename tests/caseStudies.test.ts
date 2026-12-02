@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CASE_STUDIES, caseDocument, caseMarkdown, caseStudyTexts, factCitation } from '../src/data/caseStudies.ts';
+import { CASE_STUDIES, caseDocument, caseMarkdown, caseStudyTexts, factCitation, caseReviewProblem } from '../src/data/caseStudies.ts';
 import { WORKED_TEXT_ES } from '../src/i18n/es/workedText.ts';
 import { WORKED_TEXT_FR } from '../src/i18n/fr/workedText.ts';
 import { WORKED_TEXT_PT } from '../src/i18n/pt/workedText.ts';
@@ -75,4 +75,13 @@ test('every case study text is translated (usted, vous, você); quotes stay as p
     assert.ok(WORKED_TEXT_PT[s] || PT_TEXT[s], `pt: ${s}`);
   }
   for (const c of CASE_STUDIES) for (const f of c.facts) assert.equal(WORKED_TEXT_ES[f.quote], undefined, 'quotes are not translated');
+});
+
+test('a worked example starts a policy review with its question and title, and no figures', () => {
+  for (const c of CASE_STUDIES) {
+    const p = caseReviewProblem(c);
+    assert.ok(p.startsWith(c.question), c.id);
+    assert.ok(p.includes(c.title), c.id);
+    assert.ok(p.length <= 600, c.id);
+  }
 });

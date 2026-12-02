@@ -7,6 +7,7 @@
  * Your tests: Menu > Models & validation > Your tests registers a test, which is then frozen.
  * 3. One country: each of the four sections opens; History & data holds the forecast panel and the
  *    small gap model, which runs only on typed numbers.
+ * Policy review: the worked examples on the reviews page fill a new review form.
  * Policy review: the What happened after card takes your own change and, with no saved histories,
  *    says why it shows no twin.
  * 4. Settings > Free data keys: save a key, see it masked, check it is not in the keys reply or
@@ -252,6 +253,23 @@ try {
     await card.getByRole('button', { name: 'Show what happened after' }).click();
     // No saved yearly histories offline, so the card says why instead of a number.
     await card.locator('[data-missing="true"]').waitFor({ timeout: 15_000 });
+    await noCrash(page);
+  });
+
+  await step('policy review: worked examples sit on the reviews page and one starts a review form', async () => {
+    await page.getByRole('button', { name: /All policy reviews/ }).click();
+    const box = page.locator('[data-review-examples="true"]');
+    await box.waitFor({ timeout: 15_000 });
+    if ((await box.getAttribute('open')) === null) await box.locator('summary').click();
+    const ken = box.locator('[data-review-example="ken_finance_2024"]');
+    await ken.getByRole('button', { name: 'Read the case' }).click();
+    await page.locator('[data-review-example-text="ken_finance_2024"]').waitFor({ timeout: 5_000 });
+    await ken.getByRole('button', { name: 'Use this question' }).click();
+    const form = page.locator('[data-review-frame-form="true"]');
+    await form.waitFor({ timeout: 5_000 });
+    if ((await form.locator('select').first().inputValue()) !== 'KEN') throw new Error('the form did not start on Kenya');
+    if (!(await form.locator('textarea').first().inputValue()).includes('Finance Bill 2024')) throw new Error('the form did not take the case question');
+    await form.getByRole('button', { name: 'Cancel' }).click();
     await noCrash(page);
   });
 
