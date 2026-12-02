@@ -92,6 +92,7 @@ export const RESEARCH_ES: Messages<typeof RESEARCH> = {
   kc_debt: "Deuda pública",
   kc_fx: "Tipo de cambio",
   tm_allCount: "Todas las herramientas ({n})",
+  tf_label: "Herramientas para esto:",
   tg_debt: "Deuda y presupuesto",
   tg_money: "Tipos y precios",
   tg_external: "Sector externo y moneda",

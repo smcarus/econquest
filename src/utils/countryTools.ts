@@ -176,3 +176,25 @@ export const KEY_CHARTS: Array<{ series: string; label: string }> = [
   { series: 'debt_gdp', label: 'kc_debt' },
   { series: 'fx_per_usd', label: 'kc_fx' },
 ];
+
+/**
+ * "Tools for this" under each Summary figure group: the History & data tools that take that group's
+ * figures further. Keyed by the group title (src/utils/countryNotes.ts); ids from COUNTRY_TOOL_GROUPS.
+ */
+export const TOOLS_FOR_GROUP: Record<string, string[]> = {
+  'Growth and inflation': ['tool-forecast', 'tool-output-gap', 'tool-inflation-drivers'],
+  'Monetary policy': ['tool-rule-family', 'tool-local-projections', 'tool-decision-replay'],
+  'Fiscal and debt': ['tool-debt-sustainability', 'tool-gross-financing-need', 'tool-capacity'],
+  'External position': ['tool-reserve-adequacy', 'tool-external-sustainability'],
+  'Distribution and taxes': ['tool-policy-incidence', 'tool-poverty-detail'],
+  People: ['tool-financial-inclusion', 'tool-remittances', 'tool-aid'],
+  Trade: ['tool-commodity-terms'],
+  'Climate and energy': ['tool-disasters'],
+};
+
+/** The tools to offer under one Summary group, for this country; none when the group has no entry. */
+export function toolsForGroup(title: string, c: { iso3: string; currencyCode?: string }): CountryTool[] {
+  const ids = TOOLS_FOR_GROUP[title] ?? [];
+  const have = toolGroupsFor(c).flatMap((g) => g.tools);
+  return ids.map((id) => have.find((t) => t.id === id)).filter((t): t is CountryTool => Boolean(t));
+}

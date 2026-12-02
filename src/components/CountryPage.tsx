@@ -424,7 +424,6 @@ export const CountryPage: React.FC<{
           {!marketsOn && <KeyCharts onPick={(series) => setHistoryPick(series)} />}
           <ToolMenu
             country={{ iso3: run.iso3, countryName: run.countryName, currencyCode: run.openData?.currencyCode }}
-            folded={!marketsOn}
             pick={toolPick}
             onPick={(id) => {
               pickTool(id);
@@ -867,7 +866,24 @@ export const CountryPage: React.FC<{
           }
         />
       )}
-      {tab.id === 'brief' && <CountryBriefPanel key={briefView} run={run} peers={watchlistItems} view={briefView} onWriteNote={onWriteNote} />}
+      {tab.id === 'brief' && (
+        <CountryBriefPanel
+          key={briefView}
+          run={run}
+          peers={watchlistItems}
+          view={briefView}
+          onWriteNote={onWriteNote}
+          onOpenTool={
+            showHistory
+              ? (id) => {
+                  pickTool(id);
+                  onChangeTab('history');
+                  window.setTimeout(() => document.querySelector('[data-tool-menu]')?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }), 120);
+                }
+              : undefined
+          }
+        />
+      )}
     </div>
   );
 };
@@ -907,10 +923,9 @@ const ToolMenu: React.FC<{
   country: { iso3: string; countryName: string; currencyCode?: string };
   pick: string | null;
   onPick: (id: string | null) => void;
-  /** Fold the full menu behind All tools (Markets and trading off). */
-  folded?: boolean;
-}> = ({ country, pick, onPick, folded }) => {
+}> = ({ country, pick, onPick }) => {
   const t = useT(RESEARCH);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const marketsOn = useMarketsOn();
   const groups = toolGroupsFor(country)
     .map((g) => ({ ...g, tools: withoutMarkets(g.tools, marketsOn, MARKET_COUNTRY_TOOLS, (x) => x.id) }))
@@ -946,12 +961,26 @@ const ToolMenu: React.FC<{
       </div>
     );
   }
+  // Drill-down: each group folded with its count; opening one closes the others.
   const grid = (
-      <div className="p-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-4">
+      <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-2">
         {groups.map((g) => (
-          <div key={g.id} data-tool-group={g.id}>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">{t(g.label as 'tg_debt')}</h3>
-            <ul className="space-y-0.5">
+          <details
+            key={g.id}
+            data-tool-group={g.id}
+            open={openGroup === g.id}
+          >
+            <summary
+              className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-200 py-1"
+              onClick={(e) => {
+                // The app keeps which group is open, so opening one closes the others.
+                e.preventDefault();
+                setOpenGroup((cur) => (cur === g.id ? null : g.id));
+              }}
+            >
+              {t(g.label as 'tg_debt')} <span className="font-normal text-slate-500 dark:text-slate-400 [font-variant-numeric:tabular-nums]">{g.tools.length}</span>
+            </summary>
+            <ul className="space-y-0.5 pl-3 pb-2">
               {g.tools.map((x) => (
                 <li key={x.id}>
                   <button
@@ -965,7 +994,7 @@ const ToolMenu: React.FC<{
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         ))}
       </div>
   );
@@ -975,14 +1004,7 @@ const ToolMenu: React.FC<{
         <h2 className="ui-section-title">{t('tm_title', { name: country.countryName })}</h2>
         <p className="ui-label">{t('tm_note')}</p>
       </header>
-      {folded ? (
-        <details data-tool-fold="true">
-          <summary className="cursor-pointer px-4 py-2 text-sm font-medium text-blue-700 dark:text-blue-300">{t('tm_allCount', { n: groups.reduce((n, g) => n + g.tools.length, 0) })}</summary>
-          {grid}
-        </details>
-      ) : (
-        grid
-      )}
+      {grid}
     </section>
   );
 };

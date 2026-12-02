@@ -14,6 +14,7 @@ import { showFigureHelp, showGuides, showMissingHelp } from '../utils/helpLevel'
 import { useT, useTx } from '../i18n/useLang';
 import { BRIEF } from '../i18n/messages/brief';
 import { RESEARCH } from '../i18n/messages/research';
+import { toolsForGroup } from '../utils/countryTools';
 
 export type BriefView = 'economist' | 'banker' | 'official';
 
@@ -29,7 +30,9 @@ export const CountryBriefPanel: React.FC<{
   peers: WatchlistItem[];
   view: BriefView;
   onWriteNote: (view: BriefView) => void;
-}> = ({ run, peers, view: initialView, onWriteNote }) => {
+  /** Opens one History & data tool (src/utils/countryTools.ts ids); gives each figure group a "Tools for this" line. */
+  onOpenTool?: (id: string) => void;
+}> = ({ run, peers, view: initialView, onWriteNote, onOpenTool }) => {
   const [view, setView] = useState<BriefView>(initialView);
   const brief: CountryBrief = useMemo(
     () => (view === 'banker' ? bankerBrief(run, peers) : view === 'official' ? officialBrief(run) : economistBrief(run, undefined, peers)),
@@ -60,7 +63,7 @@ export const CountryBriefPanel: React.FC<{
         </header>
         <BriefSummary brief={brief} />
       </section>
-      <BriefGroups brief={brief} country={run} picker />
+      <BriefGroups brief={brief} country={run} picker onOpenTool={onOpenTool} />
     </div>
   );
 };
@@ -173,7 +176,9 @@ export const BriefGroups: React.FC<{
   country?: { iso3: string; countryName: string };
   /** One group at a time, picked from a row of buttons (with "Show all"), so a long page stays short. */
   picker?: boolean;
-}> = ({ brief, country, picker }) => {
+  /** Set on a country page: each group ends with links to the tools that take its figures further. */
+  onOpenTool?: (id: string) => void;
+}> = ({ brief, country, picker, onOpenTool }) => {
   const level = useHelpLevel();
   const t = useT(BRIEF);
   const tr = useT(RESEARCH);
@@ -253,6 +258,22 @@ export const BriefGroups: React.FC<{
             </table>
           ))}
         </div>
+        {onOpenTool && country && (() => {
+          const tools = toolsForGroup(g.title, country);
+          return tools.length ? (
+            <p className="px-4 py-2 text-sm border-t border-slate-100 dark:border-slate-800" data-tools-for={g.title}>
+              <span className="ui-label mr-1">{tr('tf_label')}</span>
+              {tools.map((x, i) => (
+                <React.Fragment key={x.id}>
+                  {i > 0 && <span className="text-slate-400"> · </span>}
+                  <button type="button" className="text-blue-700 dark:text-blue-300 hover:underline" onClick={() => onOpenTool(x.id)} data-tools-for-open={x.id}>
+                    {tr(x.label as 'tl_aid')}
+                  </button>
+                </React.Fragment>
+              ))}
+            </p>
+          ) : null;
+        })()}
       </section>
     );
   };

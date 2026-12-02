@@ -105,6 +105,7 @@ export const RESEARCH = defineMessages('research', {
   kc_debt: "Government debt",
   kc_fx: "Exchange rate",
   tm_allCount: "All tools ({n})",
+  tf_label: "Tools for this:",
   tg_debt: "Debt and budget",
   tg_money: "Rates and prices",
   tg_external: "External and currency",

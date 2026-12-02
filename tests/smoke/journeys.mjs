@@ -152,8 +152,11 @@ try {
 
     // Small gap model: offline, the fill button names what is missing and fills nothing; typed numbers draw a path.
     where = 'one country: small gap model';
-    if (await page.locator('[data-tool-open="tool-gap-model"]').count()) await page.locator('[data-tool-open="tool-gap-model"]').click();
-    else await page.locator('[data-tool-select]').selectOption('tool-gap-model');
+    // Each tool group is folded; open Growth and forecasts, then the tool.
+    if (await page.locator('[data-tool-group="growth"]').count()) {
+      await page.locator('[data-tool-group="growth"] summary').click();
+      await page.locator('[data-tool-open="tool-gap-model"]').click();
+    } else await page.locator('[data-tool-select]').selectOption('tool-gap-model');
     await page.waitForSelector('#tool-gap-model', { state: 'attached', timeout: 15_000 });
     const gm = page.locator('[data-gap-model]');
     await gm.waitFor({ timeout: 15_000 });
@@ -382,10 +385,13 @@ try {
     where = 'markets off: All tools';
     // A tool picked earlier opens the short menu; All tools goes back to the full one.
     if (await page.locator('[data-tool-all]').count()) await page.locator('[data-tool-all]').click();
-    await page.locator('[data-tool-fold]').waitFor({ timeout: 10_000 });
-    if (await page.locator('[data-tool-open]').first().isVisible()) throw new Error('the full tool menu is not folded while markets are off');
-    await page.locator('[data-tool-fold] summary').click({ timeout: 10_000 });
+    await page.locator('[data-tool-group]').first().waitFor({ timeout: 10_000 });
+    if (await page.locator('[data-tool-open]').first().isVisible()) throw new Error('the tool groups are not folded');
+    await page.locator('[data-tool-group] summary').first().click({ timeout: 10_000 });
     await page.locator('[data-tool-open]').first().waitFor({ timeout: 5_000 });
+    // One group open at a time.
+    await page.locator('[data-tool-group] summary').nth(1).click({ timeout: 10_000 });
+    if ((await page.locator('[data-tool-group][open]').count()) !== 1) throw new Error('more than one tool group open at once');
     const back = await page.request.put(`${base}/api/settings/features`, { data: { markets: 'env' } });
     if (!back.ok()) throw new Error(`could not set markets back: HTTP ${back.status()}`);
     await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 });
