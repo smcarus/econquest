@@ -90,6 +90,14 @@ export interface ChartRequest {
   show?: number[];
   /** Across countries: series hold x then y for each country in turn; one point per country, at its latest figure. */
   cross?: { x: string; y: string };
+  /** "since 2000", "from 2010": the first year to draw (YYYY). */
+  from?: string;
+}
+
+/** The first year a question asks for ("since 2000", "from 2010", "after 1995"), if any. */
+export function fromYearInQuestion(question: string): string | undefined {
+  const m = /\b(?:since|from|after|starting(?: in)?|beginning(?: in)?)\s+((?:19|20)\d{2})\b/i.exec(question);
+  return m ? m[1] : undefined;
 }
 
 /** A line worked out from the request's series: constant + sum of k x series[i], on dates all of them have. */
@@ -161,6 +169,21 @@ const SERIES_WORDS: Array<{ re: RegExp; id: string; label: string; world?: boole
   { re: /external debt/i, id: 'external_debt', label: 'External debt' },
   { re: /output gap/i, id: 'output_gap', label: 'Output gap' },
   { re: /current account/i, id: 'current_account', label: 'Current account' },
+  // Public finance and development series from the saved IMF and World Bank yearly history (src/utils/officialHistory.ts).
+  { re: /overall (?:fiscal |budget )?balance|net lending/i, id: 'overall_balance', label: 'Overall fiscal balance' },
+  { re: /tax(?:es)? revenue|tax take|tax[- ]to[- ]gdp|\btax(?:es)?\b/i, id: 'tax_revenue', label: 'Tax revenue, central government' },
+  { re: /(?:government |public )?revenues?\b/i, id: 'revenue', label: 'Government revenue' },
+  { re: /(?:government |public )(?:spending|expenditure)|\bexpenditure\b/i, id: 'expenditure', label: 'Government expenditure' },
+  { re: /youth unemployment/i, id: 'youth_unemployment', label: 'Youth unemployment' },
+  { re: /unemployment|jobless(?:ness)?/i, id: 'unemployment', label: 'Unemployment rate' },
+  { re: /\bgini\b|inequality/i, id: 'gini', label: 'Inequality (Gini index)' },
+  { re: /\bpoverty\b/i, id: 'poverty_lowest', label: 'Poverty rate, lowest international line' },
+  { re: /remittances?/i, id: 'remittances', label: 'Remittances received' },
+  { re: /development aid|foreign aid|\baid received\b|\boda\b/i, id: 'aid_usd', label: 'Net development aid received, US dollars' },
+  { re: /financial inclusion|account ownership|bank accounts?/i, id: 'account_all', label: 'Account ownership, adults' },
+  { re: /life expectancy/i, id: 'life_expectancy', label: 'Life expectancy' },
+  { re: /terms of trade/i, id: 'terms_of_trade', label: 'Terms of trade' },
+  { re: /broad money|money supply|\bm2\b/i, id: 'broad_money_gdp', label: 'Broad money' },
   { re: /primary (?:fiscal )?balance|fiscal balance|budget balance|deficit/i, id: 'primary_balance', label: 'Primary balance' },
   { re: /(?:government |public )?debt(?:[- ]to[- ]gdp| ratio)?/i, id: 'debt_gdp', label: 'Government debt' },
   { re: /policy rate|interest rates?|central bank rate|selic|repo rate|key rate/i, id: 'policy_rate', label: 'Policy rate' },
@@ -384,7 +407,8 @@ export function chartRequest(question: string, countries: LiveWatchlistItem[], n
     const notes: string[] = [];
     if (!namedCountries && countries.length > 1) notes.push(`No country was named, so the chart shows ${countries[0].countryName}; name another to see it there`);
     else if (countries.length > 1) notes.push(`The ${preset.name} is drawn for one country at a time, so this shows ${countries[0].countryName}; ask again for the others`);
-    const req = presetRequest(preset, countries[0], notes);
+    const from = fromYearInQuestion(question);
+    const req = { ...presetRequest(preset, countries[0], notes), ...(from ? { from } : {}) };
     const more = testsInQuestion(question).filter((t) => !req.tests.includes(t));
     return more.length ? { ...req, tests: [...req.tests, ...more] } : req;
   }
@@ -425,7 +449,8 @@ export function chartRequest(question: string, countries: LiveWatchlistItem[], n
   if (!wantsChart && !tests.length) return null;
   const tf = TRANSFORM_WORDS.find(([re]) => re.test(question))?.[1] ?? 'level';
   const why = wantsChart ? 'the question asks for a chart' : `the question asks for ${asked.map((t) => TEST_TITLE[t].toLowerCase()).join(', ')}`;
-  return { series: kept, tests, transform: tf, why, notes };
+  const from = fromYearInQuestion(question);
+  return { series: kept, tests, transform: tf, why, notes, ...(from ? { from } : {}) };
 }
 
 const CROSS_WORDS = /across (?:the )?(?:countries|watchlist|markets|emerging markets)|cross[- ]country|cross[- ]section|each country|every country|all (?:the |my )?countries|country by country/i;
@@ -606,8 +631,20 @@ export function computeChart(req: ChartRequest, fetched: Array<FetchedSeries | {
   if (req.cross) return computeCross(req, fetched);
   const missing: string[] = [];
   const have: Array<{ ref: ChartSeriesRef; s: FetchedSeries; i: number }> = [];
+  const fromNotes: string[] = [];
   req.series.forEach((ref, i) => {
-    const f = fetched[i];
+    let f = fetched[i];
+    // "since 2000": keep that year on; say when a series starts later, so a short line is not read as the whole story.
+    if (req.from && f && 'points' in f && f.points.length) {
+      const kept = f.points.filter((p) => p.date >= req.from!);
+      const first = [...f.points].sort((a, b) => (a.date < b.date ? -1 : 1))[0].date;
+      if (first.slice(0, 4) > req.from) fromNotes.push(`${ref.label} starts in ${first.slice(0, 7)}: the app holds no earlier figures for it`);
+      f = { ...f, points: kept };
+      if (!kept.length) {
+        missing.push(`${ref.label}: Missing (no figures from ${req.from} on)`);
+        return;
+      }
+    }
     if (f && 'points' in f && f.points.length) have.push({ ref, s: f, i });
     else missing.push(`${ref.label}: Missing (${(f && 'reason' in f && f.reason) || 'no data'})`);
   });
@@ -622,7 +659,7 @@ export function computeChart(req: ChartRequest, fetched: Array<FetchedSeries | {
     const label = ref.countryName && !s.label.includes(ref.countryName) ? `${ref.countryName}: ${s.label}` : s.label;
     return { key: `s${i}`, label, unit, axis: units.indexOf(unit) === 0 ? 'left' : 'right', source: s.source, points: pts };
   });
-  const notes = [...req.notes];
+  const notes = [...req.notes, ...(req.from ? [`From ${req.from}, as the question asked`] : []), ...fromNotes];
   if (req.derived?.length) {
     // Worked-out lines (real rate, Taylor gap...) on the common frequency, before any transform; drawn first.
     const level = new Map(have.map((h) => [h.i, new Map(toFreq(h.s.points, freq).map((p) => [p.date, p.value]))]));
@@ -1028,6 +1065,10 @@ export function computeChart(req: ChartRequest, fetched: Array<FetchedSeries | {
   return out;
 }
 
+const earliest = (f: FetchedSeries): string => f.points.reduce((m, p) => (p.date < m ? p.date : m), '9999');
+/** True when a series' first point is more than two years after the year asked for. */
+const startsAfter = (f: FetchedSeries, from: string): boolean => f.points.length > 0 && Number(earliest(f).slice(0, 4)) > Number(from) + 2;
+
 /** Fetches each series of a request from the app's own history routes; a missing one comes back with its reason. */
 export async function fetchChartSeries(req: ChartRequest, get: typeof fetch = fetch): Promise<Array<FetchedSeries | { reason: string }>> {
   const one = async (ref: ChartSeriesRef, id: string): Promise<FetchedSeries | { reason: string }> => {
@@ -1046,6 +1087,11 @@ export async function fetchChartSeries(req: ChartRequest, get: typeof fetch = fe
         if ('reason' in first && ref.fallback) {
           const alt = await one(ref, ref.fallback);
           if (!('reason' in alt)) return alt;
+        }
+        // "Inflation since 2000" when the monthly series starts in 2023: the yearly series that reaches back is drawn instead.
+        if (req.from && ref.fallback && !('reason' in first) && startsAfter(first, req.from)) {
+          const alt = await one(ref, ref.fallback);
+          if (!('reason' in alt) && earliest(alt) < earliest(first)) return alt;
         }
         return first;
       } catch {

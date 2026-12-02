@@ -169,3 +169,37 @@ test('across countries: one point per country at its latest figure, the line, an
   const ans = chartAnswer(req, res);
   assert.ok(ans.findings[0].figures.some((f) => f.label.startsWith('TUR: ')));
 });
+
+test('charts reach the public finance and development series, and "since 2000" sets the start', async () => {
+  const { fromYearInQuestion, fetchChartSeries } = await import('../src/utils/councilChart.ts');
+  const ids = (q: string) => seriesInQuestion(q).map((w) => w.id);
+  assert.deepEqual(ids('Chart US inflation and unemployment since 2000'), ['cpi_monthly', 'unemployment']);
+  assert.deepEqual(ids("Chart Kenya's tax revenue and debt since 2010"), ['tax_revenue', 'debt_gdp']);
+  assert.deepEqual(ids('Plot youth unemployment and poverty'), ['youth_unemployment', 'poverty_lowest']);
+  assert.deepEqual(ids('Chart remittances, aid received and financial inclusion'), ['remittances', 'aid_usd', 'account_all']);
+  assert.deepEqual(ids('Chart government revenue and expenditure'), ['revenue', 'expenditure']);
+  assert.deepEqual(ids('Chart the overall balance and the primary balance'), ['overall_balance', 'primary_balance']);
+  assert.equal(fromYearInQuestion('Chart US inflation since 2000'), '2000');
+  assert.equal(fromYearInQuestion('Chart debt from 2010 on'), '2010');
+  assert.equal(fromYearInQuestion('Chart debt'), undefined);
+  const req = chartRequest("Chart Kenya's tax revenue and debt since 2010", [it('KEN', 'Kenya')], true)!;
+  assert.equal(req.from, '2010');
+  const pts = (y0: number, y1: number) => Array.from({ length: y1 - y0 + 1 }, (_, k) => ({ date: String(y0 + k), value: k }));
+  const res = computeChart(req, [
+    { id: 'tax_revenue', label: 'Tax revenue, central government', unit: '% of GDP', freq: 'annual', source: 'World Bank', points: pts(2014, 2023) },
+    { id: 'debt_gdp', label: 'Government debt', unit: '% of GDP', freq: 'annual', source: 'IMF', points: pts(1995, 2025) },
+  ]);
+  const debt = res.lines.find((l) => /debt/i.test(l.label))!;
+  assert.equal(debt.points[0].date, '2010');
+  assert.ok(res.notes.some((n) => /From 2010, as the question asked/.test(n)), res.notes.join(' | '));
+  assert.ok(res.notes.some((n) => /Tax revenue, central government starts in 2014: the app holds no earlier figures/.test(n)), res.notes.join(' | '));
+  // Monthly inflation that starts in 2023 gives way to the yearly series that reaches back to 2000.
+  const us = chartRequest('Chart US inflation since 2000', [it('USA', 'United States')], true)!;
+  const fake = (async (url: string) => {
+    const monthly = { id: 'cpi_monthly', label: 'Inflation, monthly', unit: '%', freq: 'monthly', source: 'OECD', points: [{ date: '2023-01', value: 6 }, { date: '2026-05', value: 4 }] };
+    const yearly = { id: 'cpi_imf', label: 'Inflation (IMF WEO)', unit: '%', freq: 'annual', source: 'IMF', points: pts(1980, 2025) };
+    return { ok: true, status: 200, json: async () => (String(url).endsWith('/cpi_monthly') ? monthly : yearly) };
+  }) as unknown as typeof fetch;
+  const got = await fetchChartSeries(us, fake);
+  assert.equal((got[0] as FetchedSeries).id, 'cpi_imf');
+});
