@@ -10,7 +10,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Research > History & data > Event history: protests and violence as a share of the country's
+ * Research > Charts and tools > Event history: protests and violence as a share of the country's
  * events per month, from the GDELT 1.0 event files (utils/gdeltDaily.ts). Shares, not counts,
  * since GDELT's volume grew many times over the years. Before a pull it says Missing and how.
  */

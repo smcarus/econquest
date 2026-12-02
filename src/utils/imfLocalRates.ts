@@ -187,7 +187,7 @@ export function localRateMissing(kind: LocalRateKind, iso3: string, pulled: bool
     return {
       kind: 'setup',
       short: 'IMF figure too old',
-      help: `The IMF's latest monthly ${IN_TEXT[kind]} for this country is from ${localRateWhen(oldMonth)}, more than two years ago, so it is not shown as a current figure. Its history is in History & data.`,
+      help: `The IMF's latest monthly ${IN_TEXT[kind]} for this country is from ${localRateWhen(oldMonth)}, more than two years ago, so it is not shown as a current figure. Its history is in Charts and tools.`,
     };
   if (!imfLocalRatesWanted(iso3))
     return {

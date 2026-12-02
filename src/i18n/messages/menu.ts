@@ -590,7 +590,7 @@ export const MENU = defineMessages('menu', {
   df_imf_fiscal_rules_how: "Download the Dataset (XLSX) from the IMF page.",
   df_imf_investor_base_feeds: "Who holds a government's debt (foreign investors, the central bank, banks, others), for the country brief and the Fiscal & Debt Agent.",
   df_imf_investor_base_how: "Download wp1439.zip from the IMF and add it as it is, or the .xlsx inside.",
-  df_irr_feeds: "Each country's exchange rate regime by month (peg, crawl, managed or free float, freely falling), in History & data.",
+  df_irr_feeds: "Each country's exchange rate regime by month (peg, crawl, managed or free float, freely falling), in Charts and tools.",
   df_irr_how: "Download the monthly exchange rate regime classification workbook (for example ERA_Classification_Monthly_1940-2025.xlsx).",
   df_dpi_feeds: "Checks and balances, fractionalisation, polarisation and years left in the term, for Political feasibility in Policy review.",
   df_dpi_how: "Get the DPI2020 data file (.csv or .xlsx) through the IDB publication page; it may need a search on the IDB site.",

@@ -197,7 +197,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'bis',
     name: 'BIS statistics (policy rates, real exchange rates, debt securities, credit cycle)',
-    usedFor: 'Central bank policy rates and their history, real exchange rates, government debt securities, credit-to-GDP gaps, debt service ratios, residential property prices (real and nominal, country brief and History & data) household and company debt (total credit), central bank total assets and US dollar credit to non-banks (global liquidity, History & data)',
+    usedFor: 'Central bank policy rates and their history, real exchange rates, government debt securities, credit-to-GDP gaps, debt service ratios, residential property prices (real and nominal, country brief and Charts and tools) household and company debt (total credit), central bank total assets and US dollar credit to non-banks (global liquidity, Charts and tools)',
     terms: [
       { label: 'Terms of permitted use of BIS statistics', url: 'https://data.bis.org/help/legal' },
       { label: 'BIS terms and conditions', url: 'https://www.bis.org/terms_conditions.htm' },
@@ -262,7 +262,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'nyfed',
     name: 'New York Fed markets data',
-    usedFor: 'Fed funds, SOFR, reverse repo; Federal Reserve dollar swap line operations (History & data); Global Supply Chain Pressure Index (GSCPI, a factor in the global shock scenarios and a world series; built by the New York Fed from transport and manufacturing data)',
+    usedFor: 'Fed funds, SOFR, reverse repo; Federal Reserve dollar swap line operations (Charts and tools); Global Supply Chain Pressure Index (GSCPI, a factor in the global shock scenarios and a world series; built by the New York Fed from transport and manufacturing data)',
     terms: [{ label: 'Terms of Use', url: 'https://www.newyorkfed.org/privacy/termsofuse' }],
     status: 'conditions',
     display: 'Allowed for personal or business purposes; reference rates (SOFR, EFFR and others) must carry the New York Fed\'s notice.',
@@ -280,7 +280,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'nasa_power',
     name: 'NASA POWER (Prediction Of Worldwide Energy Resources)',
-    usedFor: 'Monthly temperature and rainfall at each country\'s capital since 1981, with the app\'s comparison against 1991-2020 (History & data)',
+    usedFor: 'Monthly temperature and rainfall at each country\'s capital since 1981, with the app\'s comparison against 1991-2020 (Charts and tools)',
     terms: [
       { label: 'POWER referencing guide', url: 'https://power.larc.nasa.gov/docs/referencing/' },
       { label: 'NASA Earthdata data use guidance', url: 'https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance' },
@@ -302,7 +302,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'wb_cckp',
     name: 'World Bank Climate Change Knowledge Portal (observed climate, CRU TS)',
-    usedFor: 'Monthly temperature and rainfall averaged over each country since 1901, with the app\'s comparison against 1991-2020 (History & data)',
+    usedFor: 'Monthly temperature and rainfall averaged over each country since 1901, with the app\'s comparison against 1991-2020 (Charts and tools)',
     terms: [
       { label: 'World Bank data catalog: CCKP observed climate data (CRU TS)', url: 'https://datacatalog.worldbank.org/search/dataset/0040276' },
       { label: 'Creative Commons Attribution 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
@@ -319,7 +319,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'ibtracs',
     name: 'IBTrACS v04r01 (International Best Track Archive for Climate Stewardship), NOAA NCEI',
-    usedFor: 'Tropical cyclone tracks since 1980 near each country: storms by strength, each season and the strongest (History & data, downloaded only when you ask, or your copy in data/local/ibtracs/)',
+    usedFor: 'Tropical cyclone tracks since 1980 near each country: storms by strength, each season and the strongest (Charts and tools, downloaded only when you ask, or your copy in data/local/ibtracs/)',
     terms: [
       { label: 'IBTrACS product page (Terms of Use, citation)', url: 'https://www.ncei.noaa.gov/products/international-best-track-archive' },
     ],
@@ -625,7 +625,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'chinn_ito',
     name: 'Chinn-Ito financial openness index (KAOPEN)',
-    usedFor: 'Capital account openness by country and year since 1970 (file fetched into data/local/chinn-ito/ by the daily download or npm run chinn-ito:pull, or saved there by you), in the country risk scorecard, History & data and the country snapshot of the data API',
+    usedFor: 'Capital account openness by country and year since 1970 (file fetched into data/local/chinn-ito/ by the daily download or npm run chinn-ito:pull, or saved there by you), in the country risk scorecard, Charts and tools and the country snapshot of the data API',
     terms: [
       { label: 'The Chinn-Ito Index page', url: 'https://web.pdx.edu/~ito/Chinn-Ito_website.htm' },
       { label: 'Readme for the 2023 update', url: 'https://web.pdx.edu/~ito/Readme_kaopen2023.pdf' },
@@ -647,7 +647,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'irr',
     name: 'Ilzetzki, Reinhart and Rogoff exchange rate arrangement classification',
-    usedFor: 'Exchange rate regime by country and month (how the currency is run in fact: peg, crawl, managed or free float, freely falling), from the monthly workbook you download and put in data/local/irr/, in History & data and the country snapshot of the data API',
+    usedFor: 'Exchange rate regime by country and month (how the currency is run in fact: peg, crawl, managed or free float, freely falling), from the monthly workbook you download and put in data/local/irr/, in Charts and tools and the country snapshot of the data API',
     terms: [{ label: 'IRR data page', url: 'https://www.ilzetzki.com/irr-data' }],
     status: 'not_verified',
     display: 'Shown in the app with the citation the authors ask for, from your own copy only. The page asks for a citation and states no licence, so nothing from the file is shipped.',
@@ -1013,7 +1013,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'pwt',
     name: 'Penn World Table (Groningen Growth and Development Centre)',
-    usedFor: 'Real GDP, capital stock, persons engaged, hours, human capital and labour share for growth accounting (Research > History & data), read once per edition into data/local/pwt/',
+    usedFor: 'Real GDP, capital stock, persons engaged, hours, human capital and labour share for growth accounting (Research > Charts and tools), read once per edition into data/local/pwt/',
     terms: [{ label: 'Penn World Table page (PWT 11.0, October 2025)', url: 'https://www.rug.nl/ggdc/productivity/pwt/' }],
     status: 'open',
     display: 'Allowed under CC BY 4.0.',
@@ -1112,7 +1112,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'unhcr',
     name: 'UNHCR Refugee Population Statistics Database',
-    usedFor: 'Refugees and asylum seekers hosted, internally displaced people, refugees who returned, stateless people, and the country\'s refugees and asylum seekers abroad, for Displacement in History & data (PP4, api.unhcr.org population API, by country of asylum and of origin)',
+    usedFor: 'Refugees and asylum seekers hosted, internally displaced people, refugees who returned, stateless people, and the country\'s refugees and asylum seekers abroad, for Displacement in Charts and tools (PP4, api.unhcr.org population API, by country of asylum and of origin)',
     terms: [{ label: 'UNHCR terms of use for datasets', url: 'https://www.unhcr.org/terms-use-datasets' }],
     status: 'open',
     display: 'Allowed under CC BY 4.0, with UNHCR and the data providers named and a link to the UNHCR terms of use for datasets.',
@@ -1142,7 +1142,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'emdat',
     name: 'EM-DAT, the international disaster database (CRED, UCLouvain)',
-    usedFor: 'Natural disasters since 2000 by type, deaths, people affected and damage, in History & data, from the public table you download with your own EM-DAT account and put in data/local/emdat/',
+    usedFor: 'Natural disasters since 2000 by type, deaths, people affected and damage, in Charts and tools, from the public table you download with your own EM-DAT account and put in data/local/emdat/',
     terms: [
       { label: 'EM-DAT terms of use', url: 'https://doc.emdat.be/docs/legal/terms-of-use/' },
       { label: 'EM-DAT public table (sign-in)', url: 'https://public.emdat.be' },
@@ -1160,7 +1160,7 @@ export const DATA_LICENCES: LicenceRow[] = [
   {
     id: 'fao_cpi',
     name: 'FAOSTAT Consumer Price Indices (FAO)',
-    usedFor: 'Food price inflation against all prices, in History & data, from the FAOSTAT bulk file you put in data/local/fao-cpi/',
+    usedFor: 'Food price inflation against all prices, in Charts and tools, from the FAOSTAT bulk file you put in data/local/fao-cpi/',
     terms: [
       { label: 'FAO statistical database terms of use', url: 'https://www.fao.org/contact-us/terms/db-terms-of-use/en/' },
       { label: 'FAOSTAT Consumer Price Indices', url: 'https://www.fao.org/faostat/en/#data/CP' },

@@ -6,7 +6,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Full yield curves (R11, src/utils/fullCurves.ts): every
+ * Country Research > Charts and tools > Full yield curves (R11, src/utils/fullCurves.ts): every
  * maturity of the US Treasury par curve and the ECB euro area curve, a fitted curve, level, slope and
  * curvature with their moves, and carry and roll-down over three months. Euro members open on the
  * euro area curve, every other country on the US curve.

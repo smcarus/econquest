@@ -7,7 +7,7 @@ import { useT } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Debt restructuring calculator (G29, src/utils/restructuringCalc.ts):
+ * Country Research > Charts and tools > Debt restructuring calculator (G29, src/utils/restructuringCalc.ts):
  * the user types the old and new bond terms and up to three discount rates; the panel shows present
  * values, the NPV haircut (Sturzenegger-Zettelmeyer) and the market haircut, year-by-year payments
  * and a CSV. Every field starts blank. Nothing is read from the server.

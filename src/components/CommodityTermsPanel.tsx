@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Commodity prices and terms of trade (PA3,
+ * Country Research > Charts and tools > Commodity prices and terms of trade (PA3,
  * src/utils/commodityTerms.ts): what the country sells and buys in fuel, ores and metals and food,
  * how the World Bank monthly prices of those moved, the rough effect on income as % of GDP, and the
  * yearly terms of trade index.

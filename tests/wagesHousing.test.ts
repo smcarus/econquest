@@ -67,7 +67,7 @@ test('BIS: all countries in one answer; the latest quarter with both figures; ca
   assert.equal(housePriceValue(all.BRA, 'real'), '+0.6% on a year earlier (2026 Q2)');
   assert.equal(housePriceValue(all.ZAF, 'real'), undefined);
   assert.match(bisPropertyAllUrl(2023), /WS_SPP\/Q\.\.N\+R\.771\/all\?format=csv&startPeriod=2023$/);
-  // History & data: the nominal series next to the real one.
+  // Charts and tools: the nominal series next to the real one.
   const p = parseBisProperty(SPP.split('\n').filter((l) => !/^Q,(ZA|XM),/.test(l)).join('\n'));
   assert.deepEqual(p.nominalHousePricesYoy, { '2026Q1': 5.1, '2026Q2': 5.2362 });
   const nom = bisCreditSeries({ fetchedAt: '2026-11-11T00:00:00Z', ...p }, true).find((s) => s.id === 'house_prices_nominal_yoy');

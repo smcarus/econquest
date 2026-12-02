@@ -1,7 +1,7 @@
 /** Council chat and the Agents panel, drawn from the conversation in CouncilChatState.tsx. Loaded on first show. */
 import { useMarketsOn } from './MarketsContext';
 
-/** Research > History & data > Debt sustainability (src/utils/countryTools.ts). */
+/** Research > Charts and tools > Debt sustainability (src/utils/countryTools.ts). */
 const DEBT_CHART_ANCHOR = 'tool-debt-sustainability';
 import { SettingsText } from './SettingsText';
 import { CiteButton } from './CiteButton';

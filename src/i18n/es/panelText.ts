@@ -16,7 +16,7 @@ export const PANEL_TEXT_ES: Record<string, string> = {
   "the BLS CPI series has not been read": "la serie del IPC del BLS no se ha leído",
   "no release has come out since the first saved snapshot": "no ha salido ninguna publicación desde la primera instantánea guardada",
   "no recorded nowcast for this country has been published yet": "ninguna estimación inmediata registrada para este país se ha publicado aún",
-  // History & data: series names, units and the reasons a series is missing
+  // Charts and tools: series names, units and the reasons a series is missing
   '5Y CDS (your data)': 'CDS a 5 años (sus datos)',
   'latest daily figure': 'última cifra diaria',
   'OECD leading indicator': 'Indicador adelantado de la OCDE',
@@ -84,12 +84,12 @@ export const PANEL_TEXT_ES: Record<string, string> = {
   'Not in the World Bank International Debt Statistics, which cover low- and middle-income countries only':
     'No figura en las Estadísticas de la Deuda Internacional del Banco Mundial, que solo cubren países de ingreso bajo y medio',
 
-  // Missing reasons in the panels further down History & data
+  // Missing reasons in the panels further down Charts and tools
   'Full history not downloaded yet': 'La serie completa todavía no se ha descargado',
-  'Full IMF history not downloaded yet (Menu > Offline data, or open History & data while online)':
-    'La serie completa del FMI todavía no se ha descargado (Menú > Datos sin conexión, o abra Historia y datos con conexión)',
-  'Full official history not downloaded yet (Menu > Offline data, or open History & data while online)':
-    'La serie oficial completa todavía no se ha descargado (Menú > Datos sin conexión, o abra Historia y datos con conexión)',
+  'Full IMF history not downloaded yet (Menu > Offline data, or open Charts and tools while online)':
+    'La serie completa del FMI todavía no se ha descargado (Menú > Datos sin conexión, o abra Gráficos y herramientas con conexión)',
+  'Full official history not downloaded yet (Menu > Offline data, or open Charts and tools while online)':
+    'La serie oficial completa todavía no se ha descargado (Menú > Datos sin conexión, o abra Gráficos y herramientas con conexión)',
   'GDELT 1.0 files not pulled yet': 'Todavía no se han descargado los archivos de GDELT 1.0',
   'GDELT 1.0 files not pulled yet (npm run gdelt:daily)': 'Todavía no se han descargado los archivos de GDELT 1.0 (npm run gdelt:daily)',
   'no GPR file in {source} (npm run gpr:pull fetches it, or download the monthly file from matteoiacoviello.com/gpr.htm and save it there)':
@@ -249,7 +249,7 @@ export const PANEL_TEXT_ES: Record<string, string> = {
   'not in this pull': 'no está en esta descarga',
 
   // Output gap
-  'No IMF real GDP growth history saved for this country yet (Menu > Offline data, or open History & data while online)': 'Todavía no hay historia del crecimiento del PIB real del FMI guardada para este país (Menú > Datos sin conexión, o abra Historia y datos con conexión)',
+  'No IMF real GDP growth history saved for this country yet (Menu > Offline data, or open Charts and tools while online)': 'Todavía no hay historia del crecimiento del PIB real del FMI guardada para este país (Menú > Datos sin conexión, o abra Gráficos y herramientas con conexión)',
   'Only {n} unbroken years of IMF real GDP growth; the filters need at least {min}': 'Solo hay {n} años seguidos de crecimiento del PIB real del FMI; los filtros necesitan al menos {min}',
 
   // Debt sustainability

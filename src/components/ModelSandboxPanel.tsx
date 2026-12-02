@@ -6,7 +6,7 @@ import type { SeriesPoint } from '../utils/seriesHistory';
 import { debtSandbox, filterSandbox, taylorSandbox, SANDBOX_METHOD } from '../utils/modelSandboxes';
 
 /**
- * Country Research > History & data > Model sandboxes (src/utils/modelSandboxes.ts): debt
+ * Country Research > Charts and tools > Model sandboxes (src/utils/modelSandboxes.ts): debt
  * dynamics, the Taylor rule and HP against Hamilton, with sliders starting from the latest figures.
  */
 

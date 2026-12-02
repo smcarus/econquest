@@ -24,7 +24,7 @@ export const MARKET_TOOL_CATEGORIES: readonly string[] = ['portfolio'];
 /** Hidden-desk groups on the Tools page hidden when off (by title). */
 export const MARKET_HIDDEN_GROUPS: readonly string[] = ['Markets and trading', 'Portfolio'];
 
-/** One country's History & data tools hidden when off (src/utils/countryTools.ts anchors). */
+/** One country's Charts and tools tools hidden when off (src/utils/countryTools.ts anchors). */
 export const MARKET_COUNTRY_TOOLS: readonly string[] = ['tool-surprises'];
 
 /** Reports tabs hidden when off (src/components/WorkspacePage.tsx ids). */

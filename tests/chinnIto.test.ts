@@ -1,6 +1,6 @@
 /**
  * Capital account openness (console integration item 13): the Chinn-Ito file read by column name,
- * the links on the authors' page, the scorecard row and the History & data series.
+ * the links on the authors' page, the scorecard row and the Charts and tools series.
  *
  * The rows below follow the published layout of kaopen_2023.xls (cn, ccode, country_name, year,
  * kaopen, ka_open, per the 2023 readme). The values are made up for the layout test and are not
@@ -60,7 +60,7 @@ test('scorecard: a capital account pillar, or Missing with the reason', () => {
   assert.deepEqual(none.missing, ['Chinn-Ito index: no Chinn-Ito file in data/local/chinn-ito']);
 });
 
-test('History & data series carry the citation and the licence row; Missing says why', () => {
+test('Charts and tools series carry the citation and the licence row; Missing says why', () => {
   const t = { ...(parseChinnItoRows(rows) as Exclude<ReturnType<typeof parseChinnItoRows>, { reason: string }>), file: 'kaopen_2023.xls', saved: '2026-11-13T05:00:00.000Z' };
   const set = countrySeries('AAA', { chinnIto: t });
   const s = set.series.find((x) => x.id === 'capital_openness')!;

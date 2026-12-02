@@ -39,7 +39,7 @@ export const REPORTS_ES: Partial<Record<Keys, string>> = {
   te_date: 'Fecha de la decisión',
   te_qPh: 'Preguntas, una por línea, p. ej.\n¿Qué decían la inflación y el objetivo la semana anterior?\n¿Apuntaba una regla de Taylor sencilla en la misma dirección que el banco?',
   te_add: 'Añadir episodio',
-  te_tip: 'Consejo: los movimientos de tipos que aparecen en Investigación › Un país › Historia y datos › Replicar una decisión de tipos son buenas fechas para episodios.',
+  te_tip: 'Consejo: los movimientos de tipos que aparecen en Investigación › Un país › Gráficos y herramientas › Replicar una decisión de tipos son buenas fechas para episodios.',
   te_none: 'Todavía no hay episodios.',
   te_q1: '1 pregunta',
   te_qn: '{n} preguntas',

@@ -10,7 +10,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Inflation after rate changes (src/utils/localProjections.ts):
+ * Country Research > Charts and tools > Inflation after rate changes (src/utils/localProjections.ts):
  * local projections of monthly inflation on the policy rate. Reduced form, labelled so.
  */
 

@@ -185,7 +185,7 @@ An address that has nothing to give answers with a short JSON note, for example
 ## Series added on 14 November
 
 These series come through the same addresses as every other series, with the same columns and
-labels. Weather series for a country are filled the first time its History & data page is opened
+labels. Weather series for a country are filled the first time its Charts and tools page is opened
 (or the series list is asked for), and then kept for 7 days (capital) or 30 days (country average).
 
 | Series id | What it is | Source |

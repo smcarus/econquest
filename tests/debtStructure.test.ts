@@ -93,7 +93,7 @@ test('brief rows under Fiscal and debt: figures with their years, or Missing wit
   assert.match(debtStructureRows(getSnapshotDataStatus(us), us)[3].help || '', /TIC/);
 });
 
-test('downloads, History & data and the licence row', () => {
+test('downloads, Charts and tools and the licence row', () => {
   const col = (h: string) => FIGURES_HEADER.indexOf(h);
   const fr = figureRows(snap('ZMB', all)).find((x) => x[col('field')] === 'wb.interestPctRevenue')!;
   assert.equal(fr[col('value')], 27.4);

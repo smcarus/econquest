@@ -572,7 +572,7 @@ export const MENU_PT: Messages<typeof MENU> = {
   df_imf_fiscal_rules_how: "Baixe o Dataset (XLSX) na página do FMI.",
   df_imf_investor_base_feeds: "Quem detém a dívida do governo (investidores estrangeiros, o banco central, bancos, outros), para a ficha do país e o Agente Fiscal e de Dívida.",
   df_imf_investor_base_how: "Baixe o wp1439.zip do FMI e adicione-o como veio, ou o .xlsx que está dentro.",
-  df_irr_feeds: "O regime cambial de cada país por mês (câmbio fixo, minidesvalorizações, flutuação administrada ou livre, queda livre), em Histórico e dados.",
+  df_irr_feeds: "O regime cambial de cada país por mês (câmbio fixo, minidesvalorizações, flutuação administrada ou livre, queda livre), em Gráficos e ferramentas.",
   df_irr_how: "Baixe a planilha mensal de classificação de regimes cambiais (por exemplo ERA_Classification_Monthly_1940-2025.xlsx).",
   df_dpi_feeds: "Freios e contrapesos, fracionamento, polarização e anos restantes de mandato, para a viabilidade política na Revisão de políticas.",
   df_dpi_how: "Obtenha o arquivo de dados DPI2020 (.csv ou .xlsx) pela página da publicação do BID; pode ser preciso procurar no site do BID.",

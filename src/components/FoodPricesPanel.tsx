@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Food prices and food security (PA2, src/utils/foodPrices.ts):
+ * Country Research > Charts and tools > Food prices and food security (PA2, src/utils/foodPrices.ts):
  * food price inflation against all prices (FAOSTAT file the user saves), hunger and food insecurity,
  * net food imports as % of GDP, and world prices of staple foods.
  */

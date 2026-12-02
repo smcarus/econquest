@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Sanctions lists (src/utils/sanctionsLists.ts): OFAC and UN
+ * Country Research > Charts and tools > Sanctions lists (src/utils/sanctionsLists.ts): OFAC and UN
  * entries tied to the country by address or nationality, by programme, and a plain-text name search.
  */
 

@@ -64,7 +64,7 @@ test('the reading: latest month, since when, and the words; Missing for a countr
   assert.match((fx.fxRegimeReading(t, 'JPN') as { missing: string }).missing, /not in the IRR file you saved \(2024-01 to 2024-04\)/);
 });
 
-test('History & data: two monthly code series, or Missing with the reason', () => {
+test('Charts and tools: two monthly code series, or Missing with the reason', () => {
   const t = fx.parseFxRegimeRows(ROWS, NAMES, nameKey) as import('../src/utils/fxRegime.ts').FxRegimeTable;
   const [coarse, fine] = fx.fxRegimeSeries('MEX', t);
   assert.ok('points' in coarse && 'points' in fine);

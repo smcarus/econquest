@@ -62,7 +62,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'output_gap',
     name: 'Output gap (app estimate)',
-    where: 'Research > History & data, Policy review Diagnose, Central Bank Watcher and Fiscal & Debt agents',
+    where: 'Research > Charts and tools, Policy review Diagnose, Central Bank Watcher and Fiscal & Debt agents',
     method: [
       'The IMF DataMapper publishes no output gap for the countries the app covers, so the app estimates one from log real GDP chained from IMF WEO real growth (NGDP_RPCH).',
       'Three standard filters on the same input: Hodrick-Prescott with lambda 100, Hodrick-Prescott with lambda 6.25 (Ravn and Uhlig 2002), and the Hamilton (2018) regression filter in annual form (h = 2, p = 1).',
@@ -74,7 +74,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'debt_sustainability',
     name: 'Debt sustainability view',
-    where: 'Research > History & data, Policy review Diagnose, Fiscal & Debt Agent',
+    where: 'Research > Charts and tools, Policy review Diagnose, Fiscal & Debt Agent',
     method: [
       'Public debt dynamics: d(t) = d(t-1) x (1 + i) / (1 + n) - pb + sfa, on IMF WEO debt, IMF Fiscal Monitor primary and overall balance, IMF growth and inflation. Consumer price inflation stands in for the GDP deflator, which the DataMapper does not publish.',
       'Five-year scenarios: the IMF path as published, a baseline on the IMF inputs with no stock-flow adjustment, ten-year historical averages, and growth, primary balance, interest rate and combined shocks shaped like the IMF standardised stress tests (2013 Staff Guidance Note), with sizes stated by the app.',
@@ -85,7 +85,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'gross_financing_need',
     name: 'Gross financing need (lower bound)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'GFN = overall deficit + amortisation, % of GDP, from last year to five years out. Deficit = minus the IMF Fiscal Monitor overall balance; interest shown = primary minus overall balance.',
       'Amortisation = World Bank IDS projected principal on public and publicly guaranteed external debt (DT.AMT.DPPG.CD, all creditors) divided by IMF WEO GDP in US dollars (NGDPD) for the same year. QEDS next-12-month general government external principal is shown alongside.',
@@ -97,7 +97,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'risk_scorecard',
     name: 'Country risk scorecard',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Governance: the six World Bank Worldwide Governance Indicators (voice and accountability, political stability, government effectiveness, regulatory quality, rule of law, control of corruption), as published estimates where 0 is the world average and 1 is one standard deviation. Within 0.25 of 0 reads as near the average; 1 or more away reads as well above or below. Change against five years earlier.',
       'Armed conflict: UCDP/PRIO conflicts located in the country (and how many at war level), and UCDP best estimates of state-based, non-state and one-sided deaths, for the latest year UCDP has coded, with the three years before.',
@@ -114,7 +114,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'sanctions_lists',
     name: 'Sanctions lists',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Files you download into data/local/sanctions/ (npm run sanctions:pull tries the official addresses): OFAC SDN.CSV and ADD.CSV, the non-SDN CONS_PRIM.CSV and CONS_ADD.CSV (legacy CSV layout), and the UN Security Council consolidated.xml.',
       'An entry counts for a country when one of its addresses is in the country (OFAC, UN) or one of its nationalities is (UN). An entry can count for several countries. Country names are matched to ISO codes by a stated table; names it cannot match are listed, never guessed.',
@@ -127,7 +127,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'gr_var',
     name: 'Geopolitical risk VaR',
-    where: 'Research > History & data > Global shock scenarios',
+    where: 'Research > Charts and tools > Global shock scenarios',
     method: [
       'Stress months: the Caldara and Iacoviello Geopolitical Risk index (world; and the country index where the file has one) at or above its 90th percentile over the months that also have the currency (at least 100 overlapping months and 20 stress months).',
       'VaR and expected shortfall: the 95th percentile of the monthly currency change against the US dollar (100 x log change of units per dollar, month-end ECB rates; positive = weaker), and the mean change at or beyond it, in stress months and in all months.',
@@ -139,7 +139,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'historical_context',
     name: 'Historical context line',
-    where: 'Research > History & data > History (under the chart)',
+    where: 'Research > Charts and tools > History (under the chart)',
     method: [
       'The latest real observation of the figure (IMF projections left out) against all earlier observations: a record high or low, or "highest/lowest since" the most recent earlier date at least as extreme, whichever run is longer.',
       'A "since" date is shown only when it is far enough back to matter: at least 3 years (yearly), 4 quarters, 12 months, 26 weeks or 60 days.',
@@ -175,7 +175,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'publication_export',
     name: 'Publication export',
-    where: 'Research > One country > History & data > History (Publish chart, under the chart)',
+    where: 'Research > One country > Charts and tools > History (Publish chart, under the chart)',
     method: [
       'The chart is redrawn on white as SVG, or PNG at twice screen size, with its title, unit and frequency, the figure\'s source, the period shown, the export date and a credit line.',
       'The credit line is the attribution each source asks for in the licence register (src/data/dataLicences.ts), with its placeholder filled from the figure\'s source text; it can be edited before export.',
@@ -187,7 +187,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'unit_converters',
     name: 'Unit converters',
-    where: 'Research > One country > History & data',
+    where: 'Research > One country > Charts and tools',
     method: [
       'Real terms: amount x CPI(target year) / CPI(year of the amount), World Bank consumer price index (2010 = 100).',
       'US dollars: amount / official exchange rate, local currency per US$, average of the year (World Bank, from IMF IFS). Purchasing power parity: amount / World Bank ICP conversion factor for GDP. Per head: amount / mid-year population (World Bank).',
@@ -199,7 +199,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'exercises',
     name: 'Exercises with answer keys',
-    where: 'Research > One country > History & data',
+    where: 'Research > One country > Charts and tools',
     method: [
       'Real policy rate: the BIS policy rate at the end of the month less monthly inflation (y/y) for the same month; tolerance 0.1 points.',
       'Taylor (1993) rule: neutral real rate 2% + inflation + 0.5 x (inflation - target) + 0.5 x output gap, with IMF WEO inflation and output gap for the year and the bank\'s current published target, both stated in the question; tolerance 0.1. The key also gives the actual year-end policy rate against the rule.',
@@ -211,7 +211,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'model_sandboxes',
     name: 'Model sandboxes',
-    where: 'Research > One country > History & data',
+    where: 'Research > One country > Charts and tools',
     method: [
       'Debt dynamics: d(t) = d(t-1) x (1 + i) / (1 + n) - pb, with n = (1 + g)(1 + inflation) - 1, and the debt-stabilising primary balance d x (i - n) / (1 + n), the same identity as Debt sustainability. Starting values are the latest year of that panel\'s history (IMF WEO debt, growth, inflation, primary balance; effective interest rate where the app has one).',
       'Taylor rule: neutral real rate + inflation + a x (inflation - target) + b x output gap, starting from Taylor (1993): 2, 0.5 and 0.5, the latest IMF WEO inflation outturn, the bank\'s current published target and the app\'s output gap.',
@@ -249,7 +249,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'reserve_adequacy',
     name: 'Reserve adequacy (IMF ARA, partial)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Traditional ratios: reserves in months of imports, reserves / short-term external debt (Greenspan-Guidotti, 100%), reserves / broad money (20%).',
       'IMF ARA EM metric without other portfolio liabilities: 30% of short-term external debt (World Bank IDS) + 5% (floating) or 10% (fixed) of broad money (World Bank, % of GDP x IMF WEO GDP in US$) + 5% or 10% of exports of goods and services (World Bank). Both weightings shown; reserves include gold.',
@@ -261,7 +261,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'debt_fan',
     name: 'Debt fan chart (stochastic)',
-    where: 'Research > History & data > Debt sustainability',
+    where: 'Research > Charts and tools > Debt sustainability',
     method: [
       'Centred on the debt sustainability baseline (the debt identity on the IMF\'s projected growth, inflation, interest and primary balance), five years.',
       'Each simulated year draws one whole past year (bootstrap with replacement, up to the last 25 outturn years with all four inputs, at least 10) and adds that year\'s deviations from the sample means to the baseline inputs, so the four shocks keep their joint behaviour. Interest shocks phase in as a fifth of the debt rolls over each year.',
@@ -273,7 +273,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'local_projections',
     name: 'Inflation after policy rate changes (local projections)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Jorda (2005) local projections on monthly data: inflation (% y/y, OECD or national CPI) h months ahead less the month before, on the change in the BIS month-end policy rate in month t, with 3 lags of both monthly changes. One OLS per horizon: 0, 3, 6, 9, 12, 18, 24 months.',
       'Newey-West standard errors with lag max(h + 1, floor(4 x (n/100)^(2/9))); 90% bands. Needs 60 months and at least 5 rate changes.',
@@ -284,7 +284,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'rule_family',
     name: 'Policy rule family',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Five rules on the same inputs (latest monthly inflation pi, the bank\'s stated target pi*, output gap, r* 2%): Taylor (1993) r* + pi + 0.5(pi - pi*) + 0.5 gap; balanced approach, gap weight 1.0; inflation only, no gap term; inertial 0.85 x current rate + 0.15 x Taylor (1993); first difference current rate + 0.5(pi - pi*) + 0.5 x change in the gap over a year.',
       'Output gap: IMF WEO (NGAP_NPGDP) for this year where published (a projection), else the app\'s own estimate, labelled. Rules needing the gap show Missing without it.',
@@ -296,7 +296,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'costed_options',
     name: 'Costed fiscal options',
-    where: 'Research > History & data > Debt sustainability',
+    where: 'Research > Charts and tools > Debt sustainability',
     method: [
       'Four stated options against the debt sustainability baseline on IMF inputs: tighten 0.5 pt at once, 1 pt over 2 years, 2 pts over 3 years, loosen 1 pt at once. The primary balance rises by the step each year and stays up.',
       'Real growth in a step year is lower by multiplier x step (output level loss persists; later growth as baseline). Multiplier: the IMF bucket-approach first-year range for the country\'s group in normal times (TNM 14/04 Table 6: emerging 0.1-0.3, advanced 0.4-0.6), both ends shown.',
@@ -308,7 +308,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'beer',
     name: 'BEER fair value (behavioural equilibrium exchange rate)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Clark and MacDonald (1998), one country at a time: OLS of the log BIS real broad effective exchange rate (yearly average of complete years) on log net barter terms of trade (World Bank), log GDP per head at PPP against the US (World Bank, a Balassa-Samuelson stand-in), and the current account summed from its first year (a net foreign assets proxy), at least 15 years, Newey-West errors.',
       'Misalignment = 100 x (log REER - log fitted). The latest monthly REER is set against the fair value of the latest year with all fundamentals, and the year is stated. Coefficients whose sign is opposite to theory (all three are expected positive) are flagged.',
@@ -319,7 +319,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'event_study',
     name: 'Currency around rate decisions (event study)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'Events: every day the BIS daily policy rate series changes (the date the new rate takes effect), its own central bank or the Federal Reserve, split into hikes and cuts; a change within 10 daily observations of the last kept one is dropped so one episode is not counted twice.',
       'Path: 100 x log change of units per US dollar (ECB reference rates) from the ECB business day before the event to each day from 10 before to 20 after (up = weaker currency). Average path for hikes and for cuts, 90% band from resampling the events (2,000 draws, fixed seed); at least 5 events per group.',
@@ -330,7 +330,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'unrest_onset',
     name: 'Unrest spikes (GDELT) and conflict onset',
-    where: 'Research > History & data (Event history)',
+    where: 'Research > Charts and tools (Event history)',
     method: [
       "Each complete month (daily files covering the month), protests (CAMEO root 14) and violence (roots 18 to 20) as a share of the events GDELT 1.0 places in the country or names it as an actor. z = (share - mean of the previous 24 complete months) / max(their standard deviation, 0.25 points). A spike is z of 3 or more; an episode is the first month of a run of spikes. Only earlier months enter the baseline.",
       'Pre-registered test (unrest_onset v1): every country-year from 2018 with at least 10 scored months and no state-based armed conflict located in the country (UCDP/PRIO). A year with a spike episode is a call that conflict is located in the country the next calendar year. Base rate: the share of all such quiet country-years followed by conflict, pooled. Method 2: whole years resampled, p at most 0.05, a lift of at least 3 points, 30 cases over 6 years.',
@@ -353,7 +353,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'global_scenarios',
     name: 'Global shock scenarios (scenario engine)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'One OLS per response on monthly changes over the last 15 years (at least 60 months): the currency (100 x log change of units per US dollar, ECB month-end) and the policy rate (BIS month-end, change in points), each on the US policy rate change (BIS), the dollar (100 x log change of euros per dollar, ECB) US financial stress (change in the index you pick: the St. Louis Fed Financial Stress Index STLFSI4 by default, or the Chicago Fed NFCI or adjusted NFCI; FRED, the last weekly reading of the month) and global supply chain pressure (change in the NY Fed GSCPI, monthly).',
       'A scenario is a set of stated factor moves (presets: Fed +1 point, dollar +5%, both, the reverse, financial stress +1 point, stress +1 with dollar +5%, supply chain pressure +1 point; or your own). Implied move = coefficients x shock, intercept left out; 90% band from the Newey-West covariance of the coefficients. The residual standard deviation is shown as the size of a typical unexplained month.',
@@ -364,7 +364,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'fiscal_reaction',
     name: 'Fiscal reaction (Bohn test)',
-    where: 'Research > History & data',
+    where: 'Research > Charts and tools',
     method: [
       'OLS of the IMF Fiscal Monitor primary balance (% of GDP) on the previous year\'s IMF WEO government debt (% of GDP) and the app\'s output gap estimate: pb(t) = a + rho x d(t-1) + gamma x gap(t). IMF projection years are left out.',
       'Newey-West (HAC, Bartlett) standard errors with lag floor(4 x (n/100)^(2/9)). Needs 15 years; when the output gap covers fewer than 80% of them the regression runs without it and says so.',
@@ -376,7 +376,7 @@ export const STATED_METHODS: { id: string; name: string; where: string; method: 
   {
     id: 'fiscal_multipliers',
     name: 'Fiscal multipliers (cited reference view)',
-    where: 'Research > History & data, Policy review Diagnose, Fiscal & Debt Agent',
+    where: 'Research > Charts and tools, Policy review Diagnose, Fiscal & Debt Agent',
     method: [
       'The app does not estimate multipliers. It places a country in the IMF bucket approach (Batini, Eyraud, Forni and Weber 2014, IMF TNM 14/04) using only figures it holds, and shows the published first-year ranges (low 0.1-0.3, medium 0.4-0.6, large 0.7-1.0, Table 6) with the cycle and lower-bound adjustments from p.14.',
       'A characteristic the app has no data for stays "not known" and widens the range rather than being guessed.',

@@ -105,7 +105,7 @@ export const COUNTRY_TABS: CountryTabConfig[] = [
   // MarketEdge: the economy, market pricing and model readings of where they disagree.
   { id: 'macro', label: 'Markets & signals' },
   // History: each figure's run of real observations as a chart (src/components/HistoryPanel.tsx).
-  { id: 'history', label: 'History & data' },
+  { id: 'history', label: 'Charts and tools' },
   // Sources (id 'overview'): what is live for this country.
   { id: 'overview', label: 'Sources' },
 ];
@@ -198,7 +198,7 @@ export const CountryPage: React.FC<{
   // Which series History opens on, when a header figure was clicked.
   const [historyPick, setHistoryPick] = useState<string | null>(null);
   const showHistory = tabs.some((t) => t.id === 'history');
-  // History & data: one tool open at a time, picked from the menu (or by a link from Tools or the chat).
+  // Charts and tools: one tool open at a time, picked from the menu (or by a link from Tools or the chat).
   const [toolPick, setToolPick] = useState<string | null>(() => readToolPick());
   const pickTool = (id: string | null) => {
     setToolPick(id);
@@ -888,7 +888,7 @@ export const CountryPage: React.FC<{
   );
 };
 
-/** One History & data tool: drawn only while it is the one picked. */
+/** One Charts and tools tool: drawn only while it is the one picked. */
 const ToolSlot: React.FC<{ id: string; pick: string | null; children: React.ReactNode }> = ({ id, pick, children }) =>
   pick === id ? (
     <div className="space-y-3" data-country-tool={id}>
@@ -898,7 +898,7 @@ const ToolSlot: React.FC<{ id: string; pick: string | null; children: React.Reac
   ) : null;
 
 /**
- * The History & data tool menu: every tool by group when none is open; a compact picker above the
+ * The Charts and tools tool menu: every tool by group when none is open; a compact picker above the
  * open one, with "All tools" to go back to the full menu.
  */
 /** With Markets and trading off: the four charts a country opens on (src/utils/countryTools.ts KEY_CHARTS). */

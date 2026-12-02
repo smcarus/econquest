@@ -373,7 +373,7 @@ Sharpe 0.45, p 0.026, Holm-adjusted p 0.82, Provisional pass.*
 ## 10. Geopolitical risk VaR, explained
 
 The project began from the idea of measuring how much a country's markets can lose when the world is
-tense. The *Geopolitical risk VaR* panel (Country Research > History & data > Global shock scenarios)
+tense. The *Geopolitical risk VaR* panel (Country Research > Charts and tools > Global shock scenarios)
 does this for the country's currency.
 
 - **Which months count as tense.** Two economists, Caldara and Iacoviello, publish an index that
@@ -532,7 +532,7 @@ the Fed raised rates by 1 point and the dollar strengthened 5%?"
   turn on the optional models service ([install guide](./INSTALL.md#add-the-world-bank-country-models-optional)),
   the app runs these models on your computer. For an oil, food or policy rate question about one of
   those countries, the answer adds what the World Bank's model gives. You can also try a change
-  yourself under History & data > IMF forecasts by edition, with *Try a shock in the model*. The
+  yourself under Charts and tools > IMF forecasts by edition, with *Try a shock in the model*. The
   public copies of the models carry old figures, so the app shows only how far the change moves the
   results from the model's own path, year by year, not the levels. A check written down before the
   real run tests that the app runs the models as the World Bank does: each model must give back its
@@ -546,7 +546,7 @@ you can judge it yourself.
 
 The app was checked against what five kinds of users need: a policy researcher, a public
 administrator, a politician, an economist and a market trader. The gaps were filled with these tools,
-all under Research > One country > History & data unless noted:
+all under Research > One country > Charts and tools unless noted:
 
 - **Budget credibility.** How much of the budget first approved each year the government actually
   spent, with the grade bands of PEFA (the international standard for judging public finances): A

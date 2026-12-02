@@ -181,7 +181,7 @@ function median(vs: number[]): number {
  * "IMF projection", as src/utils/officialHistory.ts marks them).
  */
 export function outputGapFromGrowth(points: SeriesPoint[] | undefined, opts: { pulledAt?: string } = {}): OutputGapResult {
-  if (!points?.length) return { ok: false, reason: 'No IMF real GDP growth history saved for this country yet (Menu > Offline data, or open History & data while online)' };
+  if (!points?.length) return { ok: false, reason: 'No IMF real GDP growth history saved for this country yet (Menu > Offline data, or open Charts and tools while online)' };
   const lv = logLevelFromGrowth(points);
   const outturns = lv.filter((p) => !p.projection);
   if (outturns.length < MIN_YEARS) return { ok: false, reason: `Only ${outturns.length} unbroken years of IMF real GDP growth; the filters need at least ${MIN_YEARS}` };

@@ -572,7 +572,7 @@ export const MENU_FR: Messages<typeof MENU> = {
   df_imf_fiscal_rules_how: "Téléchargez le Dataset (XLSX) depuis la page du FMI.",
   df_imf_investor_base_feeds: "Qui détient la dette publique (investisseurs étrangers, banque centrale, banques, autres), pour la fiche pays et l'Agent Finances publiques et dette.",
   df_imf_investor_base_how: "Téléchargez wp1439.zip auprès du FMI et ajoutez-le tel quel, ou le .xlsx qu'il contient.",
-  df_irr_feeds: "Le régime de change de chaque pays par mois (ancrage, parité glissante, flottement géré ou libre, chute libre), dans Historique et données.",
+  df_irr_feeds: "Le régime de change de chaque pays par mois (ancrage, parité glissante, flottement géré ou libre, chute libre), dans Graphiques et outils.",
   df_irr_how: "Téléchargez le classeur mensuel de classification des régimes de change (par exemple ERA_Classification_Monthly_1940-2025.xlsx).",
   df_dpi_feeds: "Contre-pouvoirs, fractionnement, polarisation et années restantes du mandat, pour la faisabilité politique dans l'Examen des politiques.",
   df_dpi_how: "Obtenez le fichier de données DPI2020 (.csv ou .xlsx) par la page de publication de la BID ; il peut falloir le chercher sur le site de la BID.",

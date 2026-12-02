@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Inflation drivers (G26, src/utils/inflationDrivers.ts): headline
+ * Country Research > Charts and tools > Inflation drivers (G26, src/utils/inflationDrivers.ts): headline
  * against core inflation, food and energy, and (Eurostat only) their approximate contributions.
  */
 

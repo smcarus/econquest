@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Fiscal multipliers: where the country sits in the IMF
+ * Country Research > Charts and tools > Fiscal multipliers: where the country sits in the IMF
  * bucket approach on the figures the app holds, what it cannot judge, and the published ranges.
  * A cited reference, not an estimate.
  */

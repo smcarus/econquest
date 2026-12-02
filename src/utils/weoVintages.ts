@@ -333,7 +333,7 @@ export interface WeoVintageReply {
   sentence?: string;
 }
 
-/** What the History & data panel shows: every edition's figure for one year. */
+/** What the Charts and tools panel shows: every edition's figure for one year. */
 export function weoVintageReply(store: WeoVintageStore | null | undefined, iso3: string, code: string, year?: string): WeoVintageReply {
   const iso = String(iso3 || '').toUpperCase();
   const label = WEO_VINTAGE_LABELS[code] ?? code;

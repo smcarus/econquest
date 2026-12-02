@@ -124,7 +124,7 @@ test('the economist note has the section, and every row has a glossary entry', (
   assert.equal(figureHelp('Taxes on goods and services')!.id, 'tax_split');
 });
 
-test('downloads, History & data series and labels', () => {
+test('downloads, Charts and tools series and labels', () => {
   const fr = figureRows(snap(all));
   const col = (h: string) => FIGURES_HEADER.indexOf(h);
   const gini = fr.find((r) => r[col('field')] === 'wb.giniIndex')!;

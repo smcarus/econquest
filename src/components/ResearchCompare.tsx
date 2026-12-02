@@ -41,7 +41,7 @@ function loadLastVisitRows(): Record<string, { cds5YBps?: number; yield10YPct?: 
 /**
  * Research > Compare countries: the watchlist side by side, in the same four sections as one
  * country. Summary (where data and price disagree, growth and inflation), Markets & signals
- * (MarketEdge, scenario exposure), History & data (the compare table, CSV and Excel), Sources.
+ * (MarketEdge, scenario exposure), Charts and tools (the compare table, CSV and Excel), Sources.
  */
 export const ResearchCompare: React.FC<{
   run: CouncilAssessmentRun;

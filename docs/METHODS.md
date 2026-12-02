@@ -430,7 +430,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** An early estimate of economic growth for quarters the statistics office has not published yet, from monthly figures that come out sooner.
 - **Rule:** q/q real GDP growth on the quarter's activity-index growth and/or leading-indicator change plus last quarter's growth; months not out yet are an AR forecast of the monthly series.
 - **Reads:** OECD quarterly national accounts (via DBnomics), BCB IBC-Br, Eurostat industrial production, OECD composite leading indicator
-- **Shows in:** Research > History & data (Nowcast and forecasts), Council chat (Nowcast & Forecast)
+- **Shows in:** Research > Charts and tools (Nowcast and forecasts), Council chat (Nowcast & Forecast)
 - **Use:** Research
 - **Status:** Forecast evaluation passed (version 1, recorded 2026-11-07)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/gdp_nowcast.json): nowcast made 30 days after each quarter from 2008 against the historical mean; relative RMSE at most 0.9, year-block p at most 0.10, better in half the countries.
@@ -446,7 +446,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Where GDP growth, inflation, the policy rate and government debt may go over the next one to eight quarters, with bands.
 - **Rule:** AR models with the lag order chosen by BIC: GDP q/q growth, monthly y/y inflation, monthly policy-rate changes (no drift), yearly debt changes; 50/70/90% bands from the forecast error.
 - **Reads:** OECD quarterly national accounts and CPI (via DBnomics), BCB IPCA, Eurostat HICP, BIS policy rates, IMF WEO debt
-- **Shows in:** Research > History & data (Nowcast and forecasts), Council chat (Nowcast & Forecast)
+- **Shows in:** Research > Charts and tools (Nowcast and forecasts), Council chat (Nowcast & Forecast)
 - **Use:** Research
 - **Status:** Forecast evaluation failed (debt_forecast version 2, recorded 2026-11-07)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/*_forecast.json): rolling-origin RMSE against the historical mean (GDP) or no change (inflation, policy rate, debt) from 2008, at the stated horizons. Inflation (last 10 years) and debt (no drift) are re-tested as version 2 after version 1 failed; version 1 stays on record.
@@ -601,7 +601,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether an IS curve, a Phillips curve and a policy rule, each fitted on the country's own quarters, project inflation one and two years ahead better than today's inflation carried on.
 - **Rule:** Three quarterly equations after Berg, Karam and Laxton (2006), each by OLS on the last 60 quarters; real-time output gap from a one-sided HP filter (lambda 1600) on log GDP; projection with no shocks.
 - **Reads:** OECD quarterly national accounts and consumer prices (via DBnomics), BIS policy rates
-- **Shows in:** Country Research > History & data > Small gap model (estimates and projection shown only if it passes)
+- **Shows in:** Country Research > Charts and tools > Small gap model (estimates and projection shown only if it passes)
 - **Use:** Research
 - **Status:** Forecast evaluation failed (cpi_gap_model version 1, recorded 2026-11-29)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/cpi_gap_model.json): inflation 4 and 8 quarters ahead against the last quarter carried on, from 2005, pass mark relative RMSE 0.95.
@@ -633,7 +633,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether this government has, in its own history, tightened its budget (raised the primary balance, the budget before interest) when debt rose. If it has, that is a sign debt has been kept in check.
 - **Rule:** OLS of the primary balance on last year's debt and the output gap, outturn years only, Newey-West errors (Bohn 1998); needs 15 years.
 - **Reads:** IMF Fiscal Monitor primary balance, IMF WEO gross debt, the app's output gap estimate
-- **Shows in:** Country Research > History & data (Fiscal reaction)
+- **Shows in:** Country Research > Charts and tools (Fiscal reaction)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: it summarises the past and makes no forward call.
@@ -645,7 +645,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How much the government has to raise each year: the budget deficit plus the debt owed abroad that falls due and must be repaid or borrowed again.
 - **Rule:** Overall deficit plus scheduled external public principal (World Bank IDS), as % of GDP; a lower bound because domestic amortisation has no free source. Benchmark 15% of GDP (IMF MAC DSA, emerging markets).
 - **Reads:** IMF Fiscal Monitor balances, IMF GDP in dollars, World Bank IDS principal projections, QEDS
-- **Shows in:** Country Research > History & data (Gross financing need)
+- **Shows in:** Country Research > Charts and tools (Gross financing need)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: an accounting sum, no forward call.
@@ -657,7 +657,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Governance, armed conflict, unrest, geopolitical risk, capital account openness and the economy side by side, each figure with its source and year.
 - **Rule:** Six World Bank WGI estimates against the world average; UCDP/PRIO conflicts and UCDP deaths for the latest coded year; GDELT 1.0 unrest spikes; the Caldara-Iacoviello Geopolitical Risk index; IMF and World Bank debt, growth, inflation, current account, reserves and external debt. No overall score.
 - **Reads:** World Bank WGI, UCDP/PRIO and UCDP, GDELT 1.0 event files, Caldara-Iacoviello GPR file, Chinn-Ito capital account openness file, IMF WEO, World Bank Open Data
-- **Shows in:** Country Research > History & data (Country risk scorecard)
+- **Shows in:** Country Research > Charts and tools (Country risk scorecard)
 - **Use:** Research
 - **Status:** Not validated
 - **How it is tested:** The scorecard shows figures side by side and makes no call. The one rule drawn from it, a governance reading in the bottom quarter followed by a sovereign default, is tested on its own (Governance reading and sovereign default, scorecard_default). The scorecard still shows no overall score.
@@ -698,7 +698,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How many people, firms, vessels and aircraft on the OFAC and UN sanctions lists have an address or nationality in the country, under which programmes; and a plain-text name search.
 - **Rule:** Counts of list entries tied to the country by address (OFAC, UN) or nationality (UN), by list, type and programme. Name search: every word of the query in the listed name.
 - **Reads:** OFAC SDN and non-SDN lists, UN Security Council Consolidated List (files you download)
-- **Shows in:** Country Research > History & data (Sanctions lists)
+- **Shows in:** Country Research > Charts and tools (Sanctions lists)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: counts from official lists, no forward call.
@@ -710,7 +710,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How far the currency has fallen in its worst months when geopolitical risk was high, against all months, and how much of that the US rate and dollar moves explain.
 - **Rule:** 95% VaR and expected shortfall of monthly currency changes in months with the Caldara-Iacoviello GPR index (world, and country where covered) at or above its 90th percentile, against all months; mean factor moves of those months put through the scenario model.
 - **Reads:** Caldara-Iacoviello GPR file, ECB exchange rates, BIS policy rates
-- **Shows in:** Country Research > History & data (Global shock scenarios > Geopolitical risk VaR)
+- **Shows in:** Country Research > Charts and tools (Global shock scenarios > Geopolitical risk VaR)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: past co-movement with a news index, no forward call.
@@ -722,7 +722,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether the central bank's foreign currency savings are enough for a rainy day: against the IMF's adequacy measure, months of imports they would pay for, and how much short-term foreign debt they would cover.
 - **Rule:** IMF ARA weights for floating and fixed regimes on exports, broad money and short-term debt (the other-liabilities term has no free source, so the ratio is an upper bound).
 - **Reads:** World Bank reserves, short-term external debt, broad money, exports, GDP
-- **Shows in:** Country Research > History & data (Reserve adequacy)
+- **Shows in:** Country Research > Charts and tools (Reserve adequacy)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: a ratio against a published metric, no forward call.
@@ -734,7 +734,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether the country can keep paying what it owes abroad: how big its foreign debt is, how much of its reserves and export earnings a year of debt payments takes, and the current account that would hold its foreign debt steady.
 - **Rule:** External debt over GDP in dollars; debt service over reserves and exports; debt-stabilising non-interest current account d × (i − g) ÷ (1 + g) on 5-year averages of the effective interest rate and growth of GDP in dollars.
 - **Reads:** World Bank International Debt Statistics (external debt, debt service, interest paid), World Bank reserves and exports, IMF WEO current account and GDP in dollars
-- **Shows in:** Country Research > History & data (External sustainability)
+- **Shows in:** Country Research > Charts and tools (External sustainability)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: ratios and an accounting identity, no forward call. The current account norm (IMF EBA) and the net international investment position read Missing until a usable source is confirmed.
@@ -746,7 +746,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How hawkish or dovish a central bank statement reads, counted with a fixed, published dictionary.
 - **Rule:** Two-word phrases: a hawkish adjective (increasing, increased, faster, stronger, higher, fast, strong, high) or a dovish one (decreasing, decreased, slower, weaker, lower, slow, weak, low) directly followed by inflation, cyclical position, growth, price, wage, oil price or development, any ending. Net index = (hawkish − dovish) ÷ (hawkish + dovish) + 1. Apel and Blix Grimaldi (2012).
 - **Reads:** Central bank statements the user saves in data/local/cb-statements/<ISO3>/, or pastes
-- **Shows in:** Country Research > History & data (Central bank word count)
+- **Shows in:** Country Research > Charts and tools (Central bank word count)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal. Whether the net index moves before policy rate changes would need its own pre-registered test before any badge.
@@ -770,7 +770,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Which fiscal rules bind the country and whether the latest figures meet the treaty limits (EU, WAEMU, CEMAC).
 - **Rule:** Treaty limits typed from the legal texts, checked against the latest year before the current year in the saved IMF history: room = limit - debt for a debt ceiling, balance - limit for a deficit floor. National rules (expenditure, revenue, budget balance, debt) and the year each started are read from the IMF Fiscal Rules Dataset workbook the user saves.
 - **Reads:** IMF WEO GGXWDG_NGDP, IMF Fiscal Monitor GGXCNL_G01_GDP_PT; TFEU Protocol 12, WAEMU Additional Act 01/2015, CEMAC convergence criteria; IMF Fiscal Rules Dataset 1985-2024 from data/local/imf-fiscal-rules/
-- **Shows in:** Country Research > History & data (Fiscal rules)
+- **Shows in:** Country Research > Charts and tools (Fiscal rules)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: a comparison of published figures with published limits, no forward call.
@@ -782,7 +782,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Which World Bank projects are under way in the country, how much was committed, how much of each project's planned time has gone and, for IDA credits and grants, how much has been paid out.
 - **Rule:** Time gone = (today - board approval) ÷ (planned closing - board approval), capped at 0-100%. Paid out = IDA disbursed ÷ (original principal - cancelled), summed over the project's credits and grants. Paying out slowly = time gone at least 25% and paid out more than 25 points below time gone; development policy (budget support) loans never flagged.
 - **Reads:** World Bank Projects API (search.worldbank.org/api/v2/projects, active projects); Finances One IDA Statement of Credits, Grants and Guarantees, latest snapshot (DS00001)
-- **Shows in:** Country Research > History & data (World Bank projects)
+- **Shows in:** Country Research > Charts and tools (World Bank projects)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published project amounts and dates, no forward call.
@@ -794,7 +794,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How far apart the regions of a country are: output per person by region against the national figure, the gap between the richest and poorest regions and whether it has narrowed; for EU and EFTA countries GDP per person and unemployment by NUTS 2 region; and, from your file, the Human Development Index by region.
 - **Rule:** Gap = region ÷ national figure - 1. DOSE national figure = regions weighted by population where every region has one, else the simple mean (labelled). Spread = highest ÷ lowest region and the coefficient of variation (standard deviation ÷ mean, population-weighted where possible), compared with ten years before. DOSE year = latest year with at least two thirds of the regions. Eurostat national figure = the country row of the same table; unemployment gap in points.
 - **Reads:** DOSE (Zenodo, CC BY 4.0, constant 2015 US$ per person where present); Eurostat nama_10r_2gdp (PPS per person) and lfst_r_lfu3rt (unemployment 15-74); Global Data Lab subnational HDI from data/local/gdl/
-- **Shows in:** Country Research > History & data (Regional figures)
+- **Shows in:** Country Research > Charts and tools (Regional figures)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published regional figures, no forward call.
@@ -806,7 +806,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** For a budget file you load: how much of each line's approved budget has been spent against the share of the fiscal year gone, which lines are behind or ahead, and where spending at the same pace would end the year.
 - **Rule:** Months gone = months from the first month of the fiscal year (set by you) to the latest month in the file. Spent % = sum of monthly spending ÷ approved × 100; gap = spent % - months gone ÷ 12 × 100; behind below -10 points, ahead above +10. Same pace = spent ÷ months gone × 12, only when every month gone has a figure.
 - **Reads:** Your own CSV file (line, approved, month, spent), kept in data/local/budget-execution/
-- **Shows in:** Country Research > History & data (Budget execution)
+- **Shows in:** Country Research > Charts and tools (Budget execution)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: arithmetic on your own figures, no forward call.
@@ -818,7 +818,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How much of the budget first approved for each year the government actually spent, the PEFA PI-1 band of each year, and a grade on the PEFA rule.
 - **Rule:** Outturn = primary spending ÷ original approved budget × 100, as published. Band per year: A within 5% of 100, B within 10%, C within 15%, else D. Grade (PEFA PI-1 rule): the best band reached in at least two of the latest three years, only when all three years are published. Average distance from the budget and the count of years below it over the last 15 published years.
 - **Reads:** World Bank WDI GF.XPD.BUDG.ZS (UN goal 16.6.1, from PEFA assessments)
-- **Shows in:** Country Research > History & data (Budget credibility)
+- **Shows in:** Country Research > Charts and tools (Budget credibility)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published outturn figures put in published PEFA bands, no forward call.
@@ -830,7 +830,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How a tax or spending change is shared across the five income groups, against the share of income each group holds.
 - **Rule:** Amount for each fifth = size × its share of the change; share ratio = share of the change ÷ share of income (World Bank household surveys, one survey year). Higher ratio for the poorest fifth than the richest on a payment = regressive; lower = progressive; within 0.1 = about proportional; the reading flips for a gain.
 - **Reads:** Incidence shares and their source typed by the user; World Bank SI.DST.FRST.20 to SI.DST.05TH.20, Gini, tax revenue and split, poverty rates
-- **Shows in:** Country Research > History & data (Who pays for a policy)
+- **Shows in:** Country Research > Charts and tools (Who pays for a policy)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: arithmetic on shares you type, no forward call.
@@ -842,7 +842,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** What an old bond and the new bond offered for it are worth today at the discount rates you pick, and how much investors lose.
 - **Rule:** Yearly payments: coupon on the face outstanding, principal in equal parts after the grace years. NPV haircut = 1 − PV(new) ÷ PV(old) at the same rate (Sturzenegger and Zettelmeyer 2008); market haircut = 1 − PV(new) ÷ old face (Cruces and Trebesch 2013).
 - **Reads:** Bond terms and one to three discount rates, all typed by the user; no data
-- **Shows in:** Country Research > History & data (Debt restructuring calculator)
+- **Shows in:** Country Research > Charts and tools (Debt restructuring calculator)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: arithmetic on the terms you type, no forward call.
@@ -854,7 +854,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How tied the banks and the government are: how big banks are, how much they lend to the government, how much of the government's debt they hold, and how much loss they can take.
 - **Rule:** Latest published year of each figure. Claims on government as a share of bank assets = claims ÷ assets, both % of GDP in the same year (approximate). Banks' holdings as % of GDP = domestic banks' share of government debt × government debt to GDP in the same year.
 - **Reads:** World Bank GFDD.DI.02, FS.AST.CGOV.GD.ZS, FB.BNK.CAPA.ZS, FB.AST.NPER.ZS; IMF Sovereign Debt Investor Base (your file); IMF WEO government debt
-- **Shows in:** Country Research > History & data (Banks and the government)
+- **Shows in:** Country Research > Charts and tools (Banks and the government)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published figures and two ratios, no score and no forward call.
@@ -866,7 +866,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Where growth came from in each ten-year period: more capital, more hours worked, a better-educated workforce, and the rest (productivity).
 - **Rule:** Average annual log changes: GDP growth = α × capital + (1 − α) × (hours + human capital) + TFP, with α = 1 − the labour share averaged over the period; TFP is the residual.
 - **Reads:** Penn World Table (rgdpna, rnna, emp, avh, hc, labsh), read once per edition
-- **Shows in:** Country Research > History & data (Growth accounting)
+- **Shows in:** Country Research > Charts and tools (Growth accounting)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: an accounting split of past growth, no forward call.
@@ -878,7 +878,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How much of inflation is food and energy, which swing with harvests and world oil prices, and how much is the slower-moving rest (core inflation), which central banks watch for the underlying trend.
 - **Rule:** Annual rates of headline, core (excluding food and energy), food and energy prices from official sub-indices; core trend over 3 months (±0.5 points); for EU members, contribution = Eurostat item weight ÷ 1000 × annual rate, an approximation with its residual shown.
 - **Reads:** Eurostat HICP and item weights (EU members), BLS CPI-U via FRED (United States), OECD consumer prices via DBnomics (other OECD members)
-- **Shows in:** Country Research > History & data (Inflation drivers)
+- **Shows in:** Country Research > Charts and tools (Inflation drivers)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published price changes split into parts, no forward call.
@@ -890,7 +890,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether long-term government bond yields sit below the central bank's policy rate (an inverted curve), which has often come before recessions, and how tight financial conditions are against the country's own past.
 - **Rule:** Term spread = 10-year yield minus policy rate, monthly and as calendar-year averages; inverted spells; financial conditions index = equal-weight z-scores of the policy rate, the 10-year yield, the spread over US Treasuries and the real effective exchange rate. The test: a year with the average spread below 0 against a fall in real GDP the next year, whole calendar years resampled.
 - **Reads:** FRED / OECD 10-year government bond yields (IRLTLT01), BIS policy rates and real effective exchange rates, IMF WEO real GDP growth (outturns only, for the test)
-- **Shows in:** Country Research > History & data (Yield curve and financial conditions)
+- **Shows in:** Country Research > Charts and tools (Yield curve and financial conditions)
 - **Use:** Research
 - **Status:** Backtest failed (version 1, recorded 2026-11-17)
 - **How it is tested:** Pre-registered on 11 November 2026 before the tool existed (docs/validation/preregistered/yield_curve_recession.json): at least 30 cases over 15 years, lift 10 points, p at or below 0.05 with whole years resampled. Until it passes no recession figure is shown; after, only its historical hit rate. The conditions index is description only (fixed weights, no forward call).
@@ -918,7 +918,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Where the country stands on the measures that have often come before banking crises: lending running far ahead of the economy, the share of income going on debt payments, and house prices.
 - **Rule:** BIS credit-to-GDP gap against the Basel III lines of 2 and 10 points, past spells above 10, private credit to GDP over 3 years, private debt service ratio and real house price growth against their own average.
 - **Reads:** BIS credit-to-GDP gaps, debt service ratios and residential property prices
-- **Shows in:** Country Research > History & data (Crisis early-warning)
+- **Shows in:** Country Research > Charts and tools (Crisis early-warning)
 - **Use:** Research
 - **Status:** Not validated
 - **How it is tested:** Pre-registered on 11 November 2026 before the tool existed (docs/validation/pending/crisis_warning.json): a gap above 10 points followed by the start of a systemic banking crisis within 12 quarters more often than usual; at least 30 cases over 15 years, lift 5 points, p at or below 0.05 with whole years resampled. The runner waits for the licence of the Laeven-Valencia crisis dates.
@@ -930,7 +930,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How inflation has moved in the months after a one-point policy rate change, in this country's history.
 - **Rule:** Jordà local projections of monthly CPI y/y on the policy rate change, horizons 0 to 24 months, 3 lags, Newey-West bands.
 - **Reads:** BIS policy rates, monthly CPI
-- **Shows in:** Country Research > History & data (Inflation after rate changes)
+- **Shows in:** Country Research > Charts and tools (Inflation after rate changes)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: reduced-form co-movement, not the effect of policy and not a forecast.
@@ -942,7 +942,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** The policy rate against five published rules (Taylor 1993, balanced, inflation only, inertial, first difference): inside, above or below their range.
 - **Rule:** r* 2%, the bank's target, IMF output gap (else the app estimate); above or below when the rate is more than 1 point outside the range of the rules.
 - **Reads:** BIS policy rate, monthly inflation, central bank target, output gap
-- **Shows in:** Country Research > History & data (Policy rules)
+- **Shows in:** Country Research > Charts and tools (Policy rules)
 - **Use:** Research
 - **Status:** Backtest too few cases (version 1, recorded 2026-11-07)
 - **How it is tested:** Pre-registered (rule_family v1, docs/validation/preregistered/rule_family.json): does a reading above (below) every rule come before a cut (hike) within 6 months more often than after any month, from 2000, inflation lagged 2 months, targets as they stood, real-time output gap, whole years resampled (method 2); Holm across all tests on record.
@@ -971,7 +971,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** The range debt could take if the next years repeat the shocks of past years.
 - **Rule:** Whole past years of deviations in growth, inflation, interest and primary balance from their means are drawn with replacement onto the IMF baseline; 2000 paths; 10th to 90th percentile.
 - **Reads:** IMF WEO history and projections
-- **Shows in:** Country Research > History & data (Debt sustainability, fan chart)
+- **Shows in:** Country Research > Charts and tools (Debt sustainability, fan chart)
 - **Use:** Research
 - **Status:** Forecast evaluation passed (debt_fan_imf_errors version 1, recorded 2026-12-01)
 - **How it is tested:** Pre-registered (docs/validation/forecasts/debt_fan_coverage.json): the fan rebuilt at each past October IMF WEO edition (its actual years and its projections, saved in data/local/weo-vintages/) must hold the later debt outturn inside the 10-90 band 70-90% of the time at every horizon 1-5 years, whole target years resampled. A second test (debt_fan_imf_errors.json, registered 1 December 2026 after the first failed with 53-61% inside) checks a band sized from the IMF's own past debt misses instead. Run with npm run forecast:evaluate.
@@ -988,7 +988,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How far each release came in from what forecasters or a market expected before it, and whether that was large for that series.
 - **Rule:** Surprise = outturn minus an expectation published before the release: BCB Focus median (last survey on or before the 7th of the next month) for Brazil IPCA; ECB SPF one-year-ahead mean against the euro area HICP at its target month; the mean implied by the Kalshi CPI ladder in the last snapshot saved before the BLS figure first appeared; the app GDP nowcast on the forward record. Scaled by the standard deviation of the earlier surprises in the same series once there are 8.
 - **Reads:** BCB Focus and SGS 433; ECB SPF and Eurostat HICP; Kalshi KXCPI and BLS CPI-U; the forward record
-- **Shows in:** Country Research > History & data (Data surprises)
+- **Shows in:** Country Research > Charts and tools (Data surprises)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: it reports past surprises and makes no forward claim. The surprise index built from it (R10) gets its own pre-registered test before any backtest.
@@ -1000,7 +1000,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether inflation has lately come in above or below what forecasters and markets expected, as one number per place.
 - **Rule:** Weighted average of the scaled inflation surprises (R9: Focus, ECB SPF, Kalshi) released up to each month end, each weighted by 0.5 to the power of its age over a 90-day half-life, none older than 365 days, at least 3 needed. Fixed weights, nothing fitted.
 - **Reads:** Data surprises (R9)
-- **Shows in:** Country Research > History & data (Data surprises); Today (Inflation surprise index)
+- **Shows in:** Country Research > Charts and tools (Data surprises); Today (Inflation surprise index)
 - **Use:** Research
 - **Status:** Not validated
 - **How it is tested:** Pre-registered on 17 November 2026 before any run (docs/validation/pending/surprise_index.json): an index above +0.5 at a month end is followed by a policy rate rise within 3 months more often than at month ends in general for the same central banks; at least 30 cases, a 10-point lift, p below 0.05 from whole years resampled, 5 years. Runs only once 60 month ends qualify.
@@ -1012,7 +1012,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How far past IMF projections and the app's own forecasts missed for this country, put around today's forecast as a 70% and a 90% range.
 - **Rule:** IMF: each saved past WEO edition's projection for the same year, one or two years ahead, against the figure the newest saved edition gives as data; grouped by years ahead and edition season (April-type, October-type). App: the out-of-sample misses the pre-registered forecast evaluation recorded for the country at each tested step. Ranges are the 15th-85th and 5th-95th percentiles of the misses added to the forecast. Fewer than 8 misses reads Missing.
 - **Reads:** Past IMF WEO editions in data/local/weo-vintages/; the forecast evaluation result (data/local/validation/forecasts.json)
-- **Shows in:** Country Research > History & data (IMF forecasts by edition; Nowcast and forecasts)
+- **Shows in:** Country Research > Charts and tools (IMF forecasts by edition; Nowcast and forecasts)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: it reports how past forecasts missed and makes no claim about coverage; percentiles of a few dozen misses are rough.
@@ -1024,7 +1024,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** What a stated tightening or loosening of the primary balance would do to debt and output on the baseline.
 - **Rule:** Primary balance raised by the stated size, phased in evenly; growth lower by the IMF bucket multiplier range x each year's step; debt from the identity.
 - **Reads:** Debt sustainability baseline (IMF WEO), IMF fiscal multiplier buckets
-- **Shows in:** Country Research > History & data (Debt sustainability, costed options)
+- **Shows in:** Country Research > Charts and tools (Debt sustainability, costed options)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: a stated what-if on stated assumptions, not a forecast or a recommendation.
@@ -1048,7 +1048,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** For Bolivia, Croatia, Iraq, Nepal, Pakistan and Turkiye: the baseline stored in the World Bank's public model file, and how far the model's results move when one shock is applied (world oil or food prices, the policy rate where the model has a rule, government purchases), year by year from the start of the shock.
 - **Rule:** The World Bank's own equations, run on your computer with ModelFlow by the optional models service (models/service.py). A shock is set in the model's inputs (oil: WLDFCRUDE_PETRO x (1 + size); food: maize, rice, wheat and soybean prices x (1 + size); policy rate: the rule switched off and the rate set size points above its own path; spending: GGEXPGNFSCN fixed at its own path plus size % of baseline nominal GDP), held for a stated number of years, and the model solved again. Shown: shocked run minus the baseline run; quarterly results summed or averaged into years.
 - **Reads:** World Bank MFMod public model files (github.com/worldbank/MFMod-ModelFlow, CC0 1.0), ModelFlow (MIT-based licence)
-- **Shows in:** Country Research > History & data > IMF forecasts by edition (World Bank country model); Council chat (Scenario Agent, oil, food and policy rate what-ifs)
+- **Shows in:** Country Research > Charts and tools > IMF forecasts by edition (World Bank country model); Council chat (Scenario Agent, oil, food and policy rate what-ifs)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: the World Bank model's answer to a stated shock. A pre-registered reproduction check (docs/validation/models/mfmod_reproduction.json, npm run mfmod:validate) tests that each model, solved again, gives back its stored values (within 1e-5) and that the World Bank manual's Pakistan oil example gives the manual's 64 published figures (within 0.006 points). It checks the app runs the models as the World Bank does, not how good the models are. Passed on the owner's computer on 26 November 2026 (largest differences 3.42e-7 and 0.0050 points; docs/validation/models/results.json).
@@ -1084,7 +1084,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How much money people working abroad send home, beside exports, foreign direct investment and aid in the same year, how it moved in years exports fell, and what sending it costs.
 - **Rule:** Latest World Bank year, same-year comparison in current US dollars; years exports fell listed with the change in remittances; cost of sending US$200 against the UN goal of below 3% (SDG 10.c).
 - **Reads:** World Bank WDI: BX.TRF.PWKR.CD.DT, BX.TRF.PWKR.DT.GD.ZS, BM.TRF.PWKR.CD.DT, NE.EXP.GNFS.CD, BX.KLT.DINV.CD.WD, DT.ODA.ODAT.CD, SI.RMT.COST.IB.ZS
-- **Shows in:** Country Research > History & data (Remittances)
+- **Shows in:** Country Research > Charts and tools (Remittances)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published figures side by side, not a forecast.
@@ -1096,7 +1096,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Who has a bank or mobile money account, the gaps by sex and household income, bank branches and cash machines, and credit to households and firms.
 - **Rule:** Latest Global Findex survey year; gaps in points within that survey; change since the previous survey; latest published year for branches, cash machines and private credit.
 - **Reads:** World Bank: FX.OWN.TOTL.ZS, FX.OWN.TOTL.FE.ZS, FX.OWN.TOTL.MA.ZS, FX.OWN.TOTL.40.ZS, FX.OWN.TOTL.60.ZS, FB.CBK.BRCH.P5, FB.ATM.TOTL.P5, FS.AST.PRVT.GD.ZS
-- **Shows in:** Country Research > History & data (Financial inclusion)
+- **Shows in:** Country Research > Charts and tools (Financial inclusion)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published survey and access figures, not a forecast.
@@ -1108,7 +1108,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How many people the country has, how its age mix is changing, and where the UN projects it in 2030 and 2050: working-age peak, ageing, fertility, towns and cities, net migration.
 - **Rule:** Latest year before this one; 2030 and 2050 from the UN medium variant; working-age peak = highest 15-64 share 1960-2050; "aged" = 14% or more aged 65 and over; replacement fertility 2.1.
 - **Reads:** World Bank Population estimates and projections (database 40): SP.POP.TOTL, SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS, SP.DYN.TFRT.IN, SP.URB.TOTL.IN.ZS, SM.POP.NETM
-- **Shows in:** Country Research > History & data (Population outlook)
+- **Shows in:** Country Research > Charts and tools (Population outlook)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published UN estimates and projections, not a forecast by the app.
@@ -1120,7 +1120,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Poverty at the national line, how far below the international lines poor people live, relative poverty, average daily income of everyone and the poorest 40%, whether the poorest 40% are catching up, and the richest and poorest tenth.
 - **Rule:** Latest household survey before this year, up to 15 years back; how far below the line = poverty gap / poverty rate of the same survey; shared prosperity = growth of the poorest 40% minus growth for all over about five years; tenth ratio = richest share / poorest share.
 - **Reads:** World Bank (Poverty and Inequality Platform): SI.POV.NAHC, SI.POV.DDAY, SI.POV.LMIC, SI.POV.GAPS, SI.POV.LMIC.GP, SI.DST.50MD, SI.SPR.PCAP, SI.SPR.PC40, SI.SPR.PCAP.ZG, SI.SPR.PC40.ZG, SI.DST.FRST.10, SI.DST.10TH.10
-- **Shows in:** Country Research > History & data (Poverty detail)
+- **Shows in:** Country Research > Charts and tools (Poverty detail)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published household survey figures, not a forecast.
@@ -1132,7 +1132,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How long people live, child and maternal deaths, stunting, vaccination, health service coverage and out-of-pocket costs; school completion, children out of school, learning poverty, literacy; electricity, water and toilets, each against about ten years earlier.
 - **Rule:** Latest year before this one, up to 15 years back; earlier = the year closest to ten years before (8 to 12); better or worse in the direction good for people; spending shown, not judged.
 - **Reads:** World Bank WDI: SP.DYN.LE00.IN, SH.DYN.MORT, SH.STA.MMRT, SH.STA.STNT.ZS, SH.IMM.MEAS, SH.UHC.SRVS.CV.XD, SH.XPD.CHEX.GD.ZS, SH.XPD.OOPC.CH.ZS, SE.PRM.CMPT.ZS, SE.SEC.CMPT.LO.ZS, SE.PRM.UNER.ZS, SE.LPV.PRIM, SE.ADT.LITR.ZS, SE.XPD.TOTL.GD.ZS, EG.ELC.ACCS.ZS, SH.H2O.BASW.ZS, SH.STA.BASS.ZS
-- **Shows in:** Country Research > History & data (Health, education and basic services)
+- **Shows in:** Country Research > Charts and tools (Health, education and basic services)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published figures from UN agencies through the World Bank, not a forecast.
@@ -1144,7 +1144,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Refugees and asylum seekers the country hosts, people displaced inside it and its people abroad, each against about five years earlier, with refugees hosted per 1,000 residents.
 - **Rule:** Latest end-of-year UNHCR count; earlier = the year closest to five years before (4 to 6); per 1,000 residents with the World Bank population of the same year; "-" from UNHCR is not reported, never zero.
 - **Reads:** UNHCR Refugee Population Statistics Database (api.unhcr.org population, by country of asylum and of origin); World Bank SP.POP.TOTL
-- **Shows in:** Country Research > History & data (Displacement)
+- **Shows in:** Country Research > Charts and tools (Displacement)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published UNHCR counts, not a forecast.
@@ -1156,7 +1156,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How the latest world prices of oil, metals and food bear on a country, given its shares of fuel, ores and metals and food in goods exports and imports; and its terms of trade.
 - **Rule:** Share of goods exports x goods exports / GDP x 12-month Pink Sheet price move, minus the same for imports, trade figures from one year; each group a simple average of its Pink Sheet prices; commodity share against the UNCTAD 60% line; World Bank terms of trade index with 1- and 5-year change.
 - **Reads:** World Bank Pink Sheet monthly prices; World Bank: TX.VAL.FUEL.ZS.UN, TX.VAL.MMTL.ZS.UN, TX.VAL.FOOD.ZS.UN, TM.VAL.FUEL.ZS.UN, TM.VAL.MMTL.ZS.UN, TM.VAL.FOOD.ZS.UN, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT, TT.PRI.MRCH.XD.WD; IMF WEO NGDPD
-- **Shows in:** Country Research > History & data (Commodity prices and terms of trade)
+- **Shows in:** Country Research > Charts and tools (Commodity prices and terms of trade)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: arithmetic on published shares and prices, not a forecast.
@@ -1168,7 +1168,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How much net development aid a country receives, against GNI, government spending, imports and investment, per person, from six large donors, and over the last ten years.
 - **Rule:** Latest year of net aid in US dollars, ratios for that same year; change on the year; distance below the highest of the last ten years; six donors and their share of all aid in the latest donor year.
 - **Reads:** World Bank (from OECD DAC): DT.ODA.ODAT.CD, DT.ODA.ODAT.GN.ZS, DT.ODA.ODAT.PC.ZS, DT.ODA.ODAT.XP.ZS, DT.ODA.ODAT.MP.ZS, DT.ODA.ODAT.GI.ZS, DC.DAC.USAL.CD, DC.DAC.DEUL.CD, DC.DAC.GBRL.CD, DC.DAC.FRAL.CD, DC.DAC.JPNL.CD, DC.DAC.CECL.CD
-- **Shows in:** Country Research > History & data (Aid received)
+- **Shows in:** Country Research > Charts and tools (Aid received)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published aid figures, not a forecast.
@@ -1180,7 +1180,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How fast food prices rise against all prices, how many people are undernourished or food insecure, net food imports as % of GDP, and world prices of staple foods.
 - **Rule:** FAOSTAT food and general consumer price indices, each month over the same month a year earlier, values flagged estimated or imputed left out; latest World Bank year for food security; food share of goods imports times goods imports minus the same for exports, over GDP, one year; Pink Sheet 1- and 12-month moves for rice, wheat, maize, soybeans, palm oil and sugar.
 - **Reads:** FAOSTAT Consumer Price Indices (your file in data/local/fao-cpi/); World Bank: SN.ITK.DEFC.ZS, SN.ITK.MSFI.ZS, SN.ITK.SVFI.ZS, TX.VAL.FOOD.ZS.UN, TM.VAL.FOOD.ZS.UN, TX.VAL.MRCH.CD.WT, TM.VAL.MRCH.CD.WT; IMF WEO NGDPD; World Bank Pink Sheet
-- **Shows in:** Country Research > History & data (Food prices and food security)
+- **Shows in:** Country Research > Charts and tools (Food prices and food security)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: published indices and shares, not a forecast.
@@ -1192,7 +1192,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How often natural disasters have hit the country since 2000, deaths and people affected by type, damage as % of GDP in the last ten years, and the largest events.
 - **Rule:** EM-DAT public table, Disaster Group Natural, from 2000 to the latest year in the file; counts by type; deaths, total affected and damage summed over the events that report them; damage in US dollars of the year over IMF GDP in US dollars that year; yearly average of people affected over the latest World Bank population.
 - **Reads:** EM-DAT public table (your file in data/local/emdat/); IMF WEO NGDPD; World Bank SP.POP.TOTL
-- **Shows in:** Country Research > History & data (Natural disasters)
+- **Shows in:** Country Research > Charts and tools (Natural disasters)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: event counts and sums from the file, not a forecast.
@@ -1204,7 +1204,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Every year of disaster damage since 2000 and a frequency-severity model: how many damaging events a year, how large each one is, and the simulated yearly loss passed 1 year in 10, 50 and 100, by type of disaster.
 - **Rule:** EM-DAT events with a damage figure at todays prices; frequency Poisson, or negative binomial by the method of moments when the yearly variance is above 1.5 times the mean; severity lognormal by maximum likelihood on the logs; 20,000 simulated years with a fixed seed; % of GDP over the latest IMF GDP in US dollars.
 - **Reads:** EM-DAT public table (your file in data/local/emdat/); IMF WEO NGDPD
-- **Shows in:** Country Research > History & data (Natural disasters, Loss model)
+- **Shows in:** Country Research > Charts and tools (Natural disasters, Loss model)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: a fit to past events, checked against the record 1 in 10 event, not a forecast or a price.
@@ -1216,7 +1216,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How many tropical storms, hurricanes and major hurricanes passed within 50, 100 or 200 km of the country since 1980, each season, the share of seasons with each, and the strongest storms.
 - **Rule:** IBTrACS v04r01 main tracks from 1980, 3-hourly positions filled in every 25 km; a storm counts when its centre comes within the distance of the Natural Earth 1:50m country outline with 34 knots or more there; strength is the highest US 1-minute wind within the distance (WMO agency wind where it is missing), Saffir-Simpson categories.
 - **Reads:** NOAA IBTrACS v04r01 (downloaded on request, or your file in data/local/ibtracs/); Natural Earth outlines (world-atlas)
-- **Shows in:** Country Research > History & data (Tropical cyclones)
+- **Shows in:** Country Research > Charts and tools (Tropical cyclones)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: counts from the tracks, not a forecast.
@@ -1228,7 +1228,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** What a parametric cover on season rainfall, temperature or a world food price would have paid in each past season, how often it pays, the average yearly payout (burn cost), a fair price with a loading you pick, how rare the trigger and exit are, from the record and from an extreme value fit, and basis risk against a second measure of the same weather.
 - **Rule:** Season index from complete monthly records (rainfall summed, temperature and prices averaged; a season across the new year counts in the year it ends); payout rises in a straight line from 0 at the trigger to the full cover at the exit; burn cost = mean yearly payout as % of the cover, with its sample standard deviation, the share of years paying, the largest year, and the same figures since 1991. Default season: the wettest 4 or hottest 3 calendar months; default trigger and exit passed 1 year in 5 and 1 in 20 (empirical quantiles). Fair price (I6) on the whole record or since 1991: burn cost x (1 + loading %) or burn cost + k x SD of the yearly payout, as the user picks (defaults 30% and k = 0.5), capped at 100% of the cover; 90% range applies the same loading to burn cost +/- 1.645 x SD / sqrt(seasons). Return periods (I3): record rank (n + 1) / r; empirical quantiles inside the record. Extreme values (I4): GEV fitted by L-moments (Hosking 1990), lower tail via negated values for low-index covers; levels for 1 in 2 to 100 years with a 90% bootstrap range (400 resamples, fixed seed); trigger and exit return periods; burn cost from the fitted curve; check of seasons beyond the fitted 1-in-10 level; needs 20 seasons. Basis risk (I7): against the series for the other location (capital vs country), same season; bad years = the worst 1 in 5 seasons of that series; hits, missed bad years, payouts in other years, Spearman rank correlation, average payout gap against the design moved to the same place in the spread of the second series; needs 10 shared seasons.
 - **Reads:** World Bank CCKP country rainfall and temperature (CRU TS); NASA POWER at the capital; World Bank Pink Sheet rice, wheat, maize and soybeans
-- **Shows in:** Country Research > History & data (Parametric insurance: trigger designer)
+- **Shows in:** Country Research > Charts and tools (Parametric insurance: trigger designer)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: a replay of a stated design over past seasons, not a forecast or a price.
@@ -1276,7 +1276,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** The costed options and the what-if results you kept, side by side on two axes you pick (for example debt at the horizon against output lost).
 - **Rule:** Each item drawn from its low-multiplier end to its high-multiplier end; figures as computed by the costed options and the what-if calculator, nothing re-estimated.
 - **Reads:** Costed fiscal options; what-if results kept from Council chat
-- **Shows in:** Country Research > History & data (Debt sustainability, trade-off chart)
+- **Shows in:** Country Research > Charts and tools (Debt sustainability, trade-off chart)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: the app's own calculations on stated assumptions, not a forecast or a recommendation.
@@ -1300,7 +1300,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How the currency and policy rate have moved with the US policy rate, the dollar, US financial stress (index of your choice) and global supply chain pressure, applied to a stated shock.
 - **Rule:** OLS on monthly changes over the last 15 years; implied move = coefficients x stated shock, 90% band from Newey-West errors.
 - **Reads:** ECB reference rates, BIS policy rates (incl. US), St. Louis Fed Financial Stress Index or Chicago Fed NFCI / adjusted NFCI (FRED), NY Fed Global Supply Chain Pressure Index
-- **Shows in:** Country Research > History & data (Global shock scenarios)
+- **Shows in:** Country Research > Charts and tools (Global shock scenarios)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: past co-movement applied to a stated shock, not a forecast.
@@ -1360,7 +1360,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** How the currency has moved against the dollar in the days around its central bank's and the Fed's rate changes.
 - **Rule:** Events = days the BIS daily policy rate changed; average cumulative log change of units per USD from the day before, 10 days before to 20 after, hikes and cuts apart; 90% band from resampling events.
 - **Reads:** BIS daily policy rates, ECB reference rates
-- **Shows in:** Country Research > History & data (Currency around rate decisions)
+- **Shows in:** Country Research > Charts and tools (Currency around rate decisions)
 - **Use:** Research
 - **Status:** Description, not a tested signal
 - **How it is tested:** Description, not a tested signal: an average of past episodes, many of them expected, with no forward call.
@@ -1372,7 +1372,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Whether the currency, after allowing for inflation and averaged across trading partners, sits above (dear) or below (cheap) the level that this country's economic fundamentals have usually gone with.
 - **Rule:** OLS of log BIS real effective rate (yearly) on log terms of trade, log GDP per head at PPP vs the US, and the summed current account (NFA proxy), Newey-West errors (Clark and MacDonald 1998).
 - **Reads:** BIS real effective exchange rates, World Bank terms of trade, GDP per head at PPP, current account
-- **Shows in:** Country Research > History & data (BEER fair value)
+- **Shows in:** Country Research > Charts and tools (BEER fair value)
 - **Use:** Research
 - **Status:** Not validated
 - **How it is tested:** Implies the gap closes. A test would ask whether a gap beyond 10% is followed by a real move toward fair value over the next two years more often than not, fitting the model only on years before each origin; not yet registered, and World Bank data are today's vintage.
@@ -1384,7 +1384,7 @@ The grades follow the practice of model-validation teams: pre-registration and n
 - **Says:** Months when protests or violence stand far above the country's own last two years, and whether such a year has come before armed conflict the next year.
 - **Rule:** Protests and violence as a share of the country's GDELT 1.0 events each month, as a z-score against its previous 24 complete months (floor 0.25 points); a spike is z of 3 or more, an episode the first month of a run.
 - **Reads:** GDELT 1.0 event files on disk, UCDP/PRIO Armed Conflict Dataset
-- **Shows in:** Country Research > History & data (Event history)
+- **Shows in:** Country Research > Charts and tools (Event history)
 - **Use:** Research
 - **Status:** Backtest failed (version 1, recorded 2026-11-07)
 - **How it is tested:** Pre-registered (docs/validation/preregistered/unrest_onset.json): among country-years with no armed conflict, is a year with a spike episode followed by conflict located in the country the next year more often than quiet years in general (pooled base rate), from 2018, whole years resampled; Holm across every test on record.
@@ -1425,7 +1425,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Output gap (app estimate)
 
-- **Shows in:** Research > History & data, Policy review Diagnose, Central Bank Watcher and Fiscal & Debt agents
+- **Shows in:** Research > Charts and tools, Policy review Diagnose, Central Bank Watcher and Fiscal & Debt agents
 - The IMF DataMapper publishes no output gap for the countries the app covers, so the app estimates one from log real GDP chained from IMF WEO real growth (NGDP_RPCH).
 - Three standard filters on the same input: Hodrick-Prescott with lambda 100, Hodrick-Prescott with lambda 6.25 (Ravn and Uhlig 2002), and the Hamilton (2018) regression filter in annual form (h = 2, p = 1).
 - The reading is the median of the three; the band is lowest to highest. The HP trend runs over the IMF projections to ease the end-point problem, and projection years say so.
@@ -1434,7 +1434,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Debt sustainability view
 
-- **Shows in:** Research > History & data, Policy review Diagnose, Fiscal & Debt Agent
+- **Shows in:** Research > Charts and tools, Policy review Diagnose, Fiscal & Debt Agent
 - Public debt dynamics: d(t) = d(t-1) x (1 + i) / (1 + n) - pb + sfa, on IMF WEO debt, IMF Fiscal Monitor primary and overall balance, IMF growth and inflation. Consumer price inflation stands in for the GDP deflator, which the DataMapper does not publish.
 - Five-year scenarios: the IMF path as published, a baseline on the IMF inputs with no stock-flow adjustment, ten-year historical averages, and growth, primary balance, interest rate and combined shocks shaped like the IMF standardised stress tests (2013 Staff Guidance Note), with sizes stated by the app.
 - **Limits:** A view on stated assumptions, not a forecast and not an IMF DSA. Shock sizes are the app's choices, not the IMF's country calibration.
@@ -1442,7 +1442,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Gross financing need (lower bound)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - GFN = overall deficit + amortisation, % of GDP, from last year to five years out. Deficit = minus the IMF Fiscal Monitor overall balance; interest shown = primary minus overall balance.
 - Amortisation = World Bank IDS projected principal on public and publicly guaranteed external debt (DT.AMT.DPPG.CD, all creditors) divided by IMF WEO GDP in US dollars (NGDPD) for the same year. QEDS next-12-month general government external principal is shown alongside.
 - Flag: a total of 15% of GDP or more, the IMF market-access DSA benchmark for emerging markets.
@@ -1451,7 +1451,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Country risk scorecard
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Governance: the six World Bank Worldwide Governance Indicators (voice and accountability, political stability, government effectiveness, regulatory quality, rule of law, control of corruption), as published estimates where 0 is the world average and 1 is one standard deviation. Within 0.25 of 0 reads as near the average; 1 or more away reads as well above or below. Change against five years earlier.
 - Armed conflict: UCDP/PRIO conflicts located in the country (and how many at war level), and UCDP best estimates of state-based, non-state and one-sided deaths, for the latest year UCDP has coded, with the three years before.
 - Unrest: protests and violence as a share of the country's GDELT 1.0 events in the latest complete month, as z-scores against the previous 24 months, and the spike episodes of the last 24 months (see Unrest spikes).
@@ -1465,7 +1465,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Sanctions lists
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Files you download into data/local/sanctions/ (npm run sanctions:pull tries the official addresses): OFAC SDN.CSV and ADD.CSV, the non-SDN CONS_PRIM.CSV and CONS_ADD.CSV (legacy CSV layout), and the UN Security Council consolidated.xml.
 - An entry counts for a country when one of its addresses is in the country (OFAC, UN) or one of its nationalities is (UN). An entry can count for several countries. Country names are matched to ISO codes by a stated table; names it cannot match are listed, never guessed.
 - Counts by list and by type (people, firms and bodies, vessels, aircraft), the programmes with the most entries as the list names them, and UN entries by the year first listed.
@@ -1475,7 +1475,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Geopolitical risk VaR
 
-- **Shows in:** Research > History & data > Global shock scenarios
+- **Shows in:** Research > Charts and tools > Global shock scenarios
 - Stress months: the Caldara and Iacoviello Geopolitical Risk index (world; and the country index where the file has one) at or above its 90th percentile over the months that also have the currency (at least 100 overlapping months and 20 stress months).
 - VaR and expected shortfall: the 95th percentile of the monthly currency change against the US dollar (100 x log change of units per dollar, month-end ECB rates; positive = weaker), and the mean change at or beyond it, in stress months and in all months.
 - Global channels: the mean US policy rate and dollar moves of the stress months, put through the country's fitted scenario model (Global shock scenarios), with its 90% band from Newey-West coefficient errors.
@@ -1484,7 +1484,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Historical context line
 
-- **Shows in:** Research > History & data > History (under the chart)
+- **Shows in:** Research > Charts and tools > History (under the chart)
 - The latest real observation of the figure (IMF projections left out) against all earlier observations: a record high or low, or "highest/lowest since" the most recent earlier date at least as extreme, whichever run is longer.
 - A "since" date is shown only when it is far enough back to matter: at least 3 years (yearly), 4 quarters, 12 months, 26 weeks or 60 days.
 - Where it sits: the share of all observations at or below it. Change on the observation one year earlier, in points for shares and rates.
@@ -1511,7 +1511,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Publication export
 
-- **Shows in:** Research > One country > History & data > History (Publish chart, under the chart)
+- **Shows in:** Research > One country > Charts and tools > History (Publish chart, under the chart)
 - The chart is redrawn on white as SVG, or PNG at twice screen size, with its title, unit and frequency, the figure's source, the period shown, the export date and a credit line.
 - The credit line is the attribution each source asks for in the licence register (src/data/dataLicences.ts), with its placeholder filled from the figure's source text; it can be edited before export.
 - A source whose terms restrict free sharing, or need permission where free sharing is not settled, blocks the export until you tick that you hold permission. Sources with unclear terms, or not named in the register, are listed.
@@ -1520,7 +1520,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Unit converters
 
-- **Shows in:** Research > One country > History & data
+- **Shows in:** Research > One country > Charts and tools
 - Real terms: amount x CPI(target year) / CPI(year of the amount), World Bank consumer price index (2010 = 100).
 - US dollars: amount / official exchange rate, local currency per US$, average of the year (World Bank, from IMF IFS). Purchasing power parity: amount / World Bank ICP conversion factor for GDP. Per head: amount / mid-year population (World Bank).
 - Only the year asked for is used; a year with no figure reads Missing with the years on file. IMF projections are never used.
@@ -1529,7 +1529,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Exercises with answer keys
 
-- **Shows in:** Research > One country > History & data
+- **Shows in:** Research > One country > Charts and tools
 - Real policy rate: the BIS policy rate at the end of the month less monthly inflation (y/y) for the same month; tolerance 0.1 points.
 - Taylor (1993) rule: neutral real rate 2% + inflation + 0.5 x (inflation - target) + 0.5 x output gap, with IMF WEO inflation and output gap for the year and the bank's current published target, both stated in the question; tolerance 0.1. The key also gives the actual year-end policy rate against the rule.
 - r minus g: the December 10Y government bond yield less nominal GDP growth, (1 + real growth)(1 + inflation) - 1 from the IMF WEO; tolerance 0.2. Debt change: the IMF WEO government debt ratio this year less last year; tolerance 0.2.
@@ -1538,7 +1538,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Model sandboxes
 
-- **Shows in:** Research > One country > History & data
+- **Shows in:** Research > One country > Charts and tools
 - Debt dynamics: d(t) = d(t-1) x (1 + i) / (1 + n) - pb, with n = (1 + g)(1 + inflation) - 1, and the debt-stabilising primary balance d x (i - n) / (1 + n), the same identity as Debt sustainability. Starting values are the latest year of that panel's history (IMF WEO debt, growth, inflation, primary balance; effective interest rate where the app has one).
 - Taylor rule: neutral real rate + inflation + a x (inflation - target) + b x output gap, starting from Taylor (1993): 2, 0.5 and 0.5, the latest IMF WEO inflation outturn, the bank's current published target and the app's output gap.
 - Output gap: log real GDP chained from IMF WEO growth outturns less an HP trend with any lambda (100 yearly, 6.25 Ravn-Uhlig), against the Hamilton (2018) regression residual with any horizon h; at least 15 unbroken years.
@@ -1567,7 +1567,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Reserve adequacy (IMF ARA, partial)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Traditional ratios: reserves in months of imports, reserves / short-term external debt (Greenspan-Guidotti, 100%), reserves / broad money (20%).
 - IMF ARA EM metric without other portfolio liabilities: 30% of short-term external debt (World Bank IDS) + 5% (floating) or 10% (fixed) of broad money (World Bank, % of GDP x IMF WEO GDP in US$) + 5% or 10% of exports of goods and services (World Bank). Both weightings shown; reserves include gold.
 - Reading: reserves under 100% of the floating-weight partial metric are under 100% of the full IMF metric whatever the regime; above that, adequacy cannot be shown without the missing term.
@@ -1576,7 +1576,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Debt fan chart (stochastic)
 
-- **Shows in:** Research > History & data > Debt sustainability
+- **Shows in:** Research > Charts and tools > Debt sustainability
 - Centred on the debt sustainability baseline (the debt identity on the IMF's projected growth, inflation, interest and primary balance), five years.
 - Each simulated year draws one whole past year (bootstrap with replacement, up to the last 25 outturn years with all four inputs, at least 10) and adds that year's deviations from the sample means to the baseline inputs, so the four shocks keep their joint behaviour. Interest shocks phase in as a fifth of the debt rolls over each year.
 - 2,000 paths with a fixed seed; reports the 10th, 25th, 50th, 75th and 90th percentiles by year and the share of paths ending above today's debt and above the baseline. Shape of the IMF market-access DSA fan (IMF 2013).
@@ -1585,7 +1585,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Inflation after policy rate changes (local projections)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Jorda (2005) local projections on monthly data: inflation (% y/y, OECD or national CPI) h months ahead less the month before, on the change in the BIS month-end policy rate in month t, with 3 lags of both monthly changes. One OLS per horizon: 0, 3, 6, 9, 12, 18, 24 months.
 - Newey-West standard errors with lag max(h + 1, floor(4 x (n/100)^(2/9))); 90% bands. Needs 60 months and at least 5 rate changes.
 - **Limits:** Reduced form: the rate change is not an identified monetary policy shock. Central banks move ahead of expected inflation, so early responses often have the "wrong" sign (price puzzle). Records co-movement in the sample, not the effect of policy; regimes and targets change over long samples.
@@ -1593,7 +1593,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Policy rule family
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Five rules on the same inputs (latest monthly inflation pi, the bank's stated target pi*, output gap, r* 2%): Taylor (1993) r* + pi + 0.5(pi - pi*) + 0.5 gap; balanced approach, gap weight 1.0; inflation only, no gap term; inertial 0.85 x current rate + 0.15 x Taylor (1993); first difference current rate + 0.5(pi - pi*) + 0.5 x change in the gap over a year.
 - Output gap: IMF WEO (NGAP_NPGDP) for this year where published (a projection), else the app's own estimate, labelled. Rules needing the gap show Missing without it.
 - Reading: the policy rate more than 1 point above every rule = tight on all; more than 1 point below = loose on all; otherwise inside the range.
@@ -1602,7 +1602,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Costed fiscal options
 
-- **Shows in:** Research > History & data > Debt sustainability
+- **Shows in:** Research > Charts and tools > Debt sustainability
 - Four stated options against the debt sustainability baseline on IMF inputs: tighten 0.5 pt at once, 1 pt over 2 years, 2 pts over 3 years, loosen 1 pt at once. The primary balance rises by the step each year and stays up.
 - Real growth in a step year is lower by multiplier x step (output level loss persists; later growth as baseline). Multiplier: the IMF bucket-approach first-year range for the country's group in normal times (TNM 14/04 Table 6: emerging 0.1-0.3, advanced 0.4-0.6), both ends shown.
 - Debt from the identity d(t) = d(t-1)(1 + i)/(1 + n) - pb, so interest falls with debt. Reports debt at the horizon, the change against the baseline and the output lost; flags when debt rises above the baseline in year 1 (denominator effect).
@@ -1611,7 +1611,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### BEER fair value (behavioural equilibrium exchange rate)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Clark and MacDonald (1998), one country at a time: OLS of the log BIS real broad effective exchange rate (yearly average of complete years) on log net barter terms of trade (World Bank), log GDP per head at PPP against the US (World Bank, a Balassa-Samuelson stand-in), and the current account summed from its first year (a net foreign assets proxy), at least 15 years, Newey-West errors.
 - Misalignment = 100 x (log REER - log fitted). The latest monthly REER is set against the fair value of the latest year with all fundamentals, and the year is stated. Coefficients whose sign is opposite to theory (all three are expected positive) are flagged.
 - **Limits:** A levels regression on 20-30 annual points with no cointegration test: a yardstick, not a forecast, and it implies a gap that closes, which is not tested here. Productivity is against the US, not trade partners. Net foreign assets have no free API, so the summed current account (no valuation changes) stands in. World Bank data are today's vintage.
@@ -1619,7 +1619,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Currency around rate decisions (event study)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - Events: every day the BIS daily policy rate series changes (the date the new rate takes effect), its own central bank or the Federal Reserve, split into hikes and cuts; a change within 10 daily observations of the last kept one is dropped so one episode is not counted twice.
 - Path: 100 x log change of units per US dollar (ECB reference rates) from the ECB business day before the event to each day from 10 before to 20 after (up = weaker currency). Average path for hikes and for cuts, 90% band from resampling the events (2,000 draws, fixed seed); at least 5 events per group.
 - **Limits:** Description of the past, not a tested signal. No measure of surprise: an expected decision moves little on the day. Episodes with very different causes are averaged. ECB daily fixings, not intraday prices; currencies the ECB does not publish have no study.
@@ -1627,7 +1627,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Unrest spikes (GDELT) and conflict onset
 
-- **Shows in:** Research > History & data (Event history)
+- **Shows in:** Research > Charts and tools (Event history)
 - Each complete month (daily files covering the month), protests (CAMEO root 14) and violence (roots 18 to 20) as a share of the events GDELT 1.0 places in the country or names it as an actor. z = (share - mean of the previous 24 complete months) / max(their standard deviation, 0.25 points). A spike is z of 3 or more; an episode is the first month of a run of spikes. Only earlier months enter the baseline.
 - Pre-registered test (unrest_onset v1): every country-year from 2018 with at least 10 scored months and no state-based armed conflict located in the country (UCDP/PRIO). A year with a spike episode is a call that conflict is located in the country the next calendar year. Base rate: the share of all such quiet country-years followed by conflict, pooled. Method 2: whole years resampled, p at most 0.05, a lift of at least 3 points, 30 cases over 6 years.
 - **Limits:** UCDP files are yearly, so the outcome is the next calendar year. GDELT on disk starts in 2016, leaving about seven scored years. The pooled base rate mixes countries with very different risks. News-based machine coding, with coverage that varies by country and year.
@@ -1644,7 +1644,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Global shock scenarios (scenario engine)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - One OLS per response on monthly changes over the last 15 years (at least 60 months): the currency (100 x log change of units per US dollar, ECB month-end) and the policy rate (BIS month-end, change in points), each on the US policy rate change (BIS), the dollar (100 x log change of euros per dollar, ECB) US financial stress (change in the index you pick: the St. Louis Fed Financial Stress Index STLFSI4 by default, or the Chicago Fed NFCI or adjusted NFCI; FRED, the last weekly reading of the month) and global supply chain pressure (change in the NY Fed GSCPI, monthly).
 - A scenario is a set of stated factor moves (presets: Fed +1 point, dollar +5%, both, the reverse, financial stress +1 point, stress +1 with dollar +5%, supply chain pressure +1 point; or your own). Implied move = coefficients x shock, intercept left out; 90% band from the Newey-West covariance of the coefficients. The residual standard deviation is shown as the size of a typical unexplained month.
 - **Limits:** Contemporaneous co-movement, linear in the shock: not causal, and the Fed and the dollar often move for the same reasons as the country. Shocks larger than any month in the sample are flagged as extrapolation. The dollar factor is euros per dollar, not a trade-weighted index. Oil is not a factor yet (only five years of monthly prices saved); the NY Fed supply chain pressure index is not either (no checked download). The Chicago Fed NFCI is left out as a near-duplicate of the stress index. Currencies the ECB does not publish have no currency model.
@@ -1652,7 +1652,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Fiscal reaction (Bohn test)
 
-- **Shows in:** Research > History & data
+- **Shows in:** Research > Charts and tools
 - OLS of the IMF Fiscal Monitor primary balance (% of GDP) on the previous year's IMF WEO government debt (% of GDP) and the app's output gap estimate: pb(t) = a + rho x d(t-1) + gamma x gap(t). IMF projection years are left out.
 - Newey-West (HAC, Bartlett) standard errors with lag floor(4 x (n/100)^(2/9)). Needs 15 years; when the output gap covers fewer than 80% of them the regression runs without it and says so.
 - Reading: rho above zero with p below 0.05 = the primary balance responds to debt (Bohn 1998's sufficient condition for sustainability holds in the sample); p below 0.10 = weak; otherwise no response found.
@@ -1661,7 +1661,7 @@ These show where things stand on a stated method and make no call a backtest cou
 
 ### Fiscal multipliers (cited reference view)
 
-- **Shows in:** Research > History & data, Policy review Diagnose, Fiscal & Debt Agent
+- **Shows in:** Research > Charts and tools, Policy review Diagnose, Fiscal & Debt Agent
 - The app does not estimate multipliers. It places a country in the IMF bucket approach (Batini, Eyraud, Forni and Weber 2014, IMF TNM 14/04) using only figures it holds, and shows the published first-year ranges (low 0.1-0.3, medium 0.4-0.6, large 0.7-1.0, Table 6) with the cycle and lower-bound adjustments from p.14.
 - A characteristic the app has no data for stays "not known" and widens the range rather than being guessed.
 - **Limits:** Calibrated on advanced economies; emerging and low-income countries generally sit in the low bucket. A reference, not an estimate.

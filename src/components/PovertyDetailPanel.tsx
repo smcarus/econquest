@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Poverty detail (PP2, src/utils/povertyDetail.ts): poverty at
+ * Country Research > Charts and tools > Poverty detail (PP2, src/utils/povertyDetail.ts): poverty at
  * the national line, how far below the international lines poor people live, relative poverty,
  * average daily income of everyone and of the poorest 40%, whether the poorest 40% are catching up,
  * and the richest and poorest tenth. World Bank Poverty and Inequality Platform figures from the

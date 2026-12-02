@@ -209,7 +209,7 @@ níveis de ajuda, as ferramentas de clima e seguros, uso no celular e como exper
 
 | | |
 | --- | --- |
-| ![Resposta do Chat do conselho com uma resposta curta pelas regras declaradas do aplicativo e o que os agentes encontraram](docs/images/02-council-answer.png) **Pergunte ao conselho.** A resposta vem primeiro, cada linha com seus números; o painel de agentes mostra quem respondeu e por quê. | ![Histórico e dados: taxa básica de juros do Brasil com sua fonte e botões de download](docs/images/06-history.png) **Leia o histórico.** Cada gráfico diz o que mede, de quem é o número e como ler. |
+| ![Resposta do Chat do conselho com uma resposta curta pelas regras declaradas do aplicativo e o que os agentes encontraram](docs/images/02-council-answer.png) **Pergunte ao conselho.** A resposta vem primeiro, cada linha com seus números; o painel de agentes mostra quem respondeu e por quê. | ![Gráficos e ferramentas: taxa básica de juros do Brasil com sua fonte e botões de download](docs/images/06-history.png) **Leia o histórico.** Cada gráfico diz o que mede, de quem é o número e como ler. |
 | ![Comparar países: pautas para a lista do G20](docs/images/10-compare.png) **Compare países.** Pautas e onde mercados e dados discordam. | ![Página Revisão de políticas com o formulário de nova revisão](docs/images/12-policy-review.png) **Revise uma política.** Do problema ao memorando. |
 | ![Configurações > Modelo de IA com Ollama](docs/images/13-settings-ai.png) **Escolha um modelo de IA.** Modelo rápido para as mesas, modelo grande para o árbitro. | ![Página de Pesquisa em português](docs/images/17-research-pt.png) **Troque o idioma.** Botão EN / ES / FR / PT no cabeçalho. |
 

@@ -173,7 +173,7 @@ is a complete recent example to copy from.
    `src/utils/connectionCheck.ts` that asks the source once and prints one figure it returned. This
    is what `npm run check:data` and Menu > Data health show.
 8. **Show it.** A new panel loads only when opened (`lazyNamed`), sits inside a `PanelBoundary`,
-   and says what it measures, whose figure it is and how old it is. For a History & data tool, add an
+   and says what it measures, whose figure it is and how old it is. For a Charts and tools tool, add an
    entry to `COUNTRY_TOOL_GROUPS` in `src/utils/countryTools.ts`.
 9. **Screen text in four languages.** Add every new string to the English catalog in
    `src/i18n/messages/` and to the Spanish, French and Portuguese files beside it.

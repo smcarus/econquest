@@ -103,7 +103,7 @@ export function bankSovereign(inp: BsInputs): BankSovereignOutcome {
   if (n) rows.push({ id: 'npl', value: r1(n.value), year: n.year, source: WB_NPL });
   else missing.push('Non-performing loans: the World Bank publishes none for this country, or they are not saved yet');
 
-  if (!rows.length) return { ok: false, reason: 'No bank figures are saved for this country yet (Menu > Offline data, or open History & data while online)' };
+  if (!rows.length) return { ok: false, reason: 'No bank figures are saved for this country yet (Menu > Offline data, or open Charts and tools while online)' };
   missing.push(STATE_BANKS_MISSING, CONTINGENT_MISSING);
   const sources = [...new Set(rows.map((r) => r.source).flatMap((s) => s.split(/ ÷ | × /)))];
   return { ok: true, rows, missing, method: BS_METHOD, sources };

@@ -90,7 +90,7 @@ test('the brief group "Climate and energy": figures with their years and terms, 
   assert.match(climateRows(getSnapshotDataStatus(legacy), legacy).find((r) => r.label === 'Energy mix')!.source, /older file, no longer updated/);
 });
 
-test('downloads, History & data series and the licence row', () => {
+test('downloads, Charts and tools series and the licence row', () => {
   const col = (h: string) => FIGURES_HEADER.indexOf(h);
   const g = figureRows(snap(all)).find((r) => r[col('field')] === 'wb.ghgPerHeadT')!;
   assert.equal(g[col('value')], 3.12);

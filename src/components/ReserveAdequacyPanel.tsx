@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Reserve adequacy (src/utils/reserveAdequacy.ts): traditional
+ * Country Research > Charts and tools > Reserve adequacy (src/utils/reserveAdequacy.ts): traditional
  * ratios and the IMF ARA metric without other portfolio liabilities, shown as an upper bound.
  */
 

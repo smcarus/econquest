@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Aid received (PA4, src/utils/aidReceived.ts): net development
+ * Country Research > Charts and tools > Aid received (PA4, src/utils/aidReceived.ts): net development
  * aid in US dollars and against GNI, government spending, imports and investment, six large donors,
  * and the last ten years. World Bank figures (from OECD DAC) from the saved history.
  */

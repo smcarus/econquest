@@ -69,7 +69,7 @@ network use before and after a run.
 | Every day | The daily run (`npm run go -- daily`, started by `npm run go`) | Roughly 150 to 200 MB | Estimate, broken down below |
 | Every week | IMF past editions (only editions not yet saved), the Geopolitical Risk index, the weekly tests | Usually nothing to a few MB; up to about 10 MB when a new IMF edition appears | Measured file sizes; the tests use saved data only |
 | Every month | New UCDP conflict file | About 1.3 MB | Measured |
-| When you open a country's History & data | Weather at the capital and across the country for that country (two requests, kept 7 and 30 days) | Small; not measured yet | The build machine cannot reach NASA or the World Bank climate portal |
+| When you open a country's Charts and tools | Weather at the capital and across the country for that country (two requests, kept 7 and 30 days) | Small; not measured yet | The build machine cannot reach NASA or the World Bank climate portal |
 | Once, if you press the button | NOAA IBTrACS storm tracks since 1980 | A large file, deleted once read; not measured yet | Same reason; the panel shows the megabytes as they arrive |
 | While the app is open | Background refresh of the figures on screen | A few MB at a time | Estimate: the same feeds as the daily run, only for the countries you look at |
 
@@ -292,7 +292,7 @@ MFMOD_DIR=data/local/mfmod python models/service.py
 with `MFMOD_URL=http://localhost:8765` in `.env`. Results are the app's run of the World Bank's
 public model files, labelled as such; they are not a World Bank forecast.
 
-Where it shows: Country Research > History & data > IMF forecasts by edition, for those six
+Where it shows: Country Research > Charts and tools > IMF forecasts by edition, for those six
 countries, with the model's stored baseline and "Try a shock in the model" (oil or food prices,
 government purchases, and the policy rate in Pakistan, Turkiye and Iraq); and in Council chat, where
 the Scenario Agent adds the model's answer to an oil, food or policy rate what-if. The public files
@@ -390,18 +390,18 @@ SHA-256 fingerprint. The files stay on this computer and are left out of downloa
 
 | Dataset on the Data files page | Folder it is saved in | Where to get it | Used for |
 | --- | --- | --- | --- |
-| FAOSTAT Consumer Price Indices, bulk download "All Data" or "All Data Normalized" (.zip or .csv) | `data/local/fao-cpi/` | https://www.fao.org/faostat/en/#data/CP, Bulk downloads | Food price inflation (History & data) |
-| EM-DAT public table (.xlsx, or a .csv or .zip of it) | `data/local/emdat/` | https://public.emdat.be, with your own account (free for non-commercial use by universities, non-profit research bodies, public bodies and the media) | Natural disasters (History & data) |
-| Ilzetzki, Reinhart and Rogoff exchange rate regime classification, monthly (`ERA_Classification_Monthly_1940-2025.xlsx` or an earlier edition) | `data/local/irr/` | https://www.ilzetzki.com/irr-data | Exchange rate regime (History & data) |
+| FAOSTAT Consumer Price Indices, bulk download "All Data" or "All Data Normalized" (.zip or .csv) | `data/local/fao-cpi/` | https://www.fao.org/faostat/en/#data/CP, Bulk downloads | Food price inflation (Charts and tools) |
+| EM-DAT public table (.xlsx, or a .csv or .zip of it) | `data/local/emdat/` | https://public.emdat.be, with your own account (free for non-commercial use by universities, non-profit research bodies, public bodies and the media) | Natural disasters (Charts and tools) |
+| Ilzetzki, Reinhart and Rogoff exchange rate regime classification, monthly (`ERA_Classification_Monthly_1940-2025.xlsx` or an earlier edition) | `data/local/irr/` | https://www.ilzetzki.com/irr-data | Exchange rate regime (Charts and tools) |
 | IMF Fiscal Rules Dataset (XLSX) | `data/local/imf-fiscal-rules/` | IMF Fiscal Rules Dataset page | National fiscal rules (Fiscal rules check) |
 | Database of Political Institutions 2020 (.csv or .xlsx) | `data/local/dpi/` | Inter-American Development Bank | Checks and balances (Political feasibility in Policy review) |
-| `wp1439.zip`, the IMF Sovereign Debt Investor Base | `data/local/imf-investor-base/` | imf.org (Arslanalp and Tsuda) | Who holds government debt (History & data) |
+| `wp1439.zip`, the IMF Sovereign Debt Investor Base | `data/local/imf-investor-base/` | imf.org (Arslanalp and Tsuda) | Who holds government debt (Charts and tools) |
 | Past IMF World Economic Outlook editions (one file per edition; every file is read) | `data/local/weo-vintages/` | IMF WEO database page | IMF forecasts by edition |
 | ACLED aggregated files by region (.xlsx or .csv, zipped or not; every file is read) | `data/local/acled/` | acleddata.com, with your own account | Conflict events |
 | A newer UCDP release (CSV or zip; optional, one release ships with the app) | `data/local/ucdp/` | https://ucdp.uu.se/downloads/ | Armed conflict |
 | A newer AidData Chinese development finance file (optional) | `data/local/aiddata/` | aiddata.org | China lending; a shipped summary is used otherwise |
-| Global Data Lab subnational Human Development Index, the CSV download (optional) | `data/local/gdl/` | https://globaldatalab.org, Subnational HDI (free for non-commercial use; the app never downloads or ships it) | Regional figures (History & data) |
-| `medianLevel.xlsx`, the Philadelphia Fed Survey of Professional Forecasters median levels (optional) | `data/local/philly-spf/` | philadelphiafed.org, Survey of Professional Forecasters (no terms of use found, so the app never downloads it) | Official forecasts side by side, United States (History & data > IMF forecasts by edition) |
+| Global Data Lab subnational Human Development Index, the CSV download (optional) | `data/local/gdl/` | https://globaldatalab.org, Subnational HDI (free for non-commercial use; the app never downloads or ships it) | Regional figures (Charts and tools) |
+| `medianLevel.xlsx`, the Philadelphia Fed Survey of Professional Forecasters median levels (optional) | `data/local/philly-spf/` | philadelphiafed.org, Survey of Professional Forecasters (no terms of use found, so the app never downloads it) | Official forecasts side by side, United States (Charts and tools > IMF forecasts by edition) |
 
 Copying a file straight into its folder still works, and **Menu > Data health** shows whether it was
 read.
@@ -411,8 +411,8 @@ read.
 | Folder | What to put there | Where to get it | Used for |
 | --- | --- | --- | --- |
 | `data/local/ons-triangles/` | `abmi.zip`, the ONS GDP revision triangle | ons.gov.uk, only if the app's own download is refused | UK GDP as first published |
-| `data/local/ibtracs/` | An IBTrACS v04 CSV (optional: the since-1980 file or a basin file) | https://www.ncei.noaa.gov/products/international-best-track-archive | Tropical cyclones (History & data), instead of the download button in the panel |
-| `data/local/budget-execution/` | Your own approved budget and monthly spending, one row per line and month (columns line, approved, month, spent). Load it from the panel with *Download the template* and the file picker rather than copying it in | Your ministry or treasury | Budget execution (History & data). It stays on this computer; the audit log keeps only its fingerprint |
+| `data/local/ibtracs/` | An IBTrACS v04 CSV (optional: the since-1980 file or a basin file) | https://www.ncei.noaa.gov/products/international-best-track-archive | Tropical cyclones (Charts and tools), instead of the download button in the panel |
+| `data/local/budget-execution/` | Your own approved budget and monthly spending, one row per line and month (columns line, approved, month, spent). Load it from the panel with *Download the template* and the file picker rather than copying it in | Your ministry or treasury | Budget execution (Charts and tools). It stays on this computer; the audit log keeps only its fingerprint |
 | `data/local/cb-statements/<ISO3>/` | Central bank statements, one text, Markdown or web page file each, named from its date (for example `2026-10-29.txt`) | The central bank's own site | Central bank word count |
 
 [USER_MANUAL.md](./USER_MANUAL.md) explains each panel, and [DATA_LICENCES.md](./DATA_LICENCES.md)
@@ -445,7 +445,7 @@ here so you know what the folders are. Each one can also be fetched by hand from
 | `data/local/validation/market-odds.json` | One price a day for each open Polymarket contract on the events list, and which saved contracts have settled, for the prediction-market calibration in Track record (first checked on the maintainer's computer on 29 November 2026: 384 contracts saved). Kept on this computer only | With each daily download (step `world:market_odds`) | None; it runs with the daily download |
 | `data/local/oecd-vintages/` | The OECD's monthly Main Economic Indicators editions since 1999 (GDP volume and consumer prices, 38 members), for the real-time forecast tests | Only when you run it; later runs fetch new editions only | `npm run oecd:vintages` |
 
-A few sources are fetched for one country at a time, the first time you open its History & data
+A few sources are fetched for one country at a time, the first time you open its Charts and tools
 page, and kept under `data/live/`:
 
 | Folder | What it holds | How often |

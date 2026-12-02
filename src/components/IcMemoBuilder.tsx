@@ -245,7 +245,7 @@ export function buildSections(
       out.push({
         id: 'portfolio',
         heading: SECTION_LABEL.portfolio,
-        lines: ['No holdings imported. Import holdings under Research > My holdings > History & data to show the book exposure here.'],
+        lines: ['No holdings imported. Import holdings under Research > My holdings > Charts and tools to show the book exposure here.'],
       });
     } else {
       const book = summariseBook(holdings, riskLookup);
@@ -335,7 +335,7 @@ function buildClientSections(p: IcMemoBuilderProps, include: Record<SectionId, b
   if (include.portfolio) {
     let lines: string[];
     if (!holdings.length) {
-      lines = ['Import the client’s holdings under Research > My holdings > History & data to describe their exposure here.'];
+      lines = ['Import the client’s holdings under Research > My holdings > Charts and tools to describe their exposure here.'];
     } else {
       const book = summariseBook(holdings, riskLookup);
       const row = book.rows.find((r) => r.iso3 === run.iso3);

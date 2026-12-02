@@ -26,7 +26,7 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   'Open the debt path': 'Abra la trayectoria de la deuda',
   'The Debt sustainability panel projects debt over five years from the same figures, and shows what happens with lower growth, higher interest rates or a weaker budget. It runs only when every input is live.':
     'El panel Sostenibilidad de la deuda proyecta la deuda a cinco años con las mismas cifras y muestra qué ocurre con menos crecimiento, tipos de interés más altos o un presupuesto más débil. Solo se ejecuta cuando todos los datos de entrada están en vivo.',
-  'Research > History & data > Debt sustainability': 'Investigación > Historia y datos > Sostenibilidad de la deuda',
+  'Research > Charts and tools > Debt sustainability': 'Investigación > Gráficos y herramientas > Sostenibilidad de la deuda',
   'Which shock moves debt the most?': '¿Qué perturbación mueve más la deuda?',
   'Work out the budget that holds debt steady': 'Calcule el presupuesto que mantiene estable la deuda',
   'Debt as a share of GDP stays flat when the primary balance equals debt × (interest rate − nominal growth) ÷ (1 + nominal growth). Nominal growth is real growth plus inflation. The 10-year yield stands in for the interest rate on new borrowing; the average rate on all debt is usually lower, so this is a cautious reading. The working is shown below when every figure is live.':
@@ -48,8 +48,8 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   'Output gap': 'Brecha del producto',
   '% of potential GDP': '% del PIB potencial',
   'Unemployment rate': 'Tasa de desempleo',
-  'The policy rate is the interest rate the central bank sets. What matters for borrowers and savers is the rate after inflation, called the real rate. The IMF inflation figure is for the year shown beside it; the latest monthly figure is in History & data.':
-    'El tipo de interés oficial es el que fija el banco central. Lo que importa a prestatarios y ahorradores es el tipo descontada la inflación, llamado tipo real. La cifra de inflación del FMI corresponde al año indicado a su lado; la última cifra mensual está en Historia y datos.',
+  'The policy rate is the interest rate the central bank sets. What matters for borrowers and savers is the rate after inflation, called the real rate. The IMF inflation figure is for the year shown beside it; the latest monthly figure is in Charts and tools.':
+    'El tipo de interés oficial es el que fija el banco central. Lo que importa a prestatarios y ahorradores es el tipo descontada la inflación, llamado tipo real. La cifra de inflación del FMI corresponde al año indicado a su lado; la última cifra mensual está en Gráficos y herramientas.',
   'Is inflation above or below the central bank target you know of?': '¿Está la inflación por encima o por debajo del objetivo del banco central que usted conoce?',
   'Work out the real policy rate': 'Calcule el tipo de interés oficial real',
   'Real policy rate = policy rate − inflation. A clearly positive real rate usually holds spending and prices back (tight); a negative one pushes them up (loose). The working is shown below when both figures are live.':
@@ -58,7 +58,7 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   'Check how busy the economy is': 'Compruebe el grado de actividad de la economía',
   'The output gap is how far the economy runs above (positive) or below (negative) what it can produce without pushing up prices. A positive gap with high inflation argues for tighter policy; a negative gap with low inflation argues for looser policy. The IMF publishes an output gap mostly for advanced economies; elsewhere it reads Missing and the Output gap panel estimates one from the data.':
     'La brecha del producto mide cuánto produce la economía por encima (positiva) o por debajo (negativa) de lo que puede producir sin presionar los precios. Una brecha positiva con inflación alta aboga por una política más restrictiva; una brecha negativa con inflación baja, por una más expansiva. El FMI publica la brecha del producto sobre todo para economías avanzadas; en las demás figura como Falta y el panel Brecha del producto la estima a partir de los datos.',
-  'Research > History & data > Output gap': 'Investigación > Historia y datos > Brecha del producto',
+  'Research > Charts and tools > Output gap': 'Investigación > Gráficos y herramientas > Brecha del producto',
   'Do the output gap and unemployment point the same way as the real rate?': '¿Apuntan la brecha del producto y el desempleo en la misma dirección que el tipo real?',
   'Compare with other countries': 'Compare con otros países',
   'Markets & signals shows whether interest rates are tight or loose against the country’s peers.':
@@ -83,7 +83,7 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   'Check the cushion': 'Compruebe el colchón',
   'A common rule of thumb treats reserves worth three months of imports as the minimum. The working below compares the figure with that line when it is live. The Reserve adequacy panel uses the IMF’s fuller measure, which also counts debt falling due and money that could leave.':
     'Una regla práctica habitual considera mínimo unas reservas equivalentes a tres meses de importaciones. El cálculo de abajo compara la cifra con ese umbral cuando está en vivo. El panel Suficiencia de reservas usa la medida más completa del FMI, que también cuenta la deuda que vence y el dinero que podría salir.',
-  'Research > History & data > Reserve adequacy': 'Investigación > Historia y datos > Suficiencia de reservas',
+  'Research > Charts and tools > Reserve adequacy': 'Investigación > Gráficos y herramientas > Suficiencia de reservas',
   'Would the reserves last long if foreign money stopped?': '¿Durarían mucho las reservas si dejara de llegar dinero del exterior?',
   'Look at the market': 'Mire el mercado',
   'Markets & signals shows whether the currency looks strong or weak against its peers, and how much extra interest it pays for the swings it brings.':
@@ -151,7 +151,7 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   "Which commodity matters most for this country, and how large is its share?": "¿Qué materia prima pesa más para este país y cuán grande es su participación?",
   "Size the shock": "Medir el choque",
   "The working below multiplies the commodity share by a 20% price fall: the share of goods export earnings that would be lost if volumes stayed the same. The Commodity prices and terms of trade panel shows how the country’s export and import prices have actually moved.": "El cálculo de abajo multiplica la participación de las materias primas por una caída del 20% del precio: la parte de los ingresos por exportaciones de bienes que se perdería si los volúmenes no cambiaran. El panel Precios de materias primas y términos de intercambio muestra cómo se han movido de verdad los precios de exportación e importación del país.",
-  "Research > History & data > Commodity prices and terms of trade": "Investigación > Historia y datos > Precios de materias primas y términos de intercambio",
+  "Research > Charts and tools > Commodity prices and terms of trade": "Investigación > Gráficos y herramientas > Precios de materias primas y términos de intercambio",
   "Would the loss turn the current account from surplus to deficit, or widen a deficit?": "¿Convertiría la pérdida el superávit de la cuenta corriente en déficit, o ampliaría un déficit?",
   "Reserves pay for imports while earnings recover. Compare them with the three-month rule of thumb, and see the Reserve adequacy panel for the IMF’s fuller measure.": "Las reservas pagan las importaciones mientras se recuperan los ingresos. Compárelas con la regla práctica de tres meses y consulte el panel Suficiencia de reservas para la medida más completa del FMI.",
   "How long could reserves cover imports if earnings fell this much?": "¿Cuánto tiempo podrían cubrir las reservas las importaciones si los ingresos cayeran tanto?",
@@ -197,11 +197,11 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   "Research > One country > Summary": "Investigación > Un país > Resumen",
   "See who pays for a price rise": "Vea quién paga una subida de precios",
   "The Who pays for a policy panel takes a change you type and the share each fifth of people carries, from a published incidence study you name, and sets it beside each fifth's share of income, the Gini index and poverty rates.": "El panel Quién paga una política toma un cambio que usted escribe y la parte que soporta cada quinto de la población, de un estudio de incidencia publicado que usted cita, y lo compara con la participación de cada quinto en el ingreso, el índice de Gini y las tasas de pobreza.",
-  "Research > History & data > Who pays for a policy": "Investigación > Historia y datos > Quién paga una política",
+  "Research > Charts and tools > Who pays for a policy": "Investigación > Gráficos y herramientas > Quién paga una política",
   "Which groups would need support if fuel prices rose again?": "¿Qué grupos necesitarían apoyo si los precios de los combustibles volvieran a subir?",
   "Check what drives inflation now": "Revise qué impulsa la inflación ahora",
   "In 2014 the price rise was expected to add to inflation for about a year. The inflation drivers panel sets headline against core inflation (without food and energy) where a source publishes them; where none does, it reads Missing.": "En 2014 se esperaba que la subida de precios elevara la inflación durante alrededor de un año. El panel de factores de la inflación compara la inflación general con la subyacente (sin alimentos ni energía) cuando una fuente las publica; si ninguna lo hace, muestra Falta.",
-  "Research > History & data > Inflation drivers": "Investigación > Historia y datos > Factores de la inflación",
+  "Research > Charts and tools > Inflation drivers": "Investigación > Gráficos y herramientas > Factores de la inflación",
   "Ask the council a what-if": "Haga al consejo una pregunta hipotética",
   "Ask, for example: \"What if Indonesia raised fuel prices by 30%?\" The answer starts from today's figures and keeps app calculations, past episodes and published research apart, and says who gains and who loses.": "Pregunte, por ejemplo: \"¿Qué pasaría si Indonesia subiera los precios de los combustibles un 30%?\" La respuesta parte de las cifras de hoy, separa los cálculos de la aplicación, los episodios pasados y la investigación publicada, y dice quién gana y quién pierde.",
   "Kenya: the Finance Bill 2024": "Kenia: el proyecto de Ley de Finanzas 2024",
@@ -234,11 +234,11 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   "Start from the country as it stands now: the budget, debt, interest costs and the currency, each with its source and date.": "Parta del país tal como está ahora: presupuesto, deuda, intereses y moneda, cada uno con su fuente y fecha.",
   "Can a new tax be carried out?": "¿Puede aplicarse un nuevo impuesto?",
   "The Can it be carried out panel sets tax collected against countries at the same income level, shows the tax mix, budget execution and informal work. A package that leans on taxes on goods falls harder on poorer households.": "El panel ¿Se puede llevar a cabo? compara lo recaudado con países del mismo nivel de ingreso y muestra la composición de los impuestos, la ejecución del presupuesto y el trabajo informal. Un paquete basado en impuestos sobre bienes recae más en los hogares pobres.",
-  "Research > History & data > Can it be carried out": "Investigación > Historia y datos > ¿Se puede llevar a cabo?",
+  "Research > Charts and tools > Can it be carried out": "Investigación > Gráficos y herramientas > ¿Se puede llevar a cabo?",
   "Which taxes in the mix fall hardest on households with the least?": "¿Qué impuestos de la combinación recaen más sobre los hogares con menos recursos?",
   "Check how far budgets are kept": "Revise hasta qué punto se cumplen los presupuestos",
   "The budget credibility panel shows how much of the approved budget was actually spent each year, from PEFA assessments. A large gap is a warning that a plan on paper may not hold.": "El panel de credibilidad del presupuesto muestra cuánto del presupuesto aprobado se gastó realmente cada año, según las evaluaciones PEFA. Una brecha grande avisa de que un plan sobre el papel puede no cumplirse.",
-  "Research > History & data > Budget credibility": "Investigación > Historia y datos > Credibilidad del presupuesto",
+  "Research > Charts and tools > Budget credibility": "Investigación > Gráficos y herramientas > Credibilidad del presupuesto",
   "A policy review takes the question step by step, from the figures to options and a short memo, and the options brief sets two to four options side by side without ranking them.": "Una revisión de política trata la pregunta paso a paso, de las cifras a las opciones y un breve memorando, y la nota de opciones pone de dos a cuatro opciones lado a lado sin ordenarlas.",
   "Ghana: debt default and IMF programme, 2022-23": "Ghana: impago de la deuda y programa del FMI, 2022-23",
   "Ghana": "Ghana",
@@ -270,7 +270,7 @@ export const WORKED_TEXT_ES: Record<string, string> = {
   "Which shock moves debt the most today?": "¿Qué choque mueve más la deuda hoy?",
   "Work out a debt exchange": "Calcule un canje de deuda",
   "The debt restructuring calculator takes an old bond and the new bond offered for it, both typed by you, and gives what each is worth today and the haircut. Try terms like those of a domestic debt exchange.": "La calculadora de reestructuración toma un bono antiguo y el nuevo bono ofrecido a cambio, ambos escritos por usted, y da cuánto vale cada uno hoy y la quita. Pruebe condiciones como las de un canje de deuda interna.",
-  "Research > History & data > Debt restructuring calculator": "Investigación > Historia y datos > Calculadora de reestructuración de deuda",
+  "Research > Charts and tools > Debt restructuring calculator": "Investigación > Gráficos y herramientas > Calculadora de reestructuración de deuda",
   "Can the revenue target be met?": "¿Puede cumplirse la meta de ingresos?",
   "The programme rests on raising revenue. The Can it be carried out panel shows tax collected against countries at the same income level, the tax mix and informal work.": "El programa se basa en aumentar los ingresos. El panel ¿Se puede llevar a cabo? muestra lo recaudado frente a países del mismo nivel de ingreso, la composición de los impuestos y el trabajo informal.",
   "15.7% of GDP in 2022; the programme sets out to raise it": "15,7% del PIB en 2022; el programa se propone aumentarlo",

@@ -21,7 +21,7 @@ const fiscal: AgentAnswer = {
       weight: 0.8,
     },
   ],
-  missing: ['Brazil: no debt sustainability view (needs the saved IMF history with Fiscal Monitor balances; see Research > History & data)'],
+  missing: ['Brazil: no debt sustainability view (needs the saved IMF history with Fiscal Monitor balances; see Research > Charts and tools)'],
 };
 
 test('with no AI model the answer shows the agents’ readings and key figures', () => {

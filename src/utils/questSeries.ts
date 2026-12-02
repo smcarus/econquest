@@ -1,7 +1,7 @@
 /**
  * Quest series (Quests step 2): the series a Quest may be settled on, and why.
  *
- * A Quest names a series by the id the app already uses for it in Country Research > History & data
+ * A Quest names a series by the id the app already uses for it in Country Research > Charts and tools
  * (src/utils/seriesHistory.ts) plus a country (ISO3, or WLD for a world series such as Brent). Only
  * the series listed here can settle a Quest, and only because their source's row in the licence
  * register (src/data/dataLicences.ts) allows free, non-commercial sharing of the figures with

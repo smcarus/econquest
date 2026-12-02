@@ -10,7 +10,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Nowcast and forecasts: the app's estimate of quarters and
+ * Country Research > Charts and tools > Nowcast and forecasts: the app's estimate of quarters and
  * months not published yet (nowcast) and the next one to eight quarters (forecast, fan chart), with
  * the IMF's own projection beside it where the IMF makes one. One measure at a time; method, inputs
  * and the evaluation status sit under "Method and sources". Every number is labelled the app's,

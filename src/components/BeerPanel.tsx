@@ -10,7 +10,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > BEER fair value (src/utils/beer.ts): the real effective
+ * Country Research > Charts and tools > BEER fair value (src/utils/beer.ts): the real effective
  * exchange rate against the level its fundamentals have gone with.
  */
 

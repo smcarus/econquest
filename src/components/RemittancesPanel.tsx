@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Remittances (PA1, src/utils/remittances.ts): money sent home by
+ * Country Research > Charts and tools > Remittances (PA1, src/utils/remittances.ts): money sent home by
  * people working abroad, beside exports, foreign direct investment and aid in the same year, how it
  * moved in years exports fell, and what sending it costs. World Bank figures from the saved history.
  */

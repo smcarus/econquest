@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Who pays for a policy (G30, src/utils/policyIncidence.ts): the
+ * Country Research > Charts and tools > Who pays for a policy (G30, src/utils/policyIncidence.ts): the
  * user types a tax or spending change and the share each fifth of people carries (with its source);
  * the panel sets it beside each fifth's share of income and the country's saved Gini, tax and poverty
  * figures. Starts empty: no built-in incidence shares.

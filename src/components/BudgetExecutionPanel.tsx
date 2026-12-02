@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Budget execution (R4, src/engine/budgetExecution.ts): your
+ * Country Research > Charts and tools > Budget execution (R4, src/engine/budgetExecution.ts): your
  * approved budget and monthly spending by line, from a file you load, against the share of the
  * fiscal year gone. Kept on this computer only.
  */

@@ -5,7 +5,7 @@
  *   GET /api/quests        every valid Quest (approved first, then drafts) with status and horizon,
  *                          and their translated text (quests/translations/, roadmap QL1)
  *   GET /api/quests/:id    one Quest, its rule in words, and the latest value of each series it
- *                          reads, from the same feeds as Country Research > History & data
+ *                          reads, from the same feeds as Country Research > Charts and tools
  *
  * Private entries and practice (step 4), never published:
  *   POST /api/quests/:id/private   log a forecast on this computer (hashed, append-only)

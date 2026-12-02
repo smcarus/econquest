@@ -8,7 +8,7 @@ import { useLang, useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Natural disasters (PA6, src/utils/disasters.ts): EM-DAT events
+ * Country Research > Charts and tools > Natural disasters (PA6, src/utils/disasters.ts): EM-DAT events
  * since 2000 from the file the user saves, by type and year, deaths, people affected, and damage
  * against GDP. Below, the loss model (I1 + I2, src/utils/lossModel.ts): every year's loss and a
  * frequency-severity fit with simulated yearly losses, by type of disaster.

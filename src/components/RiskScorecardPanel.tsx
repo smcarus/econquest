@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Country risk scorecard (src/utils/countryRiskScorecard.ts):
+ * Country Research > Charts and tools > Country risk scorecard (src/utils/countryRiskScorecard.ts):
  * governance, armed conflict, unrest and the economy side by side. No overall score.
  */
 

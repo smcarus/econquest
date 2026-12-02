@@ -1,6 +1,6 @@
 /**
  * The one-country Research panels that load on demand (History, output gap, debt sustainability,
- * fiscal reaction and the other History & data and Models panels). Keys start with the panel's
+ * fiscal reaction and the other Charts and tools and Models panels). Keys start with the panel's
  * short name; c_ keys are shared. Method notes and references stay in English: they cite papers
  * and data sets by their own titles.
  *

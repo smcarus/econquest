@@ -555,7 +555,7 @@ function dsaFrom(file: OfficialHistoryFile | null | undefined): DsaOutcome {
     const s = fig ? officialSeries(file, fig) : null;
     return s && 'points' in s ? s : undefined;
   };
-  if (!file) return { ok: false, reason: 'Full IMF history not downloaded yet (Menu > Offline data, or open History & data while online)', missing: [] };
+  if (!file) return { ok: false, reason: 'Full IMF history not downloaded yet (Menu > Offline data, or open Charts and tools while online)', missing: [] };
   return debtSustainability({ debt: pick('debt_gdp'), primaryBalance: pick('primary_balance'), overallBalance: pick('overall_balance'), realGrowth: pick('gdp_growth'), inflation: pick('cpi_imf') });
 }
 
@@ -4941,7 +4941,7 @@ async function startServer() {
     const ciReading = ci.ok ? chinnItoReading(ci.table, iso3) : null;
     const sc = countryRiskScorecard({
       official,
-      officialMissingReason: file ? undefined : 'Full official history not downloaded yet (Menu > Offline data, or open History & data while online)',
+      officialMissingReason: file ? undefined : 'Full official history not downloaded yet (Menu > Offline data, or open Charts and tools while online)',
       conflict,
       conflictMissing: conflict ? undefined : ucdpMissing(ucdp, iso3).short,
       spikes: spikeMonths(series),

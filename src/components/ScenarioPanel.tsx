@@ -8,7 +8,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Global shock scenarios (src/utils/scenarioEngine.ts): the
+ * Country Research > Charts and tools > Global shock scenarios (src/utils/scenarioEngine.ts): the
  * country's currency and policy rate on the US policy rate and the dollar, fitted on monthly moves;
  * stated shocks are applied here so the numbers change as you type.
  */

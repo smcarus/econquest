@@ -718,7 +718,7 @@ function fiscalAgent(countries: LiveWatchlistItem[], question = ''): Omit<AgentA
         }
       }
     } else if (f.debtPctGdp) {
-      missing.push(`${it.countryName}: no debt sustainability view (needs the saved IMF history with Fiscal Monitor balances; see Research > History & data)`);
+      missing.push(`${it.countryName}: no debt sustainability view (needs the saved IMF history with Fiscal Monitor balances; see Research > Charts and tools)`);
     }
     // Fiscal multiplier: a cited reference range (src/utils/fiscalMultipliers.ts), never an estimate.
     const mv = f.debtPctGdp ? multiplierView({ iso3: it.iso3, debtPctGdp: f.debtPctGdp, outputGap: it.outputGap, ...(it.policyRateSource === 'bis' && it.policyRatePct !== undefined ? { policyRatePct: it.policyRatePct } : {}) }) : undefined;

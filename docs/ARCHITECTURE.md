@@ -106,10 +106,10 @@ Not every figure comes through the country snapshot. The other routes are:
 | Kind | Saved where | Filled by | Read by |
 | --- | --- | --- | --- |
 | Country snapshot (newest figures) | `data/live/<ISO3>.json` | `refreshStoredSnapshot` | `/api/data/sovereign-snapshot`, the watchlist, the council |
-| Full yearly history (World Bank, IMF WEO) | `data/history/<ISO3>.json` | `src/utils/officialHistory.ts`, refreshed weekly | History & data charts, downloads, `/api/series/...` |
+| Full yearly history (World Bank, IMF WEO) | `data/history/<ISO3>.json` | `src/utils/officialHistory.ts`, refreshed weekly | Charts and tools charts, downloads, `/api/series/...` |
 | World-wide files (BIS rates, official forecasts, yield curves, ...) | `data/live/*.json` | a `world:` step of the daily download (section 3) | a route that reads the saved file, never the network, for example `/api/official-forecasts/:iso3` in `src/server/routes/analysis.ts` |
 | Files you save yourself (EM-DAT, IRR, IMF Fiscal Rules, ...) | `data/local/<folder>/` | you | a store module such as `src/utils/fxRegimeStore.ts`, read when a page asks |
-| One-country downloads on first open (weather) | `data/live/nasa-power/`, `data/live/wb-cckp/` | the route itself, kept 7 or 30 days | the History & data tool |
+| One-country downloads on first open (weather) | `data/live/nasa-power/`, `data/live/wb-cckp/` | the route itself, kept 7 or 30 days | the Charts and tools tool |
 
 A route that a page opens should read what is saved and answer quickly; slow downloads belong in
 the daily download or in a background refresh.
@@ -193,7 +193,7 @@ No step ever takes a figure from a model. A model writes words around figures th
 - **`src/main.tsx`** mounts **`src/App.tsx`**, which holds the header, the pages and the dialogs.
 - The pages are listed in `NAV` in `src/data/navigation.ts` (Workspace, Research, Policy review,
   Reports, Tools).
-- **Research > One country** is `src/components/CountryPage.tsx`. Its History & data tools are listed
+- **Research > One country** is `src/components/CountryPage.tsx`. Its Charts and tools tools are listed
   in `COUNTRY_TOOL_GROUPS` (`src/utils/countryTools.ts`), eight groups, one tool open at a time.
 - **Every new screen loads only when opened:** wrap it with `lazyNamed` from
   `src/components/LazyDesk.tsx`. `npm run size:check` fails if the start-up download grows past
@@ -288,7 +288,7 @@ each GitHub Release ([SECURITY.md](./SECURITY.md)).
 | --- | --- |
 | Add a data source | CONTRIBUTING, "Add a data source, step by step" |
 | Fix a feed that stopped answering | `npm run check:data`, then the reader in `src/server/feeds/` or `src/utils/` and its test |
-| Add a History & data tool | a panel in `src/components/`, a route that reads saved data, an entry in `COUNTRY_TOOL_GROUPS`, a `lazyNamed` import in `CountryPage.tsx`, text in four languages |
+| Add a Charts and tools tool | a panel in `src/components/`, a route that reads saved data, an entry in `COUNTRY_TOOL_GROUPS`, a `lazyNamed` import in `CountryPage.tsx`, text in four languages |
 | Change what a chat agent says | the agent in `src/utils/askCouncil.ts` (or its own module) and its test; agents are code, so no recording is needed |
 | Change a model prompt | the step in `server.ts` or `src/server/routes/`, then CONTRIBUTING, "Changing what a model is asked" |
 | Add a signal or forecast test | a spec in `docs/validation/` first, then the code; see [METHODS.md](./METHODS.md) |

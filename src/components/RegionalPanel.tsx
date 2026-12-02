@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Regional figures (R6, src/utils/regional.ts): output per
+ * Country Research > Charts and tools > Regional figures (R6, src/utils/regional.ts): output per
  * person by region (DOSE), EU regional GDP per person and unemployment (Eurostat NUTS 2) and, from
  * your own file, the subnational Human Development Index (Global Data Lab).
  */

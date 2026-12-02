@@ -1,5 +1,5 @@
 /**
- * One country's History & data tools, grouped by the question they answer. The page shows the
+ * One country's Charts and tools tools, grouped by the question they answer. The page shows the
  * history chart and this menu; one tool opens at a time below it, so the page is a couple of
  * screens instead of forty panels stacked. Ids are the anchors Tools, worked examples and the
  * chat link to (tool-...), so old links still open the right tool.
@@ -141,7 +141,7 @@ export function toolGroupsFor(c: { iso3: string; currencyCode?: string }): Count
   return COUNTRY_TOOL_GROUPS.map((g) => ({ ...g, tools: g.tools.filter((t) => !t.only || t.only(c)) })).filter((g) => g.tools.length > 0);
 }
 
-/** Fired with an anchor id when something links to a country tool; the open History & data page picks it. */
+/** Fired with an anchor id when something links to a country tool; the open Charts and tools page picks it. */
 export const COUNTRY_TOOL_EVENT = 'econquest:country-tool';
 
 const PICK_KEY = 'econquest.countryTool.v1';
@@ -166,7 +166,7 @@ export function saveToolPick(id: string | null): void {
 }
 
 /**
- * With Markets and trading off (policy offices), a country's History & data opens on these four
+ * With Markets and trading off (policy offices), a country's Charts and tools opens on these four
  * charts, one click each, and the full tool menu folds behind "All tools" (policy-audience fix 11).
  * Ids are History series (src/utils/seriesHistory.ts).
  */
@@ -178,7 +178,7 @@ export const KEY_CHARTS: Array<{ series: string; label: string }> = [
 ];
 
 /**
- * "Tools for this" under each Summary figure group: the History & data tools that take that group's
+ * "Tools for this" under each Summary figure group: the tools on the Charts and tools tab that take that group's
  * figures further. Keyed by the group title (src/utils/countryNotes.ts); ids from COUNTRY_TOOL_GROUPS.
  */
 export const TOOLS_FOR_GROUP: Record<string, string[]> = {

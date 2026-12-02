@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > External sustainability (G24, src/utils/externalSustainability.ts):
+ * Country Research > Charts and tools > External sustainability (G24, src/utils/externalSustainability.ts):
  * external debt, debt service against reserves and exports, and the debt-stabilising non-interest
  * current account. The current account norm and the investment position read Missing with the reason.
  */

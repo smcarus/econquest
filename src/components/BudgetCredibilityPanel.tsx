@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Budget credibility (R3, src/utils/budgetCredibility.ts): how
+ * Country Research > Charts and tools > Budget credibility (R3, src/utils/budgetCredibility.ts): how
  * much of the approved budget the government spent each year, the PEFA PI-1 band of each year and a
  * grade on the PEFA rule worked out by the app. World Bank figures (from PEFA assessments) from the
  * saved history.

@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Health, education and basic services (PP3,
+ * Country Research > Charts and tools > Health, education and basic services (PP3,
  * src/utils/healthEducation.ts): the latest World Bank figure for each, against about ten years
  * earlier, with whether that is better or worse for people. Saved World Bank history only.
  */

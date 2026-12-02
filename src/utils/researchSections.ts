@@ -10,7 +10,7 @@ export type ResearchSectionId = 'summary' | 'markets' | 'history' | 'sources';
 export const RESEARCH_SECTIONS: Array<{ id: ResearchSectionId; label: string }> = [
   { id: 'summary', label: 'Summary' },
   { id: 'markets', label: 'Markets & signals' },
-  { id: 'history', label: 'History & data' },
+  { id: 'history', label: 'Charts and tools' },
   { id: 'sources', label: 'Sources' },
 ];
 
