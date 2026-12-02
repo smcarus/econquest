@@ -1,6 +1,7 @@
 import { netInterestPct } from './imfFiscal';
 import { ageNote, tooOldNote, verdictAge } from './verdictAge';
 import { latestInflation } from './latestInflation';
+import { DISTRESS_LABEL, DSA_LIST } from './lowIncomeDebt';
 import { ucdpFigures, ucdpMissing } from './ucdpConflict';
 import { HC_SPREAD_LABEL, hcSpreadMissing, hcSpreadWhen } from './hardCurrencySpread';
 import { LOCAL_RATE_ABOUT, LOCAL_RATE_KINDS, LOCAL_RATE_LABEL, STOCK_INDEX_MISSING, imfLocalRatesWanted, localRateMissing, localRateSource, localRateValue } from './imfLocalRates';
@@ -551,6 +552,10 @@ export function stabilisingBalanceRow(dsa: WatchlistItem['debtSustainability'] |
   };
 }
 
+/** What the debt line means for a country with a low-income DSA (the IMF/World Bank framework for low-income countries). */
+export const LIC_DEBT_MEANING =
+  "For low-income countries the IMF and World Bank do not use the 70% level set for emerging economies. Their framework compares debt, at present value, with levels of 35% to 70% of GDP set by how much debt the country can carry, and weighs how much of revenue and exports goes on debt service.";
+
 export function economistBrief(run: CouncilAssessmentRun, now: Date = new Date(), peers: SurveyPeer[] = []): CountryBrief {
   const open = run.openData;
   const status = getSnapshotDataStatus(open);
@@ -603,12 +608,22 @@ export function economistBrief(run: CouncilAssessmentRun, now: Date = new Date()
           ? `Monetary policy is mildly restrictive: the policy rate is ${pct(realRate)} above inflation (${infl!.source}).${inflNote}${MEANS}Borrowing costs a little more than prices rise, a gentle brake on spending.`
           : `Real interest rates are negative (${pct(realRate)}): policy is loose relative to inflation (${infl!.source}).${inflNote}${MEANS}Borrowing costs less than prices rise, which supports spending but leaves savers losing ground and can let inflation persist.`
     );
-  if (debt !== undefined)
+  // Countries with a published IMF/World Bank low-income DSA are judged on that framework, not the
+  // 70% emerging-market level (src/utils/lowIncomeDebt.ts); interest against revenue leads.
+  const licDsa = DSA_LIST.find((d) => d.iso3 === run.iso3);
+  const interestRev = L('wb.interestPctRevenue');
+  if (debt !== undefined) {
+    const path = `Government debt is ${pct(debt, 0)} of GDP${
+      debtChange === undefined ? '' : ` and is forecast to ${Math.abs(debtChange) < 1 ? 'stay roughly flat' : debtChange > 0 ? `rise by ${debtChange.toFixed(0)} pts` : `fall by ${Math.abs(debtChange).toFixed(0)} pts`} by 2027`
+    }.`;
     j.push(
-      `Government debt is ${pct(debt, 0)} of GDP${
-        debtChange === undefined ? '' : ` and is forecast to ${Math.abs(debtChange) < 1 ? 'stay roughly flat' : debtChange > 0 ? `rise by ${debtChange.toFixed(0)} pts` : `fall by ${Math.abs(debtChange).toFixed(0)} pts`} by 2027`
-      }.${MEANS}That is ${debt > 70 ? 'above' : 'below'} the 70% level at which the IMF looks more closely at emerging economies' debt; who holds the debt and at what interest rate matters as much as the level.`
+      licDsa
+        ? `${path} The IMF and World Bank rate the risk of external debt distress ${DISTRESS_LABEL[licDsa.rating].toLowerCase()} (low-income country DSA published ${licDsa.ratedOn})${
+            interestRev !== undefined ? `; interest takes ${pct(interestRev)} of government revenue (${pathSource(status, 'wb.interestPctRevenue', open)})` : ''
+          }.${MEANS}${LIC_DEBT_MEANING}`
+        : `${path}${MEANS}That is ${debt > 70 ? 'above' : 'below'} the 70% level at which the IMF looks more closely at emerging economies' debt; who holds the debt and at what interest rate matters as much as the level.`
     );
+  }
   if (pb !== undefined)
     j.push(
       `The primary balance is ${pct(pb)} of GDP.${MEANS}${

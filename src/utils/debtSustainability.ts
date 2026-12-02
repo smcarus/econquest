@@ -309,6 +309,31 @@ export function dsaSentence(r: DsaResult): string {
   return s;
 }
 
+/** A gap between the app's baseline and the IMF path this large (points of GDP) is explained under the headline. */
+export const DSA_GAP_NOTE_PTS = 3;
+
+/** Why the app's baseline and the IMF's own path can differ: the identity leaves out stock-flow changes. */
+export const DSA_GAP_WHY =
+  'The baseline counts only the budget, growth, inflation and interest; the IMF path also counts other changes in debt, such as currency moves on foreign-currency debt, arrears cleared or support to banks.';
+
+/**
+ * The line under the headline when the IMF path ends well away from the app's baseline, so the two
+ * numbers are not read as a contradiction. Undefined when either path is missing or they are close.
+ * Kept apart from dsaSentence, which the Fiscal & Debt Agent quotes.
+ */
+export function dsaGapNote(r: Pick<DsaResult, 'scenarios'>): { fact: string; why: string } | undefined {
+  const imf = r.scenarios.find((s) => s.id === 'imf');
+  const base = r.scenarios.find((s) => s.id === 'baseline');
+  if (!imf || !base) return undefined;
+  const gap = imf.end - base.end;
+  if (Math.abs(gap) < DSA_GAP_NOTE_PTS) return undefined;
+  const year = imf.path[imf.path.length - 1].year;
+  return {
+    fact: `The IMF's own path ends at ${p1(imf.end)} by ${year}, ${Math.abs(gap).toFixed(1)} pts ${gap > 0 ? 'higher' : 'lower'} than the baseline.`,
+    why: DSA_GAP_WHY,
+  };
+}
+
 /** The scenarios as rows for a download: one row per scenario and year. */
 export function dsaRows(r: DsaResult): Array<[string, string, number]> {
   return r.scenarios.flatMap((s) => s.path.map((p) => [s.label, p.year, p.debt] as [string, string, number]));
