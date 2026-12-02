@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Banks and the government (G28, src/utils/bankSovereign.ts):
+ * Country Research > Charts and tools > Banks and the government (G28, src/utils/bankSovereign.ts):
  * bank size, bank claims on the government, domestic banks' share of government debt, and bank
  * capital and bad loans, each with its source and year. Description only, no score.
  */

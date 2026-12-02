@@ -222,7 +222,7 @@ const ABOUT_COARSE =
 const ABOUT_FINE =
   'Ilzetzki, Reinhart and Rogoff fine code, by month, 1 (no own currency) to 15: 1-4 pegs, 5-8 crawling pegs and narrow bands, 9-12 wider bands and managed floating, 13 freely floating, 14 freely falling, 15 dual market with no parallel data. Cite: ' + IRR_CITATION;
 
-/** Monthly coarse and fine code series for History & data and the data API; Missing with the reason otherwise. */
+/** Monthly coarse and fine code series for Charts and tools and the data API; Missing with the reason otherwise. */
 export function fxRegimeSeries(iso3: string, t: FxRegimeTable | null | undefined, missing?: string): Array<Series | SeriesMissing> {
   const defs = [
     { id: 'fx_regime_coarse', label: 'Exchange rate regime (IRR coarse, 1 peg to 6)', unit: 'code, 1 to 6', fine: false, about: ABOUT_COARSE },

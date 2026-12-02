@@ -5,7 +5,7 @@ import { PANELS } from '../i18n/messages/panels';
 import type { ForecastMissingWhy, ForecastSourceId, OfficialForecastsReply } from '../utils/officialForecasts';
 
 /**
- * Country Research > History & data > IMF forecasts by edition > Official forecasts side by side
+ * Country Research > Charts and tools > IMF forecasts by edition > Official forecasts side by side
  * (CG2, src/utils/officialForecasts.ts): this year's and the next two years' growth and inflation
  * forecasts from the IMF, the World Bank, the OECD and (United States, your file) the Philadelphia
  * Fed, with the spread between them. Read from the daily download's saved copy. Below the table, the

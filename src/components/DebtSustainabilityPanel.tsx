@@ -14,7 +14,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Debt sustainability: public debt dynamics on IMF figures,
+ * Country Research > Charts and tools > Debt sustainability: public debt dynamics on IMF figures,
  * what drove past changes, and stated stress scenarios five years out. A view on stated
  * assumptions, not a forecast or an IMF DSA.
  */

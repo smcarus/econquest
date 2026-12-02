@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Central bank word count (G31, src/utils/cbWords.ts): hawkish
+ * Country Research > Charts and tools > Central bank word count (G31, src/utils/cbWords.ts): hawkish
  * and dovish phrases from a fixed, published dictionary in the statements you save in
  * data/local/cb-statements/<ISO3>/, plus a box to count any text you paste. No AI scoring.
  */

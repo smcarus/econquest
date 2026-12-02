@@ -76,7 +76,7 @@ test('not validated until the pre-registered test runs; the test file is still p
   assert.ok(!fs.existsSync('docs/validation/preregistered/crisis_warning.json'), 'the runner waits for the licence');
 });
 
-test('wired: tool in the catalogue, panel on History & data, route on the server', () => {
+test('wired: tool in the catalogue, panel on Charts and tools, route on the server', () => {
   assert.equal(READY_BY_ID.crisis_warning.target.anchor, 'tool-crisis-warning');
   const page = fs.readFileSync('src/components/CountryPage.tsx', 'utf8');
   assert.match(page, /id="tool-crisis-warning"/);

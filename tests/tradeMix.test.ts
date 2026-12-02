@@ -100,7 +100,7 @@ test('the brief group "Trade": figures with their years, or Missing with a reaso
   assert.equal(tradeRows(getSnapshotDataStatus(partial), partial, NOW).find((r) => r.label.startsWith('Export concentration'))!.source, 'Comtrade gave too few product groups');
 });
 
-test('downloads, History & data series and labels', () => {
+test('downloads, Charts and tools series and labels', () => {
   const col = (h: string) => FIGURES_HEADER.indexOf(h);
   const e = figureRows(snap(all)).find((r) => r[col('field')] === 'wb.netEnergyImportsPct')!;
   assert.equal(e[col('value')], -158.4);

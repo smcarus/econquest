@@ -69,7 +69,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       {
         title: 'Open the debt path',
         text: 'The Debt sustainability panel projects debt over five years from the same figures, and shows what happens with lower growth, higher interest rates or a weaker budget. It runs only when every input is live.',
-        where: 'Research > History & data > Debt sustainability',
+        where: 'Research > Charts and tools > Debt sustainability',
         target: { area: 'country', tab: 'history', anchor: 'tool-debt-sustainability' },
         ask: 'Which shock moves debt the most?',
       },
@@ -105,7 +105,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     steps: [
       {
         title: 'Read the starting figures',
-        text: 'The policy rate is the interest rate the central bank sets. What matters for borrowers and savers is the rate after inflation, called the real rate. The IMF inflation figure is for the year shown beside it; the latest monthly figure is in History & data.',
+        text: 'The policy rate is the interest rate the central bank sets. What matters for borrowers and savers is the rate after inflation, called the real rate. The IMF inflation figure is for the year shown beside it; the latest monthly figure is in Charts and tools.',
         ask: 'Is inflation above or below the central bank target you know of?',
       },
       {
@@ -116,7 +116,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       {
         title: 'Check how busy the economy is',
         text: 'The output gap is how far the economy runs above (positive) or below (negative) what it can produce without pushing up prices. A positive gap with high inflation argues for tighter policy; a negative gap with low inflation argues for looser policy. The IMF publishes an output gap mostly for advanced economies; elsewhere it reads Missing and the Output gap panel estimates one from the data.',
-        where: 'Research > History & data > Output gap',
+        where: 'Research > Charts and tools > Output gap',
         target: { area: 'country', tab: 'history', anchor: 'tool-output-gap' },
         ask: 'Do the output gap and unemployment point the same way as the real rate?',
       },
@@ -153,7 +153,7 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       {
         title: 'Check the cushion',
         text: 'A common rule of thumb treats reserves worth three months of imports as the minimum. The working below compares the figure with that line when it is live. The Reserve adequacy panel uses the IMF’s fuller measure, which also counts debt falling due and money that could leave.',
-        where: 'Research > History & data > Reserve adequacy',
+        where: 'Research > Charts and tools > Reserve adequacy',
         target: { area: 'country', tab: 'history', anchor: 'tool-reserve-adequacy' },
         ask: 'Would the reserves last long if foreign money stopped?',
       },
@@ -229,14 +229,14 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
       {
         title: 'Size the shock',
         text: 'The working below multiplies the commodity share by a 20% price fall: the share of goods export earnings that would be lost if volumes stayed the same. The Commodity prices and terms of trade panel shows how the country\u2019s export and import prices have actually moved.',
-        where: 'Research > History & data > Commodity prices and terms of trade',
+        where: 'Research > Charts and tools > Commodity prices and terms of trade',
         target: { area: 'country', tab: 'history', anchor: 'tool-commodity-terms' },
         ask: 'Would the loss turn the current account from surplus to deficit, or widen a deficit?',
       },
       {
         title: 'Check the cushion',
         text: 'Reserves pay for imports while earnings recover. Compare them with the three-month rule of thumb, and see the Reserve adequacy panel for the IMF\u2019s fuller measure.',
-        where: 'Research > History & data > Reserve adequacy',
+        where: 'Research > Charts and tools > Reserve adequacy',
         target: { area: 'country', tab: 'history', anchor: 'tool-reserve-adequacy' },
         ask: 'How long could reserves cover imports if earnings fell this much?',
       },

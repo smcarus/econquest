@@ -7,7 +7,7 @@ import { useLang, useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Tropical cyclones (I8, src/utils/stormTracks.ts): IBTrACS
+ * Country Research > Charts and tools > Tropical cyclones (I8, src/utils/stormTracks.ts): IBTrACS
  * storm tracks since 1980 passing near the country, by strength and year. The tracks come from a
  * copy the user saves in data/local/ibtracs/ or a download the user starts here.
  */

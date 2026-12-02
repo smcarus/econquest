@@ -21,7 +21,7 @@ The equation is:
 
 ## Steps
 
-1. **Get the data.** In the app, open **Research**, pick Brazil, then **History & data**, then the **Fiscal reaction** panel. Press **Download these rows (CSV)**. The file `bohn-bra.csv` holds every year the app used, the three columns above, and the method the app states (sources, sample years, settings). With the app running you can also read it straight from `http://localhost:3000/api/bohn/BRA.csv`.
+1. **Get the data.** In the app, open **Research**, pick Brazil, then **Charts and tools**, then the **Fiscal reaction** panel. Press **Download these rows (CSV)**. The file `bohn-bra.csv` holds every year the app used, the three columns above, and the method the app states (sources, sample years, settings). With the app running you can also read it straight from `http://localhost:3000/api/bohn/BRA.csv`.
 2. **Open a starter.** Pick `bohn_starter.R`, `bohn_starter.py` or `bohn_starter.do`. Each one loads the file, prints the rows and says whether the output gap is included. None of them runs the regression: that part is yours.
 3. **Write the estimate.** Ordinary least squares with an intercept, primary balance on last year's debt (and the output gap when it is included), using every row in the file. Report the coefficient on debt to three decimals.
 4. **Optional: standard errors.** The app uses Newey-West standard errors with lag floor(4 × (n/100)^(2/9)), at least 1. They do not change rho, only how sure we can be about it.

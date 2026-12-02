@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > World Bank projects (R5, src/utils/wbProjects.ts): active
+ * Country Research > Charts and tools > World Bank projects (R5, src/utils/wbProjects.ts): active
  * World Bank projects with the amount committed, the share of each project's life gone and, for IDA
  * credits and grants, the share paid out. From the weekly saved copy of the World Bank's own lists.
  */

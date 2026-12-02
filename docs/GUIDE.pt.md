@@ -197,11 +197,11 @@ dados. **Atualizar agora** busca de novo os números daquele país.
 4. A página tem três partes: **Economia e política**, **Mercados e posicionamento** e **Riscos e
    ligações**.
 
-### Histórico e dados
+### Gráficos e ferramentas
 
-![Histórico e dados: gráfico da taxa básica do Brasil com sua definição, como ler e os botões de baixar, citar e sinalizar; à direita, a lista de números com histórico](images/06-history.png)
+![Gráficos e ferramentas: gráfico da taxa básica do Brasil com sua definição, como ler e os botões de baixar, citar e sinalizar; à direita, a lista de números com histórico](images/06-history.png)
 
-1. Clique em **Histórico e dados**. Escolha um número em **Números com histórico**, à direita, para ver o
+1. Clique em **Gráficos e ferramentas**. Escolha um número em **Números com histórico**, à direita, para ver o
    gráfico.
 2. Acima de cada gráfico: o que ele mede, de quem é o número, com que frequência sai, como ler o gráfico e
    o que significa na vida real.
@@ -221,7 +221,7 @@ dados. **Atualizar agora** busca de novo os números daquele país.
    publicado, contra cerca de 80% se a faixa estivesse certa, com a maioria dos erros acima dela. Leia a
    faixa como estreita demais.
 
-   ![Ferramentas para o Brasil: o menu de ferramentas de Histórico e dados em oito grupos, de Dívida e orçamento a Aprender e converter](images/21-history-tools.png)
+   ![Ferramentas para o Brasil: o menu de ferramentas de Gráficos e ferramentas em oito grupos, de Dívida e orçamento a Aprender e converter](images/21-history-tools.png)
 
    Entre elas: estimativas do presente e previsões com faixas de 50, 70 e 90%, hiato do produto,
    sustentabilidade da dívida, necessidade bruta de financiamento, adequação das reservas,
@@ -322,7 +322,7 @@ dados. **Atualizar agora** busca de novo os números daquele país.
     ele passou na primeira execução (23 de novembro de 2026). Do jeito que o teste foi registrado,
     passar não transforma as leituras numa nota, então o quadro continua dizendo Não validado.
 
-13. Mais ferramentas em Histórico e dados: **Como os choques se espalham entre economias** (um
+13. Mais ferramentas em Gráficos e ferramentas: **Como os choques se espalham entre economias** (um
     pequeno VAR global: escolha onde a surpresa começa, crescimento ou inflação, e o tamanho; a
     resposta de cada economia ao longo de cinco anos com uma faixa de 90% e o peso de comércio por
     trás dela), o **Modelo de hiatos estimado** dentro do modelo de hiatos pequeno (só aparece se
@@ -354,7 +354,7 @@ baseiam em projeções do FMI.
 
 ![Em um dia passado: escolha uma data para ver os números que o app tinha então, ao lado dos de hoje](images/08-as-of-past-day.png)
 
-1. Em **Histórico e dados**, abra **Em uma data passada** pelo menu de ferramentas (em Olhar para trás).
+1. Em **Gráficos e ferramentas**, abra **Em uma data passada** pelo menu de ferramentas (em Olhar para trás).
 2. Escolha uma data. A tabela mostra cada número como o app o tinha naquele dia, ao lado do número de hoje
    e da variação. Cada download diário é arquivado, então nada se perde.
 3. **Previsões do FMI por edição** (outra ferramenta de Olhar para trás) mostra como a visão do FMI sobre o
@@ -396,7 +396,7 @@ cedi), o gráfico histórico mostra a taxa média mensal do FMI por dólar ameri
 publica a taxa básica de um país (por exemplo Egito, Nigéria, Quênia ou Paquistão), a lista de
 acompanhamento e a página do país mostram o número mensal do FMI, com o rótulo "FMI, mensal" e o mês;
 ele aparece como Missing se tiver mais de quatro meses. O nowcast e a previsão de inflação e a
-previsão da taxa básica (Histórico e dados) usam os mesmos números mensais do FMI para esses países,
+previsão da taxa básica (Gráficos e ferramentas) usam os mesmos números mensais do FMI para esses países,
 e informam que são do FMI; uma taxa básica com mais de quatro meses não gera previsão. Metas de inflação e datas de decisão dos
 bancos centrais só aparecem onde a página do próprio banco as informa, por isso muitos desses países
 não mostram nenhuma data.
@@ -601,7 +601,7 @@ O **Menu** reúne tudo o que não é uma página, em três grupos depois de **Fe
   Eurostat), cada resultado com seu provedor e um link.
 - **Configurações > Suas assinaturas > Sua assinatura de dados**: se você já paga Macrobond, Trading
   Economics ou EODHD, ligue-a, digite sua própria chave e mapeie as séries que quiser (o código do
-  serviço, o país, o que é). Elas aparecem em Histórico e dados identificadas como "Sua assinatura" e nunca
+  serviço, o país, o que é). Elas aparecem em Gráficos e ferramentas identificadas como "Sua assinatura" e nunca
   saem do seu computador: downloads, backups e cópias compartilhadas mostram "Retido". Desligada por
   padrão.
 - **Configurações > Suas assinaturas > Preços da sua corretora**: preços ao vivo dos contratos que

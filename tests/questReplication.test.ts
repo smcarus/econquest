@@ -36,7 +36,7 @@ test('a match is within the tolerance of the app\'s recorded figure', () => {
   const off = replicationScore(0.07, 0.06, 0.005);
   assert.equal(off.matched, false);
   assert.equal(off.difference, 0.01);
-  assert.match(describeOutcome({ kind: 'settled', outcome: { answer: 'replication', value: 0.06, tolerance: 0.005, from: 'History & data, Bohn panel, 2027-03-01' } }), /app's figure is 0\.06 \(History & data/);
+  assert.match(describeOutcome({ kind: 'settled', outcome: { answer: 'replication', value: 0.06, tolerance: 0.005, from: 'Charts and tools, Bohn panel, 2027-03-01' } }), /app's figure is 0\.06 \(Charts and tools/);
 });
 
 test('routes and stats: entries hidden until close; after the figure is recorded each entry reproduces it or not', async () => {
@@ -65,7 +65,7 @@ test('routes and stats: entries hidden until close; after the figure is recorded
     today = '2027-03-01';
     const waiting = await get(`/api/quests/${rep.id}/entries`);
     assert.equal(waiting.entries[0].score.status, 'waiting');
-    appendResolution(resolutionsPath(dir), { at: '2027-03-01T10:00:00Z', kind: 'settled', questId: rep.id, questVersion: 1, questHash: hash, by: 'smcarus', outcome: { answer: 'replication', value: 0.06, tolerance: 0.005, from: 'History & data, Bohn panel, Brazil, 2027-03-01' } });
+    appendResolution(resolutionsPath(dir), { at: '2027-03-01T10:00:00Z', kind: 'settled', questId: rep.id, questVersion: 1, questHash: hash, by: 'smcarus', outcome: { answer: 'replication', value: 0.06, tolerance: 0.005, from: 'Charts and tools, Bohn panel, Brazil, 2027-03-01' } });
     const after = await get(`/api/quests/${rep.id}/entries`);
     assert.deepEqual(after.entries.map((e: { login: string; score: { matched: boolean } }) => [e.login, e.score.matched]), [['alice', true], ['bob', false]]);
     assert.equal(after.entries[0].code, CODE);

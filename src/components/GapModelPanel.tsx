@@ -13,7 +13,7 @@ import { RangeNote } from './HelpLevel';
 import type { GapEstimate } from '../utils/gapModelEstimate';
 
 /**
- * Country Research > History & data > Small gap model (plan item L2b). Four quarterly equations
+ * Country Research > Charts and tools > Small gap model (plan item L2b). Four quarterly equations
  * (src/utils/gapModel.ts) that run only on numbers the user typed. Parameters always start blank;
  * the starting point is filled from saved figures only when the user presses the button
  * (src/utils/gapModelStart.ts), each value shown with its source.

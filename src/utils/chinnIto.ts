@@ -131,7 +131,7 @@ const ABOUT_SCALED =
 const ABOUT_RAW =
   'Chinn-Ito index as published (KAOPEN): the first principal component of four AREAER measures; higher is more open. In 2023 it ran from about -1.9 (least open) to 2.3 (most open). Cite: ' + CHINN_ITO_CITATION;
 
-/** The two yearly series for a country's History & data and the data API; Missing with the reason otherwise. */
+/** The two yearly series for a country's Charts and tools and the data API; Missing with the reason otherwise. */
 export function chinnItoSeries(iso3: string, t: ChinnItoTable | null | undefined, missing?: string): Array<Series | SeriesMissing> {
   const defs = [
     { id: 'capital_openness', label: 'Capital account openness (Chinn-Ito, 0 to 1)', unit: 'index, 0 to 1', col: 'kaOpen' as const, about: ABOUT_SCALED },

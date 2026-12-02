@@ -13,7 +13,7 @@ import {
 test('Research: the same four sections on every scope (Sam, 2026-11-05)', () => {
   assert.deepEqual(
     RESEARCH_SECTIONS.map((s) => s.label),
-    ['Summary', 'Markets & signals', 'History & data', 'Sources']
+    ['Summary', 'Markets & signals', 'Charts and tools', 'Sources']
   );
 });
 

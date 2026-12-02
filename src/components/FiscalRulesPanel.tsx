@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Fiscal rules (G35, src/utils/fiscalRules.ts): the EU, WAEMU or
+ * Country Research > Charts and tools > Fiscal rules (G35, src/utils/fiscalRules.ts): the EU, WAEMU or
  * CEMAC limits that bind the country, checked against the latest saved IMF figures, and the national
  * rules listed in the IMF Fiscal Rules Dataset workbook the user saved. Description only, no score.
  */

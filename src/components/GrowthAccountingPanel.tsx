@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Growth accounting (G27, src/utils/growthAccounting.ts): growth
+ * Country Research > Charts and tools > Growth accounting (G27, src/utils/growthAccounting.ts): growth
  * split into capital, hours, human capital and productivity from the Penn World Table, as a stacked
  * chart and a table, with a CSV download.
  */

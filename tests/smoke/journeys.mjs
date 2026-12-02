@@ -5,7 +5,7 @@
  * 1. Keyboard: the first Tab reaches "Skip to content", which moves focus to the page.
  * 2. Council chat: ask a question; the question and an answer block appear, with no crash.
  * Your tests: Menu > Models & validation > Your tests registers a test, which is then frozen.
- * 3. One country: each of the four sections opens; History & data holds the forecast panel and the
+ * 3. One country: each of the four sections opens; Charts and tools holds the forecast panel and the
  *    small gap model, which runs only on typed numbers.
  * Policy review: the worked examples on the reviews page fill a new review form.
  * Policy review: the What happened after card takes your own change and, with no saved histories,
@@ -138,14 +138,14 @@ try {
     await page.waitForSelector('[data-country-page]', { timeout: 15_000 }).catch(async (e) => {
       throw new Error(`${e.message.split('\n')[0]}; the page says: ${(await page.innerText('main')).replace(/\s+/g, ' ').slice(0, 300)}`);
     });
-    for (const name of ['Summary', 'Markets & signals', 'History & data', 'Sources']) {
+    for (const name of ['Summary', 'Markets & signals', 'Charts and tools', 'Sources']) {
       where = `one country: ${name}`;
       await page.locator('[data-country-page] button.ui-tab', { hasText: name }).first().click();
       await page.waitForTimeout(500);
       await noCrash(page);
     }
-    where = 'one country: History & data';
-    await page.locator('[data-country-page] button.ui-tab', { hasText: 'History & data' }).first().click();
+    where = 'one country: Charts and tools';
+    await page.locator('[data-country-page] button.ui-tab', { hasText: 'Charts and tools' }).first().click();
     // The tools sit behind a grouped menu; one opens at a time.
     await page.waitForSelector('[data-tool-menu]', { timeout: 15_000 });
     const tabs = await page.locator('[data-country-page] button.ui-tab').count();
@@ -390,12 +390,12 @@ try {
     if (await page.locator('[data-scope="portfolio"]').count()) throw new Error('My holdings shows while markets are off');
     const sections = await page.locator('[data-research-sections]').first().innerText();
     if (/Markets & signals/.test(sections)) throw new Error(`Markets & signals shows while markets are off: ${sections.replace(/\s+/g, ' ')}`);
-    // A country opens History & data on four charts; the full tool menu is folded behind All tools.
+    // A country opens Charts and tools on four charts; the full tool menu is folded behind All tools.
     where = 'markets off: open one country';
     await page.locator('[data-research-scope] button[data-scope="country"]').click({ timeout: 10_000 });
     await page.waitForSelector('[data-country-page]', { timeout: 15_000 });
-    where = 'markets off: History & data';
-    await page.locator('[data-country-page] button.ui-tab', { hasText: 'History & data' }).first().click({ timeout: 10_000 });
+    where = 'markets off: Charts and tools';
+    await page.locator('[data-country-page] button.ui-tab', { hasText: 'Charts and tools' }).first().click({ timeout: 10_000 });
     where = 'markets off: four charts';
     await page.locator('[data-key-charts]').waitFor({ timeout: 15_000 });
     if ((await page.locator('[data-key-chart]').count()) !== 4) throw new Error('the four starting charts are not all there');

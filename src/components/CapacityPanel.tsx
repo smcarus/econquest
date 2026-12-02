@@ -6,7 +6,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Can it be carried out (src/utils/stateCapacity.ts): tax
+ * Country Research > Charts and tools > Can it be carried out (src/utils/stateCapacity.ts): tax
  * revenue beside the income-group figure, the tax mix, budget execution and informal employment,
  * from the country's saved snapshot. Every row is a live figure with its source or Missing with the
  * reason. No AI and no estimate.

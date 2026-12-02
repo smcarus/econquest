@@ -41,7 +41,7 @@ const entries: PublicEntry[] = [
 const line = (seq: number, questId: string, at: string, extra: Partial<ResolutionLine> = {}): ResolutionLine => ({ seq, at, kind: 'settled', questId, questVersion: 1, questHash: 'h', by: 'smcarus', prev: 'p', hash: `h${seq}`, ...extra });
 const lines: ResolutionLine[] = [
   line(1, brent.id, '2026-12-19T08:00:00Z', { outcome: { answer: 'probability', happened: true, baseRate: 0.5 }, readings: [{ value: 80, date: '2026-12-18' }], via: 'rule' }),
-  line(2, rep.id, '2027-04-20T08:00:00Z', { outcome: { answer: 'replication', value: 0.06, tolerance: 0.005, from: 'History & data' } }),
+  line(2, rep.id, '2027-04-20T08:00:00Z', { outcome: { answer: 'replication', value: 0.06, tolerance: 0.005, from: 'Charts and tools' } }),
 ];
 const tests: QuestTestVerdict[] = [];
 const crowd = { n: 1, needs: 11 };

@@ -327,7 +327,7 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
   const bohnFor = async (raw: string) => {
     const iso3 = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
     const file = await quick(fetchOfficialHistory(iso3)).then((h) => h ?? loadOfficialHistory(iso3));
-    if (!file) return { iso3, r: { ok: false as const, reason: 'Full IMF history not downloaded yet (Menu > Offline data, or open History & data while online)' } };
+    if (!file) return { iso3, r: { ok: false as const, reason: 'Full IMF history not downloaded yet (Menu > Offline data, or open Charts and tools while online)' } };
     const pick = (id: string) => {
       const fig = OFFICIAL_FIGURES.find((f) => f.id === id);
       const s = fig ? officialSeries(file, fig) : null;
@@ -368,7 +368,7 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
   app.get('/api/reserve-adequacy/:iso3', async (req, res) => {
     const iso3 = String(req.params.iso3 || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     const file = await quick(fetchOfficialHistory(iso3)).then((h) => h ?? loadOfficialHistory(iso3));
-    if (!file) return res.json({ iso3, ok: false, reason: 'Full official history not downloaded yet (Menu > Offline data, or open History & data while online)' });
+    if (!file) return res.json({ iso3, ok: false, reason: 'Full official history not downloaded yet (Menu > Offline data, or open Charts and tools while online)' });
     const pick = (id: string) => {
       const fig = OFFICIAL_FIGURES.find((f) => f.id === id);
       const s = fig ? officialSeries(file, fig) : null;
@@ -382,7 +382,7 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
   app.get('/api/external-sustainability/:iso3', async (req, res) => {
     const iso3 = String(req.params.iso3 || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     const file = await quick(fetchOfficialHistory(iso3)).then((h) => h ?? loadOfficialHistory(iso3));
-    if (!file) return res.json({ iso3, ok: false, reason: 'Full official history not downloaded yet (Menu > Offline data, or open History & data while online)' });
+    if (!file) return res.json({ iso3, ok: false, reason: 'Full official history not downloaded yet (Menu > Offline data, or open Charts and tools while online)' });
     const pick = (id: string) => {
       const fig = OFFICIAL_FIGURES.find((f) => f.id === id);
       const s = fig ? officialSeries(file, fig) : null;
@@ -474,7 +474,7 @@ export function registerAnalysisRoutes(app: Express, deps: AnalysisDeps): void {
   app.get('/api/bank-sovereign/:iso3', async (req, res) => {
     const iso3 = String(req.params.iso3 || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     const file = await quick(fetchOfficialHistory(iso3)).then((h) => h ?? loadOfficialHistory(iso3));
-    if (!file) return res.json({ iso3, ok: false, reason: 'No bank figures are saved for this country yet (Menu > Offline data, or open History & data while online)' });
+    if (!file) return res.json({ iso3, ok: false, reason: 'No bank figures are saved for this country yet (Menu > Offline data, or open Charts and tools while online)' });
     const pick = (id: string): YearValue[] | undefined => {
       const fig = OFFICIAL_FIGURES.find((f) => f.id === id);
       const s = fig ? officialSeries(file, fig) : null;

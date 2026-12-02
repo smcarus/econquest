@@ -25,7 +25,7 @@ import { useLang, useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Parametric insurance: trigger designer and burn analysis (I5,
+ * Country Research > Charts and tools > Parametric insurance: trigger designer and burn analysis (I5,
  * src/utils/parametricTrigger.ts). Pick an index the app already holds (country or capital rainfall
  * and temperature, world food prices), a season, a trigger, an exit and a cover; the panel replays the
  * design over every past season. Reads /api/series; nothing new is fetched.

@@ -5,7 +5,7 @@ import { PANELS } from '../i18n/messages/panels';
 import type { AlfredReply } from '../utils/alfredVintages';
 
 /**
- * Country Research > History & data > US data as first published (United States only): every
+ * Country Research > Charts and tools > US data as first published (United States only): every
  * release of one month's or quarter's figure from ALFRED (src/utils/alfredVintages.ts), and the
  * figure as it was known on a chosen day. Needs the user's free FRED API key.
  *

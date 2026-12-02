@@ -1,4 +1,4 @@
-/** Country Research > History & data > Small gap model (src/components/GapModelPanel.tsx). */
+/** Country Research > Charts and tools > Small gap model (src/components/GapModelPanel.tsx). */
 import { defineMessages } from '../lang';
 
 export const GAP_MODEL = defineMessages('gapModel', {

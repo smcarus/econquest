@@ -201,11 +201,11 @@ indican lo recientes que son los datos. **Actualizar ahora** vuelve a traer las 
 4. La página tiene tres partes: **Economía y política**, **Mercados y posicionamiento** y **Riesgos y
    vínculos**.
 
-### Historia y datos
+### Gráficos y herramientas
 
-![Historia y datos: gráfico del tipo oficial de Brasil con su definición, cómo leerlo y los botones de descarga, citar y señalar; a la derecha, la lista de cifras con historia](images/06-history.png)
+![Gráficos y herramientas: gráfico del tipo oficial de Brasil con su definición, cómo leerlo y los botones de descarga, citar y señalar; a la derecha, la lista de cifras con historia](images/06-history.png)
 
-1. Pulse **Historia y datos**. Elija una cifra en **Cifras con historia**, a la derecha, para dibujarla.
+1. Pulse **Gráficos y herramientas**. Elija una cifra en **Cifras con historia**, a la derecha, para dibujarla.
 2. Encima de cada gráfico: qué mide, de quién es la cifra, con qué frecuencia se publica, cómo leer el
    gráfico y qué significa en la vida real.
 3. Debajo: **Descargar esta serie** (CSV o Excel), **Descargar todas las series** del país, **Citar**
@@ -224,7 +224,7 @@ indican lo recientes que son los datos. **Actualizar ahora** vuelve a traer las 
    48 % a 5 años en la prueba publicada, frente a cerca del 80 % si la banda fuera correcta, con la
    mayoría de los fallos por encima. Lea la banda como demasiado estrecha.
 
-   ![Herramientas para Brasil: el menú de herramientas de Historia y datos en ocho grupos, de Deuda y presupuesto a Aprender y convertir](images/21-history-tools.png)
+   ![Herramientas para Brasil: el menú de herramientas de Gráficos y herramientas en ocho grupos, de Deuda y presupuesto a Aprender y convertir](images/21-history-tools.png)
 
    Entre ellas: estimaciones del presente y previsiones con bandas del 50, 70 y 90 %, brecha del
    producto, sostenibilidad de la deuda, necesidad bruta de financiación, suficiencia de reservas,
@@ -361,7 +361,7 @@ años discontinuos se basan en proyecciones del FMI.
 
 ![A una fecha pasada: elija una fecha para ver las cifras que tenía la aplicación entonces junto a las de hoy](images/08-as-of-past-day.png)
 
-1. En **Historia y datos**, abra **A una fecha pasada** desde el menú de herramientas (en Mirar atrás).
+1. En **Gráficos y herramientas**, abra **A una fecha pasada** desde el menú de herramientas (en Mirar atrás).
 2. Elija una fecha. La tabla muestra cada cifra tal como la tenía la aplicación ese día, junto a la de
    hoy y el cambio. Cada descarga diaria se archiva, así que no se pierde nada.
 3. **Previsiones del FMI por edición** (otra herramienta de Mirar atrás) muestra cómo cambió la visión
@@ -404,7 +404,7 @@ keniano o el cedi), el gráfico histórico muestra el tipo medio mensual del FMI
 estadounidense. Donde el BPI no publica el tipo oficial de un país (por ejemplo Egipto, Nigeria, Kenia
 o Pakistán), la lista de seguimiento y la página del país muestran la cifra mensual del FMI, marcada
 "FMI, mensual" con su mes; aparece como Missing si tiene más de cuatro meses. La previsión inmediata y la previsión de inflación
-y la previsión del tipo oficial (Historia y datos) usan las mismas cifras mensuales del FMI para estos
+y la previsión del tipo oficial (Gráficos y herramientas) usan las mismas cifras mensuales del FMI para estos
 países e indican que son del FMI; un tipo oficial de más de cuatro meses no da previsión. Las metas de inflación y
 las fechas de decisión de los bancos centrales solo aparecen donde la página del propio banco las
 indica, así que muchos de estos países no muestran ninguna fecha.

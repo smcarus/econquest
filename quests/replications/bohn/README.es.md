@@ -21,7 +21,7 @@ La ecuación es:
 
 ## Pasos
 
-1. **Obtenga los datos.** En la aplicación, abra **Investigación**, elija Brasil, luego **Historia y datos** y después el panel **Reacción fiscal**. Pulse **Descargar estas filas (CSV)**. El archivo `bohn-bra.csv` contiene cada año que usó la aplicación, las tres columnas de arriba y el método que declara la aplicación (fuentes, años de la muestra, ajustes). Con la aplicación en marcha también puede leerlo directamente en `http://localhost:3000/api/bohn/BRA.csv`.
+1. **Obtenga los datos.** En la aplicación, abra **Investigación**, elija Brasil, luego **Gráficos y herramientas** y después el panel **Reacción fiscal**. Pulse **Descargar estas filas (CSV)**. El archivo `bohn-bra.csv` contiene cada año que usó la aplicación, las tres columnas de arriba y el método que declara la aplicación (fuentes, años de la muestra, ajustes). Con la aplicación en marcha también puede leerlo directamente en `http://localhost:3000/api/bohn/BRA.csv`.
 2. **Abra un script de inicio.** Elija `bohn_starter.R`, `bohn_starter.py` o `bohn_starter.do`. Cada uno carga el archivo, muestra las filas e indica si se incluye la brecha del producto. Ninguno ejecuta la regresión: esa parte le corresponde a usted.
 3. **Escriba la estimación.** Mínimos cuadrados ordinarios con constante, saldo primario sobre la deuda del año anterior (y la brecha del producto cuando se incluya), usando todas las filas del archivo. Indique el coeficiente de la deuda con tres decimales.
 4. **Opcional: errores estándar.** La aplicación usa errores estándar de Newey-West con retardo floor(4 × (n/100)^(2/9)), como mínimo 1. No cambian rho, solo cuánta seguridad tenemos sobre él.

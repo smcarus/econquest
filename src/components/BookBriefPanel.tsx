@@ -13,7 +13,7 @@ export type BookBriefView = 'pm' | 'client';
 const VIEWS: BookBriefView[] = ['pm', 'client'];
 
 /**
- * Start view for the portfolio manager and the private wealth adviser under Research > My holdings > History & data:
+ * Start view for the portfolio manager and the private wealth adviser under Research > My holdings > Charts and tools:
  * the whole book, not one country. Either view can be switched to; the button opens the
  * matching report template.
  */

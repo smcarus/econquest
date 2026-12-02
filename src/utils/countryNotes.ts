@@ -529,7 +529,7 @@ export function euSurveyRows(iso3: string, peers: SurveyPeer[]): BriefRow[] {
 }
 
 /**
- * The primary balance that holds debt steady, from the same calculation as Research > History & data
+ * The primary balance that holds debt steady, from the same calculation as Research > Charts and tools
  * > Debt sustainability (src/utils/debtSustainability.ts), so the Summary and the tool show one number.
  * Missing, with the reason, when the saved IMF history it needs is not there yet.
  */
@@ -539,7 +539,7 @@ export function stabilisingBalanceRow(dsa: WatchlistItem['debtSustainability'] |
     return missingRow(label, {
       kind: 'setup',
       short: 'Needs the saved IMF history',
-      help: 'Worked out from the saved IMF history of debt, growth, inflation and interest. It fills in once that history is saved: open Research > History & data for this country once.',
+      help: 'Worked out from the saved IMF history of debt, growth, inflation and interest. It fills in once that history is saved: open Research > Charts and tools for this country once.',
     });
   }
   const sgn = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;

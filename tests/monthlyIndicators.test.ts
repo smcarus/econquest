@@ -132,7 +132,7 @@ test('release calendar: US dates from the Fed, Census and BLS pages; reasons whe
   assert.match(releaseGap('JPN', 'ACTIVITY_RELEASE'), /No monthly activity source/);
 });
 
-test('History & data: three monthly series with tags, or Missing with the reason', () => {
+test('Charts and tools: three monthly series with tags, or Missing with the reason', () => {
   const [ip, retail, unemp] = mi.monthlyIndicatorSeries('DEU', pull());
   assert.ok('points' in ip && ip.points.length === 14 && ip.id === 'industrial_production');
   assert.equal((retail as { reason: string }).reason, 'Eurostat gave no retail sales for this country');

@@ -9,7 +9,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Gross financing need: the deficit plus external debt falling
+ * Country Research > Charts and tools > Gross financing need: the deficit plus external debt falling
  * due, % of GDP (src/utils/grossFinancingNeed.ts). Domestic amortisation has no free source, so the
  * total is a lower bound and says so.
  */

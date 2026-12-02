@@ -30,7 +30,7 @@ export const CountryBriefPanel: React.FC<{
   peers: WatchlistItem[];
   view: BriefView;
   onWriteNote: (view: BriefView) => void;
-  /** Opens one History & data tool (src/utils/countryTools.ts ids); gives each figure group a "Tools for this" line. */
+  /** Opens one Charts and tools tool (src/utils/countryTools.ts ids); gives each figure group a "Tools for this" line. */
   onOpenTool?: (id: string) => void;
 }> = ({ run, peers, view: initialView, onWriteNote, onOpenTool }) => {
   const [view, setView] = useState<BriefView>(initialView);

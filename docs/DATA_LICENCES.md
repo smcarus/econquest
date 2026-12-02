@@ -198,7 +198,7 @@ From the terms:
 
 ### BIS statistics (policy rates, real exchange rates, debt securities, credit cycle)
 
-- **Used for:** Central bank policy rates and their history, real exchange rates, government debt securities, credit-to-GDP gaps, debt service ratios, residential property prices (real and nominal, country brief and History & data) household and company debt (total credit), central bank total assets and US dollar credit to non-banks (global liquidity, History & data)
+- **Used for:** Central bank policy rates and their history, real exchange rates, government debt securities, credit-to-GDP gaps, debt service ratios, residential property prices (real and nominal, country brief and Charts and tools) household and company debt (total credit), central bank total assets and US dollar credit to non-banks (global liquidity, Charts and tools)
 - **Status:** Allowed with conditions
 - **Free non-commercial sharing:** Free sharing allowed. Use is unrestricted with the BIS cited.
 - **Terms read:** [Terms of permitted use of BIS statistics](https://data.bis.org/help/legal); [BIS terms and conditions](https://www.bis.org/terms_conditions.htm) (checked 2026-11-06)
@@ -253,7 +253,7 @@ From the terms:
 
 ### New York Fed markets data
 
-- **Used for:** Fed funds, SOFR, reverse repo; Federal Reserve dollar swap line operations (History & data); Global Supply Chain Pressure Index (GSCPI, a factor in the global shock scenarios and a world series; built by the New York Fed from transport and manufacturing data)
+- **Used for:** Fed funds, SOFR, reverse repo; Federal Reserve dollar swap line operations (Charts and tools); Global Supply Chain Pressure Index (GSCPI, a factor in the global shock scenarios and a world series; built by the New York Fed from transport and manufacturing data)
 - **Status:** Allowed with conditions
 - **Free non-commercial sharing:** Free sharing allowed. The licence covers use, copying and distribution, with the notice for reference rates.
 - **Terms read:** [Terms of Use](https://www.newyorkfed.org/privacy/termsofuse) (checked 2026-11-06)
@@ -270,7 +270,7 @@ From the terms:
 
 ### NASA POWER (Prediction Of Worldwide Energy Resources)
 
-- **Used for:** Monthly temperature and rainfall at each country's capital since 1981, with the app's comparison against 1991-2020 (History & data)
+- **Used for:** Monthly temperature and rainfall at each country's capital since 1981, with the app's comparison against 1991-2020 (Charts and tools)
 - **Status:** Allowed with conditions
 - **Free non-commercial sharing:** Free sharing allowed. Free access with citation; the app ships no POWER figures, each copy of the app reads them itself.
 - **Terms read:** [POWER referencing guide](https://power.larc.nasa.gov/docs/referencing/); [NASA Earthdata data use guidance](https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance) (checked 2026-11-14)
@@ -289,7 +289,7 @@ From the terms:
 
 ### World Bank Climate Change Knowledge Portal (observed climate, CRU TS)
 
-- **Used for:** Monthly temperature and rainfall averaged over each country since 1901, with the app's comparison against 1991-2020 (History & data)
+- **Used for:** Monthly temperature and rainfall averaged over each country since 1901, with the app's comparison against 1991-2020 (Charts and tools)
 - **Status:** Open with attribution
 - **Free non-commercial sharing:** Free sharing allowed. CC BY 4.0: sharing allowed with attribution.
 - **Terms read:** [World Bank data catalog: CCKP observed climate data (CRU TS)](https://datacatalog.worldbank.org/search/dataset/0040276); [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (checked 2026-11-14)
@@ -305,7 +305,7 @@ From the terms:
 
 ### IBTrACS v04r01 (International Best Track Archive for Climate Stewardship), NOAA NCEI
 
-- **Used for:** Tropical cyclone tracks since 1980 near each country: storms by strength, each season and the strongest (History & data, downloaded only when you ask, or your copy in data/local/ibtracs/)
+- **Used for:** Tropical cyclone tracks since 1980 near each country: storms by strength, each season and the strongest (Charts and tools, downloaded only when you ask, or your copy in data/local/ibtracs/)
 - **Status:** Allowed with conditions
 - **Free non-commercial sharing:** Free sharing allowed. Full and open access with citation; commercial use follows WMO Resolution 40.
 - **Terms read:** [IBTrACS product page (Terms of Use, citation)](https://www.ncei.noaa.gov/products/international-best-track-archive) (checked 2026-11-14)
@@ -557,7 +557,7 @@ From the terms:
 
 ### Chinn-Ito financial openness index (KAOPEN)
 
-- **Used for:** Capital account openness by country and year since 1970 (file fetched into data/local/chinn-ito/ by the daily download or npm run chinn-ito:pull, or saved there by you), in the country risk scorecard, History & data and the country snapshot of the data API
+- **Used for:** Capital account openness by country and year since 1970 (file fetched into data/local/chinn-ito/ by the daily download or npm run chinn-ito:pull, or saved there by you), in the country risk scorecard, Charts and tools and the country snapshot of the data API
 - **Status:** Allowed with conditions
 - **Free non-commercial sharing:** Sharing unclear. The authors ask for a citation and reserve all rights; passing values on to others is not addressed.
 - **Terms read:** [The Chinn-Ito Index page](https://web.pdx.edu/~ito/Chinn-Ito_website.htm); [Readme for the 2023 update](https://web.pdx.edu/~ito/Readme_kaopen2023.pdf) (checked 2026-11-13)
@@ -576,7 +576,7 @@ From the terms:
 
 ### Ilzetzki, Reinhart and Rogoff exchange rate arrangement classification
 
-- **Used for:** Exchange rate regime by country and month (how the currency is run in fact: peg, crawl, managed or free float, freely falling), from the monthly workbook you download and put in data/local/irr/, in History & data and the country snapshot of the data API
+- **Used for:** Exchange rate regime by country and month (how the currency is run in fact: peg, crawl, managed or free float, freely falling), from the monthly workbook you download and put in data/local/irr/, in Charts and tools and the country snapshot of the data API
 - **Status:** Terms not confirmed
 - **Free non-commercial sharing:** Sharing unclear. The authors ask for a citation; passing values on to others is not addressed.
 - **Terms read:** [IRR data page](https://www.ilzetzki.com/irr-data) (checked 2026-11-14)
@@ -879,7 +879,7 @@ From the terms:
 
 ### Penn World Table (Groningen Growth and Development Centre)
 
-- **Used for:** Real GDP, capital stock, persons engaged, hours, human capital and labour share for growth accounting (Research > History & data), read once per edition into data/local/pwt/
+- **Used for:** Real GDP, capital stock, persons engaged, hours, human capital and labour share for growth accounting (Research > Charts and tools), read once per edition into data/local/pwt/
 - **Status:** Open with attribution
 - **Free non-commercial sharing:** Free sharing allowed. CC BY 4.0 allows sharing with credit.
 - **Terms read:** [Penn World Table page (PWT 11.0, October 2025)](https://www.rug.nl/ggdc/productivity/pwt/) (checked 2026-11-11)
@@ -963,7 +963,7 @@ From the terms:
 
 ### UNHCR Refugee Population Statistics Database
 
-- **Used for:** Refugees and asylum seekers hosted, internally displaced people, refugees who returned, stateless people, and the country's refugees and asylum seekers abroad, for Displacement in History & data (PP4, api.unhcr.org population API, by country of asylum and of origin)
+- **Used for:** Refugees and asylum seekers hosted, internally displaced people, refugees who returned, stateless people, and the country's refugees and asylum seekers abroad, for Displacement in Charts and tools (PP4, api.unhcr.org population API, by country of asylum and of origin)
 - **Status:** Open with attribution
 - **Free non-commercial sharing:** Free sharing allowed. CC BY 4.0 with the UNHCR terms page linked.
 - **Terms read:** [UNHCR terms of use for datasets](https://www.unhcr.org/terms-use-datasets) (checked 2026-12-01)
@@ -989,7 +989,7 @@ From the terms:
 
 ### EM-DAT, the international disaster database (CRED, UCLouvain)
 
-- **Used for:** Natural disasters since 2000 by type, deaths, people affected and damage, in History & data, from the public table you download with your own EM-DAT account and put in data/local/emdat/
+- **Used for:** Natural disasters since 2000 by type, deaths, people affected and damage, in Charts and tools, from the public table you download with your own EM-DAT account and put in data/local/emdat/
 - **Status:** Terms not confirmed
 - **Free non-commercial sharing:** Do not pass on. The terms do not allow the data to be passed on. Each user downloads the table with their own account; the app ships none of it.
 - **Terms read:** [EM-DAT terms of use](https://doc.emdat.be/docs/legal/terms-of-use/); [EM-DAT public table (sign-in)](https://public.emdat.be) (checked 2026-11-13)
@@ -1000,7 +1000,7 @@ From the terms:
 
 ### FAOSTAT Consumer Price Indices (FAO)
 
-- **Used for:** Food price inflation against all prices, in History & data, from the FAOSTAT bulk file you put in data/local/fao-cpi/
+- **Used for:** Food price inflation against all prices, in Charts and tools, from the FAOSTAT bulk file you put in data/local/fao-cpi/
 - **Status:** Terms not confirmed
 - **Free non-commercial sharing:** Sharing unclear. Default FAO terms are open, but this table repeats figures from other bodies. The file is not shipped.
 - **Terms read:** [FAO statistical database terms of use](https://www.fao.org/contact-us/terms/db-terms-of-use/en/); [FAOSTAT Consumer Price Indices](https://www.fao.org/faostat/en/#data/CP) (checked 2026-11-13)

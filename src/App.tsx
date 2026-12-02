@@ -503,7 +503,7 @@ export default function App() {
   useEffect(() => {
     if (isResearchScope(appArea)) setResearchScope(appArea);
   }, [appArea]);
-  // The section (Summary, Markets & signals, History & data, Sources) carries across scopes, so
+  // The section (Summary, Markets & signals, Charts and tools, Sources) carries across scopes, so
   // switching from Brazil's markets to Compare shows markets for the whole watchlist.
   const [researchSection, setResearchSection] = useState<ResearchSectionId>('summary');
   // Markets and trading off (src/utils/marketsSwitch.ts): leave any trading section for its nearest policy one.
@@ -532,7 +532,7 @@ export default function App() {
     } else setAppArea('compare');
     window.scrollTo({ top: 0 });
   };
-  /** Research > My holdings > History & data: import and edit holdings. */
+  /** Research > My holdings > Charts and tools: import and edit holdings. */
   const openHoldingsEditor = () => {
     setResearchSection('history');
     setAppArea('portfolio');
@@ -1265,7 +1265,7 @@ export default function App() {
     let tries = 0;
     const go = () => {
       const el = document.getElementById(anchor);
-      // A History & data tool draws only once picked: ask the country page to open it.
+      // A Charts and tools tool draws only once picked: ask the country page to open it.
       if (!el && isCountryTool(anchor)) window.dispatchEvent(new CustomEvent(COUNTRY_TOOL_EVENT, { detail: anchor }));
       if (el) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
       else if (tries++ < 25) window.setTimeout(go, 200);

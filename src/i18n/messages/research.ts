@@ -21,7 +21,7 @@ export const RESEARCH = defineMessages('research', {
   // The four sections, the same on every scope.
   sec_summary: 'Summary',
   sec_markets: 'Markets & signals',
-  sec_history: 'History & data',
+  sec_history: 'Charts and tools',
   sec_sources: 'Sources',
   sectionsAria: 'Research sections',
   countrySectionsAria: 'Country sections',
@@ -49,7 +49,7 @@ export const RESEARCH = defineMessages('research', {
   positionMany: '{n} positions',
   countryOne: '1 country',
   countryMany: '{n} countries',
-  holdingsNone: 'No holdings imported yet, so this shows your watchlist, {name}, at equal weight. Import holdings under History & data.',
+  holdingsNone: 'No holdings imported yet, so this shows your watchlist, {name}, at equal weight. Import holdings under Charts and tools.',
   holdingsSourcesHeld: 'What is live for the countries you hold',
   holdingsSourcesWatch: 'What is live across your watchlist (no holdings imported)',
   noCountries: 'No countries yet.',

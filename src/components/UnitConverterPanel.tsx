@@ -5,7 +5,7 @@ import { TOOLS } from '../i18n/messages/tools';
 import { convertAll, fmtAmount, CONVERTER_METHOD, type ConverterSeries } from '../utils/unitConverters';
 
 /**
- * Country Research > History & data > Unit converters (src/utils/unitConverters.ts): a local
+ * Country Research > Charts and tools > Unit converters (src/utils/unitConverters.ts): a local
  * currency amount in real terms, US dollars, PPP and per head, each with its factor and source.
  */
 

@@ -206,11 +206,11 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
 4. La page est en trois parties : **Économie et politique**, **Marchés et positionnement** et **Risques
    et liens**.
 
-### Historique et données
+### Graphiques et outils
 
-![Historique et données : graphique du taux directeur du Brésil avec sa définition, comment le lire et les boutons Télécharger, Citer et Signaler ; à droite, la liste des chiffres avec un historique](images/06-history.png)
+![Graphiques et outils : graphique du taux directeur du Brésil avec sa définition, comment le lire et les boutons Télécharger, Citer et Signaler ; à droite, la liste des chiffres avec un historique](images/06-history.png)
 
-1. Appuyez sur **Historique et données**. Choisissez un chiffre dans **Chiffres avec un historique**, à
+1. Appuyez sur **Graphiques et outils**. Choisissez un chiffre dans **Chiffres avec un historique**, à
    droite, pour le tracer.
 2. Au-dessus de chaque graphique : ce qu'il mesure, à qui est le chiffre, à quelle fréquence il paraît,
    comment lire le graphique et ce que cela signifie dans la vie réelle.
@@ -230,7 +230,7 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
    1 an à 48 % à 5 ans dans le test publié, contre environ 80 % si la bande était juste, la plupart des
    écarts étant au-dessus. Lisez la bande comme trop étroite.
 
-   ![Outils pour le Brésil : le menu des outils d'Historique et données en huit groupes, de Dette et budget à Apprendre et convertir](images/21-history-tools.png)
+   ![Outils pour le Brésil : le menu des outils d'Graphiques et outils en huit groupes, de Dette et budget à Apprendre et convertir](images/21-history-tools.png)
 
    On y trouve notamment : estimations du présent et prévisions avec intervalles à 50, 70 et 90 %,
    écart de production, soutenabilité de la dette, besoin de financement brut, adéquation des réserves,
@@ -337,7 +337,7 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
     enregistré, une réussite ne transforme pas les lectures en note : la fiche indique donc toujours
     Non validé.
 
-13. D’autres outils dans Historique et données : **Comment les chocs se propagent entre économies**
+13. D’autres outils dans Graphiques et outils : **Comment les chocs se propagent entre économies**
     (un petit VAR global : choisissez d’où part la surprise, croissance ou inflation, et sa taille ; la
     réponse de chaque économie sur cinq ans avec une bande à 90 % et la pondération commerciale qui
     l’explique), le **Modèle d’écarts estimé** dans le petit modèle d’écarts (affiché seulement s’il a
@@ -370,7 +370,7 @@ années en pointillés reposent sur des projections du FMI.
 
 ![À une date passée : choisissez une date pour voir les chiffres que l'application avait alors, à côté de ceux d'aujourd'hui](images/08-as-of-past-day.png)
 
-1. Dans **Historique et données**, ouvrez **À une date passée** depuis le menu des outils (dans Regard en
+1. Dans **Graphiques et outils**, ouvrez **À une date passée** depuis le menu des outils (dans Regard en
    arrière).
 2. Choisissez une date. Le tableau montre chaque chiffre tel que l'application l'avait ce jour-là, à côté
    du chiffre actuel et de l'écart. Chaque téléchargement quotidien est archivé : rien ne se perd.
@@ -416,7 +416,7 @@ du FMI par dollar américain. Là où la BRI ne publie pas le taux directeur d'u
 l'Égypte, le Nigeria, le Kenya ou le Pakistan), la liste de suivi et la page du pays montrent le chiffre
 mensuel du FMI, étiqueté « FMI, mensuel » avec son mois ; il s'affiche Missing s'il date de plus de
 quatre mois. La prévision immédiate et la prévision d'inflation ainsi que la prévision du taux
-directeur (Historique et données) utilisent les mêmes chiffres mensuels du FMI pour ces pays, avec la
+directeur (Graphiques et outils) utilisent les mêmes chiffres mensuels du FMI pour ces pays, avec la
 mention qu'ils viennent du FMI ; un taux directeur de plus de quatre mois ne donne pas de prévision. Les cibles d'inflation et les dates de décision des banques centrales n'apparaissent que
 là où la page de la banque elle-même les indique, si bien que beaucoup de ces pays
 n'affichent aucune date.
@@ -631,7 +631,7 @@ Le **Menu** rassemble tout ce qui n'est pas une page, en trois groupes après **
   mondiale et Eurostat), chaque résultat avec son fournisseur et un lien.
 - **Réglages > Vos abonnements > Votre abonnement de données** : si vous payez déjà Macrobond,
   Trading Economics ou EODHD, activez-le, saisissez votre propre clé et associez les séries voulues
-  (le code du service, le pays, ce que c'est). Elles apparaissent dans Historique et données avec l'étiquette
+  (le code du service, le pays, ce que c'est). Elles apparaissent dans Graphiques et outils avec l'étiquette
   « Votre abonnement » et ne quittent jamais votre ordinateur : les téléchargements, les sauvegardes
   et les copies partagées indiquent « Retenu ». Désactivé par défaut.
 - **Réglages > Vos abonnements > Vos cours du courtier** : cours en direct des contrats que vous

@@ -6,7 +6,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Data surprises (R9, src/utils/dataSurprises.ts): each release
+ * Country Research > Charts and tools > Data surprises (R9, src/utils/dataSurprises.ts): each release
  * against an expectation published before it (BCB Focus for Brazil, the ECB SPF for euro members,
  * the Kalshi CPI market for the United States, the app's own recorded GDP nowcast where there is
  * one), with the surprise scaled by the spread of earlier surprises.

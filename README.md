@@ -187,7 +187,7 @@ the weather and insurance tools, using it on a phone, and trying Quests.
 
 | | |
 | --- | --- |
-| ![Council chat answer with a short answer by the app's stated rules and what the agents found](docs/images/02-council-answer.png) **Ask the council.** Type a question or pick an example; the answer comes first, each line with its figures, and the Agents panel shows which agents answered and why. | ![History & data: policy rate chart for Brazil with its source and download buttons](docs/images/06-history.png) **Read the history.** Every chart says what it measures, whose figure it is and how to read it. |
+| ![Council chat answer with a short answer by the app's stated rules and what the agents found](docs/images/02-council-answer.png) **Ask the council.** Type a question or pick an example; the answer comes first, each line with its figures, and the Agents panel shows which agents answered and why. | ![Charts and tools: policy rate chart for Brazil with its source and download buttons](docs/images/06-history.png) **Read the history.** Every chart says what it measures, whose figure it is and how to read it. |
 | ![Compare countries: story leads for the G20 watchlist](docs/images/10-compare.png) **Compare countries.** Story leads and where markets and the data disagree. | ![Policy review page with the new review form](docs/images/12-policy-review.png) **Review a policy.** Frame a problem and work it through to a memo. |
 | ![Settings > AI model with Ollama selected and the referee model fields](docs/images/13-settings-ai.png) **Choose an AI model.** Fast model for the desks, large model for the referee. | ![Research page in Spanish](docs/images/17-research-es.png) **Switch language.** The EN / ES / FR / PT button in the header. |
 

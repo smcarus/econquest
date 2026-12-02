@@ -87,7 +87,7 @@ test('BIS total credit: one country with full history; all countries with the la
   assert.deepEqual(parseBisPrivateDebtAll('<html>blocked</html>'), {});
 });
 
-test('History & data: quarterly debt series, or Missing with the reason', () => {
+test('Charts and tools: quarterly debt series, or Missing with the reason', () => {
   const [h, c] = privateDebtSeries({ fetchedAt: '2026-11-12', ...parseBisPrivateDebt(TC.split('\n').filter((l, i) => i === 0 || l.startsWith('Q,BR,')).join('\n')) }, true) as Series[];
   assert.equal(h.id, 'household_debt');
   assert.equal(h.freq, 'quarterly');

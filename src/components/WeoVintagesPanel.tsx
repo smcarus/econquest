@@ -8,7 +8,7 @@ import { OfficialForecastsPanel } from './OfficialForecastsPanel';
 import { WorldBankModelPanel } from './WorldBankModelPanel';
 
 /**
- * Country Research > History & data > IMF forecasts by edition: every saved WEO edition's figure for
+ * Country Research > Charts and tools > IMF forecasts by edition: every saved WEO edition's figure for
  * one year (src/utils/weoVintages.ts), from the files in data/local/weo-vintages/. Shows how the
  * IMF's number moved and whether each was a projection, an estimate or data at the time.
  */

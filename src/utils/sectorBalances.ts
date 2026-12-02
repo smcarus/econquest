@@ -109,7 +109,7 @@ export interface PrivateDebtPull {
   countries: Record<string, PrivateDebtReading>;
 }
 
-/** One country, full quarterly history (History & data). */
+/** One country, full quarterly history (Charts and tools). */
 export function bisPrivateDebtUrl(iso2: string): string {
   return `${BIS_API}/WS_TC/Q.${iso2}.H+N.A.M.770.A/all?format=csv`;
 }
@@ -171,7 +171,7 @@ export const PRIVATE_DEBT_DEFS = [
 
 export const PRIVATE_DEBT_SOURCE = 'BIS total credit statistics';
 
-/** History & data: one quarterly series each, or Missing with the reason. */
+/** Charts and tools: one quarterly series each, or Missing with the reason. */
 export function privateDebtSeries(debt: PrivateDebt | null | undefined, covered: boolean): Array<Series | SeriesMissing> {
   return PRIVATE_DEBT_DEFS.map((d) => {
     if (!covered) return { id: d.id, label: d.label, reason: 'Not a BIS reporting country in the catalogue' };

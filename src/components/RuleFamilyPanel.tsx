@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Policy rules (src/utils/ruleFamily.ts): the policy rate
+ * Country Research > Charts and tools > Policy rules (src/utils/ruleFamily.ts): the policy rate
  * against five stated rules on the same inputs.
  */
 

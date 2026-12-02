@@ -10,7 +10,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Currency around rate decisions (src/utils/eventStudy.ts):
+ * Country Research > Charts and tools > Currency around rate decisions (src/utils/eventStudy.ts):
  * the currency's average path in the days around its own central bank's and the Fed's rate changes.
  */
 

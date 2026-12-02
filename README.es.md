@@ -213,7 +213,7 @@ y los niveles de ayuda, las herramientas de clima y seguros, el uso en el teléf
 
 | | |
 | --- | --- |
-| ![Respuesta del Chat del consejo con una respuesta breve según las reglas declaradas de la aplicación y lo que encontraron los agentes](docs/images/02-council-answer.png) **Pregunte al consejo.** La respuesta llega primero, cada línea con sus cifras; el panel de agentes muestra qué agentes respondieron y por qué. | ![Historia y datos: tipo de interés oficial de Brasil con su fuente y botones de descarga](docs/images/06-history.png) **Lea la historia.** Cada gráfico dice qué mide, de quién es la cifra y cómo leerlo. |
+| ![Respuesta del Chat del consejo con una respuesta breve según las reglas declaradas de la aplicación y lo que encontraron los agentes](docs/images/02-council-answer.png) **Pregunte al consejo.** La respuesta llega primero, cada línea con sus cifras; el panel de agentes muestra qué agentes respondieron y por qué. | ![Gráficos y herramientas: tipo de interés oficial de Brasil con su fuente y botones de descarga](docs/images/06-history.png) **Lea la historia.** Cada gráfico dice qué mide, de quién es la cifra y cómo leerlo. |
 | ![Comparar países: pistas para la lista del G20](docs/images/10-compare.png) **Compare países.** Pistas y discrepancias entre mercados y datos. | ![Página Revisión de políticas con el formulario de nueva revisión](docs/images/12-policy-review.png) **Revise una política.** Del problema al memorando. |
 | ![Configuración > Modelo de IA con Ollama](docs/images/13-settings-ai.png) **Elija un modelo de IA.** Modelo rápido para las mesas, modelo grande para el árbitro. | ![Página de Investigación en español](docs/images/17-research-es.png) **Cambie de idioma.** Botón EN / ES / FR / PT en la cabecera. |
 

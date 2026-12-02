@@ -107,7 +107,7 @@ test('the brief group "People": figures with their years, or Missing with a reas
   assert.match(sec[0].lines.join('\n'), /- Remittances received: 3\.6% of GDP \(World Bank, 2024\)/);
 });
 
-test('downloads, History & data series and labels', () => {
+test('downloads, Charts and tools series and labels', () => {
   const col = (h: string) => FIGURES_HEADER.indexOf(h);
   const pov = figureRows(snap(all)).find((r) => r[col('field')] === 'wb.povertyLowestPct')!;
   assert.equal(pov[col('value')], 36.1);

@@ -6,7 +6,7 @@ import { MEASURE_FORMULA, hasMfmodModel, measures, shownYears, toAnnual, type Mf
 import { DIFF_FORMULA, MFMOD_POLICY_RATE, MFMOD_SHOCKS, checkMfmodShock, shockDiff, type MfmodDiffMeasure, type MfmodShockKind, type MfmodShockReply } from '../utils/mfmodShock';
 
 /**
- * Country Research > History & data > IMF forecasts by edition > World Bank country model (World Bank
+ * Country Research > Charts and tools > IMF forecasts by edition > World Bank country model (World Bank
  * country models plan, step M2): the baseline stored in the World Bank's public MFMod model file for
  * the six countries that have one, read through the optional models service (/api/mfmod/baseline).
  * Shown only for those six countries; nothing for any other.

@@ -130,7 +130,7 @@ switched off for everyone using a copy (Menu > Settings > On and off switches, o
 `MARKETS_LOCK=on` fixes the `.env` value). Off hides the full council run and its trade verdict, the
 Markets & signals section, holdings, the investor and client memo templates, data surprises and the
 trader tools (`src/utils/marketsSwitch.ts`). It changes no method: the scored council calls and
-prediction-market prices in section 10.1 stay on record. With it off, a country's History & data opens
+prediction-market prices in section 10.1 stay on record. With it off, a country's Charts and tools opens
 on four charts (growth, inflation, government debt, the exchange rate) with every other tool one
 click away. Menu > About states who builds the app, who funds it (no one yet), that it is neutral and
 how errors are corrected; the commitments are in [NEUTRALITY.md](./NEUTRALITY.md), every confirmed
@@ -257,7 +257,7 @@ The rule is applied without exception. Examples of what reads Missing today, and
   never as a market consensus.
 - **Local market rates for lower-income countries** come from the IMF's monthly Monetary and
   Financial Statistics (Treasury bill, government bond and money market rates). A latest month more
-  than two years old reads Missing with that month; the history stays in History & data. Stock
+  than two years old reads Missing with that month; the history stays in Charts and tools. Stock
   indices and USD bond spreads for these countries have no free source and read Missing.
 - **Policy rates outside the BIS dataset** (for example Egypt, Nigeria, Kenya) come from the IMF's
   monthly Monetary and Financial Statistics, labelled "IMF, monthly" with the month. The series is
@@ -556,7 +556,7 @@ Each entry carries one status:
 ### 5.1 Geopolitical risk VaR
 
 The project began from the question of how much a country's markets can lose in periods of high
-geopolitical tension. The *Geopolitical risk VaR* panel (Country Research > History & data > Global
+geopolitical tension. The *Geopolitical risk VaR* panel (Country Research > Charts and tools > Global
 shock scenarios; `src/utils/grVar.ts`) answers it for the currency, from public data only.
 
 - **Stress months.** Months in which the Caldara and Iacoviello (2022) Geopolitical Risk index (world,
@@ -718,7 +718,7 @@ a central bank rule. An optional service (`models/`, Docker profile `models`, tu
 `MFMOD_URL`, off by default) runs them on the user's computer with ModelFlow (MIT-based licence),
 the toolkit the World Bank's manual uses. The app shows the model in two places:
 
-- **Baseline.** Research > History & data > IMF forecasts by edition shows the figures stored in the
+- **Baseline.** Research > Charts and tools > IMF forecasts by edition shows the figures stored in the
   public model file: real GDP growth, consumer price inflation (for Pakistan the private consumption
   deflator, because its file stops filling the consumer price index after 2017), the government
   balance and debt as % of GDP, the current account as % of GDP and the policy rate where the model

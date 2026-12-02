@@ -8,7 +8,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Output gap: the app's estimate from IMF real GDP growth,
+ * Country Research > Charts and tools > Output gap: the app's estimate from IMF real GDP growth,
  * three stated filters, the middle reading and the band between them. Projection years are drawn
  * dashed and say so. Not an official figure.
  */

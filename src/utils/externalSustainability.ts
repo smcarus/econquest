@@ -100,7 +100,7 @@ export function externalSustainability(inp: EsInputs): ExternalSustainabilityOut
   const res = byYear(inp.reservesUsd);
   const exp = byYear(inp.exportsUsd);
   if (!debt.size && !tds.size) return { ok: false, reason: 'The World Bank publishes no external debt figures for this country (its International Debt Statistics cover low- and middle-income countries only)' };
-  if (!gdp.size) return { ok: false, reason: 'IMF GDP in US dollars is not saved yet (Menu > Offline data, or open History & data while online)' };
+  if (!gdp.size) return { ok: false, reason: 'IMF GDP in US dollars is not saved yet (Menu > Offline data, or open Charts and tools while online)' };
 
   // Years with World Bank external debt data, newest last; IMF projections beyond them are not used.
   const yrs = [...new Set([...debt.keys(), ...tds.keys()])].sort((a, b) => a - b);

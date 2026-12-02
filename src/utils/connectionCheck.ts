@@ -615,7 +615,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('bis_property', () =>
     httpCheck(
-      { id: 'bis_property', name: 'BIS residential property prices', group: 'free', feeds: 'Real and nominal house prices (country brief, History & data, Central Bank agent)' },
+      { id: 'bis_property', name: 'BIS residential property prices', group: 'free', feeds: 'Real and nominal house prices (country brief, Charts and tools, Central Bank agent)' },
       fetchFn,
       BIS_PROPERTY_SAMPLE_URL,
       T,
@@ -692,7 +692,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
   };
   add('eurostat_activity', () =>
     httpCheck(
-      { id: 'eurostat_activity', name: 'Eurostat monthly activity (industrial production, retail trade, unemployment)', group: 'free', feeds: 'Monthly activity for EU members and Turkey (country brief, History & data, Central Bank agent)' },
+      { id: 'eurostat_activity', name: 'Eurostat monthly activity (industrial production, retail trade, unemployment)', group: 'free', feeds: 'Monthly activity for EU members and Turkey (country brief, Charts and tools, Central Bank agent)' },
       fetchFn,
       eurostatActivityUrl('retail', ['DE'], '2025-01'),
       T,
@@ -701,7 +701,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
   );
   add('ons_activity', () =>
     httpCheck(
-      { id: 'ons_activity', name: 'ONS monthly activity (index of production, retail sales, unemployment)', group: 'free', feeds: 'Monthly activity for the United Kingdom (country brief, History & data, Central Bank agent)' },
+      { id: 'ons_activity', name: 'ONS monthly activity (index of production, retail sales, unemployment)', group: 'free', feeds: 'Monthly activity for the United Kingdom (country brief, Charts and tools, Central Bank agent)' },
       fetchFn,
       onsActivityUrl('retail'),
       T,
@@ -710,7 +710,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
   );
   add('bcb_activity', () =>
     httpCheck(
-      { id: 'bcb_activity', name: 'IBGE monthly activity through BCB SGS (industrial production, retail sales, unemployment)', group: 'free', feeds: 'Monthly activity for Brazil (country brief, History & data, Central Bank agent)' },
+      { id: 'bcb_activity', name: 'IBGE monthly activity through BCB SGS (industrial production, retail sales, unemployment)', group: 'free', feeds: 'Monthly activity for Brazil (country brief, Charts and tools, Central Bank agent)' },
       fetchFn,
       bcbActivityUrl('unemp'),
       T,
@@ -737,7 +737,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('ecb_rtd', () =>
     httpCheck(
-      { id: 'ecb_rtd', name: 'ECB Euro Area Real-Time Database (figures as first published)', group: 'free', feeds: 'Euro area figures as first published (History & data on euro members\' pages)' },
+      { id: 'ecb_rtd', name: 'ECB Euro Area Real-Time Database (figures as first published)', group: 'free', feeds: 'Euro area figures as first published (Charts and tools on euro members\' pages)' },
       fetchFn,
       ecbRtdUrl(ECB_RTD_SERIES[0].id, '2023'),
       T,
@@ -751,7 +751,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
   );
   add('ons_triangle', () =>
     httpCheck(
-      { id: 'ons_triangle', name: 'ONS GDP revision triangle (UK GDP as first published)', group: 'free', feeds: 'UK GDP as first published (History & data on the UK page)' },
+      { id: 'ons_triangle', name: 'ONS GDP revision triangle (UK GDP as first published)', group: 'free', feeds: 'UK GDP as first published (Charts and tools on the UK page)' },
       fetchFn,
       `${ONS_TRIANGLE_PAGE}/data`,
       T,
@@ -764,7 +764,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('bis_private_debt', () =>
     httpCheck(
-      { id: 'bis_private_debt', name: 'BIS total credit (household and company debt)', group: 'free', feeds: 'Household and company debt, % of GDP (country brief, History & data, Fiscal Agent)' },
+      { id: 'bis_private_debt', name: 'BIS total credit (household and company debt)', group: 'free', feeds: 'Household and company debt, % of GDP (country brief, Charts and tools, Fiscal Agent)' },
       fetchFn,
       BIS_PRIVATE_DEBT_SAMPLE_URL,
       T,
@@ -782,7 +782,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('bis_cb_assets', () =>
     httpCheck(
-      { id: 'bis_cb_assets', name: 'BIS central bank total assets', group: 'free', feeds: 'Central bank assets, % of GDP and US$ bn (History & data)' },
+      { id: 'bis_cb_assets', name: 'BIS central bank total assets', group: 'free', feeds: 'Central bank assets, % of GDP and US$ bn (Charts and tools)' },
       fetchFn,
       BIS_CB_ASSETS_SAMPLE_URL,
       T,
@@ -802,7 +802,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('bis_usd_credit', () =>
     httpCheck(
-      { id: 'bis_usd_credit', name: 'BIS global liquidity (dollar credit)', group: 'free', feeds: 'US dollar credit to non-banks per country, US$ bn and y/y (History & data)' },
+      { id: 'bis_usd_credit', name: 'BIS global liquidity (dollar credit)', group: 'free', feeds: 'US dollar credit to non-banks per country, US$ bn and y/y (Charts and tools)' },
       fetchFn,
       BIS_USD_CREDIT_SAMPLE_URL,
       T,
@@ -820,7 +820,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('nyfed_swaps', () =>
     httpCheck(
-      { id: 'nyfed_swaps', name: 'New York Fed dollar swap lines', group: 'free', feeds: 'Federal Reserve dollar swap lines outstanding, all central banks and the country\'s own (History & data)' },
+      { id: 'nyfed_swaps', name: 'New York Fed dollar swap lines', group: 'free', feeds: 'Federal Reserve dollar swap lines outstanding, all central banks and the country\'s own (Charts and tools)' },
       fetchFn,
       NYFED_SWAPS_SAMPLE_URL,
       T,
@@ -838,7 +838,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('nasa_power', () =>
     httpCheck(
-      { id: 'nasa_power', name: 'NASA POWER weather', group: 'free', feeds: 'Monthly temperature and rainfall at each capital since 1981 (History & data)' },
+      { id: 'nasa_power', name: 'NASA POWER weather', group: 'free', feeds: 'Monthly temperature and rainfall at each capital since 1981 (Charts and tools)' },
       fetchFn,
       NASA_POWER_SAMPLE_URL,
       T,
@@ -857,7 +857,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('wb_cckp', () =>
     httpCheck(
-      { id: 'wb_cckp', name: 'World Bank climate portal (CRU TS)', group: 'free', feeds: 'Country-average monthly temperature and rainfall since 1901 (History & data)' },
+      { id: 'wb_cckp', name: 'World Bank climate portal (CRU TS)', group: 'free', feeds: 'Country-average monthly temperature and rainfall since 1901 (Charts and tools)' },
       fetchFn,
       CCKP_SAMPLE_URL,
       T,
@@ -875,7 +875,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('ibtracs', () =>
     httpCheck(
-      { id: 'ibtracs', name: 'NOAA IBTrACS storm tracks', group: 'free', feeds: 'Tropical cyclone tracks since 1980 near each country (History & data, downloaded when you ask)' },
+      { id: 'ibtracs', name: 'NOAA IBTrACS storm tracks', group: 'free', feeds: 'Tropical cyclone tracks since 1980 near each country (Charts and tools, downloaded when you ask)' },
       fetchFn,
       IBTRACS_SAMPLE_URL,
       Math.max(T, 30000),
@@ -2230,7 +2230,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
       id: 'irr_file',
       name: 'IRR exchange rate regime classification (downloaded)',
       group: 'free',
-      feeds: 'Exchange rate regime by country and month (peg, crawl, managed or free float, freely falling) in History & data',
+      feeds: 'Exchange rate regime by country and month (peg, crawl, managed or free float, freely falling) in Charts and tools',
       setup: FX_REGIME_SETUP_HELP,
     };
     const host = 'your files';

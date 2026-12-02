@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Displacement (PP4, src/utils/displacement.ts): refugees and
+ * Country Research > Charts and tools > Displacement (PP4, src/utils/displacement.ts): refugees and
  * asylum seekers the country hosts, people displaced inside it and its people abroad, from UNHCR
  * (CC BY 4.0, with a link to the UNHCR terms as they ask).
  */

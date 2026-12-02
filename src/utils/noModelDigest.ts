@@ -195,7 +195,7 @@ export function noModelDigest(question: string, answers: AgentAnswer[], whatIfSh
     unanswered.push({
       said: shock[0].trim(),
       where:
-        'No agent works out the effect of a rate change. Research > History & data > Debt sustainability runs a stated interest rate shock (the effective rate up to 2 points higher, phased in as debt rolls over) on the debt path; Research > Markets & signals shows the policy rate and its history.',
+        'No agent works out the effect of a rate change. Research > Charts and tools > Debt sustainability runs a stated interest rate shock (the effective rate up to 2 points higher, phased in as debt rolls over) on the debt path; Research > Markets & signals shows the policy rate and its history.',
     });
   }
   if (!answers.some((a) => a.findings.length)) {

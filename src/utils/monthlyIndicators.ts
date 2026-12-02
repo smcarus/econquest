@@ -239,7 +239,7 @@ export const ACTIVITY_NOT_COVERED_HELP =
 export const ACTIVITY_NOT_IN_ANSWER_HELP =
   'The source was read but gave no figure for this indicator for this country (Eurostat, for example, does not carry every series for every country). The app shows Missing rather than an estimate.';
 
-// --- History & data ---
+// --- Charts and tools ---
 
 const SERIES_ID: Record<IndicatorId, string> = { ip: 'industrial_production', retail: 'retail_sales', unemp: 'unemployment_monthly' };
 const ABOUT: Record<IndicatorId, string> = {

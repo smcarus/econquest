@@ -4,7 +4,7 @@ import { COUNTRY_TOOL_IDS, TOOLS_FOR_GROUP, toolsForGroup } from '../src/utils/c
 import { economistBrief } from '../src/utils/countryNotes.ts';
 import { buildBaselineOpenData } from '../src/data/presetsAndBaselines.ts';
 
-test('every "Tools for this" link opens a real History & data tool', () => {
+test('every "Tools for this" link opens a real Charts and tools tool', () => {
   for (const [title, ids] of Object.entries(TOOLS_FOR_GROUP)) for (const id of ids) assert.ok(COUNTRY_TOOL_IDS.includes(id), `${title}: ${id}`);
 });
 

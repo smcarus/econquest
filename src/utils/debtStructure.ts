@@ -82,7 +82,7 @@ export const INTEREST_SOURCE = 'World Bank WDI (IMF Government Finance Statistic
 export const INTEREST_CENTRAL_NOTE = 'central government only';
 
 export const INVESTOR_BASE_US_HELP =
-  'For the United States, the app reads the US Treasury\'s figures on foreign holders of Treasury securities (TIC); they show in the FX Valuation agent and under History & data. A full split by holder (banks, the Federal Reserve and others) is not connected yet.';
+  'For the United States, the app reads the US Treasury\'s figures on foreign holders of Treasury securities (TIC); they show in the FX Valuation agent and under Charts and tools. A full split by holder (banks, the Federal Reserve and others) is not connected yet.';
 
 export interface DebtStructureFigures {
   interestPctRevenue?: { value: number; year: string };

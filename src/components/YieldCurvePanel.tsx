@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Yield curve and financial conditions (G25, src/utils/yieldCurve.ts):
+ * Country Research > Charts and tools > Yield curve and financial conditions (G25, src/utils/yieldCurve.ts):
  * the 10-year yield minus the policy rate, inverted spells, year averages, and an equal-weight
  * financial conditions index. No recession figure until the pre-registered yield_curve_recession test
  * passes; then only that test's historical hit rate.

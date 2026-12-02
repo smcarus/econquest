@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Crisis early-warning (G23, src/utils/crisisWarning.ts): the BIS
+ * Country Research > Charts and tools > Crisis early-warning (G23, src/utils/crisisWarning.ts): the BIS
  * credit-to-GDP gap against the Basel III lines, past spells above 10 points, the three-year change in
  * private credit, the debt service ratio and real house prices against their own average. Not
  * validated until the pre-registered crisis_warning test runs.

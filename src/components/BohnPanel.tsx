@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Fiscal reaction: does the primary balance rise when debt is
+ * Country Research > Charts and tools > Fiscal reaction: does the primary balance rise when debt is
  * higher? (Bohn test, src/utils/bohnTest.ts.) An estimate on the IMF history the app saves.
  */
 

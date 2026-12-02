@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Population outlook (PP1, src/utils/populationOutlook.ts):
+ * Country Research > Charts and tools > Population outlook (PP1, src/utils/populationOutlook.ts):
  * population now, in 2030 and in 2050, the age mix, fertility, the urban share and net migration,
  * from the World Bank Population estimates and projections (UN World Population Prospects). Years
  * from this one on are UN projections and the panel says so.

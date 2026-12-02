@@ -7,7 +7,7 @@ import { useT, useTx } from '../i18n/useLang';
 import { PANELS } from '../i18n/messages/panels';
 
 /**
- * Country Research > History & data > Financial inclusion (PA5, src/utils/financialInclusion.ts): who
+ * Country Research > Charts and tools > Financial inclusion (PA5, src/utils/financialInclusion.ts): who
  * has an account (Global Findex), the gaps by sex and household income in the same survey, bank
  * branches and cash machines, and credit to households and firms. World Bank figures from the saved
  * history.

@@ -21,7 +21,7 @@ A equação é:
 
 ## Passos
 
-1. **Pegue os dados.** No aplicativo, abra **Pesquisa**, escolha o Brasil, depois **Histórico e dados** e então o painel **Reação fiscal**. Clique em **Baixar estas linhas (CSV)**. O arquivo `bohn-bra.csv` traz cada ano que o aplicativo usou, as três colunas acima e o método que o aplicativo informa (fontes, anos da amostra, configurações). Com o aplicativo rodando, você também pode lê-lo direto em `http://localhost:3000/api/bohn/BRA.csv`.
+1. **Pegue os dados.** No aplicativo, abra **Pesquisa**, escolha o Brasil, depois **Gráficos e ferramentas** e então o painel **Reação fiscal**. Clique em **Baixar estas linhas (CSV)**. O arquivo `bohn-bra.csv` traz cada ano que o aplicativo usou, as três colunas acima e o método que o aplicativo informa (fontes, anos da amostra, configurações). Com o aplicativo rodando, você também pode lê-lo direto em `http://localhost:3000/api/bohn/BRA.csv`.
 2. **Abra um script inicial.** Escolha `bohn_starter.R`, `bohn_starter.py` ou `bohn_starter.do`. Cada um carrega o arquivo, mostra as linhas e diz se o hiato do produto está incluído. Nenhum roda a regressão: essa parte é sua.
 3. **Escreva a estimativa.** Mínimos quadrados ordinários com constante, resultado primário sobre a dívida do ano anterior (e o hiato do produto quando estiver incluído), usando todas as linhas do arquivo. Informe o coeficiente da dívida com três casas decimais.
 4. **Opcional: erros-padrão.** O aplicativo usa erros-padrão de Newey-West com defasagem floor(4 × (n/100)^(2/9)), no mínimo 1. Eles não mudam rho, só o grau de certeza sobre ele.

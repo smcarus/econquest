@@ -314,7 +314,7 @@ Everything a central bank owns: foreign reserves, government bonds and other sec
 
 **Why it matters.** When a central bank buys bonds (quantitative easing) or lends to banks in a crisis, its assets grow and it creates money to pay for them. A large or fast-growing balance sheet tells you how much the bank is supporting markets and the government.
 
-**How to read it.** History & data shows the BIS series as % of a year of GDP, which makes countries comparable, and in US dollars. Compare the change over a few years more than the level: some banks hold large reserves for long-standing reasons.
+**How to read it.** Charts and tools shows the BIS series as % of a year of GDP, which makes countries comparable, and in US dollars. Compare the change over a few years more than the level: some banks hold large reserves for long-standing reasons.
 
 **Limits.** The dollar figure moves with the exchange rate. Accounting rules differ between central banks, and the BIS does not cover every country.
 
@@ -416,7 +416,7 @@ A lasting limit on the government's budget, written in law or a treaty: for exam
 
 **Why it matters.** Rules are meant to stop debt from creeping up year after year and to make plans believable. Whether a country is near or past its limit shapes what it can do next.
 
-**How to read it.** The Fiscal rules panel under History & data shows the EU, WAEMU and CEMAC treaty limits with the latest IMF figure and the room left (negative means the limit is missed), and the national rules from the IMF Fiscal Rules Dataset you save, with the year each started.
+**How to read it.** The Fiscal rules panel under Charts and tools shows the EU, WAEMU and CEMAC treaty limits with the latest IMF figure and the room left (negative means the limit is missed), and the national rules from the IMF Fiscal Rules Dataset you save, with the year each started.
 
 **Limits.** The treaty bodies test their own figures, which can differ a little from the IMF ones. Many rules have escape clauses for recessions or disasters. National numeric limits are not checked, because the IMF describes them only in text.
 
@@ -804,7 +804,7 @@ Trouble for banks and companies outside the United States in borrowing the US do
 
 **Why it matters.** Much of world trade and lending is in dollars. When dollars become scarce, borrowers sell other assets and currencies to get them, which pushes the dollar up and can turn a local problem into a crisis.
 
-**How to read it.** History & data shows two signs: US dollar loans and bonds owed by the country's non-banks (BIS global liquidity indicators), and dollars the Federal Reserve has lent to foreign central banks through swap lines (New York Fed). Heavy swap line use marks acute stress, as in late 2008 and March 2020.
+**How to read it.** Charts and tools shows two signs: US dollar loans and bonds owed by the country's non-banks (BIS global liquidity indicators), and dollars the Federal Reserve has lent to foreign central banks through swap lines (New York Fed). Heavy swap line use marks acute stress, as in late 2008 and March 2020.
 
 **Limits.** Only a few central banks have a swap line with the Fed, so for most countries only the world total is shown. Market measures such as the cross-currency basis are not included because they need paid data.
 
@@ -870,7 +870,7 @@ How a country runs its currency: tied to another currency (a peg), moved in smal
 
 **Why it matters.** The regime decides what policy can do. With a peg, interest rates must follow the anchor country and reserves defend the rate; with a float, the currency absorbs shocks and the central bank can set rates for the home economy.
 
-**How to read it.** Ilzetzki, Reinhart and Rogoff classify what the currency did in fact, month by month, using market and parallel rates. History & data shows their coarse code (1 peg to 6) and fine code (1 to 15) from the workbook you save in data/local/irr/.
+**How to read it.** Ilzetzki, Reinhart and Rogoff classify what the currency did in fact, month by month, using market and parallel rates. Charts and tools shows their coarse code (1 peg to 6) and fine code (1 to 15) from the workbook you save in data/local/irr/.
 
 **Limits.** The classification is published with a lag and revised. It describes behaviour, not the law, so it can differ from what the central bank announces.
 

@@ -187,11 +187,11 @@ now** pulls that country's figures again.
 4. The page is in three parts: **Economy and policy**, **Markets and positioning**, and **Risks and
    links**.
 
-### History & data
+### Charts and tools
 
-![History & data: policy rate chart for Brazil with its definition, how to read it, and download, Cite and Flag buttons; list of figures with a history on the right](images/06-history.png)
+![Charts and tools: policy rate chart for Brazil with its definition, how to read it, and download, Cite and Flag buttons; list of figures with a history on the right](images/06-history.png)
 
-1. Press **History & data**. Pick a figure in **Figures with a history** on the right to chart it.
+1. Press **Charts and tools**. Pick a figure in **Figures with a history** on the right to chart it.
 2. Above each chart: what it measures, whose figure it is, how often it comes out, how to read the
    chart and what it means in real life.
 3. Under the chart: **Download this series** (CSV or Excel), **Download every series for the
@@ -210,7 +210,7 @@ now** pulls that country's figures again.
    run, against about 80% if the band were right, with most misses above the band. Read the band as
    too narrow.
 
-   ![Tools for Brazil: the History & data tools menu in eight groups, from Debt and budget to Learn and convert](images/21-history-tools.png)
+   ![Tools for Brazil: the Charts and tools tools menu in eight groups, from Debt and budget to Learn and convert](images/21-history-tools.png)
 
    The tools include nowcasts and forecasts with 50, 70 and 90% bands, the output gap, debt
    sustainability, gross financing need, reserve adequacy, external sustainability, crisis
@@ -304,7 +304,7 @@ now** pulls that country's figures again.
     first run (23 November 2026); as the test was registered, a pass does not turn the readings into
     a score, so the scorecard itself still reads Not validated.
 
-13. More tools in History & data: **How shocks spread between economies** (a small global VAR:
+13. More tools in Charts and tools: **How shocks spread between economies** (a small global VAR:
     pick where a surprise starts, growth or inflation, and its size; each economy's response over
     five years with a 90% band, and the trade weight behind it), the **Estimated gap model** inside
     the small gap model (shown only when its pre-registered test passed), **Official documents**
@@ -334,7 +334,7 @@ projections. The sentence above the chart states the latest reading and where it
 
 ![As of a past day: pick a date to see the figures the app held then beside today's](images/08-as-of-past-day.png)
 
-1. In **History & data**, open **As of a past day** from the tools menu (under Look back).
+1. In **Charts and tools**, open **As of a past day** from the tools menu (under Look back).
 2. Pick a date. The table shows each figure as the app held it that day beside today's figure and the
    change. Every daily pull is archived, so nothing is lost.
 3. **IMF forecasts by edition** (another tool under Look back) shows how the IMF's view of the country
@@ -375,7 +375,7 @@ cedi), the history chart shows the IMF's monthly average rate per US dollar. Whe
 publish a country's policy rate (for example Egypt, Nigeria, Kenya or Pakistan), the watchlist and
 country page show the IMF's monthly figure, labelled "IMF, monthly" with its month; it reads Missing
 when it is more than four months old. The inflation nowcast and forecast and the policy rate
-forecast (History & data) use the same IMF monthly figures for these countries and say they are the
+forecast (Charts and tools) use the same IMF monthly figures for these countries and say they are the
 IMF's; a policy rate more than four months old gives no forecast. Inflation targets and central bank decision dates appear only
 where the bank's own page states them, so many of these countries show "no date on file".
 
@@ -566,7 +566,7 @@ data* and *Learn*. Items worth knowing first:
   Eurostat), each result with its provider and a link to it.
 - **Settings > Your subscriptions > Your data subscription**: if you already pay for Macrobond,
   Trading Economics or EODHD, switch it on, enter your own key and map the series you want (the
-  service's code, the country, what it is). They show under History & data labelled "Your subscription" and
+  service's code, the country, what it is). They show under Charts and tools labelled "Your subscription" and
   never leave your computer: downloads, backups and shared copies say "Withheld". Off by default.
 - **Settings > Your subscriptions > Your broker prices**: live prices for contracts you list from
   your own Interactive Brokers account, through the IBKR Client Portal Gateway you run and sign in to

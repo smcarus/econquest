@@ -5,7 +5,7 @@ import { TOOLS } from '../i18n/messages/tools';
 import type { Exercise, ExerciseId } from '../utils/exercises';
 
 /**
- * Country Research > History & data > Exercises (src/utils/exercises.ts): questions worked out
+ * Country Research > Charts and tools > Exercises (src/utils/exercises.ts): questions worked out
  * from the app's series at a month, checked within a tolerance, with the answer key (held back on
  * the server in exam mode).
  */
