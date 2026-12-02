@@ -25,6 +25,7 @@ import { PoliticalFeasibility } from './PoliticalFeasibility';
 import { ExpertReviewForm } from './ExpertReviewForm';
 import { PolicyCouncil } from './PolicyCouncil';
 import { councilChangedSince } from '../utils/policyCouncil';
+import { CASE_STUDIES, caseReviewProblem, type CaseStudyId } from '../data/caseStudies';
 
 /**
  * Policy review: a guided, repeatable case file for one country and one problem.
@@ -774,6 +775,7 @@ export const PolicyReviews: React.FC<{ countries?: Country[]; otherCountries?: C
     setCreating(true);
   };
   const [editingMemo, setEditingMemo] = useState(false);
+  const [readCase, setReadCase] = useState<CaseStudyId | null>(null);
   // Start the option editor from what was saved last time.
   useEffect(() => {
     setOwn(options?.userOptions ?? []);
@@ -834,6 +836,61 @@ export const PolicyReviews: React.FC<{ countries?: Country[]; otherCountries?: C
         )}
 
         {!r && !creating && list.length === 0 && !error && <p className="ui-body">{t('pr_none')}</p>}
+
+        {!r && !creating && (
+          <details className="border border-slate-200 dark:border-slate-700" open={list.length === 0} data-review-examples="true">
+            <summary className="cursor-pointer px-2 py-1.5 ui-label font-semibold">{t('pr_fromExample')}</summary>
+            <div className="px-2 pb-2 space-y-2">
+              <p className="ui-label">{t('pr_fromExampleHint')}</p>
+              <ul className="space-y-2">
+                {CASE_STUDIES.map((c) => (
+                  <li key={c.id} className="border-t border-slate-200 dark:border-slate-700 pt-2" data-review-example={c.id}>
+                    <p className="text-sm text-slate-900 dark:text-white">{tx(c.title)}</p>
+                    <p className="ui-body">{tx(c.question)}</p>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      <button
+                        type="button"
+                        className="ui-btn ui-btn-primary"
+                        onClick={() => {
+                          setPrefill({ frame: { ...emptyFrame(c.iso3), problem: caseReviewProblem(c, tx).slice(0, 600) } });
+                          setCreating(true);
+                        }}
+                      >
+                        <Plus className="w-3.5 h-3.5" /> {t('pr_useFraming')}
+                      </button>
+                      <button type="button" className="ui-btn ui-btn-ghost" aria-expanded={readCase === c.id} onClick={() => setReadCase(readCase === c.id ? null : c.id)}>
+                        {readCase === c.id ? t('pr_hideCase') : t('pr_readCase')}
+                      </button>
+                    </div>
+                    {readCase === c.id && (
+                      <div className="mt-2 space-y-2 ui-body" data-review-example-text={c.id}>
+                        <p className="ui-label">{tx(c.when)}</p>
+                        <p>{tx(c.story)}</p>
+                        <p className="ui-label font-semibold">{t('pr_caseLessons')}</p>
+                        <ul className="list-disc pl-5 space-y-1">
+                          {c.lessons.map((l) => (
+                            <li key={l}>{tx(l)}</li>
+                          ))}
+                        </ul>
+                        <p className="ui-label font-semibold">{t('pr_caseSources')}</p>
+                        <ul className="list-disc pl-5 space-y-1">
+                          {c.documents.map((d) => (
+                            <li key={d.id}>
+                              <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 dark:text-blue-300 hover:underline">
+                                {d.title}
+                              </a>{' '}
+                              ({d.publisher}, {d.date})
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        )}
 
         {!r && list.length > 0 && (
           <ul className="space-y-1.5">

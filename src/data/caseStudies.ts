@@ -205,3 +205,12 @@ export function caseMarkdown(c: CaseStudy, tx: (s: string) => string = (s) => s)
   for (const d of c.documents) lines.push(`- ${d.publisher}, *${d.title}* (${d.date}). ${d.url}`);
   return lines.join('\n') + '\n';
 }
+
+/**
+ * Policy review "Start from a worked example": the case's question becomes the problem of a new
+ * review for the same country, dated today. The goal is left for the reader to choose, because
+ * the case does not pick one indicator; no figure from the case is copied into the review.
+ */
+export function caseReviewProblem(c: CaseStudy, tx: (s: string) => string = (s) => s): string {
+  return `${tx(c.question)} (${tx(c.title)})`;
+}
