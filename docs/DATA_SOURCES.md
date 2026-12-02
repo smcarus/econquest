@@ -116,7 +116,7 @@ own-data switch in Settings).
 | WITS | Export and import shares with China and Russia | wits.worldbank.org | 24 h |
 | CFTC Commitments of Traders | Weekly currency futures positioning (leveraged funds, asset managers) for MXN, BRL, ZAR, JPY, GBP, EUR | publicreporting.cftc.gov | Until a newer report can exist (weekly), on disk |
 | US Treasury TIC | Holdings of US Treasuries by country, monthly (Japan, UK, China, Brazil, India and the other ~15 holders Treasury names) | ticdata.treasury.gov | 1 day, on disk |
-| US Treasury Fiscal Data (auctions) | US Treasury auctions: bid-to-cover, high yield (bills: high investment rate), amounts offered and accepted, indirect bidders' share, for 13- and 26-week bills, 2-, 5- and 10-year notes and 30-year bonds, ten years back (TIPS, floating-rate notes and cash management bills left out). United States page, issuer note and council charts | api.fiscaldata.treasury.gov | Daily run, on disk (data/live/ust-auctions.json); pages read the saved copy |
+| US Treasury Fiscal Data (auctions) | US Treasury auctions: bid-to-cover, high yield (bills: high investment rate), amounts offered and accepted, indirect bidders' share, for 13- and 26-week bills, 2-, 5- and 10-year notes and 30-year bonds, ten years back (TIPS, floating-rate notes and cash management bills left out). United States page, debt and financing note and council charts | api.fiscaldata.treasury.gov | Daily run, on disk (data/live/ust-auctions.json); pages read the saved copy |
 | World Bank Pink Sheet | Monthly commodity prices: oil (Brent, WTI, Dubai), gas, LNG, coal, copper, iron ore, aluminium, nickel, gold, platinum, silver, soybeans, maize, wheat, rice (Thai 5%), palm oil, coffee, cocoa, sugar. Rice, wheat, maize and soybeans keep every month since 1960; the others keep the last 60 months | www.worldbank.org (page), thedocs.worldbank.org (workbook) | 1 day, on disk |
 | OECD leading indicators (via DBnomics) | Composite leading indicator (amplitude adjusted, 100 = long-term average), monthly, for the countries the OECD covers | api.db.nomics.world | 1 day, on disk |
 | OECD quarterly GDP (via DBnomics) | Real GDP growth, quarter on quarter and year on year, seasonally adjusted, for about 53 OECD and partner areas; feeds the nowcast and forecasts | api.db.nomics.world | 1 day, on disk |
@@ -219,7 +219,7 @@ Notes from the first check on Sam's Mac (2026-11-05):
   securities, floating-rate notes and cash management bills, whose yields do not compare. Every
   value arrives as text and an unpublished one is the word "null"; auctions announced but not
   yet held have no bid-to-cover and are skipped, never filled in. The daily run saves the copy
-  (`data/live/ust-auctions.json`); the United States page, its issuer note and the council charts
+  (`data/live/ust-auctions.json`); the United States page, its debt and financing note and the council charts
   read only that copy, so no page waits on Fiscal Data. Readings: bid-to-cover (dollars bid per
   dollar sold), high yield (bills: high investment rate), amounts offered and accepted, the
   indirect bidders' share of the competitive amount, and a stated rule against the previous six

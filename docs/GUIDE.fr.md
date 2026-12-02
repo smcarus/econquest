@@ -183,7 +183,7 @@ indiquent la fraîcheur des données. **Actualiser maintenant** récupère de no
 ![Recherche > Un pays : Brésil, onglet Résumé, avec la note de l'économiste et les tableaux Croissance et inflation et Activité mensuelle](images/04-research-summary.png)
 
 1. **Résumé** s'ouvre en premier. La **note de l'économiste** donne les points principaux en langage
-   clair, chacun avec « Ce que cela signifie » au quotidien. *Économie*, *Émetteur* et *Soutenabilité*
+   clair, chacun avec « Ce que cela signifie » au quotidien. *Économie*, *Dette et financement* et *Soutenabilité*
    changent l'angle.
 2. L'encadré jaune dit combien de chiffres manquent et pourquoi. Appuyez sur **Pourquoi manquant ?** à côté
    de l'un d'eux pour la raison et ce qui le fournirait.
@@ -434,7 +434,7 @@ chargez depuis un fichier CSV.
 
 Pour rédiger un rapport :
 
-1. Dans **Rédiger une note**, choisissez un type : Note pays, Note émetteur, Évaluation de la soutenabilité, Revue de portefeuille,
+1. Dans **Rédiger une note**, choisissez un type : Note pays, Note dette et financement, Évaluation de la soutenabilité, Revue de portefeuille,
    Revue du portefeuille client ou Synthèse du conseil.
 2. Cochez les sections voulues. Le brouillon se met à jour et l'aperçu montre le résultat.
 3. Modifiez le texte, puis **Copier**, téléchargez en **Markdown** ou **Imprimer ou enregistrer en PDF**.

@@ -71,11 +71,12 @@ export const VERDICT: Record<string, 'verdictExecute' | 'verdictHedge' | 'verdic
   HOLD_AND_MONITOR: 'verdictHold',
 };
 
+// Two policy questions, one for a lower-income country, and one chart (Sam's UI review, 12-02).
 export const EXAMPLES = [
   'Which central banks look behind the curve?',
-  'Who is most exposed to a Hormuz closure?',
   'Whose government debt is on a rising path?',
-  'What is coming up in the next month?',
+  'Can Ghana carry its debt?',
+  "Chart Kenya's tax revenue and debt since 2010",
 ];
 
 export const toMarkdown = councilBriefMarkdown;

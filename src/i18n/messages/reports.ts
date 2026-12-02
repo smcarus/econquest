@@ -9,7 +9,7 @@ export const REPORTS = defineMessages('reports', {
   rp_aria: 'Reports sections',
   rp_title: 'Reports',
   rp_tab_note: 'Write a note',
-  rp_tab_note_hint: 'Country note, issuer note, sustainability, portfolio and client reviews, and the council brief. Every figure names its source.',
+  rp_tab_note_hint: 'Country note, debt and financing note, sustainability, portfolio and client reviews, and the council brief. Every figure names its source.',
   rp_tab_reviews: 'Policy reviews',
   rp_tab_reviews_hint: 'Step-by-step case files for finding ways to improve policy in one country.',
   rp_tab_docs: 'Council documents',

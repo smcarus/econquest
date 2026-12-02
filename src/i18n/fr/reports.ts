@@ -6,7 +6,7 @@ export const REPORTS_FR: Messages<typeof REPORTS> = {
   rp_aria: "Sections des rapports",
   rp_title: "Rapports",
   rp_tab_note: 'Rédiger une note',
-  rp_tab_note_hint: "Note pays, note émetteur, durabilité, revues de portefeuille et clients, et la synthèse du conseil. Chaque chiffre indique sa source.",
+  rp_tab_note_hint: "Note pays, note dette et financement, durabilité, revues de portefeuille et clients, et la synthèse du conseil. Chaque chiffre indique sa source.",
   rp_tab_reviews: 'Revues de politique',
   rp_tab_reviews_hint: "Dossiers pas à pas pour trouver des moyens d'améliorer la politique d'un pays.",
   rp_tab_docs: 'Documents du conseil',

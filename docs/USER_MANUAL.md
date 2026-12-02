@@ -1018,7 +1018,7 @@ count. A signal against a position is a reason to look, not a call to trade.
 ## 3. Reports
 
 Reports holds notes, briefs and teaching material to download or share, in four tabs, each shown on
-its own: **Write a note** (the report builder: country note, issuer note, sustainability, portfolio
+its own: **Write a note** (the report builder: country note, debt and financing note, sustainability, portfolio
 and client reviews, and the council brief), **Council documents** (agent and synthesis documents saved from Council chat), **Notebooks**
 (saved research grouped by topic, pinned figures and the working-paper bundle) and **Teaching** (a past
 rate decision as a student handout and a teacher copy). Links from Tools, worked examples and Council
@@ -1217,7 +1217,7 @@ Changing an earlier step marks later ones **Out of date** until they are run aga
 saved with a hash and written to the audit log. Kept in `data/local/reviews.json`; see
 [POLICY_REVIEW.md](./POLICY_REVIEW.md) for the method.
 
-Templates built on the briefs: country note, issuer note, sustainability assessment, portfolio
+Templates built on the briefs: country note, debt and financing note, sustainability assessment, portfolio
 review, client portfolio review and the council brief. Each shows its sources, and missing inputs
 are named rather than filled. Sourced figures carry a reference number, and a **References** list at
 the end names each source once with the publisher's page and the date the app read it; figures

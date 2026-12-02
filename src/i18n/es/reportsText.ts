@@ -74,7 +74,7 @@ export const REPORTS_TEXT_ES: Record<string, string> = {
   "Fiscal and debt": "Finanzas públicas y deuda",
   "External position": "Posición externa",
   "Risks to the outlook": "Riesgos para las perspectivas",
-  "Issuer note": "Nota de emisor",
+  "Debt and financing note": "Nota de deuda y financiamiento",
   "Banker’s note on the sovereign as an issuer: market access, financing need, execution window and pricing against peers.": "Nota de banquero sobre el soberano como emisor: acceso al mercado, necesidad de financiación, ventana de ejecución y precio frente a sus pares.",
   "Market access": "Acceso al mercado",
   "Financing need": "Necesidad de financiación",
