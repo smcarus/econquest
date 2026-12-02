@@ -504,7 +504,7 @@ export function missingNote(groups: BriefGroup[], countryName: string): string |
  * ------------------------------------------------------------------------------------------ */
 
 /** Any watchlist row: only the country code and its surveys are read. */
-export type SurveyPeer = Pick<WatchlistItem, 'iso3' | 'euSurveys'> & Partial<Pick<WatchlistItem, 'oecdCpi'>>;
+export type SurveyPeer = Pick<WatchlistItem, 'iso3' | 'euSurveys'> & Partial<Pick<WatchlistItem, 'oecdCpi' | 'debtSustainability'>>;
 
 /**
  * EU members only: the latest EU business and consumer surveys, carried on the country's
@@ -525,6 +525,30 @@ export function euSurveyRows(iso3: string, peers: SurveyPeer[]): BriefRow[] {
     const reading = euSurveyReading(a);
     return { label: `${a.label} (${a.id === 'prices' ? 'EU consumer survey' : NOT_A_PMI}), ${a.period}`, value: `${euSurveyValue(a)}${reading ? `; ${reading}` : ''}`, source: EU_SURVEY_SOURCE, verified: true };
   });
+}
+
+/**
+ * The primary balance that holds debt steady, from the same calculation as Research > History & data
+ * > Debt sustainability (src/utils/debtSustainability.ts), so the Summary and the tool show one number.
+ * Missing, with the reason, when the saved IMF history it needs is not there yet.
+ */
+export function stabilisingBalanceRow(dsa: WatchlistItem['debtSustainability'] | undefined): BriefRow {
+  const label = 'Balance that keeps debt stable';
+  if (dsa?.stabilisingPb === undefined || !Number.isFinite(dsa.stabilisingPb)) {
+    return missingRow(label, {
+      kind: 'setup',
+      short: 'Needs the saved IMF history',
+      help: 'Worked out from the saved IMF history of debt, growth, inflation and interest. It fills in once that history is saved: open Research > History & data for this country once.',
+    });
+  }
+  const sgn = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
+  const vsImf = dsa.projectedPb !== undefined && Number.isFinite(dsa.projectedPb) ? `; the IMF projects ${sgn(dsa.projectedPb)}` : '';
+  return {
+    label,
+    value: `${sgn(dsa.stabilisingPb)} of GDP${vsImf}`,
+    source: 'model: debt x (interest - nominal growth) / (1 + nominal growth) on the IMF projection averages, as in the Debt sustainability tool',
+    verified: false,
+  };
 }
 
 export function economistBrief(run: CouncilAssessmentRun, now: Date = new Date(), peers: SurveyPeer[] = []): CountryBrief {
@@ -666,7 +690,7 @@ export function economistBrief(run: CouncilAssessmentRun, now: Date = new Date()
         liveRow(status, 'Expenditure', 'imf.expenditurePct', (v) => `${pct(v)} of GDP`, open),
         ...govLevelRows(open),
         ...debtStructureRows(status, open),
-        noSourceRow('Balance that keeps debt stable', 'Needs the average interest rate on government debt, which no connected source provides yet.'),
+        stabilisingBalanceRow(peers.find((p) => p.iso3 === run.iso3)?.debtSustainability),
         liveRow(status, '10Y government yield', 'market.sovereign10YBondYieldPct', (v) => pct(v, 2), open),
       ],
     },

@@ -26,6 +26,7 @@ export const COUNCIL = defineMessages('council', {
   chartsHelp:
     'Ask for a chart in words, such as “chart Brazil’s policy rate against inflation and test which moves first”. The Chart Agent draws the series the app holds and can run correlation, regression, lead/lag, Granger, stationarity (ADF) and trend (HP filter) tests. To compare countries, ask for a scatter, such as “scatter government debt against bond yields across countries”. Or start from one of these:',
   addedSession: 'Added for questions in this session, not on your watchlist: {list}.',
+  openDebtChart: 'Open the debt chart for {country}: paths to five years, stress cases and the balance that keeps debt stable',
   choosing: 'Asking the AI model which agents should answer…',
   runFullMessage: 'Run the full council on {country}',
   fullCouncil: 'Full council',

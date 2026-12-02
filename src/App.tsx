@@ -1945,11 +1945,12 @@ export default function App() {
               watchlistName={watchlists.find((w) => w.id === activeWatchlistId)?.name || 'Watchlist'}
               watchlistId={activeWatchlistId}
               watchlistItems={liveWatchlistItems}
-              onOpenCountry={(item, sectionId) => {
+              onOpenCountry={(item, sectionId, anchor) => {
                 // Select the stored row (the live view drops built-in figures but keeps the country).
                 const stored = activeWatchlistItems.find((w) => w.iso3 === item.iso3) || SOVEREIGN_CATALOG.find((c) => c.iso3 === item.iso3);
                 if (stored && item.iso3 !== run.iso3) handleSelectSovereign(stored);
                 openCountryPage(sectionId);
+                if (anchor) scrollToAnchor(anchor);
               }}
               onOpenWatchlistManager={() => setIsWatchlistCollapsed(false)}
               fullCouncil={fullCouncilStep}
@@ -2250,10 +2251,11 @@ export default function App() {
         >
           <PanelBoundary name="Council chat">
             <AskCouncilPanel
-              onOpenCountry={(item) => {
+              onOpenCountry={(item, anchor) => {
                 const stored = activeWatchlistItems.find((w) => w.iso3 === item.iso3) || SOVEREIGN_CATALOG.find((c) => c.iso3 === item.iso3);
                 if (stored && item.iso3 !== run.iso3) handleSelectSovereign(stored);
-                openCountryPage('macro');
+                openCountryPage(anchor ? 'history' : 'macro');
+                if (anchor) scrollToAnchor(anchor);
               }}
               onSendToReports={sendCouncilToReports}
               fullCouncil={fullCouncilStep}

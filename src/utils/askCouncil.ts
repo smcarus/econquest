@@ -388,11 +388,27 @@ const FOLLOW_UP: Record<CoreAgentId, string> = {
   behaviour: 'Are traders and households herding, and how far is sentiment from normal?',
 };
 
-export function suggestFollowUps(plan: CouncilPlan, answers: AgentAnswer[]): string[] {
+/** Follow-ups that ask about trading and market prices; left out when the markets switch is off. */
+export const MARKET_FOLLOW_UP_AGENTS: readonly CoreAgentId[] = ['rv', 'behaviour'];
+
+/** The news follow-up without prediction markets, for when the markets switch is off. */
+export const POLITICS_FOLLOW_UP_NO_MARKETS = 'What is the news tone, and are elections coming?';
+
+/** After a debt question: the debt-stable balance first, then the agents closest to public finance. */
+export const FISCAL_FOLLOW_UP = 'What primary balance would keep the debt stable?';
+const NEXT_AFTER_FISCAL: CoreAgentId[] = ['cb', 'fx', 'calendar', 'politics', 'spill', 'timing', 'rv', 'behaviour'];
+
+export function suggestFollowUps(plan: CouncilPlan, answers: AgentAnswer[], opts: { marketsOn?: boolean } = {}): string[] {
+  const marketsOn = opts.marketsOn ?? true;
   const asked = new Set(plan.agents.map((a) => a.id));
   // After a chart, the next tests to run come first.
   if (plan.chart) return chartFollowUps(plan.chart).slice(0, 3);
-  const out = AGENT_ORDER.filter((id) => !asked.has(id)).map((id) => FOLLOW_UP[id]);
+  const fiscal = asked.has('fiscal');
+  // Topic first: after a debt question the next questions stay on public finance, not market prices.
+  const order = fiscal ? NEXT_AFTER_FISCAL : AGENT_ORDER;
+  const text = (id: CoreAgentId) => (id === 'politics' && !marketsOn ? POLITICS_FOLLOW_UP_NO_MARKETS : FOLLOW_UP[id]);
+  const out = order.filter((id) => !asked.has(id) && (marketsOn || !MARKET_FOLLOW_UP_AGENTS.includes(id))).map(text);
+  if (fiscal) out.unshift(FISCAL_FOLLOW_UP);
   // When one country stands out, offer to look at it alone.
   const top = answers.flatMap((a) => a.findings).filter((f) => !isDocFinding(f)).sort((x, y) => y.weight - x.weight)[0];
   if (top && plan.countries.length > 1 && top.weight > 0) out.unshift(`What about ${baseName(top.countryName)} on its own?`);

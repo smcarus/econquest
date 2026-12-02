@@ -151,3 +151,15 @@ test('IMF Fiscal Monitor and WEO extras (D5): shown when live, net interest = pr
   assert.equal(ni.value, 'Missing');
   assert.equal(ni.source, 'Balances are for different years');
 });
+
+test('Summary shows the balance that keeps debt stable from the Debt sustainability calculation', async () => {
+  const { stabilisingBalanceRow } = await import('../src/utils/countryNotes.ts');
+  const row = stabilisingBalanceRow({ year: '2025', debtNow: 48.8, stabilisingPb: -2.1, projectedPb: 0.7, method: 'm' } as never);
+  assert.equal(row.value, '-2.1% of GDP; the IMF projects +0.7%');
+  assert.match(row.source, /^model: /);
+  assert.equal(row.verified, false);
+  const missing = stabilisingBalanceRow(undefined);
+  assert.equal(missing.value, 'Missing');
+  assert.equal(missing.missing, true);
+  assert.match(missing.help || '', /saved IMF history/);
+});

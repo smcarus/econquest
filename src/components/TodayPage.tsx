@@ -110,7 +110,8 @@ export const TodayPage: React.FC<{
   /** The list shown, so the pop-out opens on the same one. */
   watchlistId?: string;
   watchlistItems: LiveWatchlistItem[];
-  onOpenCountry: (item: LiveWatchlistItem, sectionId?: string) => void;
+  /** `anchor`: one of the country's Research tools to open (src/utils/countryTools.ts ids). */
+  onOpenCountry: (item: LiveWatchlistItem, sectionId?: string, anchor?: string) => void;
   onOpenWatchlistManager: () => void;
   /** Opens Reports on the council brief just saved. */
   onSendCouncilToReports?: () => void;
@@ -323,7 +324,7 @@ export const TodayPage: React.FC<{
             <AskCouncilPanel
               page
               toolbar={<>{agentsButton}{briefingButton}</>}
-              onOpenCountry={(item) => onOpenCountry(item, 'macro')}
+              onOpenCountry={(item, anchor) => (anchor ? onOpenCountry(item, 'history', anchor) : onOpenCountry(item, 'macro'))}
               onSendToReports={() => onSendCouncilToReports?.()}
               fullCouncil={fullCouncil}
             />
