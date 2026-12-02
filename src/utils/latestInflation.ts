@@ -14,6 +14,8 @@ export interface InflationReading {
   /** Where and when, in words: "Banco Central do Brasil IPCA ..., Sep 2026" or "IMF WEO, 2025 average". */
   source: string;
   monthly: boolean;
+  /** 'YYYY-MM' of a monthly reading, 'YYYY' of a yearly average (when known), for the age rule in src/utils/verdictAge.ts. */
+  period?: string;
 }
 
 export type InflationPeer = Pick<WatchlistItem, 'iso3' | 'oecdCpi'>;
@@ -21,8 +23,8 @@ export type InflationPeer = Pick<WatchlistItem, 'iso3' | 'oecdCpi'>;
 /** `imfCpi` is the live IMF WEO figure (undefined when it is not live). */
 export function latestInflation(open: Pick<OpenDataSnapshot, 'imfIndicators'> | undefined, imfCpi: number | undefined, self?: Partial<InflationPeer>): InflationReading | undefined {
   const m = self?.oecdCpi;
-  if (m && Number.isFinite(m.yoyPct)) return { pct: m.yoyPct, source: cpiSource(m), monthly: true };
+  if (m && Number.isFinite(m.yoyPct)) return { pct: m.yoyPct, source: cpiSource(m), monthly: true, ...(m.month ? { period: m.month } : {}) };
   if (imfCpi === undefined || !Number.isFinite(imfCpi)) return undefined;
   const year = open?.imfIndicators?.years?.['imf.cpiInflationPct'];
-  return { pct: imfCpi, source: year ? `IMF WEO, ${year} average` : 'IMF WEO, yearly average', monthly: false };
+  return { pct: imfCpi, source: year ? `IMF WEO, ${year} average` : 'IMF WEO, yearly average', monthly: false, ...(year ? { period: String(year) } : {}) };
 }

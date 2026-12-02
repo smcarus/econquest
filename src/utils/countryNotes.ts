@@ -1,4 +1,5 @@
 import { netInterestPct } from './imfFiscal';
+import { ageNote, tooOldNote, verdictAge } from './verdictAge';
 import { latestInflation } from './latestInflation';
 import { ucdpFigures, ucdpMissing } from './ucdpConflict';
 import { HC_SPREAD_LABEL, hcSpreadMissing, hcSpreadWhen } from './hardCurrencySpread';
@@ -566,13 +567,17 @@ export function economistBrief(run: CouncilAssessmentRun, now: Date = new Date()
             : 'The economy is shrinking, which usually means job losses and falling tax revenue.';
     j.push(`Growth is ${g >= 4 ? 'strong' : g >= 2 ? 'moderate' : g >= 0 ? 'weak' : 'negative'} at ${pct(g)} a year${cpi !== undefined ? `, with inflation at ${pct(cpi)} (${infl!.source})` : ''}.${MEANS}${meaning}`);
   } else if (cpi !== undefined) j.push(`Inflation is ${pct(cpi)} (${infl!.source}): prices are ${cpi < 0 ? 'falling' : 'rising'} by that much a year.`);
-  if (realRate !== undefined)
+  // The verdict checks the age of the inflation figure it rests on (src/utils/verdictAge.ts).
+  const inflAge = verdictAge(infl?.period, now);
+  const inflNote = ageNote(inflAge, 'inflation');
+  if (realRate !== undefined && inflAge?.tooOld) j.push(tooOldNote(inflAge, 'inflation', 'whether monetary policy is tight or loose'));
+  else if (realRate !== undefined)
     j.push(
       realRate > 2
-        ? `Monetary policy is tight: the policy rate is ${pct(realRate)} above inflation (${infl!.source}).${MEANS}Borrowing is expensive once rising prices are allowed for, which slows lending and spending, usually brings inflation down and tends to support the currency.`
+        ? `Monetary policy is tight: the policy rate is ${pct(realRate)} above inflation (${infl!.source}).${inflNote}${MEANS}Borrowing is expensive once rising prices are allowed for, which slows lending and spending, usually brings inflation down and tends to support the currency.`
         : realRate >= 0
-          ? `Monetary policy is mildly restrictive: the policy rate is ${pct(realRate)} above inflation (${infl!.source}).${MEANS}Borrowing costs a little more than prices rise, a gentle brake on spending.`
-          : `Real interest rates are negative (${pct(realRate)}): policy is loose relative to inflation (${infl!.source}).${MEANS}Borrowing costs less than prices rise, which supports spending but leaves savers losing ground and can let inflation persist.`
+          ? `Monetary policy is mildly restrictive: the policy rate is ${pct(realRate)} above inflation (${infl!.source}).${inflNote}${MEANS}Borrowing costs a little more than prices rise, a gentle brake on spending.`
+          : `Real interest rates are negative (${pct(realRate)}): policy is loose relative to inflation (${infl!.source}).${inflNote}${MEANS}Borrowing costs less than prices rise, which supports spending but leaves savers losing ground and can let inflation persist.`
     );
   if (debt !== undefined)
     j.push(

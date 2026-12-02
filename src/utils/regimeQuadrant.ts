@@ -5,12 +5,15 @@
  *   growth axis    = change in the OECD composite leading indicator over 6 months (points)
  *   inflation axis = change in y/y inflation over 3 months (points), monthly series
  *
- * Each axis is called "up" above zero and "down" at or below it. A country without both figures
- * is not placed; it is listed with what is missing.
+ * Each axis is called "up" above zero and "down" at or below it. A country without both figures,
+ * or whose latest month is two years old or more (src/utils/verdictAge.ts), is not placed; it is
+ * listed with what is missing.
  *
  * Browser-safe.
  */
 import type { WatchlistItem } from '../types/council';
+import { formatMonth } from './oecdSdmx';
+import { TOO_OLD_MONTHS, verdictAge } from './verdictAge';
 
 export type Quadrant = 'growth up, inflation up' | 'growth up, inflation down' | 'growth down, inflation up' | 'growth down, inflation down';
 
@@ -42,12 +45,17 @@ export function quadrantFor(growthPts: number, inflationPts: number): Quadrant {
   return `growth ${g}, inflation ${i}` as Quadrant;
 }
 
-export function regimeFor(row: Row): RegimeResult {
+export function regimeFor(row: Row, now: Date = new Date()): RegimeResult {
   const missing: string[] = [];
   const g = row.oecdCli?.change6m;
   const i = row.oecdCpi?.change3mPts;
   if (g === undefined || !Number.isFinite(g)) missing.push('a 6-month change in the OECD leading indicator');
   if (i === undefined || !Number.isFinite(i)) missing.push('a 3-month change in monthly inflation');
+  const tooOld = (month: string | undefined, what: string) => {
+    if (month && verdictAge(month, now)?.tooOld) missing.push(`${what} newer than ${TOO_OLD_MONTHS / 12} years (the latest is ${formatMonth(month)})`);
+  };
+  if (g !== undefined && Number.isFinite(g)) tooOld(row.oecdCli?.month, 'an OECD leading indicator');
+  if (i !== undefined && Number.isFinite(i)) tooOld(row.oecdCpi?.month, 'a monthly inflation figure');
   if (missing.length) return { ok: false, iso3: row.iso3, countryName: row.countryName, missing };
   return {
     ok: true,
@@ -64,11 +72,11 @@ export function regimeFor(row: Row): RegimeResult {
   };
 }
 
-export function regimeMap(rows: Row[]): { points: RegimePoint[]; missing: Array<{ iso3: string; countryName: string; missing: string[] }> } {
+export function regimeMap(rows: Row[], now: Date = new Date()): { points: RegimePoint[]; missing: Array<{ iso3: string; countryName: string; missing: string[] }> } {
   const points: RegimePoint[] = [];
   const missing: Array<{ iso3: string; countryName: string; missing: string[] }> = [];
   for (const r of rows) {
-    const res = regimeFor(r);
+    const res = regimeFor(r, now);
     if (res.ok) points.push(res.point);
     else missing.push({ iso3: res.iso3, countryName: res.countryName, missing: res.missing });
   }
