@@ -147,7 +147,7 @@ export const READY_TOOLS: ReadyTool[] = [
   {
     id: 'issuer_brief',
     category: 'country',
-    title: 'Issuer note',
+    title: 'Debt and financing note',
     what: 'Market access, debt falling due in the next 12 months, distress tests and pricing against peers on official yields.',
     sources: 'World Bank/IMF QEDS, BIS debt securities, official yields, your CDS file',
     target: { area: 'country', tab: 'brief', brief: 'banker' },
@@ -468,7 +468,7 @@ export const READY_TOOLS: ReadyTool[] = [
     id: 'reports',
     category: 'write',
     title: 'Reports',
-    what: 'Country note, issuer note, sustainability assessment, portfolio and client reviews, and the council brief, as Markdown or PDF.',
+    what: 'Country note, debt and financing note, sustainability assessment, portfolio and client reviews, and the council brief, as Markdown or PDF.',
     sources: 'The briefs above',
     target: { area: 'reports' },
   },

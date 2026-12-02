@@ -174,7 +174,7 @@ dados. **Atualizar agora** busca de novo os números daquele país.
 ![Pesquisa > Um país: Brasil, aba Resumo, com o resumo do economista e as tabelas de crescimento e inflação e atividade mensal](images/04-research-summary.png)
 
 1. **Resumo** abre primeiro. O **resumo do economista** traz os pontos principais em linguagem simples,
-   cada um com "O que significa" para o dia a dia. *Economia*, *Emissor* e *Sustentabilidade* mudam o
+   cada um com "O que significa" para o dia a dia. *Economia*, *Dívida e financiamento* e *Sustentabilidade* mudam o
    ângulo.
 2. O quadro amarelo diz quantos números estão ausentes e por quê. Clique em **Por que ausente?** ao lado de
    qualquer um para ver o motivo e o que o preencheria.
@@ -414,7 +414,7 @@ revisões de política têm a própria página, **Revisão de políticas**, no c
 
 Para escrever um relatório:
 
-1. Em **Escrever uma nota**, escolha um tipo: Nota do país, Nota do emissor, Avaliação de sustentabilidade, Revisão da carteira,
+1. Em **Escrever uma nota**, escolha um tipo: Nota do país, Nota de dívida e financiamento, Avaliação de sustentabilidade, Revisão da carteira,
    Revisão da carteira do cliente ou Resumo do conselho.
 2. Marque as seções que quiser. O rascunho se atualiza e a prévia mostra o resultado.
 3. Edite o texto e depois **Copiar**, baixe em **Markdown** ou **Imprimir ou salvar PDF**. Cada número leva

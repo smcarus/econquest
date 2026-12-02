@@ -177,7 +177,7 @@ indican lo recientes que son los datos. **Actualizar ahora** vuelve a traer las 
 ![Investigación > Un país: Brasil, pestaña Resumen, con el resumen económico y las tablas de crecimiento e inflación y actividad mensual](images/04-research-summary.png)
 
 1. **Resumen** se abre primero. El **resumen económico** da los puntos principales en lenguaje sencillo,
-   cada uno con «Qué significa» para la vida diaria. *Economía*, *Emisor* y *Sostenibilidad* cambian el
+   cada uno con «Qué significa» para la vida diaria. *Economía*, *Deuda y financiamiento* y *Sostenibilidad* cambian el
    enfoque.
 2. El recuadro amarillo dice cuántas cifras faltan y por qué. Pulse **¿Por qué falta?** junto a cualquiera
    para ver el motivo y qué la rellenaría.
@@ -423,7 +423,7 @@ cabecera.
 
 Para escribir un informe:
 
-1. En **Escribir una nota**, elija un tipo: Nota de país, Nota de emisor, Evaluación de sostenibilidad, Revisión de cartera,
+1. En **Escribir una nota**, elija un tipo: Nota de país, Nota de deuda y financiamiento, Evaluación de sostenibilidad, Revisión de cartera,
    Revisión de la cartera del cliente o Informe del consejo.
 2. Marque las secciones que quiera. El borrador se actualiza y la vista previa muestra el resultado.
 3. Edite el texto y después **Copiar**, descargue el **archivo Markdown** o **Imprimir o guardar en PDF**.

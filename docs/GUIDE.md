@@ -164,7 +164,7 @@ now** pulls that country's figures again.
 ![Research > One country: Brazil, Summary tab, with the Economist brief and the Growth and inflation and Monthly activity tables](images/04-research-summary.png)
 
 1. **Summary** opens first. The **Economist brief** gives the main points in plain words, each with
-   "What it means" for daily life. *Economy*, *Issuer* and *Sustainability* switch the angle.
+   "What it means" for daily life. *Economy*, *Debt and financing* and *Sustainability* switch the angle.
 2. The yellow box says how many figures are Missing and why. Press **Why missing?** beside any of them
    for the reason and what would fill it.
 3. **What is this?** under a figure explains it. **Explain** asks the council what it means for this
@@ -392,7 +392,7 @@ have their own page, **Policy review**, in the header.
 
 To write a report:
 
-1. In **Write a note**, under **Build the report**, pick a type: Country note, Issuer note, Sustainability assessment,
+1. In **Write a note**, under **Build the report**, pick a type: Country note, Debt and financing note, Sustainability assessment,
    Portfolio review, Client portfolio review or Council brief.
 2. Tick the sections you want. The draft on the left updates and the preview shows how it will look.
 3. Edit the text, then **Copy**, download as **Markdown**, or **Print or save PDF**. Sources and dates

@@ -7,7 +7,7 @@ export const REPORTS_ES: Partial<Record<Keys, string>> = {
   rp_aria: 'Secciones de Informes',
   rp_title: 'Informes',
   rp_tab_note: 'Escribir una nota',
-  rp_tab_note_hint: 'Nota de país, nota de emisor, sostenibilidad, revisiones de cartera y de clientes, y el informe del consejo. Cada cifra indica su fuente.',
+  rp_tab_note_hint: 'Nota de país, nota de deuda y financiamiento, sostenibilidad, revisiones de cartera y de clientes, y el informe del consejo. Cada cifra indica su fuente.',
   rp_tab_reviews: 'Revisiones de política',
   rp_tab_reviews_hint: 'Expedientes paso a paso para encontrar formas de mejorar la política de un país.',
   rp_tab_docs: 'Documentos del consejo',

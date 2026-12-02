@@ -64,10 +64,10 @@ export const AUDIENCE_INFO: Record<
     help: 'Economist’s note: growth, inflation and policy, the fiscal path and the external position. Every figure names its source.',
   },
   banker: {
-    tab: 'Issuer note',
-    title: 'issuer note',
-    heading: 'Issuer note',
-    file: 'issuer-note',
+    tab: 'Debt and financing note',
+    title: 'debt and financing note',
+    heading: 'Debt and financing note',
+    file: 'debt-financing-note',
     help: 'Banker’s note on the sovereign as an issuer: market access, financing need, execution window and pricing against peers.',
   },
   official: {
