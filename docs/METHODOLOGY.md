@@ -805,7 +805,8 @@ country in view. It is arithmetic on official figures, not a model, and it is no
   main group (COICOP divisions). From January 2026 Eurostat publishes the 2018 classification
   (`prc_hicp_minr`, 13 groups); the older classification (`prc_hicp_manr`, 12 groups, to December
   2025) is used only when the newer one does not answer. The official basket weights
-  (`prc_hicp_inw`, per mille, set each year) are read in the same classification as the rates and
+  (per mille, set each year; `prc_hicp_iw` for the 2018 classification, `prc_hicp_inw` for the older
+  one) are read in the same classification as the rates and
   shown as % of the basket with their year; when that classification has no weights they read
   Missing and are not borrowed from the other one, because some groups changed content. Other
   countries: food, energy and everything else (core) from the sources the inflation drivers tool

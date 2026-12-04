@@ -158,7 +158,7 @@ export function inflationDrivers(inp: DriverInputs): InflationDriversOutcome {
   } else missing.push(inp.source === 'bls' ? BLS_NO_WEIGHTS : OECD_NO_WEIGHTS);
 
   const sources = [...new Set(PARTS.map((k) => inp.labels[k]).filter((x): x is string => Boolean(x)))];
-  if (contributions) sources.push('Eurostat HICP item weights (prc_hicp_inw)');
+  if (contributions) sources.push('Eurostat HICP item weights (prc_hicp_iw)');
   return {
     ok: true,
     source: inp.source,
@@ -203,9 +203,12 @@ export const driversMinrUrl = (part: DriverPart, geo: string, since: string) =>
 /** prc_hicp_manr (stopped at December 2025), the fallback for a part minr does not answer. */
 export const driversManrUrl = (part: DriverPart, geo: string, since: string) =>
   `${EUROSTAT}/prc_hicp_manr?format=JSON&lang=EN&unit=RCH_A&coicop=${EUROSTAT_PARTS[part].manr}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${since}`;
-/** HICP item weights, per mille, by year. */
+/**
+ * HICP item weights, per mille, by year: prc_hicp_iw (ECOICOP ver. 2, 1996 onwards). The older
+ * prc_hicp_inw stopped at 2025, so a 2026 rate found no weights there.
+ */
 export const driversWeightsUrl = (part: 'core' | 'food' | 'energy', geo: string, sinceYear: number) =>
-  `${EUROSTAT}/prc_hicp_inw?format=JSON&lang=EN&coicop=${EUROSTAT_PARTS[part].manr}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${sinceYear}`;
+  `${EUROSTAT}/prc_hicp_iw?format=JSON&lang=EN&coicop18=${EUROSTAT_PARTS[part].minr}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${sinceYear}`;
 
 /** BLS CPI-U, not seasonally adjusted, on FRED. */
 export const BLS_FRED: Record<DriverPart, string> = { headline: 'CPIAUCNS', core: 'CPILFENS', food: 'CPIUFDNS', energy: 'CPIENGNS' };

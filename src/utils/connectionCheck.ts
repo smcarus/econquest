@@ -1767,7 +1767,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
 
   add('eurostat_hicp_parts', () =>
     httpCheck(
-      { id: 'eurostat_hicp_parts', name: 'Eurostat HICP core inflation (special aggregates)', group: 'free', feeds: 'Core inflation, energy and food for EU members (Inflation drivers); the item weights (prc_hicp_inw) are read the same way' },
+      { id: 'eurostat_hicp_parts', name: 'Eurostat HICP core inflation (special aggregates)', group: 'free', feeds: 'Core inflation, energy and food for EU members (Inflation drivers); the item weights (prc_hicp_iw) are read the same way' },
       fetchFn,
       driversMinrUrl('core', 'DE', `${year - 1}-01`),
       T,
@@ -1792,7 +1792,7 @@ export async function checkConnections(opts: CheckOptions): Promise<ConnectionRe
         return w ? `Germany item weights for ${w.year}: transport ${fmt(w.pct.CP07, 1)}%, food ${fmt(w.pct.CP01, 1)}% of the basket` : null;
       },
       {},
-      'Eurostat answered, but prc_hicp_inw has no 2018-classification (coicop18) weights for all 13 groups; What this means for you then starts with an empty split for EU members.'
+      'Eurostat answered, but prc_hicp_iw has no 2018-classification (coicop18) weights for all 13 groups; What this means for you then starts with an empty split for EU members.'
     )
   );
 
