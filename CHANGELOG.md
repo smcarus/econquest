@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Eurostat HICP weights: the 2018-classification item weights now come from `prc_hicp_iw`.
+  `prc_hicp_inw` stopped at 2025 and has no `coicop18` dimension, so the check row
+  eurostat_hicp_groups failed with HTTP 400 and What this means for you started EU members with an
+  empty split. Inflation drivers also read its food, energy and core weights from `prc_hicp_iw`, so
+  contributions to headline work for 2026 figures.
 - Whole-app size limit raised by 10 MB, from 9 MB to 19 MB (Sam, 1 December 2026); the start-up limit stays 520 KB compressed.
 - Displacement (PP4): Research > History & data > People and development shows refugees and
   asylum seekers the country hosts (and per 1,000 residents), people displaced inside the country

@@ -272,7 +272,8 @@ Notes from the first check on Sam's Mac (2026-11-05):
   is in use.
 - **Consumer price groups** (Menu > What this means for you): for EU members, Eurostat HICP annual
   rates by main group (`prc_hicp_minr`, COICOP 2018, 13 groups; `prc_hicp_manr`, the older 12, only
-  when the newer one does not answer) and the item weights (`prc_hicp_inw`) in the same
+  when the newer one does not answer) and the item weights (`prc_hicp_iw` for COICOP 2018,
+  `prc_hicp_inw` for the older 12) in the same
   classification (`npm run check:data`, row eurostat_hicp_groups). Elsewhere, food, energy and the
   rest from the inflation drivers sources (BLS via FRED, OECD via DBnomics). The IMF CPI dataset's
   groups are found by name in its structure and read only with `IMF_CPI_GROUPS=on` in `.env`, after

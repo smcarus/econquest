@@ -33,8 +33,8 @@ test('PY1 Eurostat URLs ask for every group in one request, in the matching clas
   assert.match(u, /prc_hicp_minr/);
   assert.match(u, /coicop18=TOTAL/);
   assert.match(u, /coicop18=CP13/);
-  assert.match(groupsWeightsUrl('coicop2018', 'DE', 2025), /prc_hicp_inw.*coicop18=CP01/);
-  assert.match(groupsWeightsUrl('ecoicop', 'DE', 2025), /prc_hicp_inw.*coicop=CP12/);
+  assert.match(groupsWeightsUrl('coicop2018', 'DE', 2025), /prc_hicp_iw\?.*coicop18=CP01/);
+  assert.match(groupsWeightsUrl('ecoicop', 'DE', 2025), /prc_hicp_inw\?.*coicop=CP12/);
   assert.doesNotMatch(groupsWeightsUrl('ecoicop', 'DE', 2025), /CP13/);
 });
 

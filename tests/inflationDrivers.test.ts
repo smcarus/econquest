@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { driversManrUrl, driversMinrUrl, driversSentence, inflationDrivers, parseEurostatYears, yoyFromIndex, BLS_NO_WEIGHTS, OECD_NO_WEIGHTS, type InflationDrivers, type MonthValue } from '../src/utils/inflationDrivers.ts';
+import { driversManrUrl, driversMinrUrl, driversWeightsUrl, driversSentence, inflationDrivers, parseEurostatYears, yoyFromIndex, BLS_NO_WEIGHTS, OECD_NO_WEIGHTS, type InflationDrivers, type MonthValue } from '../src/utils/inflationDrivers.ts';
 import { registerEntry } from '../src/data/modelRegister.ts';
 import { READY_BY_ID } from '../src/data/toolsCatalog.ts';
 import { GLOSSARY } from '../src/data/glossary.ts';
@@ -41,7 +41,7 @@ test('Eurostat: headline against core, core trend, and contributions from same-y
   assert.deepEqual(r.contributions, { year: '2026', core: 2.1, food: 0.6, energy: 0.6, residual: 0, weights: { core: 700, food: 200, energy: 100 } });
   assert.deepEqual(r.missing, []);
   assert.equal(r.months.length, 21);
-  assert.ok(r.sources.includes('Eurostat HICP item weights (prc_hicp_inw)'));
+  assert.ok(r.sources.includes('Eurostat HICP item weights (prc_hicp_iw)'));
   const s = driversSentence(r, 'Testland');
   assert.equal(s, 'Testland: headline inflation was 3.3% in 2026-09 and core inflation (excluding food and energy) 3.0%. Core is steady (+0.3 points over 3 months). Of the headline rate, about +0.6 points came from food, +0.6 from energy and +2.1 from everything else.');
 });
@@ -77,6 +77,7 @@ test('Missing with the reason when headline is not there; nothing is filled', ()
 test('Eurostat addresses and the yearly weights reader', () => {
   assert.match(driversMinrUrl('core', 'DE', '2023-01'), /prc_hicp_minr\?.*coicop18=TOT_X_NRG_FOOD&geo=DE/);
   assert.match(driversManrUrl('headline', 'EL', '2023-01'), /prc_hicp_manr\?.*coicop=CP00&geo=EL/);
+  assert.match(driversWeightsUrl('core', 'DE', 2024), /prc_hicp_iw\?.*coicop18=TOT_X_NRG_FOOD&geo=DE/);
   const body = { id: ['freq', 'coicop', 'geo', 'time'], size: [1, 1, 1, 2], value: { 0: 702.5, 1: 699.1 }, dimension: { time: { category: { index: { 2025: 0, 2026: 1 } } } } };
   assert.deepEqual(parseEurostatYears(body), { 2025: 702.5, 2026: 699.1 });
 });

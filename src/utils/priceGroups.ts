@@ -6,8 +6,8 @@
  * - EU members: Eurostat HICP by main group (COICOP divisions). Since January 2026 Eurostat
  *   publishes the 2018 classification (prc_hicp_minr, 13 groups); the older one (prc_hicp_manr,
  *   12 groups) stopped at December 2025 and is used only when the newer one does not answer. The
- *   weights (prc_hicp_inw, per mille, set each year) are read in the same classification as the
- *   rates; when that classification has no weights the weights read Missing, never borrowed from
+ *   weights (per mille, set each year) are read in the same classification as the rates:
+ *   prc_hicp_iw (coicop18) for the 2018 classification, prc_hicp_inw (coicop, to 2025) for the older; when that classification has no weights the weights read Missing, never borrowed from
  *   the other one, because some groups changed content.
  * - Other countries with the IMF consumer price groups switched on (IMF_CPI_GROUPS=on after the
  *   Mac check, src/utils/imfCpiGroups.ts): the groups as the IMF names them.
@@ -116,10 +116,14 @@ export const groupsMinrUrl = (geo: string, since: string) =>
 /** prc_hicp_manr (older classification, to December 2025). */
 export const groupsManrUrl = (geo: string, since: string) =>
   `${EUROSTAT}/prc_hicp_manr?format=JSON&lang=EN&unit=RCH_A${repeat('coicop', ['CP00', ...Object.keys(ECOICOP)])}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${since}`;
-/** prc_hicp_inw item weights, per mille, in the classification the rates came in. */
+/**
+ * Item weights, per mille, in the classification the rates came in: prc_hicp_iw (ECOICOP ver. 2,
+ * dimension coicop18, from February 2026) or prc_hicp_inw (older classification, dimension coicop,
+ * stopped at 2025). prc_hicp_inw has no coicop18 dimension and refuses it with HTTP 400.
+ */
 export const groupsWeightsUrl = (classification: 'coicop2018' | 'ecoicop', geo: string, sinceYear: number) =>
   classification === 'coicop2018'
-    ? `${EUROSTAT}/prc_hicp_inw?format=JSON&lang=EN${repeat('coicop18', Object.keys(COICOP2018))}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${sinceYear}`
+    ? `${EUROSTAT}/prc_hicp_iw?format=JSON&lang=EN${repeat('coicop18', Object.keys(COICOP2018))}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${sinceYear}`
     : `${EUROSTAT}/prc_hicp_inw?format=JSON&lang=EN${repeat('coicop', Object.keys(ECOICOP))}&geo=${encodeURIComponent(geo)}&sinceTimePeriod=${sinceYear}`;
 
 type JsonStat = { id?: string[]; size?: number[]; value?: Record<string, number> | number[]; dimension?: Record<string, { category?: { index?: Record<string, number> | string[] } }> };
@@ -194,7 +198,7 @@ export function eurostatGroups(iso3: string, r: EurostatGroupReplies): PriceGrou
   for (const c of Object.keys(names)) if (!rates[c]) missing.push(`${names[c]}: Eurostat sent no figures for this group`);
   const classification = useNew ? 'coicop2018' : 'ecoicop';
   const w = weightsFor(parseEurostatByCategory(r.weights, useNew ? 'coicop18' : 'coicop'), codes, Number(headline[headline.length - 1].period.slice(0, 4)));
-  if (!w) missing.push(`Official weights: Eurostat sent no item weights (prc_hicp_inw) for ${useNew ? 'the 2018 classification' : 'these groups'}, so the split starts empty and is yours to enter`);
+  if (!w) missing.push(`Official weights: Eurostat sent no item weights (${useNew ? 'prc_hicp_iw' : 'prc_hicp_inw'}) for ${useNew ? 'the 2018 classification' : 'these groups'}, so the split starts empty and is yours to enter`);
   const ratesLabel = useNew ? 'Eurostat HICP, annual rate of change by group (prc_hicp_minr, COICOP 2018)' : 'Eurostat HICP, annual rate of change by group (prc_hicp_manr, to December 2025)';
   return {
     ok: true,
@@ -203,9 +207,9 @@ export function eurostatGroups(iso3: string, r: EurostatGroupReplies): PriceGrou
     classification,
     headline,
     groups: codes.map((c) => ({ id: c, label: names[c], rates: toMonths(rates[c]), ...(w ? { weightPct: w.pct[c] } : {}) })),
-    ...(w ? { weightsYear: w.year, weightsSource: `Eurostat HICP item weights (prc_hicp_inw), ${w.year}` } : {}),
+    ...(w ? { weightsYear: w.year, weightsSource: `Eurostat HICP item weights (${useNew ? 'prc_hicp_iw' : 'prc_hicp_inw'}), ${w.year}` } : {}),
     missing,
-    sources: [ratesLabel, ...(w ? [`Eurostat HICP item weights (prc_hicp_inw), ${w.year}`] : [])],
+    sources: [ratesLabel, ...(w ? [`Eurostat HICP item weights (${useNew ? 'prc_hicp_iw' : 'prc_hicp_inw'}), ${w.year}`] : [])],
     method: GROUPS_METHOD.eurostat,
   };
 }
