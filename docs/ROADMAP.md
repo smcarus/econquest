@@ -261,6 +261,12 @@ Group D waits for checkpoint 1, unless the maintainer brings it forward. A sourc
 | PB3 | Central bank balance sheets | Size and growth of central bank assets show money creation and currency support | Built 14 November (pulled forward): BIS central bank total assets |
 | PB4 | Dollar funding stress | Use of Federal Reserve swap lines and the dollar funding gap in a crisis | Built 14 November (pulled forward): New York Fed swap line operations (New York Fed terms of use, attribution) and BIS dollar credit to non-banks |
 
+**Set aside: OECD real-time editions (4 December 2026)**
+
+| # | Idea | Why it matters | Source |
+| --- | --- | --- | --- |
+| OE1 | Fill `data/local/oecd-vintages/` with `npm run oecd:vintages` and run the two pre-registered tests `gdp_forecast_realtime_oecd` and `cpi_forecast_realtime_oecd` | They score the app's forecasts on figures as first published for every OECD member | Set aside by Sam on 4 December 2026 after three tries (1 to 4 December) in which the OECD answered every request from the app with HTTP 500 or 429; nothing was worked around. Both tests stay unrun and off the track record until the editions are saved |
+
 **Group CG: closing gaps with leading platforms (from the comparison of 23 November)**
 
 Raised in the scored comparison of 23 November 2026 against Bloomberg, Haver, Macrobond, CEIC, the IMF
